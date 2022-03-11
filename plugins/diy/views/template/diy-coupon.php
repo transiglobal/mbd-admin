@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2019/4/25
  * Time: 20:09
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('goods/app-select-coupon-two');
 $pluginUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl();

@@ -2,8 +2,8 @@
 
 use app\models\License;
 /**
- * link: http://www.zjhejiang.com/
- * copyright: Copyright (c) 2018 浙江禾匠信息科技有限公司
+ * link: http://www.mgy.cn/
+ * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
  * author: wxf
  */
 $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_SETTING);

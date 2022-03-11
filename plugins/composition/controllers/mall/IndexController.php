@@ -1,8 +1,8 @@
 <?php
 /**
- * @copyright  ©2020 浙江禾匠信息科技
+ * @copyright  ©2020 云南蘑菇云科技
  * @author 风哀伤
- * @link http://www.zjhejiang.com/
+ * @link http://www.mgy.cn/
  * Date Time: 2020/02/11 14:42
  */
 

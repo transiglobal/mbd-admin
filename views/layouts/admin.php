@@ -38,7 +38,7 @@ if ($indSetting && !empty($indSetting['name'])) {
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/flex.css">
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/common.css">
     <link href="//at.alicdn.com/t/font_353057_qq5xo4ymtf.css" rel="stylesheet">
-    <link href="//at.alicdn.com/t/font_1861175_6hlb1v8lw9r.css" rel="stylesheet"><!-- 榜店后台 -->
+    <link href="//at.alicdn.com/t/font_1861175_6hlb1v8lw9r.css" rel="stylesheet"><!-- 蘑菇云商城后台 -->
     <link href="<?= Yii::$app->request->baseUrl ?>/../favicon.ico"
           mce_href="<?= Yii::$app->request->baseUrl ?>/../favicon.ico" rel="shortcut icon"/>
     <script src="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/jquery@3.3.1/dist/jquery.min.js"></script>
@@ -269,7 +269,7 @@ if ($indSetting && !empty($indSetting['name'])) {
             <a style="color: #000;" href="<?= isset($indSetting['copyright_url']) ? $indSetting['copyright_url'] : '' ?>"
                target="_blank"><?= $indSetting['copyright'] ?></a>
         <?php else : ?>
-            &copy;2019 <a href="https://www.zjhejiang.com" target="_blank">浙江禾匠信息科技</a>
+            &copy;2019 <a href="https://www.mgy.cn" target="_blank">云南蘑菇云科技</a>
         <?php endif; ?>
     </footer>
 </el-container>

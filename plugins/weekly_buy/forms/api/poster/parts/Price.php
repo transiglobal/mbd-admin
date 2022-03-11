@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2021/6/10
  * Time: 11:25 上午
- * @copyright: ©2021 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2021 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 
 namespace app\plugins\weekly_buy\forms\api\poster\parts;

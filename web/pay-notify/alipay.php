@@ -1,8 +1,8 @@
 <?php
 /**
- * @copyright 浙江禾匠信息科技有限公司
- * @author 禾匠开发团队
- * @link https://www.zjhejiang.com/
+ * @copyright 云南蘑菇云科技有限公司
+ * @author 蘑菇云开发团队
+ * @link https://www.mgy.cn/
  *
  */
 

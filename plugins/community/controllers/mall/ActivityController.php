@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright ©2020 浙江禾匠信息科技
+ * @copyright ©2020 云南蘑菇云科技
  * Created by PhpStorm.
  * User: jack_guo
  */

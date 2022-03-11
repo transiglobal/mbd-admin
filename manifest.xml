@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns="http://www.we7.cc" versionCode="">
     <application setting="false">
-        <name><![CDATA[禾匠商城V4]]></name>
+        <name><![CDATA[蘑菇云商城V4]]></name>
         <identifie><![CDATA[zjhj_bd]]></identifie>
         <version><![CDATA[4.5.7]]></version>
         <type><![CDATA[business]]></type>
-        <ability><![CDATA[禾匠商城V4]]></ability>
-        <description><![CDATA[禾匠商城V4]]></description>
+        <ability><![CDATA[蘑菇云商城V4]]></ability>
+        <description><![CDATA[蘑菇云商城V4]]></description>
         <author><![CDATA[xluwei]]></author>
         <url><![CDATA[]]></url>
     </application>

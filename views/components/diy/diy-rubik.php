@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2019/5/16
  * Time: 17:05
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 $baseUrl = Yii::$app->request->baseUrl;
 ?>

@@ -7,8 +7,8 @@ use app\models\Model;
 use app\models\Option;
 
 /**
- * link: http://www.zjhejiang.com/
- * copyright: Copyright (c) 2020 浙江禾匠信息科技有限公司
+ * link: http://www.mgy.cn/
+ * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
  * author: xay
  */
 class PosterConfigForm extends Model

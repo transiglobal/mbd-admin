@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2019/10/16
  * Time: 15:12
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('app-sms-setting');
 Yii::$app->loadViewComponent('app-mail-setting');

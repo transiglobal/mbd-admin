@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2019/11/7
  * Time: 14:22
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 
 namespace app\plugins\diy\forms\mall\market;

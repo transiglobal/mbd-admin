@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2020/4/23
  * Time: 11:17
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 
 namespace app\plugins\community\forms\api\poster;

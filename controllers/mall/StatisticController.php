@@ -1,7 +1,7 @@
 <?php
 /**
- * @copyright ©2018 浙江禾匠信息科技
- * @link http://www.zjhejiang.com/
+ * @copyright ©2018 云南蘑菇云科技
+ * @link http://www.mgy.cn/
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/8 18:11
  */

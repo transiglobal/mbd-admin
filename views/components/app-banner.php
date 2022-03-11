@@ -1,8 +1,8 @@
 <?php defined('YII_ENV') or exit('Access Denied');
 /**
- * @copyright ©2018 浙江禾匠信息科技
+ * @copyright ©2018 云南蘑菇云科技
  * @author xay
- * @link http://www.zjhejiang.com/
+ * @link http://www.mgy.cn/
  */
 Yii::$app->loadViewComponent('pick-link/app-show-link');
 ?>

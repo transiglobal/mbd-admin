@@ -157,14 +157,14 @@
     </el-card>
     <el-dialog title="区域代理计算案例" :visible.sync="dialogVisible">
         <div>
-            <div>案例: 某商城有浙江省区域的省、市、区代理，和安徽省的省、市、区代理，</div>
-            <div>浙江省过售后的订单实付金额为1000元，订单分红比例为10%，则分红总金额为100元；</div>
+            <div>案例: 某商城有云南省区域的省、市、区代理，和安徽省的省、市、区代理，</div>
+            <div>云南省过售后的订单实付金额为1000元，订单分红比例为10%，则分红总金额为100元；</div>
             <div>安徽省过售后的订单实付金额为2000元，订单分红比例为10%，则分红总金额为200元；</div>
             <div>各级代理的分红比例和对应的代理商人数如下:(原则：省级分红比例＞市级分红比例＞区/县级分红比例)</div>
         </div>
         <div flex="main:justify">
             <div style="width: 48%;margin-bottom: 5px">
-                <div class="dialog-form-head">浙江省</div>
+                <div class="dialog-form-head">云南省</div>
                 <el-table :data="tableData1" border>
                     <el-table-column prop="level" label="代理级别"></el-table-column>
                     <el-table-column prop="rate" label="代理分红比例"></el-table-column>
@@ -182,12 +182,12 @@
         </div>
         <div>
             <div>每级代理获得分红计算如下：</div>
-            <div>浙江省：40%*15+30%*10+20%*5=10元</div>
+            <div>云南省：40%*15+30%*10+20%*5=10元</div>
             <div>安徽省：50%*20+40%*14+30%*8=18元</div>
         </div>
         <div flex="main:justify">
             <div style="width: 48%;margin-bottom: 5px">
-                <div class="dialog-form-head">浙江省</div>
+                <div class="dialog-form-head">云南省</div>
                 <el-table :data="tableData1" border>
                     <el-table-column prop="level" label="代理级别"></el-table-column>
                     <el-table-column width="110" prop="rate" label="代理分红比例"></el-table-column>
@@ -215,7 +215,7 @@
         </div>
         <div>
             <div>每级代理获得分红计算如下：</div>
-            <div>浙江省：4*15+3*10+2*5=100元</div>
+            <div>云南省：4*15+3*10+2*5=100元</div>
             <div>安徽省：5.55*20+4.44*14+3.33*8≈200元</div>
         </div>
         <span slot="footer" class="dialog-footer">

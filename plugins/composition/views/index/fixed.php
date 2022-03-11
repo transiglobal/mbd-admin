@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2020-02-12
  * Time: 14:29
- * @copyright: ©2020 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2020 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('goods/app-dialog-select')
 ?>

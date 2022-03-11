@@ -161,6 +161,6 @@ OpenSSL 在 Win32 平台需要配置 `openssl.cnf` 路径，参见 [OpenSSL 安�
 
 硬广，欢迎关注我们的产品：
 
-[<img src="https://i.loli.net/2018/07/24/5b56dda76b2ba.png" width="30%" height="30%">](http://www.zjhejiang.com/)
+[<img src="https://i.loli.net/2018/07/24/5b56dda76b2ba.png" width="30%" height="30%">](http://www.mgy.cn/)
 
 [OfficialSDK]: https://docs.open.alipay.com/54/103419/

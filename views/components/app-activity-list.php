@@ -4,8 +4,8 @@
  * User: fjt
  * Date: 2019/3/6
  * Time: 11:02
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('goods/app-search');
 Yii::$app->loadViewComponent('goods/app-batch');

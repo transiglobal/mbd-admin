@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2021/9/7
  * Time: 2:52 下午
- * @copyright: ©2021 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2021 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('layout/app-contain');
 Yii::$app->loadViewComponent('layout/app-search-input');

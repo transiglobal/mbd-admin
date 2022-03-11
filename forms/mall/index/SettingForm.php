@@ -1,8 +1,8 @@
 <?php
 /**
- * @copyright ©2018 浙江禾匠信息科技
+ * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.zjhejiang.com/
+ * @link http://www.mgy.cn/
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/16 11:15
  */

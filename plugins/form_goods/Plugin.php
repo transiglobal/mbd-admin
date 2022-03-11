@@ -1,8 +1,8 @@
 <?php
 /**
- * @copyright ©2019 浙江禾匠信息科技
+ * @copyright ©2019 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.zjhejiang.com/
+ * @link http://www.mgy.cn/
  * Created by IntelliJ IDEA
  * Date Time: 2019年10月11日 14:15:22
  */

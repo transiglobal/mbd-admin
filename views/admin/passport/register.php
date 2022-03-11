@@ -1,7 +1,7 @@
 <?php
 /**
- * link: http://www.zjhejiang.com/
- * copyright: Copyright (c) 2018 浙江禾匠信息科技有限公司
+ * link: http://www.mgy.cn/
+ * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
  * author: wxf
  */
 
@@ -421,7 +421,7 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                 <a style="text-decoration: none" href="<?= $indSetting['copyright_url'] ?>"
                    target="_blank"><?= $indSetting['copyright'] ?></a>
             <?php else : ?>
-                &copy;2019 <a href="https://www.zjhejiang.com" target="_blank">浙江禾匠信息科技</a>
+                &copy;2019 <a href="https://www.mgy.cn" target="_blank">云南蘑菇云科技</a>
             <?php endif; ?>
         </el-footer>
 

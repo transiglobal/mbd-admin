@@ -4,8 +4,8 @@
  * User: 符俊涛
  * Date: 2020/3/11
  * Time: 11:41
- * @copyright: ©2019 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2019 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 Yii::$app->loadViewComponent('app-rich-text');
 

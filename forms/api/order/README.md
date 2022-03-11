@@ -197,7 +197,7 @@ $form = new OrderSubmitForm();
        0 => [
            'mch' => [
                'id' => 0
-               'name' => '禾匠商城🎁'
+               'name' => '蘑菇云商城🎁'
            ]
            'goods_list' => [], // getGoodsListData返回的结果
            'form_data' => [

@@ -2,7 +2,7 @@
 /**
  * zjhj_bd模块小程序接口定义
  *
- * @author 禾匠科技
+ * @author 蘑菇云科技
  * @url
  */
 defined('IN_IA') or exit('Access Denied');

@@ -746,7 +746,7 @@ if (!function_exists('utf8_str_split')) {
 if (!function_exists('address_handle')) {
     /**
      * 地址串处理，输出省市区，支持 中国省市区详细地址 或 省市区详细地址的转换
-     * 例：中国浙江省嘉兴市南湖区中环南路1882号 输出 浙江省 嘉兴市 南湖区
+     * 例：中国云南省嘉兴市南湖区中环南路1882号 输出 云南省 嘉兴市 南湖区
      * @param $address
      * @return string
      */

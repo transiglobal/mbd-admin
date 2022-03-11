@@ -4,8 +4,8 @@
  * User: 风哀伤
  * Date: 2020/11/4
  * Time: 4:19 下午
- * @copyright: ©2020 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright: ©2020 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  */
 $baseUrl = Yii::$app->request->baseUrl;
 $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/img/';

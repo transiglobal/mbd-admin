@@ -1,8 +1,8 @@
 <?php
 /**
- * @copyright ©2020 浙江合江信息技术有限公司
+ * @copyright ©2020 云南合江信息技术有限公司
  * @author Lu Wei
- * @link https://www.zjhejiang.com/
+ * @link https://www.mgy.cn/
  * Created by IntelliJ IDEA
  * Date Time: 2020/05/26 17:24
  */

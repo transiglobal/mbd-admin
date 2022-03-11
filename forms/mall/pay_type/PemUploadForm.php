@@ -1,7 +1,7 @@
 <?php
 /**
- * @copyright ©2020 浙江禾匠信息科技
- * @link: http://www.zjhejiang.com
+ * @copyright ©2020 云南蘑菇云科技
+ * @link: http://www.mgy.cn
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/11/5

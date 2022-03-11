@@ -52,7 +52,7 @@ class AlipayOpenAgentZhimabriefSignRequest extends AbstractAlipayRequest
      **/
     private $drContact;
     /**
-     * 例如：浙江飞猪网络技术有限公司，企业别称请填写【飞猪】。
+     * 例如：云南飞猪网络技术有限公司，企业别称请填写【飞猪】。
      **/
     private $enterpriseAlias;
     /**
