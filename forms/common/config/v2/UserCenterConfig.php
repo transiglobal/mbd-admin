@@ -75,7 +75,8 @@ class UserCenterConfig extends Model
     public function getApiUserCenter($userCenter)
     {
         $default = (new UserCenterEditForm())->getDefault();
-        $userCenter = $this->checkData($userCenter, $default);
+        //允许没有默认板块，注释掉添加默认板块的部分
+        //$userCenter = $this->checkData($userCenter, $default);
         foreach ($userCenter as &$item) {
             $method = $item['id'];
             if (method_exists($this, $method)) {
