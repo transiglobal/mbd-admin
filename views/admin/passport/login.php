@@ -211,7 +211,7 @@ $license = json_encode($license);
                 <!--管理员-->
                 <template v-else>
                     <?php if ($indSetting && !empty($indSetting['copyright'])) : ?>
-                        <a style="text-decoration: none" href="<?= $indSetting['copyright_url'] ?>"
+                        <a style="text-decoration: none" href="<?= isset($indSetting['copyright_url']) ? $indSetting['copyright_url'] : '' ?>"
                            target="_blank"><?= $indSetting['copyright'] ?></a>
                     <?php else : ?>
                         <a href="#" target="_blank">底部版权</a>
