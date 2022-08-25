@@ -43,7 +43,7 @@ tests/_support/_generated
 /jobs/UpdateJob.php
 
 #install lock file
-/install.lock
+#/install.lock
 
 /web/temp
 /web/csv
