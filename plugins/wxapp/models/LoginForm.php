@@ -47,11 +47,11 @@ class LoginForm extends \app\forms\api\LoginForm
         $userInfo = new LoginUserInfo();
         $userInfo->username = $openId;
         $userInfo->scope = $scope;
-        //$userInfo->nickname = isset($data['nickName']) ? $data['nickName'] : $postUserInfo['nickName'];
-        //$userInfo->avatar = isset($data['avatarUrl']) ? $data['avatarUrl'] : $postUserInfo['avatarUrl'];
+        $userInfo->nickname = isset($data['nickName']) ? $data['nickName'] : $postUserInfo['nickName'];
+        $userInfo->avatar = isset($data['avatarUrl']) ? $data['avatarUrl'] : $postUserInfo['avatarUrl'];
         //zmt edit
-        $userInfo->nickname = $postUserInfo['nickName'];
-        $userInfo->avatar = $postUserInfo['avatarUrl'];
+        // $userInfo->nickname = $postUserInfo['nickName'];
+        // $userInfo->avatar = $postUserInfo['avatarUrl'];
         //end
         $userInfo->platform_user_id = $openId;
         $userInfo->platform = UserInfo::PLATFORM_WXAPP;
