@@ -27,17 +27,17 @@ class Plugin extends \app\plugins\Plugin
     {
         return [
             [
-                'name' => '活动设置',
+                'name' => '预约设置',
                 'route' => 'plugin/booking/mall/setting',
                 'icon' => 'el-icon-star-on',
             ],
             [
-                'name' => '活动',
+                'name' => '预约',
                 'route' => 'plugin/booking/mall/goods/index',
                 'icon' => 'el-icon-star-on',
                 'action' => [
                     [
-                        'name' => '活动编辑',
+                        'name' => '预约编辑',
                         'route' => 'plugin/booking/mall/goods/edit',
                     ],
                 ]
@@ -74,7 +74,7 @@ class Plugin extends \app\plugins\Plugin
      */
     public function getDisplayName()
     {
-        return '活动';
+        return '预约';
     }
 
     public function getAppConfig()
@@ -105,14 +105,14 @@ class Plugin extends \app\plugins\Plugin
         return [
             [
                 'key' => 'booking',
-                'name' => '活动',
+                'name' => '预约',
                 'open_type' => '',
                 'icon' => $iconBaseUrl . '/icon-booking.png',
                 'value' => '/plugins/book/index/index'
             ],
             [
                 'key' => 'booking',
-                'name' => '活动详情',
+                'name' => '预约详情',
                 'open_type' => '',
                 'icon' => $iconBaseUrl . '/icon-booking.png',
                 'value' => '/plugins/book/goods/goods',
@@ -120,12 +120,12 @@ class Plugin extends \app\plugins\Plugin
                     [
                         'key' => 'goods_id',
                         'value' => '',
-                        'desc' => '请填写活动ID',
+                        'desc' => '请填写预约ID',
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/booking/mall/goods/index',
                         //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
-                        'page_url_text' => '活动管理'
+                        'page_url_text' => '预约管理'
                     ]
                 ],
                 'ignore' => [PickLinkForm::IGNORE_TITLE, PickLinkForm::IGNORE_NAVIGATE],

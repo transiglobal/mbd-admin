@@ -218,7 +218,7 @@ class CommonTemplate extends Model
                     ],
                     [
                         'id' => 'booking',
-                        'name' => '活动',
+                        'name' => '预约',
                         'icon' => $pluginUrl . '/images/new-tpl/form_appointment_icon.png',
                         'key' => 'booking'
                     ],

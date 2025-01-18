@@ -64,21 +64,21 @@ Yii::$app->loadViewComponent('goods/app-goods-form');
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                        @click="$navigate({r:'plugin/booking/mall/goods/index'})">活动商品</span></el-breadcrumb-item>
+                        @click="$navigate({r:'plugin/booking/mall/goods/index'})">预约商品</span></el-breadcrumb-item>
                 <el-breadcrumb-item v-if="form.id > 0">详情</el-breadcrumb-item>
-                <el-breadcrumb-item v-else>添加活动</el-breadcrumb-item>
+                <el-breadcrumb-item v-else>添加预约</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <app-goods ref="appGoods" sign="booking" :is_attr="1" :is_form="0" :is_cats="0" :is_display_setting="0"
             :is_show="0" :form="form" :rule="rule" :is_area_limit="0" :no_price="0" :is_shipping="0"
-            :is_shipping_rules="0" :is_edit="is_edit" :is_virtual_sales="0" sign_cn="活动" :is_shipping="0"
+            :is_shipping_rules="0" :is_edit="is_edit" :is_virtual_sales="0" sign_cn="预约" :is_shipping="0"
             :preview-info="previewInfo" @handle-preview="handlePreview" @goods-success="childrenGoods"
             url="plugin/booking/mall/goods/edit" get_goods_url="plugin/booking/mall/goods/edit"
             referrer="plugin/booking/mall/goods/index">
             <template slot="member_route_setting">
                 <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/booking/mall/setting'}, true)">
-                        活动设置=>基本设置=>优惠叠加设置</el-button>
+                        预约设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
             </template>
@@ -103,8 +103,8 @@ Yii::$app->loadViewComponent('goods/app-goods-form');
             </template>
 
             <template slot="before_price">
-                <el-form-item label="活动价格" prop="price">
-                    <el-input type="number" placeholder="请输入活动价格" :disabled="use_attr === 1"
+                <el-form-item label="预约价格" prop="price">
+                    <el-input type="number" placeholder="请输入预约价格" :disabled="use_attr === 1"
                         oninput="this.value = this.value.replace(/[^0-9\.]/, '');" min="0" v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
@@ -199,7 +199,7 @@ const app = new Vue({
                 }, ],
                 price: [{
                     required: true,
-                    message: '请输入活动价格',
+                    message: '请输入预约价格',
                     trigger: 'change'
                 }, ]
             },
@@ -212,7 +212,7 @@ const app = new Vue({
                 is_order_form: 0,
                 order_form_type: 1,
                 extra: {
-                    price: '活动价格'
+                    price: '预约价格'
                 },
                 form: null
 
