@@ -21,10 +21,11 @@ Yii::$app->loadViewComponent('app-radio');
 Yii::$app->loadViewComponent('color', $userCenterPath . '');
 Yii::$app->loadViewComponent("app-padding", \Yii::$app->viewPath . '/components/diy');
 //////////other
-$other = ['goods', 'banner', 'notice', 'rubik', 'link', 'empty', 'customer'];
+$other = ['goods', 'banner', 'notice', 'nav', 'rubik', 'link', 'empty', 'customer'];
 Yii::$app->loadViewComponent("diy-goods", \Yii::$app->viewPath . '/components/diy');
 Yii::$app->loadViewComponent("diy-banner", \Yii::$app->viewPath . '/components/diy');
 Yii::$app->loadViewComponent("diy-notice", \Yii::$app->viewPath . '/components/diy');
+Yii::$app->loadViewComponent("diy-nav", \Yii::$app->viewPath . '/components/diy');
 Yii::$app->loadViewComponent("diy-rubik", \Yii::$app->viewPath . '/components/diy');
 Yii::$app->loadViewComponent("diy-link",  \Yii::$app->viewPath . '/components/diy');
 Yii::$app->loadViewComponent('app-rich-text');
@@ -38,4 +39,3 @@ Yii::$app->loadViewComponent("p-order",  $userCenterPath . 'template/preview');
 Yii::$app->loadViewComponent("p-menu",  $userCenterPath . 'template/preview');
 Yii::$app->loadViewComponent("p-svip",  $userCenterPath . 'template/preview');
 Yii::$app->loadViewComponent("p-user",  $userCenterPath . 'template/preview');
-?>

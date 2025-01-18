@@ -81,8 +81,20 @@ class CommonGoodsList extends Model
     public function rules()
     {
         return [
-            [['limit', 'is_negotiable', 'status', 'sort', 'sort_type', 'is_sell_well',
-                'is_quick_shop', 'mch_id', 'is_cart', 'is_sold_out', 'mch_status', 'is_sales'], 'integer'],
+            [[
+                'limit',
+                'is_negotiable',
+                'status',
+                'sort',
+                'sort_type',
+                'is_sell_well',
+                'is_quick_shop',
+                'mch_id',
+                'is_cart',
+                'is_sold_out',
+                'mch_status',
+                'is_sales'
+            ], 'integer'],
             [['limit'], 'default', 'value' => 10],
             [['keyword', 'goods_warehouse_ids', 'date_start', 'date_end'], 'string'],
             [['is_array', 'isSignCondition', 'is_show'], 'default', 'value' => 0],
@@ -123,7 +135,8 @@ class CommonGoodsList extends Model
         return isset($array[$key]) ? $array[$key] : null;
     }
 
-    protected function pluginWhere(){
+    protected function pluginWhere()
+    {
         if ($this->sign) {
             $this->query->andWhere(['g.sign' => $this->sign]);
         } else {
@@ -295,7 +308,7 @@ class CommonGoodsList extends Model
     {
         $orderBy = [];
         switch ($this->sort) {
-            // 默认
+                // 默认
             case 1:
                 if ($this->mch_id > 0) {
                     $this->query->joinWith(['mchGoods AS mg']);
@@ -304,7 +317,7 @@ class CommonGoodsList extends Model
                 $orderBy['g.sort'] = SORT_ASC;
                 $orderBy['g.created_at'] = SORT_DESC;
                 break;
-            // 添加时间排序
+                // 添加时间排序
             case 2:
                 $orderBy['g.created_at'] = SORT_DESC;
                 break;
@@ -328,7 +341,7 @@ class CommonGoodsList extends Model
                     $orderBy['newPrice'] = SORT_DESC;
                 }
                 break;
-            // 销量
+                // 销量
             case 4:
                 //面议靠前
                 if (in_array('mallGoods', $this->relations)) {
@@ -342,7 +355,7 @@ class CommonGoodsList extends Model
             case 5:
                 $orderBy['g.updated_at'] = SORT_DESC;
                 break;
-            // 自定义 列名排序
+                // 自定义 列名排序
             case 6:
                 $sortType = $this->sort_type ? SORT_ASC : SORT_DESC;
                 if ($this->sort_prop == 'mchGoods.sort') {
@@ -418,6 +431,7 @@ class CommonGoodsList extends Model
 
         $newItem = [
             'name' => $goods->goodsWarehouse->name,
+            'subtitle' => $goods->goodsWarehouse->subtitle,
             'cover_pic' => $goods->goodsWarehouse->cover_pic,
             'original_price' => $goods->goodsWarehouse->original_price,
             'price' => $minPrice,
@@ -515,7 +529,8 @@ class CommonGoodsList extends Model
     {
         if ($this->is_del_ecard) {
             $goodsWarehouseId = GoodsWarehouse::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
             ])
                 ->andWhere(['!=', 'type', 'ecard'])
                 ->select('id');
@@ -596,7 +611,8 @@ class CommonGoodsList extends Model
     {
         if (!$this->is_show_form_goods) {
             $goodsWarehouseId = GoodsWarehouse::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
             ])
                 ->andWhere(['!=', 'type', 'form-goods'])
                 ->select('id');

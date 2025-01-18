@@ -56,7 +56,7 @@ $config = [
             'targets' => [
                 [
                     'class' => 'yii\log\FileTarget',
-                    'levels' => ['error', 'warning',],
+                    'levels' => YII_DEBUG ? ['error', 'warning', 'info', 'trace'] : ['error', 'warning'],
                     'logVars' => ['_GET', '_POST', '_FILES',],
                 ],
             ],
@@ -111,8 +111,7 @@ $config = [
         '@bower' => '@vendor/bower-asset',
     ],
     'params' => $params,
-    'modules' => [
-    ],
+    'modules' => [],
 ];
 if (!$db['username']) {
     unset($config['components']['session']);

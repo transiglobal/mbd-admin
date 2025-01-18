@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -177,11 +178,11 @@ class CommonTemplate extends Model
                         'icon' => $pluginUrl . '/images/new-tpl/form_mplink_icon.png',
                         'single' => true,
                     ],
-//                    [
-//                        'id' => 'form',
-//                        'name' => '自定义表单',
-//                        'icon' => $pluginUrl . '/images/new-tpl/form_form_icon.png',
-//                    ],
+                    //                    [
+                    //                        'id' => 'form',
+                    //                        'name' => '自定义表单',
+                    //                        'icon' => $pluginUrl . '/images/new-tpl/form_form_icon.png',
+                    //                    ],
                     [
                         'id' => 'image-text',
                         'name' => '图文详情',
@@ -217,7 +218,7 @@ class CommonTemplate extends Model
                     ],
                     [
                         'id' => 'booking',
-                        'name' => '预约',
+                        'name' => '活动',
                         'icon' => $pluginUrl . '/images/new-tpl/form_appointment_icon.png',
                         'key' => 'booking'
                     ],
@@ -564,7 +565,7 @@ class CommonTemplate extends Model
         return $formData;
     }
 
-    private function msectime() 
+    private function msectime()
     {
         list($msec, $sec) = explode(' ', microtime());
         $msectime = (float)sprintf('%.0f', (floatval($msec) + floatval($sec)) * 1000);
@@ -591,7 +592,7 @@ class CommonTemplate extends Model
             'button' => [
                 'title' => '支付收款',
                 'is_pay' => 0,
-                'pay_status' => 'alone',//much
+                'pay_status' => 'alone', //much
                 'pay_update' => 0,
                 'pay_update_icon' => $diyBaseUrl . 'button-update.png',
                 'pay_title' => '付款金额',
@@ -624,7 +625,7 @@ class CommonTemplate extends Model
                 ],
                 'before_status' => 1,
                 'before_text' => '是否确认提交',
-                'after_trigger' => 'none',//event
+                'after_trigger' => 'none', //event
                 'after_send_status' => 0,
                 'after_send_type' => [1, 2, 4, 8, 16, 32],
                 'after_send_plugin' => $afterSendPlugin,
@@ -705,9 +706,7 @@ class CommonTemplate extends Model
                     ],
                     'store' => [],
                     'address' => [],
-                    'time' => [
-
-                    ],
+                    'time' => [],
                 ],
                 'input_padding' => 24,
                 'input_radius' => 24,

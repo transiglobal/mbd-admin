@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -36,11 +37,12 @@ class WebApplication extends \yii\web\Application
      */
     public function __construct($config = null)
     {
+        require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
+
         $this->setInitParams()
             ->loadDotEnv()
             ->defineConstants();
 
-        require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
 
         if (!$config) {
             $config = require __DIR__ . '/../config/web.php';
@@ -83,13 +85,13 @@ class WebApplication extends \yii\web\Application
         //     $cloudApi = '/mall/site/check-domain';
         // }
         // $result = \Yii::$app->cache->get($cacheKey);
-        
+
         // if (!$result) {
         //     try {
         //         $cloudBase = new CloudBase();
-                
+
         //         $result = $cloudBase->httpGet($cloudApi);
-                
+
         //         \Yii::$app->cache->set($cacheKey, $result, 60 * 60);
         //     } catch (CloudException $exception) {
         //         $result = $exception->raw;
@@ -180,8 +182,7 @@ class WebApplication extends \yii\web\Application
                 'enable' => function () {
                     return (intval(date('H')) % 4 === 0);
                 },
-            ],*/
-        ];
+            ],*/];
 
         $enable = false;
         foreach ($routes as $item) {

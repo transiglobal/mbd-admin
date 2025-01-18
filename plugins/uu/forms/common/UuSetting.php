@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -13,7 +14,6 @@ use app\models\CityService;
 use app\models\Mall;
 use app\models\Model;
 use app\models\Option;
-use app\plugins\uu\forms\common\UuSetting;
 use yii\helpers\ArrayHelper;
 
 /**

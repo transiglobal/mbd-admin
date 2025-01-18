@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
@@ -171,6 +172,11 @@ class UserCenterEditForm extends Model
                         'id' => 'notice',
                         'name' => '公告',
                         'icon' => 'statics/img/mall/user-center/diy/form_notice_icon.png',
+                    ],
+                    [
+                        'id' => 'nav',
+                        'name' => '图文导航',
+                        'icon' => 'statics/img/mall/mch/zs/form_nav_icon.png',
                     ],
                     [
                         'id' => 'rubik',

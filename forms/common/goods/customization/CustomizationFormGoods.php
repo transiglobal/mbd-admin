@@ -22,11 +22,13 @@ use yii\helpers\ArrayHelper;
 trait CustomizationFormGoods
 {
     /**
-    * 获取规格
-    */
+     * 获取规格
+     */
     public function getFormGoods($goodsId)
     {
         $data = \Yii::$app->redis->get($this->getFormGoodsKey($goodsId));
+        //\Yii::error('YII_DEBUG: ' . json_encode(YII_DEBUG) . json_encode(getenv('YII_DEBUG')), __METHOD__);
+        //\Yii::error('YII_ENV: ' . json_encode(YII_ENV) . json_encode(getenv('YII_ENV')), __METHOD__);
         if ($data && !env('YII_DEBUG')) {
             return json_decode($data, true);
         }
@@ -41,12 +43,12 @@ trait CustomizationFormGoods
         }
 
         $this->setFormGoods($data, $goodsId);
-        
+        //\Yii::error('db: ' . json_encode($data), __METHOD__);
         return $data;
     }
 
     public function getFormGoodsKey($goodsId)
-    {        
+    {
         $key = 'form_goods_' . $goodsId;
         return $key;
     }

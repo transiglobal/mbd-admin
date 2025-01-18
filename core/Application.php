@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by IntelliJ IDEA.
  * User: luwei
@@ -137,7 +138,7 @@ trait Application
     protected function defineEnvConstants($names = [])
     {
         foreach ($names as $name) {
-            if ((!defined($name)) && ($value = env($name))) {
+            if ((!defined($name)) && ($value = getenv($name))) {
                 define($name, $value);
             }
         }
@@ -190,7 +191,7 @@ trait Application
      */
     public function runAction($route, $params = [])
     {
-        bcscale(2);//配置BC函数小数精度
+        bcscale(2); //配置BC函数小数精度
 
         $route = ltrim($route, '/');
         $pattern = '/^plugin\/.*/';

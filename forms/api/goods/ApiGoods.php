@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -90,6 +91,8 @@ class ApiGoods extends Model
         $goodsStock = $this->goods->goods_stock;
         $goodsStock = CommonEcard::getCommon()->getEcardStock($goodsStock, $this->goods);
         $goodsAuth = GoodsAuth::create($this->goods->sign, ['user' => $this->user]);
+        $formGoods = CommonCustomization::getCommon()->getFormGoods($this->goods->id);
+        //\Yii::error('calendar_start: ' . $formGoods['calendar_start'], __METHOD__);
         $data = [
             'id' => $this->goods->id,
             'min_number' => $this->goods->min_number,
@@ -120,6 +123,8 @@ class ApiGoods extends Model
             'buy_goods_auth' => $goodsAuth->checkBuyAuth($this->goods),
             'sell_time' => $goodsAuth->getSellTime($this->goods),
             'is_finish_sell' => $goodsAuth->checkFinishSell($this->goods),
+            'calendar_start' => $formGoods['calendar_start'],
+            'calendar_end' => $formGoods['calendar_end'],
         ];
         $this->hasMember && $data['level_show'] = $this->getGoodsDetail()['level_show'];
         // 插件
@@ -131,7 +136,7 @@ class ApiGoods extends Model
                     $data['is_level'] = 0;
                 }
             }
-        }catch (\Exception $exception) {
+        } catch (\Exception $exception) {
         }
         $data = array_merge($data, $this->getPlugin());
         if ($this->deleteAttr) {

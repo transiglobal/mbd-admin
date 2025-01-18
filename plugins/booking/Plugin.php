@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -26,17 +27,17 @@ class Plugin extends \app\plugins\Plugin
     {
         return [
             [
-                'name' => '预约设置',
+                'name' => '活动设置',
                 'route' => 'plugin/booking/mall/setting',
                 'icon' => 'el-icon-star-on',
             ],
             [
-                'name' => '预约商品',
+                'name' => '活动',
                 'route' => 'plugin/booking/mall/goods/index',
                 'icon' => 'el-icon-star-on',
                 'action' => [
                     [
-                        'name' => '商品编辑',
+                        'name' => '活动编辑',
                         'route' => 'plugin/booking/mall/goods/edit',
                     ],
                 ]
@@ -47,15 +48,15 @@ class Plugin extends \app\plugins\Plugin
 
     public function handler()
     {
-//         $register = new HandlerRegister();
-//         $HandlerClasses = $register->getHandlers();
-//         foreach ($HandlerClasses as $HandlerClass) {
-//             $handler = new $HandlerClass();
-//             if ($handler instanceof HandlerBase) {
-//                 /** @var HandlerBase $handler */
-//                 $handler->register();
-//             }
-//         }
+        //         $register = new HandlerRegister();
+        //         $HandlerClasses = $register->getHandlers();
+        //         foreach ($HandlerClasses as $HandlerClass) {
+        //             $handler = new $HandlerClass();
+        //             if ($handler instanceof HandlerBase) {
+        //                 /** @var HandlerBase $handler */
+        //                 $handler->register();
+        //             }
+        //         }
     }
 
     /**
@@ -73,7 +74,7 @@ class Plugin extends \app\plugins\Plugin
      */
     public function getDisplayName()
     {
-        return '预约';
+        return '活动';
     }
 
     public function getAppConfig()
@@ -104,14 +105,14 @@ class Plugin extends \app\plugins\Plugin
         return [
             [
                 'key' => 'booking',
-                'name' => '预约',
+                'name' => '活动',
                 'open_type' => '',
                 'icon' => $iconBaseUrl . '/icon-booking.png',
                 'value' => '/plugins/book/index/index'
             ],
             [
                 'key' => 'booking',
-                'name' => '预约商品详情',
+                'name' => '活动详情',
                 'open_type' => '',
                 'icon' => $iconBaseUrl . '/icon-booking.png',
                 'value' => '/plugins/book/goods/goods',
@@ -119,23 +120,23 @@ class Plugin extends \app\plugins\Plugin
                     [
                         'key' => 'goods_id',
                         'value' => '',
-                        'desc' => '请填写预约商品ID',
+                        'desc' => '请填写活动ID',
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/booking/mall/goods/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
-                        'page_url_text' => '商品管理'
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        'page_url_text' => '活动管理'
                     ]
                 ],
                 'ignore' => [PickLinkForm::IGNORE_TITLE, PickLinkForm::IGNORE_NAVIGATE],
             ],
-//            [
-//                'key' => 'booking',
-//                'name' => '我的预约',
-//                'open_type' => '',
-//                'icon' => $iconBaseUrl . '/icon-booking.png',
-//                'value' => '/plugins/book/order/order',
-//            ],
+            //            [
+            //                'key' => 'booking',
+            //                'name' => '我的预约',
+            //                'open_type' => '',
+            //                'icon' => $iconBaseUrl . '/icon-booking.png',
+            //                'value' => '/plugins/book/order/order',
+            //            ],
         ];
     }
 

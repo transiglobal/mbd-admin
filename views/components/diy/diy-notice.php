@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -10,53 +11,58 @@
 $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/mall/mch/diy/';
 ?>
 <style>
-    .diy-notice {
-        width: 100%;
-        height: 80px;
-        padding: 0 24px;
-        justify-content: space-between;
-    }
+.diy-notice {
+    width: 100%;
+    height: 50px;
+    padding: 0 24px;
+    justify-content: space-between;
+}
 
-    .diy-notice .content {
-        flex-grow: 1;
-    }
+.diy-notice .content {
+    flex-grow: 1;
+}
 
-    .diy-notice .content div {
-        white-space: nowrap;
-        overflow-x: hidden;
-    }
+.diy-notice .notice-name {
+    font-weight: 600;
+    //font-style: italic;
+}
 
-    .diy-notice-dialog {
-        min-width: 900px;
-    }
+.diy-notice .content div {
+    white-space: nowrap;
+    overflow-x: hidden;
+}
 
-    .diy-notice-dialog .left .phone {
-        width: 750px;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        border-radius: 80px;
-        zoom: 0.5;
-        font-size: 28px;
-        position: relative;
-    }
+.diy-notice-dialog {
+    min-width: 900px;
+}
 
-    .diy-notice-dialog .left .notice-dialog {
-        width: 100%;
-        max-height: 800px;
-        background-color: #FFFFFF;
-        padding: 24px;
-    }
+.diy-notice-dialog .left .phone {
+    width: 750px;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 80px;
+    zoom: 0.5;
+    font-size: 28px;
+    position: relative;
+}
+
+.diy-notice-dialog .left .notice-dialog {
+    width: 100%;
+    max-height: 800px;
+    background-color: #FFFFFF;
+    padding: 24px;
+}
 </style>
 <template id="diy-notice">
     <div>
         <div class="diy-component-preview">
             <div class="diy-notice" :style="cStyle" flex="dir:left cross:center">
-                <img :src="data.icon" style="width: 36px;height: 36px;margin-right: 24px;">
+                <img :src="data.icon" style="height: 50px;margin-right: 10px;">
                 <div class="content" flex="dir:left box:first">
-                    <div style="min-width: 2rem">{{data.name}}</div>
+                    <div class="notice-name" style="min-width: 2rem">{{data.name}}</div>
                     <div style="margin: 0 12px;">{{data.content}}</div>
                 </div>
-                <img src="<?= $pluginUrl ?>/icon-left-arrow.png" style="width: 10px;height: 18px;">
+                <!-- <img src="<?= $pluginUrl ?>/icon-left-arrow.png" style="width: 10px;height: 18px;"> -->
             </div>
         </div>
         <div v-show="!hidden" class="diy-component-edit">
@@ -71,16 +77,13 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
                     <el-input type="textarea" :rows="3" v-model="data.content"></el-input>
                 </el-form-item>
                 <el-form-item label="公告图标">
-                    <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                    v-model="data.icon">
-                        <el-tooltip class="item" effect="dark"
-                                    content="建议尺寸36*36"
-                                    placement="top">
+                    <app-attachment title="选择图片" :multiple="false" :max="1" type="image" v-model="data.icon">
+                        <el-tooltip class="item" effect="dark" content="建议尺寸36*36" placement="top">
                             <el-button size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
-                    <app-gallery :list="[{url:data.icon}]" :show-delete="false"
-                                 @deleted="deletePic('icon')"></app-gallery>
+                    <app-gallery :list="[{url:data.icon}]" :show-delete="false" @deleted="deletePic('icon')">
+                    </app-gallery>
                 </el-form-item>
                 <el-form-item label="文字颜色">
                     <el-color-picker size="small" v-model="data.textColor"></el-color-picker>
@@ -102,7 +105,8 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
                         <div style="width: 600px">
                             <img :src="data.headerUrl" style="width: 600px;height: 150px;display: block">
                             <div class="notice-dialog">
-                                <div style="margin-bottom: 24px;max-height: 600px;overflow-y: auto;">{{data.content}}</div>
+                                <div style="margin-bottom: 24px;max-height: 600px;overflow-y: auto;">{{data.content}}
+                                </div>
                                 <div flex="dir:left main:center">
                                     <app-ellipsis :line="1">
                                         <div :style="btnStyle" style="text-align: center;">{{data.btnText}}</div>
@@ -116,24 +120,20 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
                     <el-form label-width="100px" @submit.native.prevent>
                         <el-form-item label="头部图片">
                             <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                            v-model="data.headerUrl">
-                                <el-tooltip class="item" effect="dark"
-                                            content="建议尺寸600*150"
-                                            placement="top">
+                                v-model="data.headerUrl">
+                                <el-tooltip class="item" effect="dark" content="建议尺寸600*150" placement="top">
                                     <el-button size="mini">选择图片</el-button>
                                 </el-tooltip>
                             </app-attachment>
-                            <app-gallery :url="data.headerUrl" :show-delete="false"
-                                         @deleted="deletePic('headerUrl')"></app-gallery>
+                            <app-gallery :url="data.headerUrl" :show-delete="false" @deleted="deletePic('headerUrl')">
+                            </app-gallery>
                         </el-form-item>
                         <el-form-item label="按钮颜色">
                             <el-color-picker v-model="data.btnColor"></el-color-picker>
                         </el-form-item>
                         <el-form-item label="按钮宽度">
                             <label slot="label">按钮宽度
-                                <el-tooltip class="item" effect="dark"
-                                            content="最大宽度500px"
-                                            placement="top">
+                                <el-tooltip class="item" effect="dark" content="最大宽度500px" placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -145,9 +145,7 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
                         </el-form-item>
                         <el-form-item label="按钮高度">
                             <label slot="label">按钮高度
-                                <el-tooltip class="item" effect="dark"
-                                            content="最大高度80px"
-                                            placement="top">
+                                <el-tooltip class="item" effect="dark" content="最大高度80px" placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -159,9 +157,7 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
                         </el-form-item>
                         <el-form-item label="按钮圆角">
                             <label slot="label">按钮圆角
-                                <el-tooltip class="item" effect="dark"
-                                            content="最大圆角40px"
-                                            placement="top">
+                                <el-tooltip class="item" effect="dark" content="最大圆角40px" placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -187,86 +183,86 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
     </div>
 </template>
 <script>
-    Vue.component('diy-notice', {
-        template: '#diy-notice',
-        props: {
-            value: Object,
-            hidden: Boolean
-        },
-        data() {
-            return {
-                data: {
-                    name: '公告',
-                    content: '',
-                    icon: '<?= $pluginUrl?>/icon-notice.png',
-                    textColor: '#ffffff',
-                    background: '#f67f79',
-                    headerUrl: '<?= $pluginUrl?>/icon-notice-title.png',
-                    btnColor: '#ff4544',
-                    btnWidth: 500,
-                    btnHeight: 80,
-                    btnRadius: 40,
-                    btnText: '我知道了',
-                    btnTextColor: '#ffffff'
-                },
-                dialogVisible: false
-            }
-        },
-        created() {
-            if (!this.value) {
-                this.$emit('input', JSON.parse(JSON.stringify(this.data)))
-            } else {
-                this.data = JSON.parse(JSON.stringify(this.value));
-            }
-        },
-        watch: {
+Vue.component('diy-notice', {
+    template: '#diy-notice',
+    props: {
+        value: Object,
+        hidden: Boolean
+    },
+    data() {
+        return {
             data: {
-                deep: true,
-                handler(newVal, oldVal) {
-                    this.$emit('input', newVal, oldVal)
-                },
+                name: '公告',
+                content: '',
+                icon: '<?= $pluginUrl ?>/icon-notice.png',
+                textColor: '#ffffff',
+                background: '#f67f79',
+                headerUrl: '<?= $pluginUrl ?>/icon-notice-title.png',
+                btnColor: '#ff4544',
+                btnWidth: 500,
+                btnHeight: 80,
+                btnRadius: 40,
+                btnText: '我知道了',
+                btnTextColor: '#ffffff'
             },
-            'data.btnWidth': {
-                handler(newVal, oldVal) {
-                    if (newVal > 500) {
-                        this.data.btnWidth = 500;
-                    }
-                },
-                immediate: true,
-            }
-        },
-        computed: {
-            cStyle() {
-                if(this.data.background) {
-                    return `background: ${this.data.background};`
-                        + `color: ${this.data.textColor};`
-                }else {
-                    return `color: ${this.data.textColor};`
-                    }
-            },
-            btnStyle() {
-                return `background: ${this.data.btnColor};`
-                    + `color: ${this.data.btnTextColor};`
-                    + `border-radius: ${this.data.btnRadius}px;`
-                    + `width: ${this.data.btnWidth}px;`
-                    + `height: ${this.data.btnHeight}px;`
-                    + `line-height: ${this.data.btnHeight}px;`
-            }
-        },
-        methods: {
-            coverPic(e) {
-                if (e) {
-                    this.data.icon = e[0].url
-                }
-            },
-            picHeader(e) {
-                if (e) {
-                    this.data.headerUrl = e[0].url
-                }
-            },
-            deletePic(param) {
-                this.data[param] = '';
-            }
+            dialogVisible: false
         }
-    });
+    },
+    created() {
+        if (!this.value) {
+            this.$emit('input', JSON.parse(JSON.stringify(this.data)))
+        } else {
+            this.data = JSON.parse(JSON.stringify(this.value));
+        }
+    },
+    watch: {
+        data: {
+            deep: true,
+            handler(newVal, oldVal) {
+                this.$emit('input', newVal, oldVal)
+            },
+        },
+        'data.btnWidth': {
+            handler(newVal, oldVal) {
+                if (newVal > 500) {
+                    this.data.btnWidth = 500;
+                }
+            },
+            immediate: true,
+        }
+    },
+    computed: {
+        cStyle() {
+            if (this.data.background) {
+                return `background: ${this.data.background};` +
+                    `color: ${this.data.textColor};`
+            } else {
+                return `color: ${this.data.textColor};`
+            }
+        },
+        btnStyle() {
+            return `background: ${this.data.btnColor};` +
+                `color: ${this.data.btnTextColor};` +
+                `border-radius: ${this.data.btnRadius}px;` +
+                `width: ${this.data.btnWidth}px;` +
+                `height: ${this.data.btnHeight}px;` +
+                `line-height: ${this.data.btnHeight}px;`
+        }
+    },
+    methods: {
+        coverPic(e) {
+            if (e) {
+                this.data.icon = e[0].url
+            }
+        },
+        picHeader(e) {
+            if (e) {
+                this.data.headerUrl = e[0].url
+            }
+        },
+        deletePic(param) {
+            this.data[param] = '';
+        }
+    }
+});
 </script>
