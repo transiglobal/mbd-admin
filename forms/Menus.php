@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -620,7 +621,7 @@ class Menus
                         'name' => '规格模板',
                         'route' => 'mall/goods-attr-template/index',
                     ],
-//                    [
+                    //                    [
                     //                        'name' => '分类页面样式',
                     //                        'route' => 'mall/cat/style',
                     //                    ],
@@ -673,7 +674,7 @@ class Menus
                         'name' => '淘宝CSV',
                         'route' => 'mall/goods/taobao-csv',
                     ],
-//                    [
+                    //                    [
                     //                        'name' => '商品分类转移',
                     //                        'route' => 'mall/goods/transfer',
                     //                    ],
@@ -774,7 +775,7 @@ class Menus
                         'name' => '分销订单',
                         'route' => 'mall/mch/share-order',
                     ],
-//                    [
+                    //                    [
                     //                        'name' => '消息提醒',
                     //                        'route' => 'mch/store/order-message',
                     //                    ],
@@ -1054,7 +1055,7 @@ class Menus
                             '_layout' => 'mall',
                         ],
                     ],
-//                    [
+                    //                    [
                     //                        'name' => '缓存',
                     //                        'route' => 'admin/cache/clean',
                     //                        'params' => [
@@ -1107,7 +1108,7 @@ class Menus
                         ],
                         'ignore' => ['ind'],
                     ],
-//                    [
+                    //                    [
                     //                        'name' => 'v3商城导入',
                     //                        'route' => 'mall/import/index',
                     //                        'params' => [
@@ -1593,7 +1594,7 @@ class Menus
                         'route' => 'mall/attachment/attachment',
                     ],
                     [
-//                        'key' => 'mall_wechat',
+                        //                        'key' => 'mall_wechat',
                         'name' => '公众号管理',
                         'route' => 'mall/wechat/setting',
                         'children' => [
@@ -1768,13 +1769,13 @@ class Menus
                 ],
             ],
             [
-                'name' => '小程序商城',
+                'name' => '小程序系统',
                 'route' => '',
                 'icon' => 'icon-setup',
                 'children' => [
                     [
                         'key' => 'small_procedure',
-                        'name' => '小程序商城管理',
+                        'name' => '小程序系统管理',
                         'route' => 'admin/mall/index',
                         'icon' => 'icon-shanghu',
                         'params' => [
@@ -1790,7 +1791,7 @@ class Menus
                                 'route' => 'admin/app/entry',
                             ],
                             [
-                                'name' => '删除小程序商城',
+                                'name' => '删除小程序系统',
                                 'route' => 'admin/app/delete',
                             ],
                             [

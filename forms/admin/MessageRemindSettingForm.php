@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -19,7 +20,7 @@ class MessageRemindSettingForm extends Model
     public function search()
     {
         $setting = $this->getSetting();
-        
+
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'msg' => '请求成功',
@@ -49,7 +50,7 @@ class MessageRemindSettingForm extends Model
         return [
             'status' => 1,
             'day' => 30,
-            'message_text' => '请注意，小程序商城即将到期！'
+            'message_text' => '请注意，小程序系统即将到期！'
         ];
     }
 

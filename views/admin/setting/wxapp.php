@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by IntelliJ IDEA.
  * User: luwei
@@ -83,6 +84,7 @@
     .plugin-list .plugin-item:last-child {
         border: none;
     }
+
     .button-item {
         margin: 20px 0;
         width: 80px;
@@ -126,7 +128,7 @@
         <div style="margin-bottom: 20px">上传至开放平台 <el-button @click="showLog" type="text">发布记录</el-button></div>
         <div>
             <el-steps :active="step" finish-status="success" align-center
-                      style="border-bottom: 1px solid #ebeef5;padding-bottom: 20px">
+                style="border-bottom: 1px solid #ebeef5;padding-bottom: 20px">
                 <el-step title="扫描二维码登录"></el-step>
                 <el-step title="上传成功"></el-step>
             </el-steps>
@@ -135,7 +137,7 @@
                 </el-button>
                 <div style="text-align: center" v-if="login_qrcode">
                     <img :src="login_qrcode"
-                         style="width: 150px;height: 150px; border: 1px solid #e2e2e2;margin-bottom: 12px">
+                        style="width: 150px;height: 150px; border: 1px solid #e2e2e2;margin-bottom: 12px">
                     <div style="margin-bottom: 12px;">请使用微信扫码登录</div>
                     <div style="color: #909399;">
                         <div>上传小程序前请扫码登录。</div>
@@ -261,7 +263,9 @@
                         params: {
                             r: 'admin/setting/del-template'
                         },
-                        data: {template_id: column.template_id},
+                        data: {
+                            template_id: column.template_id
+                        },
                         method: 'post'
                     }).then(e => {
                         this.list.splice(index, 1)
@@ -323,8 +327,7 @@
                     if (e.data.code === 0) {
                         this.list = e.data.data.list.template_list;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             showLog() {
                 this.dialogTableVisible = true;
@@ -332,12 +335,14 @@
             },
             showQuota() {
                 let self = this;
-                self.$prompt('请填写已授权三方的小程序商城id', '提示', {
+                self.$prompt('请填写已授权三方的小程序系统id', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
                     inputPattern: /\S+/,
-                    inputErrorMessage: '请填写已授权三方的小程序商城id',
-                }).then(({value}) => {
+                    inputErrorMessage: '请填写已授权三方的小程序系统id',
+                }).then(({
+                    value
+                }) => {
                     this.dialogQuotaVisible = true;
                     this.getQuota(value);
                 }).catch(() => {
@@ -382,8 +387,7 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             updateSuccess(e) {
                 this.$message.success('上传成功')

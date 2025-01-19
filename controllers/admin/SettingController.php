@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -208,12 +209,33 @@ class SettingController extends AdminController
             }
             if ($action == 'env') {
                 $fs = [
-                    'proc_open', 'proc_get_status', 'proc_close', 'proc_terminate', 'proc_nice',
-                    'pcntl_fork', 'pcntl_waitpid', 'pcntl_wait', 'pcntl_signal', 'pcntl_signal_dispatch',
-                    'pcntl_wifexited', 'pcntl_wifstopped', 'pcntl_wifsignaled', 'pcntl_wexitstatus',
-                    'pcntl_wifcontinued', 'pcntl_wtermsig', 'pcntl_wstopsig', 'pcntl_exec', 'pcntl_alarm',
-                    'pcntl_get_last_error', 'pcntl_errno', 'pcntl_strerror', 'pcntl_getpriority', 'pcntl_setpriority',
-                    'pcntl_sigprocmask', 'pcntl_async_signals', 'pcntl_signal_get_handler',
+                    'proc_open',
+                    'proc_get_status',
+                    'proc_close',
+                    'proc_terminate',
+                    'proc_nice',
+                    'pcntl_fork',
+                    'pcntl_waitpid',
+                    'pcntl_wait',
+                    'pcntl_signal',
+                    'pcntl_signal_dispatch',
+                    'pcntl_wifexited',
+                    'pcntl_wifstopped',
+                    'pcntl_wifsignaled',
+                    'pcntl_wexitstatus',
+                    'pcntl_wifcontinued',
+                    'pcntl_wtermsig',
+                    'pcntl_wstopsig',
+                    'pcntl_exec',
+                    'pcntl_alarm',
+                    'pcntl_get_last_error',
+                    'pcntl_errno',
+                    'pcntl_strerror',
+                    'pcntl_getpriority',
+                    'pcntl_setpriority',
+                    'pcntl_sigprocmask',
+                    'pcntl_async_signals',
+                    'pcntl_signal_get_handler',
                     // 'pcntl_sigwaitinfo', 'pcntl_sigtimedwait',
                 ];
                 $notExistsFs = [];
@@ -472,11 +494,11 @@ class SettingController extends AdminController
         try {
             $mallId = \Yii::$app->request->get('mall_id');
             if (!$mallId) {
-                throw new \Exception('请填写已授权三方的小程序商城id');
+                throw new \Exception('请填写已授权三方的小程序系统id');
             }
             $mall = Mall::findOne($mallId);
             if (!$mall) {
-                throw new \Exception('商城不存在');
+                throw new \Exception('小程序系统不存在');
             }
             \Yii::$app->setMall($mall);
             $extApp = WxappWxminiprograms::findOne(['mall_id' => $mallId, 'is_delete' => 0]);
