@@ -606,9 +606,9 @@ new Vue({
                 let date = new Date(that.adminInfo.expired_at)
                 hours = date.getHours().toString().length == 1 ? '0' + date.getHours() : date.getHours();
                 minutes = date.getMinutes().toString().length == 1 ? '0' + date.getMinutes() : date
-            .getMinutes();
+                    .getMinutes();
                 seconds = date.getSeconds().toString().length == 1 ? '0' + date.getSeconds() : date
-            .getSeconds();
+                    .getSeconds();
             }
 
             return {

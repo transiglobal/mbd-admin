@@ -27,7 +27,8 @@
         "codeception/codeception": "^2.5",
         "codeception/specify": "1.0",
         "codeception/verify": "^1.0",
-        "flow/jsonpath": "~0.4.0"
+        "flow/jsonpath": "~0.4.0",
+        "rector/rector": "^1.2"
     },
     "autoload": {
         "files": [
