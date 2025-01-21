@@ -37,12 +37,10 @@ class WebApplication extends \yii\web\Application
      */
     public function __construct($config = null)
     {
-        require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
-
         $this->setInitParams()
             ->loadDotEnv()
             ->defineConstants();
-
+        require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
 
         if (!$config) {
             $config = require __DIR__ . '/../config/web.php';
@@ -56,6 +54,13 @@ class WebApplication extends \yii\web\Application
             ->loadAppLogger()
             ->loadAppHandler()
             ->loadPluginsHandler();
+        /* if (YII_DEBUG === true) {
+            \Yii::error('YII_DEBUG enable: ' . YII_DEBUG);
+        } else {
+            \Yii::error('YII_DEBUG not bool: ' . YII_DEBUG);
+        }
+        \Yii::info('YII_DEBUG' . YII_DEBUG);
+        \Yii::info('YII_ENV' . YII_ENV); */
     }
 
     private function checkAuth($type)

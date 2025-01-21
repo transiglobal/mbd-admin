@@ -126,6 +126,7 @@ trait Application
         define_once('APP_PLATFORM_MOBILE', 'mobile');
         define_once('APP_PLATFORM_WECHAT', 'wechat');
         $this->defineEnvConstants(['YII_DEBUG', 'YII_ENV']);
+
         return $this;
     }
 
@@ -138,7 +139,10 @@ trait Application
     protected function defineEnvConstants($names = [])
     {
         foreach ($names as $name) {
-            if ((!defined($name)) && ($value = getenv($name))) {
+            if ((!defined($name)) && ($value = $_ENV[$name])) {
+                if ($name == 'YII_DEBUG') {
+                    $value = filter_var($_ENV[$name], FILTER_VALIDATE_BOOLEAN);
+                }
                 define($name, $value);
             }
         }

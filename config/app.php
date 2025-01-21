@@ -52,13 +52,20 @@ $config = [
             },
         ],
         'log' => isset($local['log']) ? $local['log'] : [
-            'traceLevel' => YII_DEBUG ? 3 : 0,
+            'traceLevel' =>  0,
             'targets' => [
                 [
                     'class' => 'yii\log\FileTarget',
-                    'levels' => YII_DEBUG ? ['error', 'warning', 'info', 'trace'] : ['error', 'warning'],
-                    'logVars' => ['_GET', '_POST', '_FILES',],
+                    'levels' => ['error', 'warning'],
+                    'categories' => ['application'],
+                    'logFile' => '@runtime/logs/app.log',
                 ],
+                [
+                    'class' => 'yii\log\FileTarget',
+                    'levels' => ['error', 'warning'],
+                    'categories' => ['yii\*'], // 专门记录相关的日志
+                    'logFile' => '@runtime/logs/yii.log', // 日志文件路径
+                ]
             ],
         ],
         'mailer' => [

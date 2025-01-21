@@ -10,7 +10,7 @@ $config['components']['request'] = [
     'cookieValidationKey' => 'JZVyijtbbpYd-m0OCXCXHsAzmRurIDaI',
 ];
 
-$config['components']['log'] = [
+/* $config['components']['log'] = [
     'traceLevel' => YII_DEBUG ? 3 : 0,
     'targets' => [
         [
@@ -19,7 +19,7 @@ $config['components']['log'] = [
             'logVars' => ['_GET', '_POST', '_FILES',],
         ],
     ],
-];
+]; */
 
 if (YII_ENV_DEV) {
     // Yii2 Debug模块
