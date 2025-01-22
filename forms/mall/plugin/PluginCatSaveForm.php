@@ -63,7 +63,7 @@ class PluginCatSaveForm extends Model
                 }
             }
             $catModel->display_name = $cat['display_name'];
-            $catModel->color = $cat['color'] ? $cat['color'] : '';
+            $catModel->color = $cat['color'] ?: '';
             if (!$catModel->save()) {
                 $t->rollBack();
                 return [

@@ -104,7 +104,7 @@ class MsGoodsImporting extends BaseImporting
                 $goods->use_attr = $datum['use_attr'];
                 $goods->attr_groups = \Yii::$app->serializer->encode($newAttrGroups);
                 $goods->goods_stock = 0;
-                $goods->virtual_sales = $datum['virtual_sales'] ? $datum['virtual_sales'] : 0;
+                $goods->virtual_sales = $datum['virtual_sales'] ?: 0;
                 $goods->confine_count = -1;
                 $goods->pieces = 0;
                 $goods->forehead = 0;
@@ -151,7 +151,7 @@ class MsGoodsImporting extends BaseImporting
                     $goodsAttr->stock = $aItem['num'];
                     $goodsAttr->price = $aItem['price'] ?: $datum['original_price'];
                     $goodsAttr->no = $aItem['no'];
-                    $goodsAttr->pic_url = isset($aItem['pic']) ? $aItem['pic'] : '';
+                    $goodsAttr->pic_url = $aItem['pic'] ?? '';
                     $goodsAttr->weight = (int)$datum['weight'];
                     $res = $goodsAttr->save();
                     if (!$res) {

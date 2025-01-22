@@ -136,7 +136,7 @@ class V3DataImporting extends Model
 
     protected function saveAsFile()
     {
-        $path = \Yii::$app->basePath . '/web/temp/' . date('YmdHis') . rand(1, 99) . '.json';
+        $path = \Yii::$app->basePath . '/web/temp/' . date('YmdHis') . random_int(1, 99) . '.json';
         $handle = fopen($path, 'w+');
         fwrite($handle, json_encode($this->v3Data, JSON_UNESCAPED_UNICODE));
         fclose($handle);

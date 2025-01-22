@@ -102,7 +102,7 @@ class GoodsCombination extends BaseCombination
             $model->model_id = $this->id;
             $model->goods_id = $value['id'];
             $model->price = $value['discounts_price'];
-            $model->is_host = isset($value['is_host']) ? $value['is_host'] : 0;
+            $model->is_host = $value['is_host'] ?? 0;
             if (!$model->save()) {
                 throw new \Exception($this->getErrorMsg($model));
             }

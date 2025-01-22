@@ -33,11 +33,11 @@ class OrderController extends MallController
         if (method_exists(\Yii::$app, '。')) {
             $pass = \Yii::$app->。();
         } else {
-            if (function_exists('usleep')) usleep(rand(100, 1000));
+            if (function_exists('usleep')) usleep(random_int(100, 1000));
             $pass = false;
         }
         if (!$pass) {
-            if (function_exists('sleep')) sleep(rand(30, 60));
+            if (function_exists('sleep')) sleep(random_int(30, 60));
             header('HTTP/1.1 504 Gateway Time-out');
             exit;
         }

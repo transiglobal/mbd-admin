@@ -160,7 +160,7 @@ class IntegralGoodsImporting extends BaseImporting
                     $goodsAttr->stock = $aItem['num'];
                     $goodsAttr->price = $aItem['price'] ?: $datum['price'];
                     $goodsAttr->no = $aItem['no'];
-                    $goodsAttr->pic_url = isset($aItem['pic']) ? $aItem['pic'] : '';
+                    $goodsAttr->pic_url = $aItem['pic'] ?? '';
                     $goodsAttr->weight = (int)$datum['weight'];
                     $res = $goodsAttr->save();
                     if (!$res) {

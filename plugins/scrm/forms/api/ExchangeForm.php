@@ -143,7 +143,7 @@ class ExchangeForm extends Model
                 public function createScrm()
                 {
                     $libraryModel = $this->libraryModel;
-                    list($valid_start_time, $valid_end_time) = $this->copy_getTime($libraryModel);
+                    [$valid_start_time, $valid_end_time] = $this->copy_getTime();
 
                     $code = [];
                     $this->copy_testDatabase(1, $code);

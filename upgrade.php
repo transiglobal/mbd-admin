@@ -128,7 +128,7 @@ try {
     $currentVersion = null;
 }
 $isNewInstall = $currentVersion ? false : true;
-$currentVersion = $currentVersion ? $currentVersion : '0.0.0';
+$currentVersion = $currentVersion ?: '0.0.0';
 $lastVersion = $currentVersion;
 
 // 运行各个版本的升级脚本

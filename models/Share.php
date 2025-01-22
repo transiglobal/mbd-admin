@@ -119,7 +119,7 @@ class Share extends ModelActiveRecord
     public function getStatusText($status)
     {
         $text = ['申请中', '成功', '拒绝'];
-        return isset($text[$status]) ? $text[$status] : '未知状态' . $status;
+        return $text[$status] ?? '未知状态' . $status;
     }
 
     public function getFirstChildren()

@@ -55,7 +55,7 @@ class AlibabaData extends BaseData
             'price' => $price['price'],
             'original_price' => $price['original_price'],
             'cost_price' => $price['cost_price'],
-            'detail' => $newDesc ? $newDesc : '-',
+            'detail' => $newDesc ?: '-',
             'cover_pic' => count($picList) >= 1 ? $picList[0]['pic_url'] : '',
             'pic_url' => $picList,
             'unit' => isset($goods['unit']) && $goods['unit'] ? $goods['unit'] : '件',
@@ -120,7 +120,7 @@ class AlibabaData extends BaseData
     {
         if (isset($goods['videoInfo']) && !empty($goods['videoInfo']) && isset($goods['videoInfo']['videoUrl'])) {
             if (is_array($goods['videoInfo']['videoUrl'])) {
-                return isset($goods['videoInfo']['videoUrl']['android']) ? $goods['videoInfo']['videoUrl']['android'] : '';
+                return $goods['videoInfo']['videoUrl']['android'] ?? '';
             } else {
                 return $goods['videoInfo']['videoUrl'];
             }

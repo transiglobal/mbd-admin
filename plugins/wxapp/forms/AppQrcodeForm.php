@@ -66,7 +66,7 @@ class AppQrcodeForm extends Model
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => 'errcode: ' . $result['errcode']
-                    . ', errmsg: ' . (isset($result['errmsg']) ? $result['errmsg'] : ''),
+                    . ', errmsg: ' . ($result['errmsg'] ?? ''),
             ];
         } else {
             return [

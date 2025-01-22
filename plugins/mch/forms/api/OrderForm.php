@@ -250,9 +250,9 @@ class OrderForm extends Model
                     $newItem['pic_list'] = [];
                 }
 
-                $newItem['order']['name'] = isset($item->order->name) ? $item->order->name : '';
-                $newItem['order']['mobile'] = isset($item->order->mobile) ? $item->order->mobile : '';
-                $newItem['order']['address'] = isset($item->order->address) ? $item->order->address : '';
+                $newItem['order']['name'] = $item->order->name ?? '';
+                $newItem['order']['mobile'] = $item->order->mobile ?? '';
+                $newItem['order']['address'] = $item->order->address ?? '';
                 $newItem['customization_status'] = CommonCustomization::getCommon()->getIsCustomization([$item->detail]);
                 $newItem = array_merge($newItem, CommonCustomization::getCommon()->getBtnName([$item->detail]));
                 $newList[] = $newItem;

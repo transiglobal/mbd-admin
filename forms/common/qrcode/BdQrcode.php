@@ -59,7 +59,7 @@ abstract class BdQrcode extends Model
         ]);
     }
 
-    protected function post($url, $body = array())
+    protected function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body)
@@ -68,7 +68,7 @@ abstract class BdQrcode extends Model
         return $response;
     }
 
-    protected function get($url, $params = array())
+    protected function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);

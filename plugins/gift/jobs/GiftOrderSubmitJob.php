@@ -116,7 +116,7 @@ class GiftOrderSubmitJob extends BaseObject implements JobInterface
             if (!$log_model->save()) {
                 throw new \Exception((new Model())->getErrorMsg($log_model));
             }
-            $order_no = date('YmdHis') . rand(100000, 999999);
+            $order_no = date('YmdHis') . random_int(100000, 999999);
             foreach ($data['mch_list'] as $mchItem) {
                 $order = new GiftSendOrder();
 

@@ -23,7 +23,7 @@ class TemplateSendForm extends TemplateSender
      * @return array
      * @throws \Exception
      */
-    public function sendTemplate($arg = array())
+    public function sendTemplate($arg = [])
     {
         $plugin = new Plugin();
         $arg['data'] = $plugin->getTemplateData($arg['templateTpl'], $arg['data']);

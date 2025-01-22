@@ -39,7 +39,7 @@ class SubscribeSend extends TemplateSender
      * @throws \Exception
      * 微信发送订阅消息
      */
-    public function sendTemplate($arg = array())
+    public function sendTemplate($arg = [])
     {
         $arg = $this->adaptive($arg);
         $this->mallId = $arg['user']->mall_id;

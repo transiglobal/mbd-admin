@@ -53,7 +53,7 @@ class StatisticsForm extends Model
             ->andWhere(['>', 'payment_people', 0])
             ->keyword($this->date_start, ['>=', 'created_at', $this->date_start])
             ->keyword($this->date_end, ['<=', 'created_at', date(' Y-m-d H:i:s', strtotime($this->date_end) + 86399)])
-            ->orderBy($this->order ? $this->order : 'id DESC')
+            ->orderBy($this->order ?: 'id DESC')
             ->select([
                 'sum(`payment_people`) as payment_people', 'sum(`payment_num`) as payment_num',
                 'sum(`payment_amount`) as payment_amount', 'goods_id', 'created_at'

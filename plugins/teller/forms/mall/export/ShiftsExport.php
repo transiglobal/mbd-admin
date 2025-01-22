@@ -84,9 +84,9 @@ class ShiftsExport extends BaseExport
             $newItem['end_time'] = $item->end_time;
 
             $extra = json_decode($item->extra_attributes, true);
-            $totalRefund = isset($extra['refund']['total_refund']) ? $extra['refund']['total_refund'] : 0;
-            $totalPayMoney = isset($extra['proceeds']['total_proceeds']) ? $extra['proceeds']['total_proceeds'] : 0;
-            $totalRechargeMoney = isset($extra['recharge']['total_recharge']) ? $extra['recharge']['total_recharge'] : 0;
+            $totalRefund = $extra['refund']['total_refund'] ?? 0;
+            $totalPayMoney = $extra['proceeds']['total_proceeds'] ?? 0;
+            $totalRechargeMoney = $extra['recharge']['total_recharge'] ?? 0;
             $newItem['total_pay_money'] = (float)$totalPayMoney;
             $newItem['total_recharge_money'] = (float)$totalRechargeMoney;
             $newItem['total_refund_money'] = (float)$totalRefund;

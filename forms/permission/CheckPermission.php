@@ -40,7 +40,7 @@ class CheckPermission extends Model
             || !in_array('app_admin', $permission)
             || empty(\Yii::$app->user->identity->identity->is_admin)
             || \Yii::$app->user->identity->identity->is_admin != 1) {
-            $permission = array_merge(array_diff($permission, array('app_admin')));
+            $permission = array_merge(array_diff($permission, ['app_admin']));
         }
         self::$instance->permissionFlip = array_flip($permission);
         return self::$instance;

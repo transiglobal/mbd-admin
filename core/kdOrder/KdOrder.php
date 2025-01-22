@@ -26,12 +26,7 @@ class KdOrder
         //$ReqUrl = 'http://sandboxapi.kdniao.com:8080/kdniaosandbox/gateway/exterfaceInvoke.json';
         //正式接口
         $ReqUrl = 'https://api.kdniao.com/api/EOrderService';
-        $datas = array(
-            'EBusinessID' => $EBusinessID,
-            'RequestType' => '1007',
-            'RequestData' => urlencode($requestData) ,
-            'DataType' => '2',
-        );
+        $datas = ['EBusinessID' => $EBusinessID, 'RequestType' => '1007', 'RequestData' => urlencode($requestData), 'DataType' => '2'];
         $datas['DataSign'] = self::encrypt($requestData, $AppKey);
         $result = self::sendPost($ReqUrl, $datas);
 
@@ -49,7 +44,7 @@ class KdOrder
      */
     private static function sendPost($url, $datas)
     {
-        $temps = array();
+        $temps = [];
         foreach ($datas as $key => $value) {
             $temps[] = sprintf('%s=%s', $key, $value);
         }

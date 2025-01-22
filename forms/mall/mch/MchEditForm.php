@@ -104,8 +104,8 @@ class MchEditForm extends Model
             $store->extra_attributes = json_encode([
                 'is_open' => $this->is_open ?: 1,
                 'open_type' => $this->open_type ?: 1,
-                'week_list' => $this->week_list ? $this->week_list : [],
-                'time_list' => $this->time_list ? $this->time_list : [],
+                'week_list' => $this->week_list ?: [],
+                'time_list' => $this->time_list ?: [],
                 'is_auto_open' => $this->is_auto_open ?: 1,
                 'auto_open_time' => $this->auto_open_time ?: '',
             ]);

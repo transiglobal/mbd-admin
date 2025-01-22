@@ -177,7 +177,7 @@ abstract class BaseCashApply extends Model
                 'price' => $cash->price,
                 'serviceChange' => price_format($serviceCharge),
                 'type' => $cash->getTypeText2($cash->type),
-                'remark' => $this->content ? $this->content : '提现成功',
+                'remark' => $this->content ?: '提现成功',
                 'user' => $cash->user,
                 'page' => $this->templatePath()
             ]);
@@ -213,7 +213,7 @@ abstract class BaseCashApply extends Model
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $cash->price,
-                'remark' => $extra['reject_content'] ? $extra['reject_content'] : '拒绝提现',
+                'remark' => $extra['reject_content'] ?: '拒绝提现',
                 'time' => $cash->created_at,
                 'user' => $cash->user,
                 'page' => $this->templatePath()

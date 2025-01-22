@@ -56,7 +56,7 @@ class AdRewardForm extends Model
                     $this->setUserCoupon($this->id,$reward_data['award_coupons'], $success);
                     break;
                 default:
-                    continue;
+                    break;
                     break;
             }
             return [

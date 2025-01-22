@@ -30,7 +30,7 @@ abstract class BaseCityService implements ResponseInterface, ModelInterface
         $theta = atan2($y, $x) + 0.000003 * cos($x * $x_pi);
         $lng = $z * cos($theta) + 0.0065;
         $lat = $z * sin($theta) + 0.006;
-        return array('lng' => $lng, 'lat' => $lat);
+        return ['lng' => $lng, 'lat' => $lat];
     }
 
     /**

@@ -146,7 +146,7 @@ class AttachmentUploadForm extends Model
             } else {
                 $mallId = 0;
             }
-            $mchId = \Yii::$app->mchId ? \Yii::$app->mchId : 0;
+            $mchId = \Yii::$app->mchId ?: 0;
         }
         try {
             $attachmentUpload = new AttachmentUpload([
@@ -155,10 +155,10 @@ class AttachmentUploadForm extends Model
                 'type' => $type,
                 'mall_id' => $mallId,
                 'mch_id' => $mchId,
-                'attachment_group_id' => $this->attachment_group_id ? $this->attachment_group_id : 0
+                'attachment_group_id' => $this->attachment_group_id ?: 0
             ]);
             $attachment = $attachmentUpload->upload();
-            $attachment->thumb_url = $attachment->thumb_url ? $attachment->thumb_url : $attachment->url;
+            $attachment->thumb_url = $attachment->thumb_url ?: $attachment->url;
             return [
                 'code' => 0,
                 'data' => $attachment,

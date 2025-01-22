@@ -90,7 +90,7 @@ class UserImporting extends BaseImporting
             throw new \Exception('用户数据不完整，请重新检查文件');
         }
         foreach ($datum as &$value) {
-            $value = $value === null ? '' : $value;
+            $value = $value ?? '';
         }
         $user = new User();
         $user->mall_id = $this->mall->id;
@@ -124,8 +124,8 @@ class UserImporting extends BaseImporting
         $uInfo->balance = $datum['money'];
         $uInfo->total_balance = $datum['money'];
         $uInfo->is_blacklist = $datum['blacklist'];
-        $uInfo->contact_way = $datum['contact_way'] ? $datum['contact_way'] : '';
-        $uInfo->remark = $datum['comments'] ? $datum['comments'] : '';
+        $uInfo->contact_way = $datum['contact_way'] ?: '';
+        $uInfo->remark = $datum['comments'] ?: '';
         if (!$uInfo->save()) {
             throw new \Exception($this->getErrorMsg($uInfo));
         }

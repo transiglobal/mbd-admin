@@ -62,10 +62,10 @@ class Mt extends BaseCityService
         $data['delivery_service_code'] = isset($data['delivery_service_code']) ? (int)$data['delivery_service_code'] : 4002;
         $data['delivery_id'] = time();
 
-        $data['receiver']['lat'] = substr($data['receiver']['lat'], 0, 9) * pow(10, 6);
-        $data['receiver']['lng'] = substr($data['receiver']['lng'], 0, 9) * pow(10, 6);
-        $data['sender']['lat'] = substr($data['sender']['lat'], 0, 9) * pow(10, 6);
-        $data['sender']['lng'] = substr($data['sender']['lng'], 0, 9) * pow(10, 6);
+        $data['receiver']['lat'] = substr($data['receiver']['lat'], 0, 9) * 10 ** 6;
+        $data['receiver']['lng'] = substr($data['receiver']['lng'], 0, 9) * 10 ** 6;
+        $data['sender']['lat'] = substr($data['sender']['lat'], 0, 9) * 10 ** 6;
+        $data['sender']['lng'] = substr($data['sender']['lng'], 0, 9) * 10 ** 6;
 
         $goodsDetail = [];
         foreach ($data['cargo']['goods_detail']['goods'] as $key => $item) {
@@ -90,7 +90,7 @@ class Mt extends BaseCityService
             'goods_value' => $data['cargo']['goods_value'],
             'goods_weight' => $data['cargo']['goods_weight'] > 0 ? doubleval($data['cargo']['goods_weight']) : 1,
             'goods_detail' => json_encode($goodsDetail, JSON_UNESCAPED_UNICODE),
-            'poi_seq' => rand(1,9999),
+            'poi_seq' => random_int(1,9999),
             'pay_type_code' => $config['pay_type_code'] ?? 0
         ];
     }

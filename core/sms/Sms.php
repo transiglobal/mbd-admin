@@ -47,7 +47,7 @@ class Sms
             ],
         ];
 
-        $mchId = isset($params['mch_id']) ? $params['mch_id'] : 0;
+        $mchId = $params['mch_id'] ?? 0;
         $this->smsConfig = CommonAppConfig::getSmsConfig($mchId);
 
         // 阿里云短信配置

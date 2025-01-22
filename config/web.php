@@ -30,7 +30,7 @@ if (YII_ENV_DEV) {
             'queue' => \yii\queue\debug\Panel::class,
         ],
         // uncomment the following to add your IP if you are not connecting from localhost.
-        'allowedIPs' => isset($local['debugAllowedIPs']) ? $local['debugAllowedIPs'] : ['127.0.0.1', '::1',],
+        'allowedIPs' => $local['debugAllowedIPs'] ?? ['127.0.0.1', '::1',],
     ];
 
     // Yii2 gii模块（脚手架）
@@ -38,7 +38,7 @@ if (YII_ENV_DEV) {
     $config['modules']['gii'] = [
         'class' => 'yii\gii\Module',
         // uncomment the following to add your IP if you are not connecting from localhost.
-        'allowedIPs' => isset($local['giiAllowedIPs']) ? $local['giiAllowedIPs'] : ['127.0.0.1', '::1'],
+        'allowedIPs' => $local['giiAllowedIPs'] ?? ['127.0.0.1', '::1'],
     ];
 }
 

@@ -22,11 +22,11 @@ class HomeNavImporting extends BaseImporting
                 $model->mall_id = $this->mall->id;
                 $model->name = $datum['name'];
                 $model->url = $res['url'];
-                $model->open_type = isset($res['data']['open_type']) ? $res['data']['open_type'] : PickLinkForm::OPEN_TYPE_2;
+                $model->open_type = $res['data']['open_type'] ?? PickLinkForm::OPEN_TYPE_2;
                 $model->icon_url = $datum['pic_url'];
                 $model->sort = $datum['sort'];
                 $model->status = $datum['is_hide'];
-                $model->params = \Yii::$app->serializer->encode(isset($res['data']['params']) ? $res['data']['params'] : []);
+                $model->params = \Yii::$app->serializer->encode($res['data']['params'] ?? []);
                 $model->created_at = date('Y-m-d H:i:s', $datum['addtime']);
                 $model->updated_at = date('Y-m-d H:i:s', $datum['addtime']);
                 $model->is_delete = $datum['is_delete'];

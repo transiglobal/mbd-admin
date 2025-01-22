@@ -108,7 +108,7 @@ class GoodsForm extends GoodsBase
             $newItem['cats'] = isset($item->goodsWarehouse->cats) ? ArrayHelper::toArray($item->goodsWarehouse->cats) : [];
             $newItem['mchCats'] = isset($item->goodsWarehouse->mchCats) ? ArrayHelper::toArray($item->goodsWarehouse->mchCats) : [];
             $newItem['mallGoods'] = isset($item->mallGoods) ? ArrayHelper::toArray($item->mallGoods) : [];
-            $newItem['name'] = isset($item->goodsWarehouse->name) ? $item->goodsWarehouse->name : '';
+            $newItem['name'] = $item->goodsWarehouse->name ?? '';
             $newItem['goods_stock'] = $item->goods_stock;
             $newList[] = $newItem;
         }
@@ -242,7 +242,7 @@ class GoodsForm extends GoodsBase
         $form->relations = ['goodsWarehouse'];
         $form->status = 1;
         $form->page = $this->page;
-        $form->keyword = isset($search['keyword']) ? $search['keyword'] : '';
+        $form->keyword = $search['keyword'] ?? '';
         $form->mch_id = \Yii::$app->user->identity->mch_id;
         $list = $form->search();
 

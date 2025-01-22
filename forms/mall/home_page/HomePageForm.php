@@ -207,7 +207,7 @@ class HomePageForm extends Model
                 if (isset($item['permission_key'])) {
                     $sign = true;
                     foreach ($newUserPermissions as $permission) {
-                        if (strpos($permission, $item['permission_key']) !== false) {
+                        if (strpos($permission, (string) $item['permission_key']) !== false) {
                             $sign = false;
                             break;
                         }

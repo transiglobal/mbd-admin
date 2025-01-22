@@ -31,7 +31,7 @@ class HomeBlockImporting extends BaseImporting
                     $arr['pic_url'] = $item['pic_url'];
                     $arr['link'] = [
                         'new_link_url' => $pickLink['url'],
-                        'open_type' => isset($pickLink['data']['open_type']) ? $pickLink['data']['open_type'] : PickLinkForm::OPEN_TYPE_2,
+                        'open_type' => $pickLink['data']['open_type'] ?? PickLinkForm::OPEN_TYPE_2,
                     ];
                     if (isset($pickLink['data']['params'])) {
                         $arr['link']['params'] = $pickLink['data']['params'];

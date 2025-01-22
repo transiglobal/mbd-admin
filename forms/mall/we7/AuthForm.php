@@ -95,7 +95,7 @@ class AuthForm extends Model
             'data' => [
                 'list' => $res['list'],
                 'pagination' => $res['pagination'],
-                'status' => $status ? $status : '0',
+                'status' => $status ?: '0',
                 'custom_permissions' => $customPermissions
             ]
         ];

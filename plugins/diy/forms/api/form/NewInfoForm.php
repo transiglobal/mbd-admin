@@ -168,7 +168,7 @@ class NewInfoForm extends Model
             }
 
             $extra = \yii\helpers\BaseJson::decode($diyForm->extra_attributes);
-            $send_data = isset($extra['new_send_data']) ? $extra['new_send_data'] : [];
+            $send_data = $extra['new_send_data'] ?? [];
 
             $r = [];
             if (!empty($send_data)) {
@@ -214,7 +214,7 @@ class NewInfoForm extends Model
             }
             $data['send_data'] = $r ?? null;
             $data['after_jump_link'] = $extra['after_jump_link'] ?? null;
-            $title = isset($extra['pay_title']) ? $extra['pay_title'] : '';
+            $title = $extra['pay_title'] ?? '';
             $data['place_text'] = $extra['button_data']['is_pay'] == 1 ? '感谢您购买' . $title : '感谢您的提交';
             $data['pay_price'] = $diyForm->pay_price;
             $data['is_pay'] = $extra['button_data']['is_pay'];

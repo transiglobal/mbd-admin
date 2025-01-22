@@ -585,7 +585,7 @@ class GiftListForm extends Model
                         'goods_info' => $goods_info,
                         'switch' => false,
                         'refund' => -1,
-                        'orderRefund' => (object)array(),
+                        'orderRefund' => (object)[],
                         'detail_id' => '',
                         'name' => $o['goods']['goodsWarehouse']['name'],
                         'cover_pic' => $o['goods']['goodsWarehouse']['cover_pic'],
@@ -618,7 +618,7 @@ class GiftListForm extends Model
                             if ($d['order']['is_send'] == 1) {
                                 $bool = 0;
                             }
-                            $refund = (object)array();
+                            $refund = (object)[];
                         }
                         if (@$o['orderRefund']['is_confirm'] == 1 || $d['order']['is_sale'] == 1) {
                             $bool = -1;
@@ -658,7 +658,7 @@ class GiftListForm extends Model
                         'goods_info' => $o['goods_info'],
                         'switch' => false,
                         'refund' => -1,
-                        'orderRefund' => (object)array(),
+                        'orderRefund' => (object)[],
                         'detail_id' => '',
                         'name' => $o['goods']['goodsWarehouse']['name'],
                         'cover_pic' => $o['goods']['goodsWarehouse']['cover_pic'],

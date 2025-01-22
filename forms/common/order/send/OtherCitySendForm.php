@@ -266,8 +266,8 @@ class OtherCitySendForm extends BaseSend
         $cargoSecondClass = '';
         if (isset($cityServiceData['wx_product_type'])) {
             $wxProductType = $cityServiceData['wx_product_type'];
-            $cargoFirstClass = isset($wxProductType[0]) ? $wxProductType[0] : '';
-            $cargoSecondClass = isset($wxProductType[1]) ? $wxProductType[1] : '';
+            $cargoFirstClass = $wxProductType[0] ?? '';
+            $cargoSecondClass = $wxProductType[1] ?? '';
         }
 
         $data = [
@@ -287,11 +287,11 @@ class OtherCitySendForm extends BaseSend
                 "poi_seq" => $this->order->order_no,
             ],
             "receiver" => [
-                "address" => isset($address[0]) ? $address[0] : '',
-                "address_detail" => isset($address[1]) ? $address[1] : '',
-                "city" => $this->cityServiceForm->getAddressInfo(isset($location[0]) ? $location[0] : 0, isset($location[1]) ? $location[1] : 0, 'receiver')['city'],
-                "lat" => isset($location[1]) ? $location[1] : 0,
-                "lng" => isset($location[0]) ? $location[0] : 0,
+                "address" => $address[0] ?? '',
+                "address_detail" => $address[1] ?? '',
+                "city" => $this->cityServiceForm->getAddressInfo($location[0] ?? 0, $location[1] ?? 0, 'receiver')['city'],
+                "lat" => $location[1] ?? 0,
+                "lng" => $location[0] ?? 0,
                 "name" => $this->order->name,
                 "phone" => $this->order->mobile,
             ],
@@ -312,8 +312,8 @@ class OtherCitySendForm extends BaseSend
             ],
             "shop_no" => $this->cityServiceForm->getCityService()->shop_no,
             "shop_order_id" => $shopOrderId,
-            'product_type' => isset($cityServiceData['product_type']) ? $cityServiceData['product_type'] : '',
-            'outer_order_source_desc' => isset($cityServiceData['outer_order_source_desc']) ? $cityServiceData['outer_order_source_desc'] : '',
+            'product_type' => $cityServiceData['product_type'] ?? '',
+            'outer_order_source_desc' => $cityServiceData['outer_order_source_desc'] ?? '',
             'order_no' => $this->order->order_no,
             'platform' => $this->order->platform,
         ];

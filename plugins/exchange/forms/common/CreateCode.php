@@ -26,7 +26,7 @@ class CreateCode
     public function createOne()
     {
         $libraryModel = $this->libraryModel;
-        list($valid_start_time, $valid_end_time) = $this->getTime($libraryModel);
+        [$valid_start_time, $valid_end_time] = $this->getTime();
 
         $code = [];
         $this->testDatabase(1, $code);
@@ -53,7 +53,7 @@ class CreateCode
     public function createAll($num)
     {
         $library = $this->libraryModel;
-        list($valid_start_time, $valid_end_time) = $this->getTime($library);
+        [$valid_start_time, $valid_end_time] = $this->getTime();
         $row = [
             'mall_id' => \Yii::$app->mall->id,
             'library_id' => $library->id,

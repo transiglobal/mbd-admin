@@ -32,7 +32,7 @@ class CopyrightEditForm extends Model
             if (!$this->data) {
                 throw new \Exception('请输入form参数数据');
             }
-            $mallId = $this->mall_id ? $this->mall_id : \Yii::$app->mall->id;
+            $mallId = $this->mall_id ?: \Yii::$app->mall->id;
             $res = CommonOption::set(Option::NAME_COPYRIGHT, $this->data, $mallId, Option::GROUP_APP);
 
             if (!$res) {

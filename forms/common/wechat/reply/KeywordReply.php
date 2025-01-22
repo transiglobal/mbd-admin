@@ -45,7 +45,7 @@ class KeywordReply extends Model
             /* @var WechatKeyword $each */
             if (
                 $each->status == 0 && $each->name === $keyword
-                || $each->status == 1 && strpos($keyword, $each->name) !== false
+                || $each->status == 1 && strpos($keyword, (string) $each->name) !== false
             ) {
                 $ruleIdList[] = $each->rule_id;
             }
@@ -63,7 +63,7 @@ class KeywordReply extends Model
                 $replyIdList = array_merge($replyIdList, $replyArr);
             } else {
                 // 随机回复
-                array_push($replyIdList, $replyArr[rand(0, count($replyArr) - 1)]);
+                array_push($replyIdList, $replyArr[random_int(0, count($replyArr) - 1)]);
             }
         }
         // 3、发送消息

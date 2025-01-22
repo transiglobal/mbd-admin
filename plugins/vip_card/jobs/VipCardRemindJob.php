@@ -39,7 +39,7 @@ class VipCardRemindJob extends BaseObject implements JobInterface
             $user = User::findOne(['id' => $this->user->user_id, 'mall_id' => $this->user->mall_id, 'is_delete' => 0]);
             \Yii::$app->setMall($mall);
 
-            MsgService::sendSms($user,$this->user->image_main_name ? $this->user->image_main_name : $this->user->image_name);
+            MsgService::sendSms($user,$this->user->image_main_name ?: $this->user->image_name);
 
             $this->sendTempalte($user);
 

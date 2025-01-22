@@ -70,8 +70,8 @@ class CommonShopping extends Model
                                 "price" => $this->order->express_price * 100,
                                 "national_code" => "",
                                 "country" => '',
-                                "province" => isset($address[0]) ? $address[0] : '',
-                                "city" => isset($address[1]) ? $address[1] : '',
+                                "province" => $address[0] ?? '',
+                                "city" => $address[1] ?? '',
                                 "district" => $district,
                             ],
                             // 商家信息
@@ -158,8 +158,8 @@ class CommonShopping extends Model
                                 "price" => $this->order->express_price * 100,
                                 "national_code" => "",
                                 "country" => "",
-                                "province" => isset($address[0]) ? $address[0] : '',
-                                "city" => isset($address[1]) ? $address[1] : '',
+                                "province" => $address[0] ?? '',
+                                "city" => $address[1] ?? '',
                                 "district" => $district,
                                 "express_package_info_list" => [
                                     [

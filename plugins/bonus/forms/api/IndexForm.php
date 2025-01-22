@@ -82,13 +82,13 @@ class IndexForm extends Model
 
             case self::ALL_MEMBERS:
                 $count = CommonForm::allMembers(\Yii::$app->user->id);
-                $info['all_members'] = $count ? $count : 0;
+                $info['all_members'] = $count ?: 0;
                 $info['pass'] = $info['all_members'] >= $this->condition ? true : false;
                 return $info;
 
             case self::ALL_SHARES:
                 $count = CommonForm::allShares(\Yii::$app->user->id);
-                $info['all_shares'] = $count ? $count: 0;
+                $info['all_shares'] = $count ?: 0;
                 $info['pass'] = $info['all_shares'] >= $this->condition ? true : false;
                 return $info;
 

@@ -104,9 +104,9 @@ class CommonOption
             self::set(
                 $item['name'],
                 $item['value'],
-                (isset($item['mall_id']) ? $item['mall_id'] : $mall_id),
-                (isset($item['mch_id']) ? $item['mch_id'] : $mch_id),
-                (isset($item['group']) ? $item['group'] : $group)
+                ($item['mall_id'] ?? $mall_id),
+                ($item['mch_id'] ?? $mch_id),
+                ($item['group'] ?? $group)
             );
         }
         return true;

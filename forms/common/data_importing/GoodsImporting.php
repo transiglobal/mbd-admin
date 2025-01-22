@@ -100,7 +100,7 @@ class GoodsImporting extends BaseImporting
                 $goods->use_attr = $datum['use_attr'];
                 $goods->attr_groups = \Yii::$app->serializer->encode($newAttrGroups);
                 $goods->goods_stock = $datum['goods_num'];
-                $goods->virtual_sales = $datum['virtual_sales'] ? $datum['virtual_sales'] : 0;
+                $goods->virtual_sales = $datum['virtual_sales'] ?: 0;
                 $goods->confine_count = $datum['confine_count'];
                 $goods->pieces = 0;
                 $goods->forehead = 0;
@@ -125,7 +125,7 @@ class GoodsImporting extends BaseImporting
                 $mallGoods = new MallGoods();
                 $mallGoods->mall_id= $this->mall->id;
                 $mallGoods->goods_id= $goods->id;
-                $mallGoods->is_quick_shop= isset($datum['quick_purchase']) ? $datum['quick_purchase'] : 0;
+                $mallGoods->is_quick_shop= $datum['quick_purchase'] ?? 0;
                 $mallGoods->is_sell_well= $datum['hot_cakes'] ?: 0;
                 $mallGoods->is_negotiable= $datum['is_negotiable'] ?: 0;
                 $mallGoods->created_at= date('Y-m-d H:i:s', $datum['addtime']);
@@ -147,7 +147,7 @@ class GoodsImporting extends BaseImporting
                     $goodsAttr->stock = $aItem['num'];
                     $goodsAttr->price = $aItem['price'] ?: $datum['price'];
                     $goodsAttr->no = $aItem['no'];
-                    $goodsAttr->pic_url = isset($aItem['pic']) ? $aItem['pic'] : '';
+                    $goodsAttr->pic_url = $aItem['pic'] ?? '';
                     $goodsAttr->weight = (int)$datum['weight'];
                     $res = $goodsAttr->save();
                     if (!$res) {

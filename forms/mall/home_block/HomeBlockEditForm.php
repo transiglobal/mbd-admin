@@ -66,7 +66,7 @@ class HomeBlockEditForm extends Model
             $homeBlock->mall_id = \Yii::$app->mall->id;
             $data = $this->value;
             if (count($data) === 1 && $this->type == 1 && $data[0]['pic_url']) {
-                list($width, $height) = getimagesize($data[0]['pic_url']);
+                [$width, $height] = getimagesize($data[0]['pic_url']);
                 $data[0]['height'] = price_format($height * 750 / $width);
             }
             $homeBlock->value = json_encode($data);

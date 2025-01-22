@@ -21,7 +21,7 @@ class Kd100Print extends BaseForm
     public function track(...$params)
     {
         $params = func_get_arg(0);
-        list($delivery, $express, $order, $config) = $this->getPrintAttributes();
+        [$delivery, $express, $order, $config] = $this->getPrintAttributes();
 
         $query = [];
         $delivery['customer_account'] && $query['payType'] = 'THIRDPARTY';
@@ -94,7 +94,7 @@ class Kd100Print extends BaseForm
     private function serverRequest($param, $config)
     {
         $body = [];
-        list($msec, $sec) = explode(' ', microtime());
+        [$msec, $sec] = explode(' ', microtime());
         $body['t'] = (float)sprintf('%.0f', (floatval($msec) + floatval($sec)) * 1000);
         $body['key'] = $config['kd100_key'];
         $body['method'] = 'eOrder';

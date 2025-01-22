@@ -21,12 +21,7 @@ class BdappPaymentForm extends Model
     public function getAppPayData($options)
     {
         $options['amount'] = $options['amount']*100;
-        $requestParamsArr = array(
-            "appKey"=> $this->appKey,
-            "dealId"=> $this->dealId,
-            "tpOrderId"=> $options['order_no'],
-            "totalAmount" => (string)$options['amount'],
-        );
+        $requestParamsArr = ["appKey"=> $this->appKey, "dealId"=> $this->dealId, "tpOrderId"=> $options['order_no'], "totalAmount" => (string)$options['amount']];
 
         $rsaSign = RsaSign::genSignWithRsa($requestParamsArr, $this->privateKeyFile);
         $requestParamsArr['sign'] = $rsaSign;

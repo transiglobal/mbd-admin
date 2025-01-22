@@ -82,13 +82,13 @@ class IndexForm extends Model
 
             case self::ALL_MEMBERS:
                 $count = $share->all_children;
-                $info['all_children'] = $count ? $count : 0;
+                $info['all_children'] = $count ?: 0;
                 $info['pass'] = $info['all_children'] >= $this->condition ? true : false;
                 return $info;
 
             case self::ALL_SHARE_ORDERS:
                 $count = $share->all_order;
-                $info['all_order'] = $count ? $count : 0;
+                $info['all_order'] = $count ?: 0;
                 $info['pass'] = $info['all_order'] >= $this->condition ? true : false;
                 return $info;
 
@@ -97,7 +97,7 @@ class IndexForm extends Model
                         ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
                         ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
                         ->sum('od.total_price') ?? 0;
-                $info['all_money'] = $count ? $count : 0;
+                $info['all_money'] = $count ?: 0;
                 $info['pass'] = $info['all_money'] >= $this->condition ? true : false;
                 return $info;
 

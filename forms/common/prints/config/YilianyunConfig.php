@@ -46,7 +46,7 @@ class YilianyunConfig extends BaseConfig
                 throw new PrintException('sign加密验证失败', $result, 1);
                 break;
             default:
-                throw new PrintException(isset($result['error']) ? $result['error'] : '易联云配置有问题', $result, 1);
+                throw new PrintException($result['error'] ?? '易联云配置有问题', $result, 1);
                 break;
         }
     }
@@ -102,11 +102,7 @@ class YilianyunConfig extends BaseConfig
      */
     public function actionPrint($partner, $machine_code, $content, $apiKey, $msign)
     {
-        $param = array(
-            "partner" => $partner,
-            'machine_code' => $machine_code,
-            'time' => time(),
-        );
+        $param = ["partner" => $partner, 'machine_code' => $machine_code, 'time' => time()];
         //获取签名
         $param['sign'] = $this->generateSign($param, $apiKey, $msign);
         $param['content'] = urlencode($content);
@@ -127,13 +123,7 @@ class YilianyunConfig extends BaseConfig
      */
     public function actionAddprint($partner, $machine_code, $username, $printname, $mobilephone, $apiKey, $msign)
     {
-        $param = array(
-            'partner' => $partner,
-            'machine_code' => $machine_code,
-            'username' => $username,
-            'printname' => $printname,
-            'mobilephone' => $mobilephone,
-        );
+        $param = ['partner' => $partner, 'machine_code' => $machine_code, 'username' => $username, 'printname' => $printname, 'mobilephone' => $mobilephone];
         $param['sign'] = $this->generateSign($param, $apiKey, $msign);
         $param['msign'] = $msign;
         $str = $this->getStr($param);
@@ -150,10 +140,7 @@ class YilianyunConfig extends BaseConfig
      */
     public function actionRemoveprinter($partner, $machine_code, $apiKey, $msign)
     {
-        $param = array(
-            'partner' => $partner,
-            'machine_code' => $machine_code,
-        );
+        $param = ['partner' => $partner, 'machine_code' => $machine_code];
         $param['sign'] = $this->generateSign($param, $apiKey, $msign);
         $str = $this->getStr($param);
         return $this->sendCmd('http://open.10ss.net:8888/removeprint.php', $str);
@@ -171,7 +158,7 @@ class YilianyunConfig extends BaseConfig
         curl_setopt($curl, CURLOPT_URL, $url); // 要访问的地址
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0); // 对认证证书来源的检测
         curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2); // 从证书中检查SSL加密算法是否存在
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array('Expect:')); //解决数据包大不能提交
+        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Expect:']); //解决数据包大不能提交
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, 1); // 使用自动跳转
         curl_setopt($curl, CURLOPT_AUTOREFERER, 1); // 自动设置Referer
         curl_setopt($curl, CURLOPT_POST, 1); // 发送一个常规的Post请求

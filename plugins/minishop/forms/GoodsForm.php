@@ -95,7 +95,7 @@ class GoodsForm extends Model
                 $skus[] = [
                     'out_product_id' => $goods->id,
                     'out_sku_id' => $attr->id,
-                    'thumb_img' => $attr->pic_url ? $attr->pic_url : $goods->coverPic,
+                    'thumb_img' => $attr->pic_url ?: $goods->coverPic,
                     'sale_price' => $attr->price * 100,
                     'market_price' => $goods->costPrice * 100,
                     'stock_num' => $attr->stock,

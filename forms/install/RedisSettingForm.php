@@ -40,7 +40,7 @@ class RedisSettingForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-        $channel = 'zjhj_bd_' . rand(100, 999);
+        $channel = 'zjhj_bd_' . random_int(100, 999);
         $localConfigFile = \Yii::$app->basePath . '/config/local.php';
         if ($this->password) {
             $passwordVal = "'{$this->password}'";

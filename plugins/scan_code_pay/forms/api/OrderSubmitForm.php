@@ -482,7 +482,7 @@ class OrderSubmitForm extends Model
             $order = new Order();
             $order->mall_id = \Yii::$app->mall->id;
             $order->user_id = \Yii::$app->user->id;
-            $order->order_no = date('YmdHis') . rand(100000, 999999);
+            $order->order_no = date('YmdHis') . random_int(100000, 999999);
             $order->total_price = $data['price'];
             $order->total_pay_price = $data['pay_price'];
             $order->express_original_price = 0;

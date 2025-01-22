@@ -71,7 +71,7 @@ class PrintOrder extends Model
                 \Yii::warning('打印设置打印方式');
                 continue;
             }
-            $data->is_attr = isset($item->is_attr) ? $item->is_attr : 1;
+            $data->is_attr = $item->is_attr ?? 1;
             $data->new_goods_list = $this->getNewGoodsList($order, $item);
 
             /* @var Printer $printer */

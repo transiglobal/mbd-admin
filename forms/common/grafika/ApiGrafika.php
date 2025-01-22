@@ -91,10 +91,10 @@ class ApiGrafika extends BaseGrafika
 
     public function __call($_method, $_arguments)
     {
-        if (!is_callable(array(new CommonFunction(), $_method))) {
+        if (!is_callable([new CommonFunction(), $_method])) {
             throw new \Exception('Function not exists');
         }
-        return call_user_func_array(array(new CommonFunction(), $_method), $_arguments);
+        return call_user_func_array([new CommonFunction(), $_method], $_arguments);
     }
 
     public function __destruct()

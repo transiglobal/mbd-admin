@@ -30,8 +30,8 @@ if ($indSetting && !empty($indSetting['name'])) {
     <meta charset="UTF-8">
     <meta name="renderer" content="webkit">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <meta name="keywords" content="<?= isset($indSetting['keywords']) ? $indSetting['keywords'] : '' ?>"/>
-    <meta name="description" content="<?= isset($indSetting['description']) ? $indSetting['description'] : '' ?>" />
+    <meta name="keywords" content="<?= $indSetting['keywords'] ?? '' ?>"/>
+    <meta name="description" content="<?= $indSetting['description'] ?? '' ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
     <title><?= $this->title ? ($this->title . ' - ') : '' ?><?= $siteName ?></title>
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/element-ui@2.12.0/lib/theme-chalk/index.css">
@@ -266,7 +266,7 @@ if ($indSetting && !empty($indSetting['name'])) {
     <div class="main-container"><?= $content ?></div>
     <footer class="el-footer">
         <?php if ($indSetting && !empty($indSetting['copyright'])) : ?>
-            <a style="color: #000;" href="<?= isset($indSetting['copyright_url']) ? $indSetting['copyright_url'] : '' ?>"
+            <a style="color: #000;" href="<?= $indSetting['copyright_url'] ?? '' ?>"
                target="_blank"><?= $indSetting['copyright'] ?></a>
         <?php else : ?>
             &copy;2019 <a href="https://www.mgy.cn" target="_blank">云南蘑菇云科技</a>

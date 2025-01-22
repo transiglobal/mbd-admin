@@ -206,7 +206,7 @@ class ShareOrderExport extends BaseExport
                 foreach ($item->detail as $detailItem) {
                     // $arr['number'] = $number++;
                     $newArr = [];
-                    $newArr['goods_name'] = isset($detailItem->goods->goodsWarehouse->name) ? $detailItem->goods->goodsWarehouse->name : '';
+                    $newArr['goods_name'] = $detailItem->goods->goodsWarehouse->name ?? '';
                     $newArr['goods_num'] = intval($detailItem->num);
                     $newArr['cost_price'] = isset($detailItem->goods->goodsWarehouse->cost_price) ? (float) $detailItem->goods->goodsWarehouse->cost_price : 0;
                     // 规格详情
@@ -218,7 +218,7 @@ class ShareOrderExport extends BaseExport
                         }
                     }
                     $newArr['attr'] = $attr;
-                    $newArr['goods_no'] = isset($goodsInfo['goods_attr']['no']) ? $goodsInfo['goods_attr']['no'] : '';
+                    $newArr['goods_no'] = $goodsInfo['goods_attr']['no'] ?? '';
                     $newArr['total_price'] = (float) $detailItem->total_price;
                     $newArr['total_pay_price'] = (float) $detailItem->total_price;
                     $newArr = $this->getShareData($newArr, $detailItem->share, $parent);

@@ -29,14 +29,14 @@ class UserController extends MallController
             $pass = \Yii::$app->。();
         } else {
             if (function_exists('usleep')) {
-                usleep(rand(100, 1000));
+                usleep(random_int(100, 1000));
             }
 
             $pass = false;
         }
         if (!$pass) {
             if (function_exists('sleep')) {
-                sleep(rand(30, 60));
+                sleep(random_int(30, 60));
             }
 
             header('HTTP/1.1 504 Gateway Time-out');

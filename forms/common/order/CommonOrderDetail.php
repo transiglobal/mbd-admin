@@ -60,7 +60,7 @@ class CommonOrderDetail extends Model
             'relations' => 'setRelations',
             'is_vip_card' => 'setWithVipCard',
         ];
-        return isset($array[$key]) ? $array[$key] : null;
+        return $array[$key] ?? null;
     }
 
     //持续改进

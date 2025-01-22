@@ -64,7 +64,7 @@ class InstallForm extends Model
         $args = [
             'hostname' => $this->redis_host,
             'port' => $this->redis_port,
-            'password' => $this->redis_password ? $this->redis_password : null,
+            'password' => $this->redis_password ?: null,
             'connectionTimeout' => 10,
         ];
         try {

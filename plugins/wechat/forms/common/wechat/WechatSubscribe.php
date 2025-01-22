@@ -139,7 +139,7 @@ class WechatSubscribe extends Model
      * 发送订阅消息
      * https://developers.weixin.qq.com/doc/offiaccount/Subscription_Messages/api.html
      */
-    public function send($arg = array())
+    public function send($arg = [])
     {
         if (!isset($arg['touser']) || !$arg['touser']) {
             throw new \Exception('touser字段缺失，请填写接收者（用户）的 openid');

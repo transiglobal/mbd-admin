@@ -24,7 +24,7 @@ class TemplateSendForm extends TemplateSender
      * @throws \Exception
      * 头条小程序发送模板消息
      */
-    public function sendTemplate($arg = array())
+    public function sendTemplate($arg = [])
     {
         $plugin = new Plugin();
         $arg['data'] = $plugin->getTemplateData($arg['templateTpl'], $arg['data']);

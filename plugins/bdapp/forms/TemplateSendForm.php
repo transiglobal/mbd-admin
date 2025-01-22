@@ -25,7 +25,7 @@ class TemplateSendForm extends TemplateSender
      * @throws \Exception
      * 百度小程序发送模板消息
      */
-    public function sendTemplate($data = array())
+    public function sendTemplate($data = [])
     {
         $plugin = new Plugin();
         $this->mallId = $data['user']->mall_id;

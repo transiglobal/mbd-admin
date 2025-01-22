@@ -90,10 +90,7 @@ class Mall extends ModelActiveRecord
     public function getMallSettingOne($column)
     {
         $settings = $this->getMallSetting([$column]);
-        if (isset($settings[$column])) {
-            return $settings[$column];
-        }
-        return null;
+        return $settings[$column] ?? null;
     }
 
     /**

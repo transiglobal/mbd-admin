@@ -26,7 +26,7 @@ class CommonIntegralMallOrder extends Model
     public static function getCommonIntegralMallOrder($mall = null)
     {
         $model = new CommonIntegralMallOrder();
-        $model->mall = $mall ? $mall : \Yii::$app->mall;
+        $model->mall = $mall ?: \Yii::$app->mall;
         return $model;
     }
 

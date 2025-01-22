@@ -41,8 +41,8 @@ class RoleUserController extends MallController
                 $form = new RoleUserEditForm();
                 $data = \Yii::$app->request->post();
                 $form->attributes = $data['form'];
-                $form->roles = isset($data['roles']) ? $data['roles'] : '';
-                $form->user_id = isset($data['form']['id']) ? $data['form']['id'] : '';
+                $form->roles = $data['roles'] ?? '';
+                $form->user_id = $data['form']['id'] ?? '';
 
                 $res = $form->save();
 

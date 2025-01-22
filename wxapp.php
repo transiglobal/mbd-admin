@@ -12,7 +12,7 @@ class Zjhj_bdModuleWxapp extends WeModuleWxapp {
 		global $_GPC, $_W;
 		$errno = 0;
 		$message = '返回消息';
-		$data = array();
+		$data = [];
 		return $this->result($errno, $message, $data);
 	}
 }

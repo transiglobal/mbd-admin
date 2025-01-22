@@ -23,7 +23,7 @@ class DiyLiveForm extends Model
 
     public function getNewList($data, $res)
     {
-        $liveList = isset($res['data']['list']) ? $res['data']['list'] : [];
+        $liveList = $res['data']['list'] ?? [];
         $data['live_list'] = [];
         if ($data['number'] >= count($liveList)) {
             $data['live_list'] = $liveList;

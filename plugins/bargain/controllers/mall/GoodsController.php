@@ -46,7 +46,7 @@ class GoodsController extends Controller
                 $form = new GoodsEditForm();
                 $data = \Yii::$app->request->post();
                 $dataForm = json_decode($data['form'], true);
-                $form->attributes = isset($dataForm) ? $dataForm : [];
+                $form->attributes = $dataForm ?? [];
                 $form->attrGroups = [];
                 // TODO 临时
                 $form->mall = \Yii::$app->mall;

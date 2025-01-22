@@ -301,7 +301,7 @@ class VideoNumberEditForm extends Model
                 $sign = 'mch';
             }
             $plugins = \Yii::$app->plugin->getPlugin($sign);
-            if (is_callable(array($plugins, 'getGoodsUrl'))) {
+            if (is_callable([$plugins, 'getGoodsUrl'])) {
                 $pageUrl = $plugins->getGoodsUrl($goods);
                 $pageUrl = $pageUrl . '&user_id=' . \Yii::$app->user->id;
             } else {

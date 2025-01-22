@@ -139,7 +139,7 @@ class OrderPayResultForm extends Model
                 'order_list' => $orderList,
                 'order_page_url' => $orderPageUrl,
                 'shareCheck' => $shareCheck,
-                'pay_send_data' => isset($data['pay_send_data']) ? $data['pay_send_data'] : null,
+                'pay_send_data' => $data['pay_send_data'] ?? null,
                 'rubik_data' => $rubik,
                 'becomeCondition' => $becomeCondition
             ],

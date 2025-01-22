@@ -99,7 +99,7 @@ class TaobaoCsvForm extends Model
         $colIndex = [];
         $arr = [];
         while ($row <= $highestRow) {
-            $rowValue = array();
+            $rowValue = [];
             $col = 0;
             while ($col < $highestColumnCount) {
                 $rowValue[] = (string)$sheet->getCellByColumnAndRow($col, $row)->getValue();
@@ -125,8 +125,8 @@ class TaobaoCsvForm extends Model
                     ];
                     $picContents = $rowValue[$colIndex['picture']];
                     $allpics = explode(';', $picContents);
-                    $pics = array();
-                    $optionpics = array();
+                    $pics = [];
+                    $optionpics = [];
 
                     foreach ($allpics as $imgUrl) {
                         if (empty($imgUrl)) {
@@ -240,7 +240,7 @@ class TaobaoCsvForm extends Model
                 'price' => $list['price'],
                 'original_price' => $list['price'],
                 'cost_price' => $list['price'],
-                'detail' => $list['description'] ? $list['description'] : '-',
+                'detail' => $list['description'] ?: '-',
                 'cover_pic' => count($list['pics']) >= 1 ? $list['pics'][0] : '',
                 'pic_url' => $picList,
                 'unit' => '件',

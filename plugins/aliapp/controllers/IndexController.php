@@ -31,7 +31,7 @@ class IndexController extends Controller
                     ])->asArray()->one();
                 return [
                     'code' => ApiCode::CODE_SUCCESS,
-                    'data' => $config ? $config : null,
+                    'data' => $config ?: null,
                 ];
             }
         } else {

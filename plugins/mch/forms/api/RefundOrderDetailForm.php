@@ -77,9 +77,9 @@ class RefundOrderDetailForm extends Model
                 $newOrderRefund['refundAddress']['address'] = $refundAddress . $orderRefund->refundAddress->address_detail;
             }
 
-            $newOrderRefund['order']['name'] = isset($orderRefund->order->name) ? $orderRefund->order->name : '';
-            $newOrderRefund['order']['mobile'] = isset($orderRefund->order->mobile) ? $orderRefund->order->mobile : '';
-            $newOrderRefund['order']['address'] = isset($orderRefund->order->address) ? $orderRefund->order->address : '';
+            $newOrderRefund['order']['name'] = $orderRefund->order->name ?? '';
+            $newOrderRefund['order']['mobile'] = $orderRefund->order->mobile ?? '';
+            $newOrderRefund['order']['address'] = $orderRefund->order->address ?? '';
 
             try {
                 $newOrderRefund['pic_list'] = json_decode($newOrderRefund['pic_list']);

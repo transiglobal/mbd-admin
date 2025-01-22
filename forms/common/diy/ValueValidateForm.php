@@ -220,9 +220,7 @@ class ValueValidateForm extends BaseValidate
                 $totalPrice = $price;
             }
             
-        } catch(\Exception $exception) {
-            throw new OrderException('公式计算异常:' . $eavlCalc);
-        } catch(\Error $error) {
+        } catch(\Exception|\Error $exception) {
             throw new OrderException('公式计算异常:' . $eavlCalc);
         }
 

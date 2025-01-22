@@ -75,6 +75,6 @@ class Attachment extends ModelActiveRecord
 
     public function getThumbUrl()
     {
-        return $this->thumb_url ? $this->thumb_url : $this->url;
+        return $this->thumb_url ?: $this->url;
     }
 }

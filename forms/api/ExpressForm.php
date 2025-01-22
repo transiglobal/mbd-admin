@@ -54,7 +54,7 @@ class ExpressForm extends Model
         ]);
         $id = 0;
         foreach ($express as $v) {
-            if (strstr($v['name'], $this->keyword) !== false) {
+            if (strstr($v['name'], (string) $this->keyword) !== false) {
                 $id = $v['id'];
                 continue;
             }

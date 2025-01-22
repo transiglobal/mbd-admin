@@ -289,8 +289,8 @@ class TopicForm extends Model
     {
         $extra = CommonOption::get(Option::NAME_TOPIC_QRCODE, \Yii::$app->mall->id, Option::GROUP_APP);
 
-        $qrcodeUrl = isset($extra['qr_code_url']) ? $extra['qr_code_url'] : '';
-        $baseQrcodeUrl = isset($extra['base_qr_code_url']) ? $extra['base_qr_code_url'] : '';
+        $qrcodeUrl = $extra['qr_code_url'] ?? '';
+        $baseQrcodeUrl = $extra['base_qr_code_url'] ?? '';
         if (!file_exists($baseQrcodeUrl)) {
             try {
                 $commonQrCode = new CommonQrCode();

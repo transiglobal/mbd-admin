@@ -93,7 +93,7 @@ class ShareTeamForm extends Model
                 }
                 $item['orderPrice'] = price_format($shareOrderList[$item['id']]['orderPrice']);
                 $item['orderCount'] = intval($shareOrderList[$item['id']]['orderCount']);
-                $item['peopleCount'] = isset($peopleCount[$item['id']]) ? $peopleCount[$item['id']] : 0;
+                $item['peopleCount'] = $peopleCount[$item['id']] ?? 0;
                 unset($item['userInfo']);
             }
             unset($item);

@@ -14,7 +14,7 @@ use luweiss\Wechat\Wechat;
 
 class MpTplMessage extends Model
 {
-    public function senderMsg($args = array(), $config)
+    public function senderMsg($args = [], $config)
     {
         if (!isset($args['touser']) || !$args['touser']) {
             throw new \Exception('touser字段缺失，请填写接收者（用户）的 openid');
@@ -47,7 +47,7 @@ class MpTplMessage extends Model
         ]);
     }
 
-    private function post($url, $body = array())
+    private function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body)

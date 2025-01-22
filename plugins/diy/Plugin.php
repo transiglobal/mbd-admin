@@ -311,7 +311,7 @@ class Plugin extends \app\plugins\Plugin
     public function getLocalList($params = [])
     {
         $common = CommonTemplateCenter::getInstance();
-        $common->page = isset($params['page']) ? $params['page'] : 1;
+        $common->page = $params['page'] ?? 1;
         $list = $common->getList();
         return $list;
     }
@@ -337,8 +337,8 @@ class Plugin extends \app\plugins\Plugin
     public function getMarketList($params)
     {
         $common = CommonTemplateCenter::getInstance();
-        $common->page = isset($params['page']) ? $params['page'] : 1;
-        $common->is_buy = isset($params['is_buy']) ? $params['is_buy'] : '';
+        $common->page = $params['page'] ?? 1;
+        $common->is_buy = $params['is_buy'] ?? '';
         return $common->getCloudList();
     }
 

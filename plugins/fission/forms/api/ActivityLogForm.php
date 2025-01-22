@@ -38,7 +38,7 @@ class ActivityLogForm extends Model
         $list = CommonActivity::getInstance()->getRewards($logs);
         $setting = CommonSetting::getInstance()->getSetting();
         $count = count($setting['contact_list']);
-        $contact = !empty($setting['contact_list']) ? $setting['contact_list'][rand(0, $count - 1)] : null;
+        $contact = !empty($setting['contact_list']) ? $setting['contact_list'][random_int(0, $count - 1)] : null;
         if ($contact) {
             $contact['custom'] = $setting['custom'];
         }

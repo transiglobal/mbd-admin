@@ -40,10 +40,9 @@ class Sms extends Component
                     $moduleSms = new ModuleSms([
                         'gateways' => [
                             'aliyun' => [
-                                'access_key_id' => isset($config['access_key_id']) ? $config['access_key_id'] : '',
-                                'access_key_secret' => isset($config['access_key_secret']) ?
-                                    $config['access_key_secret'] : '',
-                                'sign_name' => isset($config['sign']) ? $config['sign'] : '',
+                                'access_key_id' => $config['access_key_id'] ?? '',
+                                'access_key_secret' => $config['access_key_secret'] ?? '',
+                                'sign_name' => $config['sign'] ?? '',
                             ],
                         ],
                     ]);
@@ -53,16 +52,15 @@ class Sms extends Component
                 $this->moduleSmsList[$module] = $moduleSms;
                 break;
             case static::MODULE_MALL:
-                $mchId = isset($params['mch_id']) ? $params['mch_id'] : 0;
+                $mchId = $params['mch_id'] ?? 0;
                 $option = CommonOption::get(Option::NAME_SMS, \Yii::$app->mall->id, Option::GROUP_ADMIN, null, $mchId);
                 if ($option) {
                     $moduleSms = new ModuleSms([
                         'gateways' => [
                             'aliyun' => [
-                                'access_key_id' => isset($option['access_key_id']) ? $option['access_key_id'] : '',
-                                'access_key_secret' => isset($option['access_key_secret']) ?
-                                    $option['access_key_secret'] : '',
-                                'sign_name' => isset($option['template_name']) ? $option['template_name'] : '',
+                                'access_key_id' => $option['access_key_id'] ?? '',
+                                'access_key_secret' => $option['access_key_secret'] ?? '',
+                                'sign_name' => $option['template_name'] ?? '',
                             ],
                         ],
                     ]);

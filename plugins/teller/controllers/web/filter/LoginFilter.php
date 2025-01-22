@@ -29,7 +29,7 @@ class LoginFilter extends ActionFilter
             return parent::beforeAction($action);
         }
 
-        $mallId = isset($_COOKIE['__mall_id']) ? $_COOKIE['__mall_id'] : 0;
+        $mallId = $_COOKIE['__mall_id'] ?? 0;
 
         $loginUrl = \Yii::$app->urlManager->createAbsoluteUrl(['plugin/teller/web/passport/login', $mallId]);
         \Yii::$app->response->redirect($loginUrl);

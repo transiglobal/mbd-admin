@@ -79,7 +79,7 @@ class CommonAdminUser
         $adminInfo = new AdminInfo();
         $adminInfo->user_id = $user->id;
         $adminInfo->app_max_count = $data['app_max_count'];
-        $adminInfo->remark = $data['remark'] ? $data['remark'] : '';
+        $adminInfo->remark = $data['remark'] ?: '';
         $adminInfo->we7_user_id = $data['we7_user_id'];
         if (!is_array($data['permissions'])) {
             throw new \Exception('权限列表必须为数组');
@@ -90,7 +90,7 @@ class CommonAdminUser
             $adminInfo->subjoin_permissions = \Yii::$app->serializer->encode($data['subjoin_permissions']);
         }
         $adminInfo->expired_at = $data['expired_at'];
-        $adminInfo->user_group_id = isset($data['user_group_id']) ? $data['user_group_id'] : 0;
+        $adminInfo->user_group_id = $data['user_group_id'] ?? 0;
         $res = $adminInfo->save();
         if (!$res) {
             throw new \Exception($model->getErrorMsg($adminInfo));
@@ -139,7 +139,7 @@ class CommonAdminUser
 
         // 管理员信息
         $adminInfo->app_max_count = $data['app_max_count'];
-        $adminInfo->remark = $data['remark'] ? $data['remark'] : '';
+        $adminInfo->remark = $data['remark'] ?: '';
         if (!is_array($data['permissions'])) {
             throw new \Exception('权限列表必须为数组');
         }
@@ -149,7 +149,7 @@ class CommonAdminUser
             $adminInfo->subjoin_permissions = \Yii::$app->serializer->encode($data['subjoin_permissions']);
         }
         $adminInfo->expired_at = $data['expired_at'];
-        $adminInfo->user_group_id = isset($data['user_group_id']) ? $data['user_group_id'] : 0;
+        $adminInfo->user_group_id = $data['user_group_id'] ?? 0;
         $res = $adminInfo->save();
         if (!$res) {
             throw new \Exception($model->getErrorMsg($adminInfo));

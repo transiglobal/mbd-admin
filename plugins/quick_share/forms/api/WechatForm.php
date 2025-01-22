@@ -33,25 +33,9 @@ class WechatForm extends Model
 
         try {
             $ticket = $this->getOption()->getAccountToken()->getJsTicket();
-            $sha = array(
-                "jsapi_ticket" => $ticket,
-                "timestamp" => empty($timestamp) ? time() : $timestamp,
-                "noncestr" => Tools::createNoncestr(16),
-                "url" => trim($this->url),
-            );
+            $sha = ["jsapi_ticket" => $ticket, "timestamp" => empty($timestamp) ? time() : $timestamp, "noncestr" => Tools::createNoncestr(16), "url" => trim($this->url)];
 
-            $data = array(
-                'debug' => false,
-                "url" => $this->url,
-                "appId" => $this->app_id,
-                "nonceStr" => $sha['noncestr'],
-                "timestamp" => $sha['timestamp'],
-                "signature" => Tools::getSignature($sha, 'sha1'),
-                'jsApiList' => array(
-                    'updateTimelineShareData',
-                    'updateAppMessageShareData'
-                )
-            );
+            $data = ['debug' => false, "url" => $this->url, "appId" => $this->app_id, "nonceStr" => $sha['noncestr'], "timestamp" => $sha['timestamp'], "signature" => Tools::getSignature($sha, 'sha1'), 'jsApiList' => ['updateTimelineShareData', 'updateAppMessageShareData']];
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'data' => [
@@ -82,10 +66,6 @@ class WechatForm extends Model
             throw new Exception('商品不存在');
         }
         $pic_url = \yii\helpers\BaseJson::decode($goods->goodsWarehouse->pic_url);
-        return array(
-            'title' => $goods->goodsWarehouse->name,
-            'link' => $this->url,
-            'imgUrl' => empty($pic_url) ? '' : $pic_url[0]['pic_url']
-        );
+        return ['title' => $goods->goodsWarehouse->name, 'link' => $this->url, 'imgUrl' => empty($pic_url) ? '' : $pic_url[0]['pic_url']];
     }
 }

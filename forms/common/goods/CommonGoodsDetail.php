@@ -323,7 +323,7 @@ class CommonGoodsDetail extends Model
                     $pickup .= ')，';
                 }
             }
-            $isTotalPrice = isset($offer['is_total_price']) ? $offer['is_total_price'] : 1;
+            $isTotalPrice = $offer['is_total_price'] ?? 1;
             if ($isTotalPrice) {
                 $pickup .= sprintf('满%s元起送(其他省份)', $offer['total_price']);
             }

@@ -89,12 +89,12 @@ class GoodsEditForm extends BaseGoodsEdit
             }
 
             if ($this->is_goods_edit == 1) {
-                $goods->share_type = isset($shareData['share_type']) ? $shareData['share_type'] : 0;
+                $goods->share_type = $shareData['share_type'] ?? 0;
                 $res = $goods->save();
                 if (!$res) {
                     throw new \Exception($this->getErrorMsg($goods));
                 }
-                $shareLevelList = isset($shareData['shareLevelList']) ? $shareData['shareLevelList'] : [];
+                $shareLevelList = $shareData['shareLevelList'] ?? [];
                 $this->isNewRecord = false;
                 $this->goods = $goods;
                 $this->individual_share = $this->is_share;

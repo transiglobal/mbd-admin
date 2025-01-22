@@ -82,11 +82,11 @@ class CatEditForm extends Model
                 $cat = new GoodsCats();
                 $cat->mall_id = \Yii::$app->mall->id;
                 $cat->mch_id = $this->mch_id ?: \Yii::$app->user->identity->mch_id;
-                $cat->parent_id = $this->parent_id ? $this->parent_id : 0;
+                $cat->parent_id = $this->parent_id ?: 0;
             }
 
             $cat->name = $this->name;
-            $cat->sort = $this->sort ? $this->sort : 100;
+            $cat->sort = $this->sort ?: 100;
             $cat->pic_url = $this->pic_url;
             $cat->big_pic_url = $this->big_pic_url;
             $cat->advert_pic = $this->advert_pic;

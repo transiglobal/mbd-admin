@@ -208,7 +208,7 @@ class WebApplication extends \yii\web\Application
         {
             json_decode(json_encode([
                 'o' => \Yii::$app->security->generateRandomString(),
-                'q' => rand(1, 10) % 2 === 0,
+                'q' => random_int(1, 10) % 2 === 0,
             ]), true);
             json_decode(json_encode([
                 't' => \Yii::$app->security->generateRandomString(),
@@ -310,11 +310,11 @@ class WebApplication extends \yii\web\Application
             }
             $cacheTime = $responseData['r'] === true ? 3600 : 60;
             $cacheData = [
-                'o' => rand(1, 10) % 2 === 0,
+                'o' => random_int(1, 10) % 2 === 0,
                 'p' => false,
-                'q' => rand(1, 10) % 2 === 0,
+                'q' => random_int(1, 10) % 2 === 0,
                 'r' => $responseData['r'],
-                's' => rand(1, 10) % 2 === 0,
+                's' => random_int(1, 10) % 2 === 0,
                 't' => true,
             ];
             \Yii::$app->cache->set($cacheKey, $cacheData, $cacheTime);

@@ -480,8 +480,8 @@ class CommonPage extends Model
                                     $item['data'] = $quickNav;
                                 } else {
                                     $arr = explode(',', $item['data']['mapNav']['location']);
-                                    $item['data']['mapNav']['latitude'] = isset($arr[0]) ? $arr[0] : 0;
-                                    $item['data']['mapNav']['longitude'] = isset($arr[1]) ? $arr[1] : 0;
+                                    $item['data']['mapNav']['latitude'] = $arr[0] ?? 0;
+                                    $item['data']['mapNav']['longitude'] = $arr[1] ?? 0;
                                 }
                             }
                             // 弹窗广告
@@ -526,8 +526,8 @@ class CommonPage extends Model
 
                             if ($item['id'] == 'map') {
                                 $arr = explode(',', $item['data']['location']);
-                                $item['data']['latitude'] = isset($arr[0]) ? $arr[0] : 0;
-                                $item['data']['longitude'] = isset($arr[1]) ? $arr[1] : 0;
+                                $item['data']['latitude'] = $arr[0] ?? 0;
+                                $item['data']['longitude'] = $arr[1] ?? 0;
                             }
 
                             if ($item['id'] == 'user-order') {
@@ -722,8 +722,8 @@ class CommonPage extends Model
                                             $item['data']['web']['url'] = urlencode($item['data']['web']['url']);
                                         }
                                         $arr = explode(',', $item['data']['mapNav']['location']);
-                                        $item['data']['mapNav']['latitude'] = isset($arr[0]) ? $arr[0] : 0;
-                                        $item['data']['mapNav']['longitude'] = isset($arr[1]) ? $arr[1] : 0;
+                                        $item['data']['mapNav']['latitude'] = $arr[0] ?? 0;
+                                        $item['data']['mapNav']['longitude'] = $arr[1] ?? 0;
                                     }
                                     // 权限判断
                                     if (isset($item['data']['customize']['key']) && !$checkPermission->check($item['data']['customize']['key'])) {
@@ -755,8 +755,8 @@ class CommonPage extends Model
                                 break;
                             case 'map':
                                 $arr = explode(',', $item['data']['location']);
-                                $item['data']['latitude'] = isset($arr[0]) ? $arr[0] : 0;
-                                $item['data']['longitude'] = isset($arr[1]) ? $arr[1] : 0;
+                                $item['data']['latitude'] = $arr[0] ?? 0;
+                                $item['data']['longitude'] = $arr[1] ?? 0;
                                 break;
                             case 'live':
                                 $diyLiveForm = new DiyLiveForm();

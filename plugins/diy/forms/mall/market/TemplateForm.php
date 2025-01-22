@@ -346,7 +346,7 @@ class TemplateForm extends Model
                 'list' => $option,
                 'model' => $dataList
             ],
-            'name' => '首页布局' . rand(1, 999)
+            'name' => '首页布局' . random_int(1, 999)
         ];
     }
 

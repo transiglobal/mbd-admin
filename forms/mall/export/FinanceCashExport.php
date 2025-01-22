@@ -112,7 +112,7 @@ class FinanceCashExport extends BaseExport
                 'region' => '区域代理提现',
                 'mch' => '多商户提现'
             ];
-            $cashTypeText = isset($cashType[$item['model']]) ? $cashType[$item['model']] : '未知状态' . $item['model'];
+            $cashTypeText = $cashType[$item['model']] ?? '未知状态' . $item['model'];
             $newItem = [
                 'id' => $item['id'],
                 'order_no' => $item['order_no'],
@@ -134,20 +134,20 @@ class FinanceCashExport extends BaseExport
                     'actual_price' => round($item['price'] - $serviceCharge, 2)
                 ],
                 'extra' => [
-                    'name' => $extra['name'] ? $extra['name'] : '',
-                    'mobile' => $extra['mobile'] ? $extra['mobile'] : '',
-                    'bank_name' => $extra['bank_name'] ? $extra['bank_name'] : ''
+                    'name' => $extra['name'] ?: '',
+                    'mobile' => $extra['mobile'] ?: '',
+                    'bank_name' => $extra['bank_name'] ?: ''
                 ],
                 'time' => [
                     'created_at' => $item['created_at'],
-                    'apply_at' => isset($extra['apply_at']) ? $extra['apply_at'] : '',
-                    'remittance_at' => isset($extra['remittance_at']) ? $extra['remittance_at'] : '',
-                    'reject_at' => isset($extra['reject_at']) ? $extra['reject_at'] : '',
+                    'apply_at' => $extra['apply_at'] ?? '',
+                    'remittance_at' => $extra['remittance_at'] ?? '',
+                    'reject_at' => $extra['reject_at'] ?? '',
                 ],
                 'content' => [
-                    'apply_content' => isset($extra['apply_content']) ? $extra['apply_content'] : '',
-                    'remittance_content' => isset($extra['remittance_content']) ? $extra['remittance_content'] : '',
-                    'reject_content' => isset($extra['reject_content']) ? $extra['reject_content'] : '',
+                    'apply_content' => $extra['apply_content'] ?? '',
+                    'remittance_content' => $extra['remittance_content'] ?? '',
+                    'reject_content' => $extra['reject_content'] ?? '',
                 ],
                 'model_text' => $cashTypeText,
             ];
@@ -240,7 +240,7 @@ class FinanceCashExport extends BaseExport
     private function getStatusText($status)
     {
         $text = ['申请中', '同意申请，待打款', '已打款', '驳回'];
-        return isset($text[$status]) ? $text[$status] : '未知状态' . $status;
+        return $text[$status] ?? '未知状态' . $status;
     }
 
     private function parseMchStatus($status)

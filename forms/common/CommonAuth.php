@@ -73,7 +73,7 @@ class CommonAuth
     {
         $query1 = UserIdentity::find()->alias('i')->where(['i.is_admin' => 1])->select('i.user_id');
         $list = User::find()->alias('u')->where([
-            'u.mall_id' => $mallId !== null ? $mallId : \Yii::$app->user->identity->mall_id,
+            'u.mall_id' => $mallId ?? \Yii::$app->user->identity->mall_id,
             'u.is_delete' => 0,
         ])
             ->andWhere(['u.id' => $query1])

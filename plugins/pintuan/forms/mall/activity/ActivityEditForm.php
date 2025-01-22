@@ -160,7 +160,7 @@ class ActivityEditForm extends BaseGoodsEdit
             $pintuanGoods->is_delete = 0;
         }
         $pintuanGoods->start_time = $this->start_time;
-        $pintuanGoods->end_time = $this->end_time ? $this->end_time : '0000-00-00 00:00:00';
+        $pintuanGoods->end_time = $this->end_time ?: '0000-00-00 00:00:00';
         $pintuanGoods->is_alone_buy = $this->is_alone_buy;
         $pintuanGoods->is_auto_add_robot = $this->is_auto_add_robot;
         $pintuanGoods->add_robot_time = $this->add_robot_time;

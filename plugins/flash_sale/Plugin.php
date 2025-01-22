@@ -533,7 +533,7 @@ class Plugin extends \app\plugins\Plugin
             }
         }
 
-        list($discountType, $minDiscount, $minPrice) = CommonGoods::getMinDiscount($flashGoods);
+        [$discountType, $minDiscount, $minPrice] = CommonGoods::getMinDiscount($flashGoods);
         if ($discountType == 1) {
             $discount = (1 - $minDiscount / 10) * $minPrice;
             $goods['price'] = $minPrice;

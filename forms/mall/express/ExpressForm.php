@@ -43,7 +43,7 @@ class ExpressForm extends Model
         if ($this->keyword) {
             $ids = [];
             foreach($express as $v) {
-                if(strstr($v['name'], $this->keyword)!==false) {
+                if(strstr($v['name'], (string) $this->keyword)!==false) {
                     array_push($ids,$v['id']);
                 }
             }

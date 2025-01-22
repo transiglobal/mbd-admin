@@ -146,13 +146,13 @@ class PermissionsGroupEditForm extends Model
 
         $permissionsText = '';
         foreach ($permissions['mall_permissions'] as $item) {
-            $newName = isset($list[$item]) ? $list[$item] : '';
+            $newName = $list[$item] ?? '';
             if ($newName) {
                 $permissionsText .= $permissionsText ? '、' . $newName : $newName;
             }
         }
         foreach ($permissions['plugin_permissions'] as $item) {
-            $newName = isset($list[$item]) ? $list[$item] : '';
+            $newName = $list[$item] ?? '';
             if ($newName) {
                 $permissionsText .= $permissionsText ? '、' . $newName : $newName;
             }

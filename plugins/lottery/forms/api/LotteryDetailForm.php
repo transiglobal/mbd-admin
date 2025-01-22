@@ -117,7 +117,7 @@ class LotteryDetailForm extends Model
                 }
             }
 
-            list($list, $num, $user_list) = $this->getLog($id);
+            [$list, $num, $user_list] = $this->getLog($id);
 
             return [
                 'code' => ApiCode::CODE_SUCCESS,
@@ -226,8 +226,8 @@ class LotteryDetailForm extends Model
 
     private function random_num($length = 6)
     {
-        $min = pow(10, ($length - 1));
-        $max = pow(10, $length) - 1;
+        $min = 10 ** ($length - 1);
+        $max = 10 ** $length - 1;
         return mt_rand($min, $max);
     }
 

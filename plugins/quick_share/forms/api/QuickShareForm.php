@@ -34,7 +34,7 @@ class QuickShareForm extends Model
         $data = (new CommonGoods)->getGoodsList(
             array_merge($this->attributes, ['status' => 1, 'is_app' => 1, 'limit' => 10])
         );
-        list($list) = $data;
+        [$list] = $data;
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => [

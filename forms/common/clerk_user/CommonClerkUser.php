@@ -64,7 +64,7 @@ class CommonClerkUser extends Model
             'is_mch' => 'setWithMch',
             'is_user' => 'setWithUser',
         ];
-        return isset($array[$key]) ? $array[$key] : null;
+        return $array[$key] ?? null;
     }
 
     //持续改进

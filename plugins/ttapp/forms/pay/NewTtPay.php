@@ -41,7 +41,7 @@ class NewTtPay {
 		return $this->post($url, $params);
 	}
 
-	private function post($url, $body = array())
+	private function post($url, $body = [])
     {
     	$body['app_id'] = $this->app_id;
     	$body['valid_time'] = $this->valid_time;

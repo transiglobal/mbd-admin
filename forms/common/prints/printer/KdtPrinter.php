@@ -13,7 +13,7 @@ use app\forms\common\prints\config\KdtConfig;
 
 class KdtPrinter extends BasePrinter
 {
-    public function __construct($config = array())
+    public function __construct($config = [])
     {
         $this->config = new KdtConfig($config);
     }

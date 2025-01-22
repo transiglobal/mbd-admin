@@ -82,7 +82,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         $order->status = 0;
         $order->is_delete = 1;
         $order->name = $this->getUser()->nickname;
-        $order->back_price = isset($mchItem['back_price']) ? $mchItem['back_price'] : 0;
+        $order->back_price = $mchItem['back_price'] ?? 0;
 
         // 收银台区域代理分红按门店地址
         try {
@@ -490,7 +490,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     {
         $data = parent::getAllData();
         $data['price_enable'] = true; // 起送规则不验证
-        $data['time'] = isset($this->form_data['time']) ? $this->form_data['time'] : 0;
+        $data['time'] = $this->form_data['time'] ?? 0;
         $tellerSetting = $this->getTellerSetting();
 
         $data['total_price'] = 0;
@@ -518,7 +518,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
 
             $item['total_goods_change_price'] = $totalGoodsChangePrice;
             $item['total_change_price'] = price_format($totalChangePrice);
-            $item['change_price_type'] = isset($this->form_data['change_price_type']) ? $this->form_data['change_price_type'] : '';
+            $item['change_price_type'] = $this->form_data['change_price_type'] ?? '';
             $item['total_price'] = price_format($totalPrice);
             $item['back_price'] = price_format($backPrice);
 

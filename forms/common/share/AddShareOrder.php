@@ -122,9 +122,7 @@ class AddShareOrder extends Model
                 || $goodsShareSetting->individual_share == 1
             ) {
                 // 单独设置
-                $shareType = isset($goodsInfo['goods_attr']['share_type'])
-                    ? $goodsInfo['goods_attr']['share_type']
-                    : $goodsShareSetting->share_type;
+                $shareType = $goodsInfo['goods_attr']['share_type'] ?? $goodsShareSetting->share_type;
                 if ($firstParentUser) {
                     if (isset($goodsInfo['goods_attr']['share_commission_first'])) {
                         $first = $goodsInfo['goods_attr']['share_commission_first'];

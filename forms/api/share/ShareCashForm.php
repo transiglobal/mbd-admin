@@ -175,12 +175,11 @@ class ShareCashForm extends Model
             $cash->mall_id = $this->mall->id;
             $cash->user_id = $this->user->id;
             $cash->price = round($this->price, 2);
-            $cash->service_charge = isset($this->setting[ShareSetting::CASH_SERVICE_CHARGE])
-                ? $this->setting[ShareSetting::CASH_SERVICE_CHARGE] : 0;
+            $cash->service_charge = $this->setting[ShareSetting::CASH_SERVICE_CHARGE] ?? 0;
             $cash->type = $this->type;
             $cash->extra = $extra;
             $cash->status = 0;
-            $cash->order_no = date('YmdHis') . rand(10000, 99999);
+            $cash->order_no = date('YmdHis') . random_int(10000, 99999);
             $cash->is_delete = 0;
             $cash->use_qrcode = $this->use_qrcode;
             if ($cash->save()) {

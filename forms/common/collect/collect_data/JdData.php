@@ -53,7 +53,7 @@ class JdData extends BaseData
             'price' => $goods['price'],
             'original_price' => $goods['originalPrice'],
             'cost_price' => $goods['originalPrice'],
-            'detail' => $newDesc ? $newDesc : '-',
+            'detail' => $newDesc ?: '-',
             'cover_pic' => count($picList) >= 1 ? $picList[0]['pic_url'] : '',
             'pic_url' => $picList,
             'unit' => '件',
@@ -90,7 +90,7 @@ class JdData extends BaseData
         foreach ($goods['descImgs'] as $item) {
             try {
                 $img = $this->handleImg($this->changeImgUrl($item));
-                list($width, $height) = getimagesize($img);
+                [$width, $height] = getimagesize($img);
                 $desc .= sprintf("<img src='%s' style='width: %s;height: %s;'></img>", $img, $width . 'px', $height . 'px');
             } catch (\Exception $exception) {
             }

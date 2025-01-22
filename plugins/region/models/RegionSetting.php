@@ -200,7 +200,7 @@ class RegionSetting extends \app\models\ModelActiveRecord
             return false;
         }
         foreach ($list as $item) {
-            self::set(isset($item['mallId']) ? $item['mallId'] : $mallId, $item['key'], $item['value']);
+            self::set($item['mallId'] ?? $mallId, $item['key'], $item['value']);
         }
         return true;
     }

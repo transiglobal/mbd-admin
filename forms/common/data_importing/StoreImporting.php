@@ -77,7 +77,7 @@ class StoreImporting extends BaseImporting
                  */
                 'good_negotiable' => $newGoodsNegotiable,
                 'mobile_verify' => $this->v3Data['mobile_verify'], // 商城手机号是否验证 0.关闭 1.开启
-                'is_small_app' => isset($wxapp['status']) ? $wxapp['status'] : 0,//跳转小程序开关
+                'is_small_app' => $wxapp['status'] ?? 0,//跳转小程序开关
                 'small_app_id' => $wxapp['appid'],// 跳转小程序APP ID
                 'small_app_url' => $wxapp['path'],// 跳转小程序APP URL
                 'small_app_pic' => $wxapp['pic_url'],// 跳转小程序APP 图标

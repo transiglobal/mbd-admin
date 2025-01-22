@@ -64,7 +64,7 @@ class DefaultController extends ApiController
 
     public function actionBuyPrompt()
     {
-        return $this->asJson(CommonBuyPrompt::get());
+        return $this->asJson((new CommonBuyPrompt())->get());
     }
 
     public function actionQrCodeParameter()

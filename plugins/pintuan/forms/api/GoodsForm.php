@@ -73,7 +73,7 @@ class GoodsForm extends Model
         if ($this->cat_id == 0) {
             $goodsIds->andWhere(['is_sell_well' => 1]);
         } else {
-            $goodsWarehouseIds = $this->getCatGoods($this->cat_id, $goodsIds);
+            $goodsWarehouseIds = $this->getCatGoods($this->cat_id);
             $query->andWhere(['goods_warehouse_id' => $goodsWarehouseIds]);
         }
 
@@ -133,7 +133,7 @@ class GoodsForm extends Model
             }
             $pintuanCommonGoods = new CommonGoods();
             $newItem['level_price'] = $groupMinMemberPrice;
-            $newItem['price'] = $groupMinPrice ? $groupMinPrice : $newItem['price'];
+            $newItem['price'] = $groupMinPrice ?: $newItem['price'];
             $newItem['vip_card_appoint'] = CommonGoodsVipCard::getInstance()->setGoods($item)->getAppoint();
 
             $goodsStock = 0;
@@ -396,7 +396,7 @@ class GoodsForm extends Model
         /* @var GoodsAttr[] $goodsAttr */
         foreach ($attr as &$item) {
             $first = true;
-            $newPrice = isset($item['pintuan_price']) ? $item['pintuan_price'] : $item['price'];
+            $newPrice = $item['pintuan_price'] ?? $item['price'];
             $item['price_member'] = $newPrice;
             foreach ($members as $member) {
                 if ($goods->is_level_alone == 1) {

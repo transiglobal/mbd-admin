@@ -33,8 +33,7 @@ class PluginUpdateDataForm extends Model
                     'new_version' => $detail['new_version'],
                 ];
                 $item['icon_url'] = $plugin->getIconUrl();
-            } catch (ClassNotFoundException $exception) {
-            } catch (CloudException $exception) {
+            } catch (ClassNotFoundException|CloudException $exception) {
             }
         }
         return [

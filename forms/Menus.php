@@ -1654,7 +1654,7 @@ class Menus
                     'name' => $object->getDisplayName(),
                     'icon' => '',
                     'children' => $menus,
-                    'route' => isset($menus[0]['route']) ? $menus[0]['route'] : '',
+                    'route' => $menus[0]['route'] ?? '',
                 ];
                 $pluginMenus[] = $newMenus;
             }

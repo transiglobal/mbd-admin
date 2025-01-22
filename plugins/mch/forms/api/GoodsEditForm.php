@@ -104,7 +104,7 @@ class GoodsEditForm extends GoodsBase
 
             $result = array_reduce($group, function ($result, $value) {
                 return array_merge($result, array_values($value));
-            }, array());
+            }, []);
 
             $res = array_values(array_unique($result, SORT_REGULAR));
 

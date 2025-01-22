@@ -80,8 +80,8 @@ trait Config
         if ($result) {
             $json = \yii\helpers\Json::decode($result);
             if (empty($json) || !empty($json['errcode'])) {
-                $errCode = isset($json['errcode']) ? $json['errcode'] : '505';
-                $errMsg = isset($json['errmsg']) ? $json['errmsg'] : '无法解析接口返回内容！';
+                $errCode = $json['errcode'] ?? '505';
+                $errMsg = $json['errmsg'] ?? '无法解析接口返回内容！';
                 throw new \Exception($errCode . $errMsg);
             }
             $ticket = $json['ticket'];

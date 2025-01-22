@@ -105,7 +105,7 @@ class NewInfoEditForm extends Model
             $buttonData = $this->getFormItem('button');
 
             // 验证库存
-            $this->checkStock($buttonData, $diyPage);
+            $this->checkStock($buttonData);
 
             $key = 'FORM_USER_' . \Yii::$app->user->id;
             \Yii::$app->redis->set($key, json_encode(['form_data' => $formData, 'new_price' => $this->new_price]));
@@ -188,21 +188,21 @@ class NewInfoEditForm extends Model
         $user = User::findOne(\Yii::$app->user->id);
         $newSendData = [];
         // 赠送卡券
-        $sendCardList = isset($extra['send_data']['send_card_list']) ? $extra['send_data']['send_card_list'] : [];
+        $sendCardList = $extra['send_data']['send_card_list'] ?? [];
         $newSendCardList = (new DiySendForm())->sendCard($sendCardList, $user);
         if (!empty($newSendCardList)) {
             $newSendData['send_card_list'] = $newSendCardList;
         }
 
         // 赠送优惠券
-        $sendCouponList = isset($extra['send_data']['send_coupon_list']) ? $extra['send_data']['send_coupon_list'] : [];
+        $sendCouponList = $extra['send_data']['send_coupon_list'] ?? [];
         $newSendCouponList = (new DiySendForm())->sendCoupon($sendCouponList, $user);
         if (!empty($newSendCouponList)) {
             $newSendData['send_coupon_list'] = $newSendCouponList;
         }
 
-        $buttonData = isset($extra['button_data']) ? $extra['button_data'] : [];
-        $sendData = isset($extra['send_data']) ? $extra['send_data'] : [];
+        $buttonData = $extra['button_data'] ?? [];
+        $sendData = $extra['send_data'] ?? [];
 
         // 赠送积分
         $integral = (new DiySendForm())->giveIntegral($sendData, $user);

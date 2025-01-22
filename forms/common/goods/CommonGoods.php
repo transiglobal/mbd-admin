@@ -218,11 +218,11 @@ class CommonGoods extends Model
         // 运费可能被删除、再查询一次
         $postageRule = PostageRules::findOne(['is_delete' => 0, 'id' => $detail['freight_id']]);
         $detail['freight_id'] = $postageRule ? $postageRule->id : 0;
-        $detail['freight'] = $postageRule ? $postageRule : ['id' => 0, 'name' => '默认运费'];
+        $detail['freight'] = $postageRule ?: ['id' => 0, 'name' => '默认运费'];
 
         $freeDeliveryRule = FreeDeliveryRules::findOne(['id' => $detail['shipping_id'], 'is_delete' => 0]);
         $detail['shipping_id'] = $freeDeliveryRule ? $freeDeliveryRule->id : 0;
-        $detail['shipping'] = $freeDeliveryRule ? $freeDeliveryRule : ['id' => 0, 'name' => '默认包邮规则'];
+        $detail['shipping'] = $freeDeliveryRule ?: ['id' => 0, 'name' => '默认包邮规则'];
 
         if ($detail['form_id'] > 0) {
             $detail['form'] = Form::find()->where([
@@ -292,7 +292,7 @@ class CommonGoods extends Model
             $detail['sell_time'] = [$goods->sell_begin_time, $goods->sell_end_time];
         }
         $formGoods = CommonCustomization::getCommon()->getFormGoods($goods->id);
-        $detail['date'] = isset($formGoods['date_share_data']) ? $formGoods['date_share_data'] : [];
+        $detail['date'] = $formGoods['date_share_data'] ?? [];
         $detail = array_merge($detail, $formGoods);
 
         return $detail;
@@ -321,7 +321,7 @@ class CommonGoods extends Model
         foreach ($goods->attr as $key => $attrItem) {
             $detail['attr'][$key] = ArrayHelper::toArray($attrItem);
             $detail['attr'][$key]['attr_list'] = $attrList[$attrItem['sign_id']];
-            $detail['attr'][$key]['date'] = isset($calendarData[$attrItem['id']]) ? $calendarData[$attrItem['id']] : [];
+            $detail['attr'][$key]['date'] = $calendarData[$attrItem['id']] ?? [];
 
             $result = [];
             foreach ($attrItem->memberPrice as $item) {

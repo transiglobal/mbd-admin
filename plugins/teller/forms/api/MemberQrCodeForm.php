@@ -75,7 +75,7 @@ class MemberQrCodeForm extends Model
             $id = substr($id, -10);
         } elseif (strlen($id) < 10) {
             $rLen = 10 - strlen($id);
-            $id = $id . rand(pow(10, $rLen - 1), pow(10, $rLen) - 1);
+            $id = $id . random_int(10 ** ($rLen - 1), 10 ** $rLen - 1);
         }
         $dateTimeStr = date('His');
         return $dateTimeStr . $id;

@@ -98,7 +98,7 @@ class CommonFunction
     public static function avatar($image_url, $path = './')
     {
         //$image_url = str_replace("https", "http", $image_url);$image_url = str_replace("localhost", "nginx", $image_url);
-        list($w, $h) = getimagesize($image_url);
+        [$w, $h] = getimagesize($image_url);
         $dest_path = $path . uniqid('r', true) . '.png';
         $src = imagecreatefromstring(file_get_contents($image_url));
 
@@ -142,9 +142,9 @@ class CommonFunction
      */
     public static function wechatCode($image_url, $path = './', $margin = 10)
     {
-        define('MARGIN', $margin, false);
+        define('MARGIN', $margin);
 
-        list($w, $h) = getimagesize($image_url);
+        [$w, $h] = getimagesize($image_url);
         $dest_path = $path . uniqid('r', true) . '.png';
         $src = imagecreatefromstring(file_get_contents($image_url));
 

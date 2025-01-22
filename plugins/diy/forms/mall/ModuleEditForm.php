@@ -85,7 +85,7 @@ class ModuleEditForm extends Model
             foreach ($datum['data']['list'] as $rIndex => $rItem) {
                 try {
                     if ($datum['data']['style'] == 0) {
-                        list($width, $height) = getimagesize($rItem['pic_url']);
+                        [$width, $height] = getimagesize($rItem['pic_url']);
                         $datum['data']['a_height'] = price_format($height * 750 / $width);
                     }
                 } catch (\Exception $exception) {

@@ -84,10 +84,10 @@ class Prpcrypt
 
 			//print(base64_encode($encrypted));
 			//使用BASE64对加密后的字符串进行编码
-			return array(ErrorCode::$OK, base64_encode($encrypted));
+			return [ErrorCode::$OK, base64_encode($encrypted)];
 		} catch (Exception $e) {
 			//print $e;
-			return array(ErrorCode::$EncryptAESError, null);
+			return [ErrorCode::$EncryptAESError, null];
 		}
 	}
 
@@ -105,7 +105,7 @@ class Prpcrypt
 			$iv = substr($this->key, 0, 16);
 			$decrypted = openssl_decrypt($ciphertext_dec, 'AES-256-CBC', $this->key, OPENSSL_RAW_DATA|OPENSSL_ZERO_PADDING, $iv);
 		} catch (Exception $e) {
-			return array(ErrorCode::$DecryptAESError, null);
+			return [ErrorCode::$DecryptAESError, null];
 		}
 
 
@@ -123,11 +123,11 @@ class Prpcrypt
 			$from_appid = substr($content, $xml_len + 4);
 		} catch (Exception $e) {
 			//print $e;
-			return array(ErrorCode::$IllegalBuffer, null);
+			return [ErrorCode::$IllegalBuffer, null];
 		}
 		if ($from_appid != $appid)
-			return array(ErrorCode::$ValidateAppidError, null);
-		return array(0, $xml_content);
+			return [ErrorCode::$ValidateAppidError, null];
+		return [0, $xml_content];
 
 	}
 

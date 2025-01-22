@@ -35,7 +35,7 @@ class CommonBargainGoods extends Model
     public static function getCommonGoods($mall = null)
     {
         $model = new CommonBargainGoods();
-        $model->mall = $mall ? $mall : \Yii::$app->mall;
+        $model->mall = $mall ?: \Yii::$app->mall;
         return $model;
     }
 

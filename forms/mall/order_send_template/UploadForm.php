@@ -21,7 +21,7 @@ class UploadForm extends Model
         $baseWebUrl = \Yii::$app->request->hostInfo . '/web/uploads/send-template/' . date('Y') . date('m') . date('d') . '/';
         foreach ($this->img_list as $item) {
             // 本地图片无需重新保存
-            if (strpos($item['url'], \Yii::$app->request->hostInfo) !== false) {
+            if (strpos($item['url'], (string) \Yii::$app->request->hostInfo) !== false) {
                 //
                 $item['local_url'] = $item['url'];
                 $newUrls[] = $item;

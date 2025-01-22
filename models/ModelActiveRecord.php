@@ -63,7 +63,7 @@ class ModelActiveRecord extends \yii\db\ActiveRecord
      */
     public static function find()
     {
-        return \Yii::createObject(BaseActiveQuery::className(), [get_called_class()]);
+        return \Yii::createObject(BaseActiveQuery::className(), [static::class]);
     }
 
     public function afterSave($insert, $changedAttributes)

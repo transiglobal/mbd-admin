@@ -15,7 +15,7 @@ class Kd100Format extends BaseFormat implements Kd100ConfigurationConstant, Logi
     public function injection(array $data)
     {
         $state = $data['state'];
-        list($status, $status_text) = $this->claimLogisticsStatus($state);
+        [$status, $status_text] = $this->claimLogisticsStatus($state);
         return new self([
             self::F_STATE => $state,
             self::F_STSTUS => $status,

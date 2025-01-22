@@ -119,7 +119,7 @@ class TopicForm extends Model
                 $search = json_decode($this->search, true);
                 $form->keyword = $search['keyword'];
                 $form->search_type = $this->type;
-                $form->type = isset($search['tag_id']) ? $search['tag_id'] : '';
+                $form->type = $search['tag_id'] ?? '';
             }
             $form->is_show = $this->is_show;
             $form->page_size = $this->page_size;
@@ -338,8 +338,8 @@ class TopicForm extends Model
                         $value['active'] = true;
                     }
 
-                    $value['key'] = isset($value['key']) ? $value['key'] : time() . $key;
-                    $value['permission_key'] = isset($value['permission_key']) ? $value['permission_key'] : '';
+                    $value['key'] = $value['key'] ?? time() . $key;
+                    $value['permission_key'] = $value['permission_key'] ?? '';
 
                     $newDetail[] = $value;
                 }

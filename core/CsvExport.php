@@ -18,7 +18,7 @@ class CsvExport extends Component
      * @headlist 第一行,列名
      * @fileName 输出Excel文件名
      */
-    public function export($data = array(), $headlist = array(), $fileName)
+    public function export($data = [], $headlist = [], $fileName)
     {
         try {
             $fileName = urlencode($fileName);
@@ -74,7 +74,7 @@ class CsvExport extends Component
      * @fileName 输出文件名
      * @id 建议 mall + mch_id 拼接
      */
-    public function newAjaxExport($data = array(), $headlist = array(), $fileName, $id)
+    public function newAjaxExport($data = [], $headlist = [], $fileName, $id)
     {
         try {
             // 检查目录是否存在

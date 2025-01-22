@@ -60,9 +60,9 @@ class ActivityListForm extends Model
         /** @var MiaoshaActivitys $item */
         foreach ($list as $item) {
             $newItem = ArrayHelper::toArray($item);
-            $oneGoods = isset($item->oneMiaoshaGoods->goods) ? $item->oneMiaoshaGoods->goods : null;
-            $newItem['goods_name'] = isset($oneGoods->name) ? $oneGoods->name : '';
-            $newItem['goods_cover_pic'] = isset($oneGoods->coverPic) ? $oneGoods->coverPic : '';
+            $oneGoods = $item->oneMiaoshaGoods->goods ?? null;
+            $newItem['goods_name'] = $oneGoods->name ?? '';
+            $newItem['goods_cover_pic'] = $oneGoods->coverPic ?? '';
             $newItem['goods_id'] = $oneGoods ? $oneGoods->id : 0;
 
             $goodsStock = 0;

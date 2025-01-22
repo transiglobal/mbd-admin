@@ -41,10 +41,10 @@ class LoginFilter extends ActionFilter
         } else {
             if (!$this->loginUrl) {
                 // cookie存储最后一个登录角色相关信息
-                $url = isset($_COOKIE['__login_route']) ? $_COOKIE['__login_route'] : 'admin/passport/login';
-                $mallId = isset($_COOKIE['__mall_id']) ? $_COOKIE['__mall_id'] : 0;
+                $url = $_COOKIE['__login_route'] ?? 'admin/passport/login';
+                $mallId = $_COOKIE['__mall_id'] ?? 0;
                 $mallId = base64_encode($mallId);
-                $role = isset($_COOKIE['__login_role']) ? $_COOKIE['__login_role'] : 'admin';
+                $role = $_COOKIE['__login_role'] ?? 'admin';
                 // todo 微擎版session失效点击公共管理页面会跳转独立版登录页，此处临时处理，建议使用\Yii::$app->getBranch()->logoutUrl()
                 if ($role === 'admin' && is_we7()) {
                     $url = 'mall/we7-entry/logout';

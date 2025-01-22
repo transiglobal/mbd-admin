@@ -203,7 +203,7 @@ class AttachmentUpload extends Model
         $token = $auth->uploadToken($config['bucket']);
 
         $key = trim($this->saveFileFolder . '/' . $this->saveFileName, '/');
-        list($result, $error) = $uploadManager->putFile(
+        [$result, $error] = $uploadManager->putFile(
             $token,
             $key,
             $this->file->tempName

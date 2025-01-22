@@ -45,7 +45,7 @@ class RemoveCaptainJob extends BaseObject implements JobInterface
         \Yii::$app->setMall(Mall::findOne($this->mall->id));
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            $parent_id = $this->parent_id ? $this->parent_id : CommonForm::findFirstCaptain($this->user_id);
+            $parent_id = $this->parent_id ?: CommonForm::findFirstCaptain($this->user_id);
             $this->end($parent_id);
             $transaction->commit();
 

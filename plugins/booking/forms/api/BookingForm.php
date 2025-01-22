@@ -156,7 +156,7 @@ class BookingForm extends Model
                 return $this->getErrorResponse();
             }
 
-            $setting = (new CommonBooking())->getSetting(\Yii::$app->mall->id);
+            $setting = (new CommonBooking())->getSetting();
             if(!$setting) {
                 throw new \Exception('预约尚未配置');
             }

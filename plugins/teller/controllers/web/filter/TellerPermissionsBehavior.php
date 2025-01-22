@@ -48,7 +48,7 @@ class TellerPermissionsBehavior extends ActionFilter
 
     public function permissionError()
     {
-        $mallId = isset($_COOKIE['__mall_id']) ? $_COOKIE['__mall_id'] : 0;
+        $mallId = $_COOKIE['__mall_id'] ?? 0;
         $loginUrl = \Yii::$app->urlManager->createAbsoluteUrl(['plugin/teller/web/passport/login', $mallId]);
         \Yii::$app->response->redirect($loginUrl);
     }

@@ -26,7 +26,7 @@ trait CustomizationFormGoodsAttrMinPrice
     public function getDateMinPrice($goods)
     {
         $data = $this->getFormGoods($goods->id);
-        $formModeType = isset($data['form_mode_type']) ? $data['form_mode_type'] : null;
+        $formModeType = $data['form_mode_type'] ?? null;
         if ($formModeType == 'calendar') {
             $minPrice = FormGoodsAttr::find()->andWhere(['goods_id' => $goods->id])->min('price');
             if (!$minPrice) {

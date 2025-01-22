@@ -674,7 +674,7 @@ abstract class BaseGoodsEdit extends Model
             'no' => $newAttr['no'],
             'weight' => $newAttr['weight'] ?: 0,
             'cost_price' => $newAttr['cost_price'] ?: 0,
-            'bar_code' => isset($newAttr['bar_code']) ? $newAttr['bar_code'] : '',
+            'bar_code' => $newAttr['bar_code'] ?? '',
         ];
     }
 
@@ -723,8 +723,8 @@ abstract class BaseGoodsEdit extends Model
                 'attr_list' => $attrList,
                 'stock' => $this->goods_num,
                 'price' => $this->price,
-                'no' => $this->goods_no ? $this->goods_no : '',
-                'weight' => $this->goods_weight ? $this->goods_weight : 0,
+                'no' => $this->goods_no ?: '',
+                'weight' => $this->goods_weight ?: 0,
                 'pic_url' => '',
                 'bar_code' => $this->bar_code ?: '',
                 'date' => $this->date ?: [],

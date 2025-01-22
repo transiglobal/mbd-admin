@@ -18,7 +18,7 @@ abstract class Base
     {
         $arrList = $this->decrypt(static::FILE);
         $map = static::MAP;
-        $rname = isset($map[$name]) ? $map[$name] : $name;
+        $rname = $map[$name] ?? $name;
 
         if ($rname === '') {
             $this->err(static::class . " 不存在 " . $name);

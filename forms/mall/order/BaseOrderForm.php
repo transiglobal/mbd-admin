@@ -160,7 +160,7 @@ abstract class BaseOrderForm extends Model
             if ($item['sign'] == '' && $item['mch_id'] == 0) {
                 $item['plugin_name'] = '商城';
             } elseif ($item['mch_id'] > 0) {
-                $item['plugin_name'] = isset($item['mch']['store']['name']) ? $item['mch']['store']['name'] : '多商户';
+                $item['plugin_name'] = $item['mch']['store']['name'] ?? '多商户';
             } else {
                 try {
                     $item['plugin_name'] = \Yii::$app->plugin->getPlugin($item['sign'])->getDisplayName();
@@ -218,7 +218,7 @@ abstract class BaseOrderForm extends Model
                 } elseif ($detail['goods']['sign'] == '') {
                     $detail['plugin_name'] = '商城';
                 } elseif ($detail['goods']['mch_id'] > 0) {
-                    $detail['plugin_name'] = isset($detail['goods']['mch']['store']['name']) ? $detail['goods']['mch']['store']['name'] : '多商户';
+                    $detail['plugin_name'] = $detail['goods']['mch']['store']['name'] ?? '多商户';
                 } else {
                     try {
                         $detail['plugin_name'] = \Yii::$app->plugin->getPlugin($detail['goods']['sign'])->getDisplayName();

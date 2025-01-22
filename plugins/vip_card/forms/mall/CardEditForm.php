@@ -79,7 +79,7 @@ class CardEditForm extends Model
                 }
                 $card->discount = $this->discount;
             }
-            $card->is_free_delivery = $this->is_free_delivery ? $this->is_free_delivery : '0';
+            $card->is_free_delivery = $this->is_free_delivery ?: '0';
             $card->status = $this->status;
             $res = $card->save();
 

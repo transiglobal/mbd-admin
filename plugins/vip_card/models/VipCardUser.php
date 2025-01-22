@@ -100,6 +100,6 @@ class VipCardUser extends \app\models\ModelActiveRecord
     public function getTypeInfo($type)
     {
         $text = ['指定商品', '指定分类', '全场通用'];
-        return isset($text[$type]) ? $text[$type] : '未知状态' . $type;
+        return $text[$type] ?? '未知状态' . $type;
     }
 }

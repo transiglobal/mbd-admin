@@ -102,7 +102,7 @@ class AppManageForm extends Model
                 'id' => $cloudData['id'],
                 'name' => $cloudData['name'],
                 'display_name' => $cloudData['display_name'],
-                'pic_url' => $cloudData['new_icon'] ? $cloudData['new_icon'] : $cloudData['pic_url'],
+                'pic_url' => $cloudData['new_icon'] ?: $cloudData['pic_url'],
                 'content' => $cloudData['content'],
                 'type' => 'cloud',
                 'order' => $cloudData['order'],

@@ -57,7 +57,7 @@ class CommonCustomization extends Model
     {
         $calendarData = $this->getCalendarData($goods->id);
         foreach ($attrs as &$attr) {
-            $attr['date'] = isset($calendarData[$attr['id']]) ? $calendarData[$attr['id']] : [];
+            $attr['date'] = $calendarData[$attr['id']] ?? [];
             $attr['calc_price'] = $attr['price'];
             if ($attr['date']) {
                 $stock = 0;

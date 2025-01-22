@@ -29,6 +29,6 @@ class AppMessage extends Component
 
     public function getList()
     {
-        return $this->dataList ? $this->dataList : null;
+        return $this->dataList ?: null;
     }
 }

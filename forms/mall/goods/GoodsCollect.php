@@ -83,7 +83,7 @@ class GoodsCollect extends Model
             $form->attributes = $attributes;
             $form->status = $this->goods_status;
             $form->cats = $this->cat_ids;
-            $form->mchCats = $this->system_cat_ids ? $this->system_cat_ids : [];
+            $form->mchCats = $this->system_cat_ids ?: [];
             $form->mch_id = \Yii::$app->user->identity->mch_id;
             $form->is_level = 1;
             $res = $form->save();

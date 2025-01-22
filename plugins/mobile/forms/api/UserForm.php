@@ -291,7 +291,7 @@ class UserForm extends Model
         $list = CommonOption::get(CommonSetting::H5_CONTACT, \Yii::$app->mall->id, 'plugin');
         $pic = '';
         if (!empty($list)) {
-            $pic = $list[rand(0, count($list) - 1)];
+            $pic = $list[random_int(0, count($list) - 1)];
         }
         return $this->success(['pic' => $pic]);
     }

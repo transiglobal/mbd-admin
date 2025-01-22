@@ -31,7 +31,7 @@ class Kd100 extends ExpressExtends implements ExpressInterface, Kd100Configurati
 
     private function handleParams($params)
     {
-        list($express_no, $express_name, $phone) = $params;
+        [$express_no, $express_name, $phone] = $params;
         $this->express_no = $express_no;
         $this->express_code = $this->getExpressCode($params[1]);
         if ($express_name === '顺丰速运') {

@@ -23,7 +23,7 @@ class Mk extends BaseCityService
         $cityService = $this->cityServiceForm->getCityService();
         $data = json_decode($cityService->data, true);
         return [
-            'token' => $this->getToken($cityService->mall_id, $data['domain'], $data['token'], $data['app_id']),
+            'token' => static::getToken($cityService->mall_id, $data['domain'], $data['token'], $data['app_id']),
             'shop_id' => $cityService->mall_id,// 商城ID
             'base_url' => $data['domain'],
             'debug' => $data['is_debug'] ? true : false

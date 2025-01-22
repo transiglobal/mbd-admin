@@ -211,7 +211,7 @@ class FinanceForm extends Model
                 $extra = \Yii::$app->serializer->decode($item['extra']);
             }
 
-            $cashTypeText = isset($cashType[$item['model']]) ? $cashType[$item['model']] : '未知状态' . $item['model'];
+            $cashTypeText = $cashType[$item['model']] ?? '未知状态' . $item['model'];
             $userPlatformDetail = PlatformConfig::getInstance()->getPlatformDetail($userList[$item['user_id']]);
             $newItem = [
                 'id' => $item['id'],
@@ -233,21 +233,21 @@ class FinanceForm extends Model
                     'actual_price' => round($item['price'] - $serviceCharge, 2)
                 ],
                 'extra' => [
-                    'name' => $extra['name'] ? $extra['name'] : '',
-                    'mobile' => $extra['mobile'] ? $extra['mobile'] : '',
-                    'bank_name' => $extra['bank_name'] ? $extra['bank_name'] : '',
-                    'qrcode' => isset($extra['qrcode']) ? $extra['qrcode'] : '',
+                    'name' => $extra['name'] ?: '',
+                    'mobile' => $extra['mobile'] ?: '',
+                    'bank_name' => $extra['bank_name'] ?: '',
+                    'qrcode' => $extra['qrcode'] ?? '',
                 ],
                 'time' => [
                     'created_at' => $item['created_at'],
-                    'apply_at' => isset($extra['apply_at']) ? $extra['apply_at'] : '',
-                    'remittance_at' => isset($extra['remittance_at']) ? $extra['remittance_at'] : '',
-                    'reject_at' => isset($extra['reject_at']) ? $extra['reject_at'] : '',
+                    'apply_at' => $extra['apply_at'] ?? '',
+                    'remittance_at' => $extra['remittance_at'] ?? '',
+                    'reject_at' => $extra['reject_at'] ?? '',
                 ],
                 'content' => [
-                    'apply_content' => isset($extra['apply_content']) ? $extra['apply_content'] : '',
-                    'remittance_content' => isset($extra['remittance_content']) ? $extra['remittance_content'] : '',
-                    'reject_content' => isset($extra['reject_content']) ? $extra['reject_content'] : '',
+                    'apply_content' => $extra['apply_content'] ?? '',
+                    'remittance_content' => $extra['remittance_content'] ?? '',
+                    'reject_content' => $extra['reject_content'] ?? '',
                 ],
                 'model' => $item['model'],
                 'model_text' => $cashTypeText,

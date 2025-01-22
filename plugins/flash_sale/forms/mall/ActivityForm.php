@@ -319,7 +319,7 @@ class ActivityForm extends Model
         /* @var GoodsAttr[] $attr */
         foreach ($goods->attr as $key => $item) {
             $newItem = ArrayHelper::toArray($item);
-            $newItem['attr_list'] = isset($attrList[$item['sign_id']]) ? $attrList[$item['sign_id']] : [];
+            $newItem['attr_list'] = $attrList[$item['sign_id']] ?? [];
             $newItem['price_member'] = 0;
             $newItem['member_price_list'] = $item->memberPrice;
             $newItem['extra'] = $item->attr;

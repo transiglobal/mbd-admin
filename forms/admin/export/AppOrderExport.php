@@ -101,7 +101,7 @@ class AppOrderExport extends BaseExport
             $coreFile->file_name = $fileName;
 
             $currentCount = 0;
-            $isArray = isset($parmas['is_array']) ? $parmas['is_array'] : false;
+            $isArray = $parmas['is_array'] ?? false;
             foreach ($query->asArray($isArray)->batch() as $item) {
                 $this->transform($item);
                 $dataList = $this->getDataList();

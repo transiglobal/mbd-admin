@@ -89,7 +89,7 @@ class PluginListForm extends PluginCatBaseForm
                 }
             }
             if ($sign) {
-                $jumpRoute = isset($res['menus'][0]['is_jump']) && $res['menus'][0]['is_jump'] == 0 ? '' : (isset($res['menus'][0]['route']) ? $res['menus'][0]['route'] : '');
+                $jumpRoute = isset($res['menus'][0]['is_jump']) && $res['menus'][0]['is_jump'] == 0 ? '' : ($res['menus'][0]['route'] ?? '');
             }
         }
 

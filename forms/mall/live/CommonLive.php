@@ -16,7 +16,7 @@ class CommonLive extends Model
                 throw new \Exception('微信配置有误');
             }
             $api = "https://api.weixin.qq.com/cgi-bin/clear_quota?access_token={$accessToken}";
-            $res = $this->post($api, [
+            $res = static::post($api, [
                 'appid' => $appid,
             ]);
             $res = json_decode($res->getBody()->getContents(), true);
@@ -26,7 +26,7 @@ class CommonLive extends Model
         }
     }
 
-    public static function post($url, $body = array())
+    public static function post($url, $body = [])
     {
         $response = self::getClient()->post($url, [
             'json' => $body,
@@ -35,7 +35,7 @@ class CommonLive extends Model
         return $response;
     }
 
-    public static function postFile($url, $body = array())
+    public static function postFile($url, $body = [])
     {
         $response = self::getClient()->request('POST', $url, [
             'multipart' => $body,
@@ -44,7 +44,7 @@ class CommonLive extends Model
         return $response;
     }
 
-    public static function get($url, $body = array())
+    public static function get($url, $body = [])
     {
         $response = self::getClient()->get(self::buildParams($url, $body));
 

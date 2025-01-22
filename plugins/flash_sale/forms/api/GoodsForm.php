@@ -139,7 +139,7 @@ class GoodsForm extends Model
                 }
             }
 
-            list($discountType, $minDiscount, $minPrice) = CommonGoods::getMinDiscount($flashGoods);
+            [$discountType, $minDiscount, $minPrice] = CommonGoods::getMinDiscount($flashGoods);
             $goods['min_discount'] = $minDiscount;
             $goods['discount_type'] = $discountType;
             if ($discountType == 1) {

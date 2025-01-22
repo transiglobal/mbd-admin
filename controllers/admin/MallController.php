@@ -140,8 +140,8 @@ class MallController extends AdminController
             'is_delete' => 0,
         ])->count();
         $data = [
-            'user_count' => intval($userCount ? $userCount : 0),
-            'order_count' => intval($orderCount ? $orderCount : 0),
+            'user_count' => intval($userCount ?: 0),
+            'order_count' => intval($orderCount ?: 0),
         ];
         \Yii::$app->cache->set($cacheKey, $data, $cacheDuration);
         return $data;

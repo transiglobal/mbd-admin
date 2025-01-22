@@ -163,7 +163,7 @@ class CommonActivity extends Model
                     break;
                 case 'coupon':
                     if (!isset($couponList[$reward->model_id])) {
-                        continue;
+                        break;
                     }
                     /** @var Coupon $coupon */
                     $coupon = $couponList[$reward->model_id];
@@ -173,7 +173,7 @@ class CommonActivity extends Model
                     break;
                 case 'card':
                     if (!isset($cardList[$reward->model_id])) {
-                        continue;
+                        break;
                     }
                     /** @var GoodsCards $card */
                     $card = $cardList[$reward->model_id];
@@ -183,7 +183,7 @@ class CommonActivity extends Model
                     break;
                 case 'goods':
                     if (!isset($goodsList[$reward->model_id . '-' . $reward->attr_id])) {
-                        continue;
+                        break;
                     }
                     /** @var Goods $goods */
                     $goods = $goodsList[$reward->model_id . '-' . $reward->attr_id];

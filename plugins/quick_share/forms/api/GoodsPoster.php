@@ -195,7 +195,7 @@ class GoodsPoster extends GrafikaOption
                 $this->apiText($goods_qrcode, $option[$k]['text'], $option[$k]['font'], $option[$k]['left'], $option[$k]['top'], $option[$k]['color']);
             }
             if (array_key_exists('file_type', $v) && $v['file_type'] == 'line') {
-                $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Rectangle', $option[$k]['width'], $option[$k]['height'], array($option[$k]['left'], $option[$k]['top']), 0, null, new Color($option[$k]['color'])));
+                $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Rectangle', $option[$k]['width'], $option[$k]['height'], [$option[$k]['left'], $option[$k]['top']], 0, null, new Color($option[$k]['color'])));
             }
         }
         $this->apiSave($goods_qrcode);

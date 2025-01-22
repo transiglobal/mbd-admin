@@ -27,14 +27,14 @@ class PluginHelper
         }
         return \Yii::$app->request->hostInfo . $rootUrl
             . '/plugins/'
-            . ($pluginId ? $pluginId : \Yii::$app->controller->module->id) . '/assets';
+            . ($pluginId ?: \Yii::$app->controller->module->id) . '/assets';
     }
 
     public static function getPluginAssetsPath($pluginId = null)
     {
         return \Yii::$app->basePath
             . '/plugins/'
-            . ($pluginId ? $pluginId : \Yii::$app->controller->module->id)
+            . ($pluginId ?: \Yii::$app->controller->module->id)
             . '/assets';
     }
 }

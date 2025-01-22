@@ -142,7 +142,7 @@ if (!function_exists('dd')) {
 if (!function_exists('array_column')) {
     function array_column(array $input, $columnKey, $indexKey = null)
     {
-        $array = array();
+        $array = [];
         foreach ($input as $value) {
             if (!array_key_exists($columnKey, $value)) {
                 trigger_error("Key \"$columnKey\" does not exist in array");
@@ -208,7 +208,7 @@ if (!function_exists('app_version')) {
         if (!$versionData) {
             return '0.0.0';
         }
-        return isset($versionData['version']) ? $versionData['version'] : '0.0.0';
+        return $versionData['version'] ?? '0.0.0';
     }
 }
 
@@ -381,11 +381,11 @@ if (!function_exists('RGBToHex')) {
         $re = preg_match($regexp, $rgb, $match);
         $re = array_shift($match);
         $hexColor = "#";
-        $hex = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F');
+        $hex = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
         for ($i = 0; $i < 3; $i++) {
             $r = null;
             $c = $match[$i];
-            $hexAr = array();
+            $hexAr = [];
             while ($c >= 16) {
                 $r = $c % 16;
                 $c = ($c / 16) >> 0;
@@ -408,21 +408,13 @@ if (!function_exists('hex2rgb')) {
     {
         $color = str_replace('#', '', $hexColor);
         if (strlen($color) > 3) {
-            $rgb = array(
-                'r' => hexdec(substr($color, 0, 2)),
-                'g' => hexdec(substr($color, 2, 2)),
-                'b' => hexdec(substr($color, 4, 2))
-            );
+            $rgb = ['r' => hexdec(substr($color, 0, 2)), 'g' => hexdec(substr($color, 2, 2)), 'b' => hexdec(substr($color, 4, 2))];
         } else {
             $color = $hexColor;
             $r = substr($color, 0, 1) . substr($color, 0, 1);
             $g = substr($color, 1, 1) . substr($color, 1, 1);
             $b = substr($color, 2, 1) . substr($color, 2, 1);
-            $rgb = array(
-                'r' => hexdec($r),
-                'g' => hexdec($g),
-                'b' => hexdec($b)
-            );
+            $rgb = ['r' => hexdec($r), 'g' => hexdec($g), 'b' => hexdec($b)];
         }
         return $rgb;
     }
@@ -495,7 +487,7 @@ if (!function_exists('get_distance')) {
         $radLng2 = deg2rad($lng2);
         $a = $radLat1 - $radLat2;
         $b = $radLng1 - $radLng2;
-        $s = 2 * asin(sqrt(pow(sin($a / 2), 2) + cos($radLat1) * cos($radLat2) * pow(sin($b / 2), 2))) * 6378.137 * 1000;
+        $s = 2 * asin(sqrt(sin($a / 2) ** 2 + cos($radLat1) * cos($radLat2) * sin($b / 2) ** 2)) * 6378.137 * 1000;
         return $s;
     }
 }
@@ -675,7 +667,7 @@ if (!function_exists('generate_order_no')) {
             $id = substr($id, -10);
         } elseif (strlen($id) < 10) {
             $rLen = 10 - strlen($id);
-            $id = $id . rand(pow(10, $rLen - 1), pow(10, $rLen) - 1);
+            $id = $id . random_int(10 ** ($rLen - 1), 10 ** $rLen - 1);
         }
         $dateTimeStr = date('YmdHis');
         return $prefix . $dateTimeStr . $id;
@@ -735,7 +727,7 @@ if (!function_exists('utf8_str_split')) {
 
         $len = mb_strlen($str, 'UTF-8');
         if ($len <= $split_len)
-            return array($str);
+            return [$str];
 
         preg_match_all('/.{' . $split_len . '}|[^x00]{1,' . $split_len . '}$/us', $str, $ar);
 
@@ -823,7 +815,7 @@ if (!function_exists('get_client_ip')) {
 if (!function_exists('any2eucjp')) {
     function any2eucjp($size, $angle, $fontfile, $text)
     {
-        $text = mb_encode_numericentity($text, array(0x0080, 0xffff, 0, 0xffff), 'UTF-8');
+        $text = mb_encode_numericentity($text, [0x0080, 0xffff, 0, 0xffff], 'UTF-8');
         return imagettfbbox($size, $angle, $fontfile, $text);
     }
 }

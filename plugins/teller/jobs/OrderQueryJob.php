@@ -114,7 +114,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
                 } catch (\Exception $exception) {
                     \Yii::error($exception->getMessage());
                 }
-            } elseif ($res['pay_status' == 2]) {
+            } elseif ($res[0 == 2]) {
                 \Yii::warning('用户取消支付');
             } else {
                 \Yii::warning('付款状态未知');

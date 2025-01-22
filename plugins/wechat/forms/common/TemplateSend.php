@@ -33,7 +33,7 @@ class TemplateSend extends TemplateSender
         $this->plugin = new Plugin();
     }
 
-    public function sendTemplate($arg = array())
+    public function sendTemplate($arg = [])
     {
         $this->mallId = $arg['user']->mall_id;
         $template = $this->plugin->getWechatTemplate();

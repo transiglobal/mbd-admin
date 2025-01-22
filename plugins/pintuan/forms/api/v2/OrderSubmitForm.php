@@ -149,7 +149,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         $newGoodsAttr = new OrderGoodsAttr();
         $newGoodsAttr->pintuan_group_id = $formData['list'][0]['pintuan_group_id'];
         $newGoodsAttr->pintuan_order_id = $formData['list'][0]['pintuan_order_id'];
-        $newGoodsAttr->num = isset($formData['list'][0]['goods_list'][0]['num']) ? $formData['list'][0]['goods_list'][0]['num'] : 1;
+        $newGoodsAttr->num = $formData['list'][0]['goods_list'][0]['num'] ?? 1;
         return $newGoodsAttr;
     }
 

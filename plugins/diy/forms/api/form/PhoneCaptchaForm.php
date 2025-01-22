@@ -70,7 +70,7 @@ class PhoneCaptchaForm extends Model
                 throw new \Exception('手机号发送次数已达上限，当天无法获取验证码');
             }
 
-            $code = '' . rand(100000, 999999);
+            $code = '' . random_int(100000, 999999);
             $smsConfig = CommonAppConfig::getSmsConfig();
             if (
                 !$smsConfig

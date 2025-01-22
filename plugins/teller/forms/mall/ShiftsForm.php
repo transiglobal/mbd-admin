@@ -115,9 +115,9 @@ class ShiftsForm extends Model
                     'store_name' => $item->store->name,
                     'start_time' => $item->start_time,
                     'end_time' => $item->end_time,
-                    'total_pay_money' => isset($extra['proceeds']['total_proceeds']) ? $extra['proceeds']['total_proceeds'] : 0,
-                    'total_recharge_money' => isset($extra['recharge']['total_recharge']) ? $extra['recharge']['total_recharge'] : 0,
-                    'refund_money' => isset($extra['refund']['total_refund']) ? $extra['refund']['total_refund'] : 0,
+                    'total_pay_money' => $extra['proceeds']['total_proceeds'] ?? 0,
+                    'total_recharge_money' => $extra['recharge']['total_recharge'] ?? 0,
+                    'refund_money' => $extra['refund']['total_refund'] ?? 0,
                 ];
             }, $list);
 

@@ -27,8 +27,8 @@ if (!Yii::$app->db->username) {
     <meta charset="UTF-8">
     <meta name="renderer" content="webkit">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <meta name="keywords" content="<?= isset($indSetting['keywords']) ? $indSetting['keywords'] : '' ?>"/>
-    <meta name="description" content="<?= isset($indSetting['description']) ? $indSetting['description'] : '' ?>" />
+    <meta name="keywords" content="<?= $indSetting['keywords'] ?? '' ?>"/>
+    <meta name="description" content="<?= $indSetting['description'] ?? '' ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
     <title><?= $this->title ? ($this->title . ' - ') : '' ?><?= $siteName ?></title>
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/element-ui@2.12.0/lib/theme-chalk/index.css">

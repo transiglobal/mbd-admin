@@ -25,7 +25,7 @@ class WechatTemplate extends Model
         ]);
     }
 
-    public function post($url, $body = array())
+    public function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body)
@@ -33,7 +33,7 @@ class WechatTemplate extends Model
         return json_decode($response->getBody(), true);
     }
 
-    public function get($url, $params = array())
+    public function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);
@@ -169,7 +169,7 @@ class WechatTemplate extends Model
      * 发送订阅消息
      * https://developers.weixin.qq.com/miniprogram/dev/api/sendTemplateMessage.html
      */
-    public function sendTemplateMessage($arg = array())
+    public function sendTemplateMessage($arg = [])
     {
         if (!isset($arg['touser']) || !$arg['touser']) {
             throw new \Exception('touser字段缺失，请填写接收者（用户）的 openid');

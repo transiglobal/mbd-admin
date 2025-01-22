@@ -214,7 +214,7 @@ class StockSetting extends \app\models\ModelActiveRecord
             return false;
         }
         foreach ($list as $item) {
-            self::set(isset($item['mallId']) ? $item['mallId'] : $mallId, $item['key'], $item['value']);
+            self::set($item['mallId'] ?? $mallId, $item['key'], $item['value']);
             if ($item['key'] == 'base_rate') {
                 //默认等级分红比例
                 $model = StockLevel::findOne(['is_default' => 1, 'is_delete' => 0, 'mall_id' => Yii::$app->mall->id]);

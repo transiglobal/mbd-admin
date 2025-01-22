@@ -40,7 +40,7 @@ class CommonQrCode extends Model
         ]);
     }
 
-    private function post($url, $body = array())
+    private function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body)
@@ -49,7 +49,7 @@ class CommonQrCode extends Model
         return $response;
     }
 
-    private function get($url, $params = array())
+    private function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);
@@ -174,7 +174,7 @@ class CommonQrCode extends Model
         $bizContent = [
             'url_param' => 'pages/index/index',
             'query_param' => "scene={$token}",
-            'describe' => $describe ? $describe : '小程序码',
+            'describe' => $describe ?: '小程序码',
         ];
         try {
             /** @var \app\plugins\aliapp\Plugin $aliappPlugin */

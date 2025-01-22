@@ -72,7 +72,7 @@ class HomeNavEditForm extends Model
             $homeNav->mall_id = \Yii::$app->mall->id;
             $homeNav->icon_url = $this->icon_url;
             $homeNav->status = $this->status;
-            $homeNav->open_type = $this->open_type ? $this->open_type : PickLinkForm::OPEN_TYPE_2;
+            $homeNav->open_type = $this->open_type ?: PickLinkForm::OPEN_TYPE_2;
             $homeNav->sort = $this->sort;
             $homeNav->params = \Yii::$app->serializer->encode($this->params ?: []);
             $homeNav->url = $this->url;

@@ -113,7 +113,7 @@ class CommonGoods
             }
             $attrList = (new Goods())->resetAttr($item['attr_groups']);
             $newItem['goods_stock'] = 0;
-            list($discountType, $minDiscount, $minPrice) = self::getMinDiscount($item);
+            [$discountType, $minDiscount, $minPrice] = self::getMinDiscount($item);
             $goodsData = $form->getGoodsData($item);
             $newAttrList = array_column($goodsData['attr'], null, 'id');
             foreach ($item->attr as $key => $value) {
@@ -272,7 +272,7 @@ class CommonGoods
                     'is_delete' => 0,
                 ]
             )->with(['attr.attr', 'flashSaleGoods'])->one();
-            list($discountType, $minDiscount) = CommonGoods::getMinDiscount($flashGoods);
+            [$discountType, $minDiscount] = CommonGoods::getMinDiscount($flashGoods);
             $newItem['cover'] = $iconUrl . '/flash-sale-goods.png';
             $newItem['discount_type'] = $discountType;
             $newItem['min_discount'] = $minDiscount;
@@ -324,7 +324,7 @@ class CommonGoods
             foreach ($flashSaleGoods->attr as $key => $value) {
                 $newItem['attr'][$key]['attr'] = $value->attr;
             }
-            list($discountType, $minDiscount) = self::getMinDiscount($newItem);
+            [$discountType, $minDiscount] = self::getMinDiscount($newItem);
             $newItem = array_merge(
                 $newItem,
                 [

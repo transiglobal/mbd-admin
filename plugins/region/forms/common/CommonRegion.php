@@ -295,7 +295,7 @@ class CommonRegion extends Model
                     $info['type'] = self::ALL_MEMBERS;
                     $info['level'] = $key;
                     $info['level_desc'] = $this->parseLevel($key);
-                    $info['now_target'] = $count ? $count : 0;
+                    $info['now_target'] = $count ?: 0;
                     $info['target'] = (int)$item;
                     $info['pass'] = $info['now_target'] >= $info['target'] ? true : false;
                     if (!$array) {
@@ -309,7 +309,7 @@ class CommonRegion extends Model
                     $info['type'] = self::ALL_SHARE_ORDERS;
                     $info['level'] = $key;
                     $info['level_desc'] = $this->parseLevel($key);
-                    $info['now_target'] = $count ? $count : 0;
+                    $info['now_target'] = $count ?: 0;
                     $info['target'] = (int)$item;
                     $info['pass'] = $info['now_target'] >= $info['target'] ? true : false;
                     if (!$array) {
@@ -326,7 +326,7 @@ class CommonRegion extends Model
                     $info['type'] = self::TOTAL_BONUS;
                     $info['level'] = $key;
                     $info['level_desc'] = $this->parseLevel($key);
-                    $info['now_target'] = $count ? $count : 0;
+                    $info['now_target'] = $count ?: 0;
                     $info['target'] = price_format($item);
                     $info['pass'] = $info['now_target'] >= $info['target'] ? true : false;
                     if (!$array) {

@@ -30,7 +30,7 @@ class CommonStyle extends Model
                 break;
         }
 
-        $content = str_replace(array("\r\n", "\r", "\n"), "", $content);
+        $content = str_replace(["\r\n", "\r", "\n"], "", $content);
         $content=preg_replace("/\s+/",' ',$content);
 
         return $content;

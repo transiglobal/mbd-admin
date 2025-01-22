@@ -37,7 +37,7 @@ class SmsCaptchaForm extends Model
             if (!$this->validate()) {
                 throw new \Exception($this->getErrorMsg());
             }
-            $code = '' . rand(100000, 999999);
+            $code = '' . random_int(100000, 999999);
             $indSetting = CommonOption::get(Option::NAME_IND_SETTING);
             if (!$indSetting
                 || empty($indSetting['ind_sms'])

@@ -25,7 +25,7 @@ if (!Yii::$app->user->isGuest) {
     <meta name="renderer" content="webkit">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
-    <title><?= \Yii::$app->plugin->currentPlugin->getDisplayName() ? \Yii::$app->plugin->currentPlugin->getDisplayName() : '商城' ?></title>
+    <title><?= \Yii::$app->plugin->currentPlugin->getDisplayName() ?: '商城' ?></title>
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/element-ui@2.12.0/lib/theme-chalk/index.css">
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/flex.css">
     <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/common.css">

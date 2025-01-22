@@ -40,7 +40,7 @@ class PhoneController extends ApiController
             $Class = 'app\\plugins\\ttapp\\models\\PhoneForm';
         }
         if (!$Class || !class_exists($Class)) {
-            throw new \Exception('未安装相关平台的插件或未知的客户端平台，平台标识`' . ($appPlatform ? $appPlatform : 'null') . '`');
+            throw new \Exception('未安装相关平台的插件或未知的客户端平台，平台标识`' . ($appPlatform ?: 'null') . '`');
         }
         return new $Class();
     }

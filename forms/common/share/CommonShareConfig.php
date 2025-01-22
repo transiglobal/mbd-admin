@@ -26,7 +26,7 @@ class CommonShareConfig extends Model
                 ->andWhere(['>=', 'created_at', date('Y-m-d H:i:s', $time)])
                 ->andWhere(['<=', 'created_at', date('Y-m-d H:i:s', $time + 86400)])
                 ->sum('price');
-            $surplusCash = $config[ShareSetting::CASH_MAX_DAY] - ($applyCash ? $applyCash : 0);
+            $surplusCash = $config[ShareSetting::CASH_MAX_DAY] - ($applyCash ?: 0);
             $config['surplusCash'] = price_format(max($surplusCash, 0));
         }
         $config['last_cash_list'] = [];

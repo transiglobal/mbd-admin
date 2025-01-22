@@ -75,7 +75,7 @@ class DiyFlashSaleForm extends Model
             $arr['attr'][$key]['attr'] = $value->attr;
         }
         $arr['page_url'] = '/plugins/flash_sale/goods/goods?id=' . $goods->flashSaleGoods->goods_id;
-        list($discountType, $minDiscount, $minPrice) = CommonGoods::getMinDiscount($goods);
+        [$discountType, $minDiscount, $minPrice] = CommonGoods::getMinDiscount($goods);
         $arr['price'] = $minPrice;
         if ($discountType == 1) {
             $discount = (1 - $minDiscount / 10) * $minPrice;

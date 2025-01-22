@@ -113,10 +113,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             $goodsList = $this->getGoodsListData($compositionItem['goods_list']); // 获取套餐商品的详细信息
             $originGoodsList = $goodsList; // 备份原商品列表
             uasort($goodsList, function ($a, $b) {
-                if ($a['total_price'] == $b['total_price']) {
-                    return 0;
-                }
-                return ($a['total_price'] < $b['total_price']) ? -1 : 1;
+                return $a['total_price'] <=> $b['total_price'];
             });
             $goodsList = array_values($goodsList);
             $price = array_sum(array_column($goodsList, 'total_price')); // 固定套餐--商品规格总价  搭配套餐--套餐总价

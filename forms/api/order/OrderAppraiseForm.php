@@ -84,7 +84,7 @@ class OrderAppraiseForm extends Model
                 $orderComments->sign = $orderDetail->order->sign;
                 $orderComments->user_id = $order->user_id;
                 $orderComments->score = $appraiseDatum['grade_level'];
-                $orderComments->content = $appraiseDatum['content'] ? $appraiseDatum['content'] : '此用户没有填写评价';
+                $orderComments->content = $appraiseDatum['content'] ?: '此用户没有填写评价';
                 $orderComments->pic_url = \Yii::$app->serializer->encode($appraiseDatum['pic_list']);
                 $orderComments->goods_id = $orderDetail->goods_id;
                 $orderComments->goods_warehouse_id = $orderDetail->goods->goods_warehouse_id;

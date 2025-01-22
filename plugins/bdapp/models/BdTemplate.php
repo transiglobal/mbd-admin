@@ -24,7 +24,7 @@ class BdTemplate extends Model
         ]);
     }
 
-    public function post($url, $body = array())
+    public function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'form_params' => $body,
@@ -32,7 +32,7 @@ class BdTemplate extends Model
         return json_decode($response->getBody(), true);
     }
 
-    public function get($url, $params = array())
+    public function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);
@@ -168,7 +168,7 @@ class BdTemplate extends Model
      * 发送模板消息
      * https://smartprogram.baidu.com/docs/develop/serverapi/open_infomation/#sendTemplateMessage/
      */
-    public function sendTemplateMessage($arg = array())
+    public function sendTemplateMessage($arg = [])
     {
         if (!isset($arg['touser_openId']) || !$arg['touser_openId']) {
             throw new \Exception('touser_openId，请填写接收者（用户）的 openid');

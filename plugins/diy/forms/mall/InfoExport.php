@@ -297,7 +297,7 @@ class InfoExport extends BaseExport
         }
 
         try {
-            $snedData = isset($extra['new_send_data']) ? $extra['new_send_data'] : [];
+            $snedData = $extra['new_send_data'] ?? [];
             if (isset($snedData['send_card_list']) && is_array($snedData['send_card_list']) && $snedData['send_card_list']) {
                 $text = '赠送卡券:';
                 foreach ($snedData['send_card_list'] as $card) {

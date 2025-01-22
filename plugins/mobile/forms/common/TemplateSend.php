@@ -25,7 +25,7 @@ class TemplateSend extends TemplateSender
         $this->plugin = new Plugin();
     }
 
-    public function sendTemplate($arg = array())
+    public function sendTemplate($arg = [])
     {
     }
 }

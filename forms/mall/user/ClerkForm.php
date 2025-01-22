@@ -68,9 +68,9 @@ class ClerkForm extends Model
         $form->mch_id = \Yii::$app->user->identity->mch_id;
         $form->store_id = $this->store_id ?: null;
         $form->page = $this->page;
-        $form->order_sort = $this->order_sort ? $this->order_sort : 0;
-        $form->card_sort = $this->card_sort ? $this->card_sort : 0;
-        $form->sum_sort = $this->sum_sort ? $this->sum_sort : 0;
+        $form->order_sort = $this->order_sort ?: 0;
+        $form->card_sort = $this->card_sort ?: 0;
+        $form->sum_sort = $this->sum_sort ?: 0;
         $form->platform = $this->platform;
         $form->is_pagination = $this->flag == 'EXPORT' ? 0 : 1;
         $list = $form->search();

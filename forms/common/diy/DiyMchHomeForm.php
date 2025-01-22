@@ -56,8 +56,8 @@ class DiyMchHomeForm extends Model
 
         $qrCodeUrl = \Yii::$app->appPlatform . 'qr_code_url';
         $qrCodeBaseUrl = \Yii::$app->appPlatform . 'qr_code_base_url';
-        $qrcodeUrl = isset($extra[$qrCodeUrl]) ? $extra[$qrCodeUrl] : '';
-        $baseQrcodeUrl = isset($extra[$qrCodeBaseUrl]) ? $extra[$qrCodeBaseUrl] : '';
+        $qrcodeUrl = $extra[$qrCodeUrl] ?? '';
+        $baseQrcodeUrl = $extra[$qrCodeBaseUrl] ?? '';
         if (!file_exists($baseQrcodeUrl)) {
             try {
                 $commonQrCode = new CommonQrCode();

@@ -191,7 +191,7 @@ class CashApplyForm extends Model
                 'price' => $stockCash->price,
                 'serviceChange' => price_format($serviceCharge),
                 'type' => $stockCash->getTypeText2($stockCash->type),
-                'remark' => $this->content ? $this->content : '提现成功',
+                'remark' => $this->content ?: '提现成功',
                 'user' => $stockCash->user,
                 'page' => 'plugins/stock/cash-detail/cash-detail'
             ]);

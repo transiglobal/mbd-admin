@@ -266,12 +266,7 @@ class OrderPriceForm extends Model
                 $resetPrice = $backPrice;
                 $detailList = $order->detail;
                 uasort($detailList, function ($a, $b) {
-                    /* @var OrderDetail $a */
-                    /* @var OrderDetail $b */
-                    if ($b->total_price == $a->total_price) {
-                        return 0;
-                    }
-                    return ($a->total_price < $b->total_price) ? -1 : 1;
+                    return $a->total_price <=> $b->total_price;
                 });
                 $detailList = array_values($detailList);
                 foreach ($detailList as $index => $detail) {

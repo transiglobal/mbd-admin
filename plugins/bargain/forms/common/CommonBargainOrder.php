@@ -35,7 +35,7 @@ class CommonBargainOrder extends Model
     public static function getCommonBargainOrder($mall = null)
     {
         $model = new CommonBargainOrder();
-        $model->mall = $mall ? $mall : \Yii::$app->mall;
+        $model->mall = $mall ?: \Yii::$app->mall;
         return $model;
     }
 

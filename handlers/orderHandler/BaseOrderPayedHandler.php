@@ -396,7 +396,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
         $goodsName = '';
         foreach ($this->event->order->detail as $detail) {
             $goodsInfo = json_decode($detail->goods_info, true);
-            $goodsName .= isset($goodsInfo['goods_attr']['name']) ? $goodsInfo['goods_attr']['name'] : '';
+            $goodsName .= $goodsInfo['goods_attr']['name'] ?? '';
         }
         try {
             $tplMsg = new MpTplMsgSend();

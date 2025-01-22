@@ -265,8 +265,8 @@ class CommonGift extends Model
             for ($a = 0; $a < $b; $a++) {
                 //随机获得领取礼物
                 \Yii::error('执行随机获得领取礼物');
-                $goods_rand_num = rand(0, count($gift_arr) - 1);
-                $user_order_num = rand(0, count($user_order_arr) - 1);
+                $goods_rand_num = random_int(0, count($gift_arr) - 1);
+                $user_order_num = random_int(0, count($user_order_arr) - 1);
 
                 $gift_order_model = new GiftOrder();
                 $gift_order_model->gift_id = $gift_id;
@@ -335,7 +335,7 @@ class CommonGift extends Model
                 //一人领取全部
                 \Yii::error('执行一人领取全部礼物');
                 $order_no = Order::getOrderNo('GF');
-                $user_order_num = rand(0, count($user_order_arr) - 1);
+                $user_order_num = random_int(0, count($user_order_arr) - 1);
                 foreach ($gift_order as $detail_list) {
                     foreach ($detail_list['detail'] as $detail) {
                         //领取所有礼物

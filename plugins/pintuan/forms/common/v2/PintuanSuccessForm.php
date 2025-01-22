@@ -236,9 +236,7 @@ class PintuanSuccessForm extends Model
             }
             $printer = new PrintOrder();
             $printer->print($order, $order->id, $orderType);
-        } catch (PrintException $exception) {
-            \Yii::error('小票打印机打印:' . $exception->getMessage());
-        } catch (\Exception $exception) {
+        } catch (PrintException|\Exception $exception) {
             \Yii::error('小票打印机打印:' . $exception->getMessage());
         }
         return $this;
@@ -261,9 +259,7 @@ class PintuanSuccessForm extends Model
             if ($smsConfig['status'] == 1 && $smsConfig['mobile_list']) {
                 $sms->sendOrderMessage($smsConfig['mobile_list'], $order->order_no);
             }
-        } catch (NoGatewayAvailableException $exception) {
-            \Yii::error('短信发送: ' . $exception->getMessage());
-        } catch (\Exception $exception) {
+        } catch (NoGatewayAvailableException|\Exception $exception) {
             \Yii::error('短信发送: ' . $exception->getMessage());
         }
         return $this;

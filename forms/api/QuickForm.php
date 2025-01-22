@@ -51,7 +51,7 @@ class QuickForm extends Model
                 return $item['cats'];
             }, $list);
 
-            list($count) = $this->getGoodList();
+            [$count] = $this->getGoodList();
 
             return [
                 'code' => ApiCode::CODE_SUCCESS,
@@ -88,7 +88,7 @@ class QuickForm extends Model
     {
         try {
             $list = $this->getGoodsList();
-            list($count, $list) = $this->getGoodList($list);
+            [$count, $list] = $this->getGoodList($list);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'data' => [

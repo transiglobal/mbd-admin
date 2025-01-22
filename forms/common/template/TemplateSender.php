@@ -16,5 +16,5 @@ use app\models\Model;
 abstract class TemplateSender extends Model
 {
     public $is_need_form_id = true;
-    abstract public function sendTemplate($arg = array());
+    abstract public function sendTemplate($arg = []);
 }

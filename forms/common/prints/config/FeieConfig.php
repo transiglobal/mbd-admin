@@ -27,16 +27,7 @@ class FeieConfig extends BaseConfig
     {
         date_default_timezone_set("Asia/Shanghai");
         $time = time();
-        $content = array(
-            'user' => $this->user,
-            'stime' => $time,
-            'sig' => sha1($this->user . $this->ukey . $time),
-            'apiname' => 'Open_printMsg',
-
-            'sn' => $this->sn,
-            'content' => $content,
-            'times' => $this->time
-        );
+        $content = ['user' => $this->user, 'stime' => $time, 'sig' => sha1($this->user . $this->ukey . $time), 'apiname' => 'Open_printMsg', 'sn' => $this->sn, 'content' => $content, 'times' => $this->time];
 
         $client = new FeieYun($this->ip, 80);
         if (!$client->post($this->path, $content)) {

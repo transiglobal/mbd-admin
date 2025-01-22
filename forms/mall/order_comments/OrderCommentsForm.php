@@ -133,7 +133,7 @@ class OrderCommentsForm extends Model
                 $newItem['platform_icon'] = 'statics/img/mall/site.png';
             } else {
                 $userPlatformDetail = PlatformConfig::getInstance()->getPlatformDetail($item->user);
-                $newItem['nickname'] = isset($item->user->nickname) ? $item->user->nickname : '';
+                $newItem['nickname'] = $item->user->nickname ?? '';
                 $newItem['platform_text'] = $userPlatformDetail['text'];
                 $newItem['platform_icon'] = $userPlatformDetail['platform_icon'];
             }

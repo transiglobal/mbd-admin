@@ -191,7 +191,7 @@ class CashApplyForm extends Model
                 'price' => $regionCash->price,
                 'serviceChange' => price_format($serviceCharge),
                 'type' => $regionCash->getTypeText2($regionCash->type),
-                'remark' => $this->content ? $this->content : '提现成功',
+                'remark' => $this->content ?: '提现成功',
                 'user' => $regionCash->user,
                 'page' => 'plugins/region/cash-detail/cash-detail'
             ]);

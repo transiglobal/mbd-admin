@@ -261,7 +261,7 @@ class OrderExport extends BaseExport
                 $arr = [];
                 $arr['platform'] = $this->getPlatform($item->user);
                 $arr['order_no'] = $item->order_no;
-                $arr['pay_order_no'] = isset($item->paymentOrder->paymentOrderUnion->order_no) ? $item->paymentOrder->paymentOrderUnion->order_no : '';
+                $arr['pay_order_no'] = $item->paymentOrder->paymentOrderUnion->order_no ?? '';
                 $arr['nickname'] = sprintf('%s(id:%s)', $item->user->nickname, $item->user->id);
                 $arr['name'] = $item->name;
                 $arr['mobile'] = $item->mobile;
@@ -320,16 +320,16 @@ class OrderExport extends BaseExport
                                 $attr .= $attrItem['attr_group_name'] . ':' . $attrItem['attr_name'] . ',';
                             }
                         }
-                        $newArr['goods_name'] = isset($goodsInfo['goods_attr']['name']) ? $goodsInfo['goods_attr']['name'] : '';
+                        $newArr['goods_name'] = $goodsInfo['goods_attr']['name'] ?? '';
                         $newArr['goods_num'] = intval($detailItem->num);
-                        $costPrice = isset($goodsInfo['goods_attr']['cost_price']) ? $goodsInfo['goods_attr']['cost_price'] : 0;
+                        $costPrice = $goodsInfo['goods_attr']['cost_price'] ?? 0;
                         $newArr['cost_price'] = (float)($costPrice * $detailItem->num);
                         $newArr['original_price'] =isset($goodsInfo['goods_attr']['original_price']) ? (float)$goodsInfo['goods_attr']['original_price']: 0;
                         $newArr['price'] = isset($goodsInfo['goods_attr']['price']) ? (float)$goodsInfo['goods_attr']['price'] : 0;
 
                         $newArr['attr'] = $attr;
-                        $newArr['goods_no'] = isset($goodsInfo['goods_attr']['no']) ? $goodsInfo['goods_attr']['no'] : '';
-                        $newArr['bar_code'] = isset($goodsInfo['goods_attr']['bar_code']) ? $goodsInfo['goods_attr']['bar_code'] : '';
+                        $newArr['goods_no'] = $goodsInfo['goods_attr']['no'] ?? '';
+                        $newArr['bar_code'] = $goodsInfo['goods_attr']['bar_code'] ?? '';
                         $newArr['total_price'] = (float) $detailItem->total_original_price;
                         $newArr['total_pay_price'] = (float) $detailItem->total_price;
                         foreach ($orderFormList as $ofItem) {
@@ -340,7 +340,7 @@ class OrderExport extends BaseExport
                             }
                         }
                         // 物流信息
-                        $newArr['send_type'] = $item->getSendType($item);
+                        $newArr['send_type'] = $item->getSendType();
                         $newArr['express'] = $item->express;
                         $newArr['express_no'] = $item->express_no;
                         $newArr['city_name'] = $item->city_name;

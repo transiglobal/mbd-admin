@@ -89,7 +89,7 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
      */
     protected function sendCard()
     {
-        $sendCardList = isset($this->extra_attributes['send_data']['send_card_list']) ? $this->extra_attributes['send_data']['send_card_list'] : [];
+        $sendCardList = $this->extra_attributes['send_data']['send_card_list'] ?? [];
 
         $newSendCardList = (new DiySendForm())->sendCard($sendCardList, $this->user);
 
@@ -104,7 +104,7 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
      */
     protected function sendCoupon()
     {
-        $sendCouponList = isset($this->extra_attributes['send_data']['send_coupon_list']) ? $this->extra_attributes['send_data']['send_coupon_list'] : [];
+        $sendCouponList = $this->extra_attributes['send_data']['send_coupon_list'] ?? [];
 
         $newSendCouponList = (new DiySendForm())->sendCoupon($sendCouponList, $this->user);
 

@@ -21,15 +21,15 @@ class CsvExport extends \app\core\CsvExport
                     $newValText = '';
                     foreach ($value as $item) {
                         if (isset($item['value']) && is_string($item['value'])) {
-                            $valText = (isset($item['label']) ? $item['label'] : '') . '：' . $item['value'];
+                            $valText = ($item['label'] ?? '') . '：' . $item['value'];
                         } else {
-                            $valText = (isset($item['label']) ? $item['label'] : '') . '：';
+                            $valText = ($item['label'] ?? '') . '：';
                         }
                         if ($item['key'] == 'radio') {
                             if (isset($item['value']) && $item['value']) {
-                                $valText = (isset($item['label']) ? $item['label'] : '') . "：" . $item['value'];
+                                $valText = ($item['label'] ?? '') . "：" . $item['value'];
                             } else {
-                                $valText = (isset($item['label']) ? $item['label'] : '') . "：";
+                                $valText = ($item['label'] ?? '') . "：";
                             }
                         }
                         if ($item['key'] == 'checkbox') {
@@ -43,9 +43,9 @@ class CsvExport extends \app\core\CsvExport
                                 } else {
                                     $valText = $item['value'];
                                 }
-                                $valText = (isset($item['label']) ? $item['label'] : '') . '：' . $valText;
+                                $valText = ($item['label'] ?? '') . '：' . $valText;
                             } else {
-                                $valText = (isset($item['label']) ? $item['label'] : '') . '：';
+                                $valText = ($item['label'] ?? '') . '：';
                             }
                         }
                         if (isset($item['key']) && $item['key'] == 'img_upload') {
@@ -59,9 +59,9 @@ class CsvExport extends \app\core\CsvExport
                                 } else {
                                     $valText = $item['value'];
                                 }
-                                $valText = (isset($item['label']) ? $item['label'] : '') . '：' . $valText;
+                                $valText = ($item['label'] ?? '') . '：' . $valText;
                             } else {
-                                $valText = (isset($item['label']) ? $item['label'] : '') . '：';
+                                $valText = ($item['label'] ?? '') . '：';
                             }
                         }
 

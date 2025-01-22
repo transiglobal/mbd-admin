@@ -90,7 +90,7 @@ class CommonAlonePage extends Model
     public function getDefaultPage($type)
     {
         $defaultList = CommonAppConfig::getDefaultPageList();
-        return isset($defaultList[$type]) ? $defaultList[$type] : '';
+        return $defaultList[$type] ?? '';
     }
 
     public function plottingScale($params)

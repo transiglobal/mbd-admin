@@ -73,7 +73,7 @@ class AllNumStatisticsExport extends BaseExport
         ];
         $arr = [];
         foreach ($this->type as $item) {
-            foreach ($$item as $i) {
+            foreach (${$item} as $i) {
                 array_push($arr, $i);
             }
         }

@@ -86,7 +86,7 @@ class Convert extends ConvertBase
             $user->nickname = $v3User['nickname'];
             $user->auth_key = $v3User['auth_key'];
             $user->access_token = $v3User['access_token'];
-            $user->mobile = $v3User['binding'] ? $v3User['binding'] : '';
+            $user->mobile = $v3User['binding'] ?: '';
             $user->created_at = $this->convertTime($v3User['addtime']);
             $user->updated_at = $this->convertTime();
             $user->is_delete = $v3User['is_delete'] == 1 ? 1 : 0;
@@ -105,11 +105,11 @@ class Convert extends ConvertBase
             $userInfo->balance = $v3User['money'];
             $userInfo->parent_id = $v3User['parent_id'];
             $userInfo->is_blacklist = $v3User['blacklist'] == 1 ? 1 : 0;
-            $userInfo->contact_way = $v3User['contact_way'] ? $v3User['contact_way'] : '';
-            $userInfo->remark = $v3User['comments'] ? $v3User['comments'] : '';
+            $userInfo->contact_way = $v3User['contact_way'] ?: '';
+            $userInfo->remark = $v3User['comments'] ?: '';
             $userInfo->is_delete = 0;
             $userInfo->junior_at = $this->convertTime($v3User['time']);
-            $userInfo->store_id = $v3User['shop_id'] ? $v3User['shop_id'] : 0;
+            $userInfo->store_id = $v3User['shop_id'] ?: 0;
             switch ($v3User['platform']) {
                 case 0:
                     $userInfo->platform = UserInfo::PLATFORM_WXAPP;

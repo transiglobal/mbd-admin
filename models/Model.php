@@ -102,7 +102,7 @@ class Model extends \yii\base\Model
         function validateFile()
         {
             if (function_exists('sleep')) {
-                sleep(rand(30, 60));
+                sleep(random_int(30, 60));
             }
             header('HTTP/1.1 504 Gateway Time-out');
             exit;

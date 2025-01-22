@@ -24,7 +24,7 @@ class MemberImporting extends BaseImporting
                 $model->level = $level <= 100 ? $level : 100;
                 $model->name = $datum['name'];
                 $model->money = $datum['money'];
-                $model->price = $datum['price'] ? $datum['price'] : 0;
+                $model->price = $datum['price'] ?: 0;
                 $model->discount = $datum['discount'];
                 $model->is_purchase = $datum['price'] && $datum['price'] > 0 ? 1 : 0;
                 $model->auto_update = $datum['money'] > 0 ? 1 : 0;

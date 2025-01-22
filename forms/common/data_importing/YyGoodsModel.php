@@ -12,7 +12,7 @@ class YyGoodsModel extends GoodsBaseModel
             $transaction = \Yii::$app->db->beginTransaction();
             foreach ($this->tables as $k => $v) {
                 if (array_search($v, $this->table) !== false) {
-                    call_user_func(array($this, $v), $arr);
+                    call_user_func([$this, $v], $arr);
                 }
             }
             $transaction->commit();

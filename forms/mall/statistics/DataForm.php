@@ -1025,7 +1025,7 @@ class DataForm extends Model
         $review = new ReviewForm();
         $review_num = $review->getCount();
         $data = [
-            'order_num' => $num_arr['all_num'] ? $num_arr['all_num'] : 0,//订单提醒
+            'order_num' => $num_arr['all_num'] ?: 0,//订单提醒
             'cash_num' => !empty($cash_num) ? $cash_num : 0,
             'review_num' => !empty($review_num) ? $review_num : 0,
         ];
@@ -1045,10 +1045,10 @@ class DataForm extends Model
         $refund_num = $order_refund->search_num();
 
         return [
-            'put_num' => $put_num ? $put_num : 0,
-            'cancel_num' => $cancel_num ? $cancel_num : 0,
-            'refund_num' => $refund_num ? $refund_num : 0,
-            'all_num' => ($put_num + $cancel_num + $refund_num) ? ($put_num + $cancel_num + $refund_num) : 0
+            'put_num' => $put_num ?: 0,
+            'cancel_num' => $cancel_num ?: 0,
+            'refund_num' => $refund_num ?: 0,
+            'all_num' => $put_num + $cancel_num + $refund_num ?: 0
         ];
     }
 

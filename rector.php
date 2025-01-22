@@ -10,7 +10,7 @@ use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     // 使用 PHP 7.4 的规则集
-    $rectorConfig->sets([LevelSetList::UP_TO_PHP_74]);
+    $rectorConfig->sets([LevelSetList::UP_TO_PHP_73]);
 
     // 设置要处理的目录或文件
     $rectorConfig->paths([__DIR__ . '/']);

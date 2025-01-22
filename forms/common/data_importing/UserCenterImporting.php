@@ -37,8 +37,8 @@ class UserCenterImporting extends BaseImporting
                     'icon_url' => $menu['icon'],
                     'link_url' => $pickLink['url'],
                     'name' => $menu['name'],
-                    'open_type' => isset($pickLink['data']['open_type']) ? $pickLink['data']['open_type'] : PickLinkForm::OPEN_TYPE_2,
-                    'params' => isset($pickLink['data']['params']) ? $pickLink['data']['params'] : []
+                    'open_type' => $pickLink['data']['open_type'] ?? PickLinkForm::OPEN_TYPE_2,
+                    'params' => $pickLink['data']['params'] ?? []
                 ];
                 $newMenus[] = $arr;
             }
@@ -97,7 +97,7 @@ class UserCenterImporting extends BaseImporting
                 'type' => $this->v3Data['copyright']['is_phone'] ? 1: 2,
                 'link_url' => $pickLink['url'],
                 'mobile' => $this->v3Data['copyright']['phone'],
-                'link' => isset($pickLink['data']['parmas']) ? $pickLink['data']['parmas'] : [],
+                'link' => $pickLink['data']['parmas'] ?? [],
             ];
 
             $res = CommonOption::set(Option::NAME_COPYRIGHT, $copyright, $this->mall->id, Option::GROUP_APP);

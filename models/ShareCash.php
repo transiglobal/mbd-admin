@@ -81,7 +81,7 @@ class ShareCash extends ModelActiveRecord
     public function getStatusText($status)
     {
         $text = ['申请中', '同意申请，待打款', '已打款', '驳回'];
-        return isset($text[$status]) ? $text[$status] : '未知状态' . $status;
+        return $text[$status] ?? '未知状态' . $status;
     }
 
     public function getTypeText($type)
@@ -93,7 +93,7 @@ class ShareCash extends ModelActiveRecord
             'bank' => '银行转账',
             'balance' => '打款到余额'
         ];
-        return isset($typeList[$type]) ? $typeList[$type] : '未知类型：' . $type;
+        return $typeList[$type] ?? '未知类型：' . $type;
     }
 
     public function getTypeText2($type)
@@ -105,6 +105,6 @@ class ShareCash extends ModelActiveRecord
             'bank' => '银行卡',
             'balance' => '余额'
         ];
-        return isset($typeList[$type]) ? $typeList[$type] : '未知类型：' . $type;
+        return $typeList[$type] ?? '未知类型：' . $type;
     }
 }

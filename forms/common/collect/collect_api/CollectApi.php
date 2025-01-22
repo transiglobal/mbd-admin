@@ -23,7 +23,7 @@ abstract class CollectApi extends BaseObject
 
     abstract public function getData($itemId);
 
-    public function httpGet($url, $param = array(), $headers = array())
+    public function httpGet($url, $param = [], $headers = [])
     {
         try {
             $url = $this->appendParams($url, $param);
@@ -78,7 +78,7 @@ abstract class CollectApi extends BaseObject
      * @param array $headers
      * @return Client
      */
-    public function getClient($headers = array())
+    public function getClient($headers = [])
     {
         return new Client([
             'verify' => false,

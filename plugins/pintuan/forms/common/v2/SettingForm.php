@@ -402,10 +402,10 @@ class SettingForm extends Model
                         }
                     }
 
-                    $item['width'] = isset($newStyleArr['width']) ? $newStyleArr['width'] : 0;
-                    $item['height'] = isset($newStyleArr['height']) ? $newStyleArr['height'] : 0;
-                    $item['top'] = isset($newStyleArr['top']) ? $newStyleArr['top'] : 0;
-                    $item['left'] = isset($newStyleArr['left']) ? $newStyleArr['left'] : 0;
+                    $item['width'] = $newStyleArr['width'] ?? 0;
+                    $item['height'] = $newStyleArr['height'] ?? 0;
+                    $item['top'] = $newStyleArr['top'] ?? 0;
+                    $item['left'] = $newStyleArr['left'] ?? 0;
                 } else {
                     $item['width'] = 0;
                     $item['height'] = 0;
@@ -422,9 +422,9 @@ class SettingForm extends Model
     {
         return [
             'id' => $index + 1,
-            'open_type' => isset($data[$index]['open_type']) ? $data[$index]['open_type'] : '',
-            'value' => isset($data[$index]['link_url']) ? $data[$index]['link_url'] : '',
-            'new_link_url' => isset($data[$index]['new_link_url']) ? $data[$index]['new_link_url'] : '',
+            'open_type' => $data[$index]['open_type'] ?? '',
+            'value' => $data[$index]['link_url'] ?? '',
+            'new_link_url' => $data[$index]['new_link_url'] ?? '',
             'icon' => '',
             'name' => '',
         ];
@@ -432,7 +432,7 @@ class SettingForm extends Model
 
     private function getPicUrl($data, $index)
     {
-        return isset($data[$index]['pic_url']) ? $data[$index]['pic_url'] : '';
+        return $data[$index]['pic_url'] ?? '';
     }
 
     public function getDefault()

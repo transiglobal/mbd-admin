@@ -50,7 +50,7 @@ class PickLink extends Model
                 break;
             case '/pages/cat/cat':
                 // cat_id
-                $catId = isset($newParams['cat_id']) ? $newParams['cat_id'] : '';
+                $catId = $newParams['cat_id'] ?? '';
                 $newData = [
                     'url' => '/pages/cats/cats?cat_id=' . $catId,
                     'data' => [
@@ -94,7 +94,7 @@ class PickLink extends Model
                 break;
             case '/pages/list/list':
                 // cat_id
-                $catId = isset($newParams['cat_id']) ? $newParams['cat_id'] : '';
+                $catId = $newParams['cat_id'] ?? '';
                 $newData = [
                     'url' => '/pages/goods/list?cat_id=' . $catId,
                     'data' => [
@@ -120,7 +120,7 @@ class PickLink extends Model
                 break;
             case '/pages/goods/goods':
                 // id
-                $id = isset($newParams['id']) ? $newParams['id'] : '';
+                $id = $newParams['id'] ?? '';
                 $newData = [
                     'url' => '/pages/goods/goods?id=' . $id,
                     'data' => [
@@ -247,7 +247,7 @@ class PickLink extends Model
                 break;
             case '/pages/topic/topic':
                 // id
-                $id = isset($newParams['id']) ? $newParams['id'] : '';
+                $id = $newParams['id'] ?? '';
                 $newData = [
                     'url' => '/pages/topic/topic?id=' . $id,
                     'data' => [
@@ -500,7 +500,7 @@ class PickLink extends Model
                 break;
             case '/pages/book/index/index':
                 // cid
-                $cid = isset($newParams['cid']) ? $newParams['cid'] : '';
+                $cid = $newParams['cid'] ?? '';
                 $newData = [
                     'url' => '/plugins/book/index/index?cat_id=' . $cid,
                     'data' => [

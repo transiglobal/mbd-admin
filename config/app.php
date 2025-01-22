@@ -25,7 +25,7 @@ $config = [
     'timeZone' => 'Asia/Shanghai',
     'bootstrap' => ['log', 'queue', 'queue3', 'queue4'],
     'components' => [
-        'cache' => isset($local['cache']) ? $local['cache'] : [
+        'cache' => $local['cache'] ?? [
             'class' => 'yii\caching\FileCache',
         ],
         'db' => [
@@ -40,18 +40,18 @@ $config = [
                 // PDO::ATTR_EMULATE_PREPARES => false,
                 // PDO::ATTR_STRINGIFY_FETCHES => false,
             ],
-            'enableSchemaCache' => isset($local['enableSchemaCache']) ? $local['enableSchemaCache'] : false,
+            'enableSchemaCache' => $local['enableSchemaCache'] ?? false,
             // Duration of schema cache.
-            'schemaCacheDuration' => isset($local['schemaCacheDuration']) ? $local['schemaCacheDuration'] : 3600,
+            'schemaCacheDuration' => $local['schemaCacheDuration'] ?? 3600,
             // Name of the cache component used to store schema information
-            'schemaCache' => isset($local['schemaCache']) ? $local['schemaCache'] : 'cache',
+            'schemaCache' => $local['schemaCache'] ?? 'cache',
             'on afterOpen' => function ($event) {
                 Yii::$app->db->createCommand(
                     "SET SESSION sql_mode = 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'"
                 )->execute();
             },
         ],
-        'log' => isset($local['log']) ? $local['log'] : [
+        'log' => $local['log'] ?? [
             'traceLevel' =>  0,
             'targets' => [
                 [
@@ -88,22 +88,22 @@ $config = [
         'mutex' => [
             'class' => \yii\mutex\MysqlMutex::class,
         ],
-        'queue' => isset($local['queue']) ? $local['queue'] : [
+        'queue' => $local['queue'] ?? [
             'class' => \yii\queue\db\Queue::class,
             'tableName' => '{{%core_queue}}',
         ],
-        'queue3' => isset($local['queue3']) ? $local['queue3'] : [
+        'queue3' => $local['queue3'] ?? [
             'class' => \yii\queue\db\Queue::class,
             'tableName' => '{{%core_queue}}',
         ],
-        'queue4' => isset($local['queue4']) ? $local['queue4'] : [
+        'queue4' => $local['queue4'] ?? [
             'class' => \yii\queue\db\Queue::class,
             'tableName' => '{{%core_queue}}',
         ],
         'serializer' => [
             'class' => '\app\core\Serializer',
         ],
-        'session' => isset($local['session']) ? $local['session'] : [
+        'session' => $local['session'] ?? [
             'name' => 'HJ_SESSION_ID',
             'class' => 'yii\web\DbSession',
             'sessionTable' => '{{%core_session}}',

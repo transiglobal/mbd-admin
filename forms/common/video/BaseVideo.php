@@ -19,7 +19,7 @@ abstract class BaseVideo extends Component
 {
     abstract public function getVideoUrl($url);
 
-    public function httpGet($url, $param = array(), $headers = array())
+    public function httpGet($url, $param = [], $headers = [])
     {
         try {
             $url = $this->appendParams($url, $param);
@@ -70,7 +70,7 @@ abstract class BaseVideo extends Component
      * @param array $headers
      * @return Client
      */
-    public function getClient($headers = array())
+    public function getClient($headers = [])
     {
         return new Client([
             'verify' => false,

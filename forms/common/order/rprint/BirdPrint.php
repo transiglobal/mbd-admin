@@ -17,7 +17,7 @@ class BirdPrint extends BaseForm
     public function track(...$params)
     {
         $params = func_get_arg(0);
-        list($delivery, $express, $order) = $this->getPrintAttributes();
+        [$delivery, $express, $order] = $this->getPrintAttributes();
 
         //构造电子面单提交信息
         $eorder = [];

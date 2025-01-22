@@ -53,7 +53,7 @@ class SuningData extends BaseData
             'price' => $price['price'],
             'original_price' => $price['original_price'],
             'cost_price' => $price['cost_price'],
-            'detail' => $newDesc ? $newDesc : '-',
+            'detail' => $newDesc ?: '-',
             'cover_pic' => count($picList) >= 1 ? $picList[0]['pic_url'] : '',
             'pic_url' => $picList,
             'unit' => isset($goods['unit']) && $goods['unit'] ? $goods['unit'] : '件',

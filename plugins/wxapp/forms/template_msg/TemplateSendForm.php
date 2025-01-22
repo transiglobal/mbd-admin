@@ -26,7 +26,7 @@ class TemplateSendForm extends TemplateSender
      * @throws \Exception
      * 微信发送订阅消息
      */
-    public function sendTemplate($data = array())
+    public function sendTemplate($data = [])
     {
         $plugin = new Plugin();
         $this->mallId = $data['user']->mall_id;

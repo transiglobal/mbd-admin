@@ -50,8 +50,8 @@ class OrderForm extends Model
         foreach ($list as $lKey => $lItem) {
             foreach ($lItem['detail'] as $dKey => $dItem) {
                 $goodsInfo = \Yii::$app->serializer->decode($dItem['goods_info']);
-                $picUrl = isset($goodsInfo['goods_attr']['pic_url']) ? $goodsInfo['goods_attr']['pic_url'] : '';
-                $coverPic = isset($dItem['goods']['cover_pic']) ? $dItem['goods']['cover_pic'] : '';
+                $picUrl = $goodsInfo['goods_attr']['pic_url'] ?? '';
+                $coverPic = $dItem['goods']['cover_pic'] ?? '';
                 $goodsInfo['goods_attr']['pic_url'] = $picUrl ?: $coverPic;
                 $goodsInfo['name'] = $dItem['goods']['goodsWarehouse']['name'];
                 $list[$lKey]['detail'][$dKey]['goods_info'] = $goodsInfo;

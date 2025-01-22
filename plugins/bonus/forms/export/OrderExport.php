@@ -249,7 +249,7 @@ class OrderExport extends BaseExport
                         }
                     }
                     $newArr['attr'] = $attr;
-                    $newArr['goods_no'] = isset($goodsInfo['goods_attr']['no']) ? $goodsInfo['goods_attr']['no'] : '';
+                    $newArr['goods_no'] = $goodsInfo['goods_attr']['no'] ?? '';
                     $newArr['total_price'] = (float) $detailItem['total_original_price'];
                     $newArr['total_pay_price'] = (float) $detailItem['total_price'];
 

@@ -226,8 +226,8 @@ class OrderRefundForm extends Model
 
         return [
             'refund_data' => [
-                'goods_status' => isset($refundData['goods_status']) ? $refundData['goods_status'] : '',
-                'cause' => isset($refundData['cause']) ? $refundData['cause'] : '',
+                'goods_status' => $refundData['goods_status'] ?? '',
+                'cause' => $refundData['cause'] ?? '',
             ],
             'platform' => $platform,
         ];

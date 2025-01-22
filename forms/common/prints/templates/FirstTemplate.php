@@ -83,8 +83,8 @@ class FirstTemplate extends BaseTemplate
         } else {
             foreach ($data->order_form as $ofItem) {
                 if (isset($ofItem['key']) && $ofItem['key'] == 'text' || $ofItem['key'] == 'textarea') {
-                    $label = isset($ofItem['label']) ? $ofItem['label'] : '';
-                    $value = isset($ofItem['value']) ? $ofItem['value'] : '';
+                    $label = $ofItem['label'] ?? '';
+                    $value = $ofItem['value'] ?? '';
                     if ($label && $value) {
                         $content .= $printer->getRemarkText("{$label}：{$value}");
                     }

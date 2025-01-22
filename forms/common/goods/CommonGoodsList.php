@@ -132,7 +132,7 @@ class CommonGoodsList extends Model
             'is_show' => 'setShowAuth',
             'is_show_form_goods' => 'isShowFormGoods'
         ];
-        return isset($array[$key]) ? $array[$key] : null;
+        return $array[$key] ?? null;
     }
 
     protected function pluginWhere()
@@ -515,7 +515,7 @@ class CommonGoodsList extends Model
         /* @var GoodsAttr[] $attr */
         foreach ($goods->attr as $key => $item) {
             $newItem = ArrayHelper::toArray($item);
-            $newItem['attr_list'] = isset($attrList[$item['sign_id']]) ? $attrList[$item['sign_id']] : [];
+            $newItem['attr_list'] = $attrList[$item['sign_id']] ?? [];
             $newItem['price_member'] = 0;
             if ($need) {
                 $newItem['member_price_list'] = $item->memberPrice;

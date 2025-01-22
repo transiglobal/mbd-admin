@@ -81,7 +81,7 @@ class CommonFxhbDb extends Model
             'parent_id' => 0
         ])->count('id');
 
-        return $userActivity ? $userActivity : 0;
+        return $userActivity ?: 0;
     }
 
     /**
@@ -99,7 +99,7 @@ class CommonFxhbDb extends Model
             'is_delete' => 0,
         ])->andWhere(['!=', 'parent_id', 0])->count('id');
 
-        return $userActivity ? $userActivity : 0;
+        return $userActivity ?: 0;
     }
 
     /**

@@ -36,7 +36,7 @@ class TemplateForm extends Model
             'code' => ApiCode::CODE_SUCCESS,
             'msg' => '请求成功',
             'data' => [
-                'list' => $option ? $option : [],
+                'list' => $option ?: [],
             ]
         ];
     }

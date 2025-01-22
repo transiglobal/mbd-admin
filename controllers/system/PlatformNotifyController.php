@@ -67,8 +67,7 @@ class PlatformNotifyController extends Controller
                         echo 'success';
                         return true;
                     }
-                } catch (\Exception $e) {
-                } catch (\Error $error) {
+                } catch (\Exception|\Error $e) {
                 }
 
                 try {
@@ -81,8 +80,7 @@ class PlatformNotifyController extends Controller
                         echo 'success';
                         return true;
                     }
-                } catch (\Exception $e) {
-                } catch (\Error $error) {
+                } catch (\Exception|\Error $e) {
                 }
             } elseif ($infoType == "component_verify_ticket") {
                 //微信官方推送的ticket值

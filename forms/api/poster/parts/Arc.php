@@ -120,7 +120,7 @@ class Arc implements BaseConst
             return $dest_path;
         }
 
-        list($width, $height) = getimagesize($image_url);
+        [$width, $height] = getimagesize($image_url);
         $src = imagecreatefromstring(file_get_contents($image_url));
 
         $newImage = imagecreatetruecolor($width, $height);

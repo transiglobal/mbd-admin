@@ -53,9 +53,9 @@ class RefundAddressForm extends Model
 
         foreach ($list as &$item) {
             $address = \Yii::$app->serializer->decode($item['address']);
-            $add1 = isset($address[0]) ? $address[0] : '';
-            $add2 = isset($address[1]) ? $address[1] : '';
-            $add3 = isset($address[2]) ? $address[2] : '';
+            $add1 = $address[0] ?? '';
+            $add2 = $address[1] ?? '';
+            $add3 = $address[2] ?? '';
 
             $item['address'] = $add1 . ' ' . $add2 . ' ' . $add3 . ' ' . $item['address_detail'];
         }

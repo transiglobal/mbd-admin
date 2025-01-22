@@ -205,7 +205,7 @@ class ActivityForm extends Model
         $couponList = $commonActivity->getCoupon($couponIds);
         $goodsList = $commonActivity->getGoods($goodsIds);
         $cardList = $commonActivity->getCard($cardIds);
-        $main['coupon'] = isset($couponList[$main['model_id']]) ? $couponList[$main['model_id']] : null;
+        $main['coupon'] = $couponList[$main['model_id']] ?? null;
         ksort($list);
         $totalPeople = 0;
         foreach ($list as &$item) {

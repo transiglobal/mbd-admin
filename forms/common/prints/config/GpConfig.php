@@ -48,11 +48,11 @@ class GpConfig extends BaseConfig
 
     private function getMillisecond()
     {
-        list($t1, $t2) = explode(' ', microtime());
+        [$t1, $t2] = explode(' ', microtime());
         return (float)sprintf('%.0f', (floatval($t1) + floatval($t2)) * 1000);
     }
 
-    private function requestPost($url = '', $post_data = array())
+    private function requestPost($url = '', $post_data = [])
     {
         if (empty($url) || empty($post_data)) {
             return false;

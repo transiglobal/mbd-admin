@@ -83,7 +83,7 @@ class CopyForm extends Model
     public function taobao($id)
     {
         $res = \Yii::$app->cloud->collect->collect($id);
-        $coding = mb_detect_encoding($res, array("ASCII", 'UTF-8', "GB2312", "GBK", 'BIG5', 'ISO-8859-1'));
+        $coding = mb_detect_encoding($res, ["ASCII", 'UTF-8', "GB2312", "GBK", 'BIG5', 'ISO-8859-1']);
         $html = mb_convert_encoding($res, 'UTF-8', $coding);
         $html = json_decode($html, true);
         return $this->data($html);
@@ -97,7 +97,7 @@ class CopyForm extends Model
         $info = $data['data']['itemInfoModel'];
         $detail = [
             'name' => $info['title'],
-            'detail' => isset($data['data']['descInfo']) ? $data['data']['descInfo'] : ""
+            'detail' => $data['data']['descInfo'] ?? ""
         ];
         $detail = $this->getPic($detail, $info);
         $detail = $this->getPrice($detail, $data['data']);
@@ -139,7 +139,7 @@ class CopyForm extends Model
                 $detail['price'] = $originalPriceArr[0];
             }
         }
-        $detail['virtual_sales'] = isset($proDetailInfo['totalSoldQuantity']) ? $proDetailInfo['totalSoldQuantity'] : 0;
+        $detail['virtual_sales'] = $proDetailInfo['totalSoldQuantity'] ?? 0;
         $detail['goods_stock'] = $proDetailInfo['quantity'];
         $detail['skuModel'] = $proData['skuModel'];
         return $detail;
@@ -203,7 +203,7 @@ class CopyForm extends Model
                     $newList[] = [
                         'attr_list' => $newAttrList,
                         'dataId' => $dataId,
-                        'pic_url' => isset($item['imgUrl']) ? $item['imgUrl'] : ""
+                        'pic_url' => $item['imgUrl'] ?? ""
                     ];
                 }
             }

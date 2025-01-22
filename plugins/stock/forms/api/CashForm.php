@@ -153,8 +153,7 @@ class CashForm extends Model
         $minPrice = round($this->setting[StockSetting::FREE_CASH_MIN], 2);
         $maxPrice = round($this->setting[StockSetting::FREE_CASH_MAX], 2);
         $price = round($this->price, 2);
-        $serviceCharge = isset($this->setting[StockSetting::CASH_SERVICE_CHARGE])
-            ? $this->setting[StockSetting::CASH_SERVICE_CHARGE] : 0;
+        $serviceCharge = $this->setting[StockSetting::CASH_SERVICE_CHARGE] ?? 0;
         if ($price >= $minPrice && $price <= $maxPrice) {
             $serviceCharge = 0;
         }
@@ -167,7 +166,7 @@ class CashForm extends Model
         $cash->type = $this->type;
         $cash->extra = $extra;
         $cash->status = 0;
-        $cash->order_no = date('YmdHis') . rand(10000, 99999);
+        $cash->order_no = date('YmdHis') . random_int(10000, 99999);
         $cash->is_delete = 0;
         $cash->use_qrcode = $this->use_qrcode;
         if ($cash->save()) {

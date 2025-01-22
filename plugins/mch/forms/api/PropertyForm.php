@@ -236,6 +236,6 @@ class PropertyForm extends Model
     {
         $firstDay = date('Y-m-01', strtotime($date));
         $lastDay = date('Y-m-d', strtotime("$firstDay +1 month -1 day"));
-        return array($firstDay, $lastDay);
+        return [$firstDay, $lastDay];
     }
 }

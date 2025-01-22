@@ -54,7 +54,7 @@ class PluginForm extends Model
                 'id' => $cloudData['id'],
                 'name' => $cloudData['name'],
                 'display_name' => $cloudData['display_name'],
-                'pic_url' => $cloudData['new_icon'] ? $cloudData['new_icon'] : $cloudData['pic_url'],
+                'pic_url' => $cloudData['new_icon'] ?: $cloudData['pic_url'],
                 'content' => $cloudData['content'],
                 'type' => 'cloud',
                 'order' => $cloudData['order'],
@@ -116,7 +116,7 @@ class PluginForm extends Model
 
         $setting = (new PaySettingForm())->getOption();
         $data['setting'] = $setting;
-        $data['random_number'] = rand(0, count($setting['customer_service_list']) - 1);
+        $data['random_number'] = random_int(0, count($setting['customer_service_list']) - 1);
         
         return [
             'code' => ApiCode::CODE_SUCCESS,

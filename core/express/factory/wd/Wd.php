@@ -34,7 +34,7 @@ class Wd extends ExpressExtends implements ExpressInterface, WdConfigurationCons
 
     private function handleParams($params)
     {
-        list($express_no, $express_name, $phone) = $params;
+        [$express_no, $express_name, $phone] = $params;
         $this->express_no = $express_no;
         $this->express_code = $this->getExpressCode($params[1]);
         if ($express_name === '顺丰速运') {
@@ -97,7 +97,7 @@ class Wd extends ExpressExtends implements ExpressInterface, WdConfigurationCons
                 $msg = "参数名错误 或 其他错误";
                 print($httpCode);
                 $headers = explode("\r\n", $header);
-                $headList = array();
+                $headList = [];
                 foreach ($headers as $head) {
                     $value = explode(':', $head);
                     $headList[$value[0]] = $value[1];

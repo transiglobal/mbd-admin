@@ -60,13 +60,13 @@ class CommonTellerSetting extends Model
         if ($setting) {
             foreach ($defaultSetting as $key => $value) {
                 if (is_array($value)) {
-                    $setting[$key] = isset($setting[$key]) ? $setting[$key] : $value;
+                    $setting[$key] = $setting[$key] ?? $value;
                 } else if (is_float($value)) {
                     $setting[$key] = isset($setting[$key]) ? (float)price_format($setting[$key]) : $value;
                 } else if (is_numeric($value)) {
                     $setting[$key] = isset($setting[$key]) ? (int)$setting[$key] : $value;
                 } else {
-                    $setting[$key] = isset($setting[$key]) ? $setting[$key] : $value;
+                    $setting[$key] = $setting[$key] ?? $value;
                 }
             }
         } else {

@@ -67,7 +67,7 @@ class TtPay
         $orderStr = $this->genAliParams($this->data);
 
         $newdata['data']['params'] = json_encode(['url' => $orderStr]);
-        list($string,$sign) = $this->makeSign($newdata['data']);
+        [$string, $sign] = $this->makeSign($newdata['data']);
         $newdata['data']['method'] = 'tp.trade.confirm';
         $newdata['data']['pay_channel'] = 'ALIPAY_NO_SIGN';
         $newdata['data']['pay_type'] = 'ALIPAY_APP';
@@ -104,7 +104,7 @@ class TtPay
             ],
         ];
         $this->data['biz_content'] = array_merge($this->data['biz_content'],$param);
-        list($post,$ret) = $this->makeSign($this->data);
+        [$post, $ret] = $this->makeSign($this->data);
         $post = $this->build($post,$ret);
         $url = self::UNIFIED_ORDER."?".$post;
         try {
@@ -160,7 +160,7 @@ class TtPay
             $args['biz_content'] = json_encode($args['biz_content']);
         }
         ksort($args);
-        $parts = array();
+        $parts = [];
         foreach ($args as $k => $v) {
             $parts[] = $k . '=' . $v;
         }

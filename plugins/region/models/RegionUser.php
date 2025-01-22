@@ -93,7 +93,7 @@ class RegionUser extends \app\models\ModelActiveRecord
     public function getStatusText($status)
     {
         $text = ['申请中', '通过申请', '拒绝申请'];
-        return isset($text[$status]) ? $text[$status] : '未知状态' . $status;
+        return $text[$status] ?? '未知状态' . $status;
     }
 
     public function getArea()

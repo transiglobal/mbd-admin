@@ -53,7 +53,7 @@ class JoinActivityJob extends BaseJob implements JobInterface
             }
             \Yii::$app->trigger(HandlerRegister::FXHB_JOIN_ACTIVITY, new JoinActivityEvent([
                 'userActivity' => $userActivity,
-                'parentActivity' => $this->parentActivity ? $this->parentActivity : $userActivity,
+                'parentActivity' => $this->parentActivity ?: $userActivity,
                 'mall' => $this->mall
             ]));
             $t->commit();

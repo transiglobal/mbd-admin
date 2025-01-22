@@ -28,7 +28,7 @@ abstract class BaseFormat
 
     public function getAttribute($name, $default = null)
     {
-        return isset($this->attributes[$name]) ? $this->attributes[$name] : $default;
+        return $this->attributes[$name] ?? $default;
     }
 
     public function __get($property)

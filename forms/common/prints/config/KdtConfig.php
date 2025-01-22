@@ -25,19 +25,8 @@ class KdtConfig extends BaseConfig
         date_default_timezone_set("Asia/Shanghai");
         header("Content-Type: text/html;charset=utf-8");
 
-        $selfMessage = array(
-            'deviceNo' => $this->name,
-            'printContent' => $content,
-            'key' => $this->key,
-            'times' => $this->time
-        );
-        $options = array(
-            'http' => array(
-                'header' => "Content-type: application/x-www-form-urlencoded ",
-                'method' => 'POST',
-                'content' => http_build_query($selfMessage),
-            ),
-        );
+        $selfMessage = ['deviceNo' => $this->name, 'printContent' => $content, 'key' => $this->key, 'times' => $this->time];
+        $options = ['http' => ['header' => "Content-type: application/x-www-form-urlencoded ", 'method' => 'POST', 'content' => http_build_query($selfMessage)]];
         $context = stream_context_create($options);
         $result = file_get_contents($this->url, false, $context);
 

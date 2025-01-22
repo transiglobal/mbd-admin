@@ -11,7 +11,7 @@ trait Convert
         $x = abs($circle['center']['x'] - $point['x']);
         $y = abs($circle['center']['y'] - $point['y']);
 
-        $distance = sqrt(pow($x, 2) + pow($y, 2));
+        $distance = sqrt($x ** 2 + $y ** 2);
 
         if ($distance <= $circle['radius']) {
             return true;

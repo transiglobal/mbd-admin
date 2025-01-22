@@ -17,7 +17,7 @@ class CommonUpload extends Model
      * @param  array  $autoExactPx [自动裁剪]
      * @return string              [图片ID]
      */
-    public function uploadImage($accessToken, $picUrl, $size = 10, $pxSize = array(), $autoExactPx = array(), $imageName = '')
+    public function uploadImage($accessToken, $picUrl, $size = 10, $pxSize = [], $autoExactPx = [], $imageName = '')
     {
         $filename = md5($picUrl) . '.jpg';
         $path = \Yii::$app->basePath . '/web/temp/live/' . date('Y') . date('m') . date('d') . '/';

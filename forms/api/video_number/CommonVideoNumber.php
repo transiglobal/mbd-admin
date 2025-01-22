@@ -7,7 +7,7 @@ use GuzzleHttp\Client;
 
 class CommonVideoNumber extends Model
 {
-    public static function post($url, $body = array())
+    public static function post($url, $body = [])
     {
         $response = self::getClient()->post($url, [
             'body' => json_encode($body, JSON_UNESCAPED_UNICODE),
@@ -16,7 +16,7 @@ class CommonVideoNumber extends Model
         return $response;
     }
 
-    public static function postFile($url, $body = array())
+    public static function postFile($url, $body = [])
     {
         $response = self::getClient()->request('POST', $url, [
             'multipart' => $body,
@@ -25,7 +25,7 @@ class CommonVideoNumber extends Model
         return $response;
     }
 
-    public static function get($url, $body = array())
+    public static function get($url, $body = [])
     {
         $response = self::getClient()->get(self::buildParams($url, $body));
 

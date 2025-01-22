@@ -59,7 +59,7 @@ class GoodsForm extends Model
             'sort' => $search['sort']
         ]);
 
-        list($list, $pagination) = $data;
+        [$list, $pagination] = $data;
 
         return [
             'code' => ApiCode::CODE_SUCCESS,
@@ -156,7 +156,7 @@ class GoodsForm extends Model
             $newItem = ArrayHelper::toArray($item);
             $newItem['goodsWarehouse'] = isset($item->goodsWarehouse) ? ArrayHelper::toArray($item->goodsWarehouse) : [];
             $newItem['mallGoods'] = isset($item->mallGoods) ? ArrayHelper::toArray($item->mallGoods) : [];
-            $newItem['name'] = isset($item->goodsWarehouse->name) ? $item->goodsWarehouse->name : '';
+            $newItem['name'] = $item->goodsWarehouse->name ?? '';
             $goodsStock = 0;
             foreach ($item->attr as $aItem) {
                 $goodsStock += $aItem->stock;

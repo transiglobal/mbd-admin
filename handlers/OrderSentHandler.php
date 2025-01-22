@@ -75,9 +75,9 @@ class OrderSentHandler extends HandlerBase
 
             TemplateList::getInstance()->getTemplateClass(OrderSendInfo::TPL_NAME)->send([
                 'name' => $goodsName,
-                'express' => $express ? $express : '商家自己发货',
-                'express_no' => $expressNo ? $expressNo : '123456',
-                'remark' => $merchantRemark ? $merchantRemark : '商品已发货，注意查收！',
+                'express' => $express ?: '商家自己发货',
+                'express_no' => $expressNo ?: '123456',
+                'remark' => $merchantRemark ?: '商品已发货，注意查收！',
                 'user' => $order->user,
                 'page' => 'pages/order/index/index?status=3'
             ]);

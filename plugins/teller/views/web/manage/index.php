@@ -2696,7 +2696,7 @@ $is_plugin_show = array_search('pond', $permission) !== false || array_search('s
 		},
 		created: function () {
 			this.loading = true;
-			document.title = `<?= \Yii::$app->mall->name ? \Yii::$app->mall->name : '商城' ?>收银系统`;
+			document.title = `<?= \Yii::$app->mall->name ?: '商城' ?>收银系统`;
 			this.getSetting();
 
 			setInterval(() => {

@@ -31,7 +31,7 @@ class CurlHelper extends Component
      * @param array $headers
      * @return Client
      */
-    public function getClient($headers = array())
+    public function getClient($headers = [])
     {
         return new Client([
             'verify' => false,
@@ -65,7 +65,7 @@ class CurlHelper extends Component
         }
         return $res;
     }
-    public function httpGet($url, $param = array(), $headers = array(), $asArray = true)
+    public function httpGet($url, $param = [], $headers = [], $asArray = true)
     {
         try {
             $url = $this->appendParams($url, $param);

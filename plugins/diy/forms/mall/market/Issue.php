@@ -34,9 +34,9 @@ class Issue extends Model
         if (!is_dir($path)) {
             mkdir($path);
         }
-        $filePath = base64_encode(rand(0, 999999) . time());
+        $filePath = base64_encode(random_int(0, 999999) . time());
         while (is_dir($path . '/' . $filePath)) {
-            $filePath = base64_encode(rand(0, 999999) . time());
+            $filePath = base64_encode(random_int(0, 999999) . time());
         }
         mkdir($path . '/' . $filePath);
         $this->filePath = $path . '/' . $filePath;

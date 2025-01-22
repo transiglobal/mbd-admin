@@ -120,7 +120,7 @@ class GoodsForm extends Model
         }
     }
 
-    public function getAuditStatus($accessToken, $goodsIds = array())
+    public function getAuditStatus($accessToken, $goodsIds = [])
     {
         try {
             $accessToken = CommonLive::checkAccessToken();

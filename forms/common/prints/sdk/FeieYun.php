@@ -19,7 +19,7 @@ class FeieYun
     public $path;
     public $method;
     public $postdata = '';
-    public $cookies = array();
+    public $cookies = [];
     public $referer;
     public $accept = 'text/xml,application/xml,application/xhtml+xml,text/html,text/plain,image/png,image/jpeg,image/gif,*/*';
     public $accept_encoding = 'gzip';
@@ -36,7 +36,7 @@ class FeieYun
     public $username;
     public $password;
     public $status;
-    public $headers = array();
+    public $headers = [];
     public $content = '';
     public $errormsg;
     public $redirect_count = 0;
@@ -110,7 +110,7 @@ class FeieYun
         $request = $this->buildRequest();
         $this->debug('Request', $request);
         fwrite($fp, $request);
-        $this->headers = array();
+        $this->headers = [];
         $this->content = '';
         $this->errormsg = '';
         $inHeaders = true;
@@ -148,7 +148,7 @@ class FeieYun
                     if (is_array($this->headers[$key])) {
                         $this->headers[$key][] = $val;
                     } else {
-                        $this->headers[$key] = array($this->headers[$key], $val);
+                        $this->headers[$key] = [$this->headers[$key], $val];
                     }
                 } else {
                     $this->headers[$key] = $val;
@@ -166,7 +166,7 @@ class FeieYun
         if ($this->persist_cookies && isset($this->headers['set-cookie']) && $this->host == $this->cookie_host) {
             $cookies = $this->headers['set-cookie'];
             if (!is_array($cookies)) {
-                $cookies = array($cookies);
+                $cookies = [$cookies];
             }
             foreach ($cookies as $cookie) {
                 if (preg_match('/([^=]+)=([^;]+);/', $cookie, $m)) {
@@ -186,8 +186,8 @@ class FeieYun
                 $this->redirect_count = 0;
                 return false;
             }
-            $location = isset($this->headers['location']) ? $this->headers['location'] : '';
-            $uri = isset($this->headers['uri']) ? $this->headers['uri'] : '';
+            $location = $this->headers['location'] ?? '';
+            $uri = $this->headers['uri'] ?? '';
             if ($location || $uri) {
                 $url = parse_url($location . $uri);
                 return $this->get($url['path']);
@@ -198,7 +198,7 @@ class FeieYun
 
     public function buildRequest()
     {
-        $headers = array();
+        $headers = [];
         $headers[] = "{$this->method} {$this->path} HTTP/1.0";
         $headers[] = "Host: {$this->host}";
         $headers[] = "User-Agent: {$this->user_agent}";
@@ -328,8 +328,8 @@ class FeieYun
     {
         $bits = parse_url($url);
         $host = $bits['host'];
-        $port = isset($bits['port']) ? $bits['port'] : 80;
-        $path = isset($bits['path']) ? $bits['path'] : '/';
+        $port = $bits['port'] ?? 80;
+        $path = $bits['path'] ?? '/';
         if (isset($bits['query'])) {
             $path .= '?' . $bits['query'];
         }
@@ -345,8 +345,8 @@ class FeieYun
     {
         $bits = parse_url($url);
         $host = $bits['host'];
-        $port = isset($bits['port']) ? $bits['port'] : 80;
-        $path = isset($bits['path']) ? $bits['path'] : '/';
+        $port = $bits['port'] ?? 80;
+        $path = $bits['path'] ?? '/';
         $client = new HttpClient($host, $port);
         if (!$client->post($path, $data)) {
             return false;

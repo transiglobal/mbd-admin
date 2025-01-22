@@ -88,7 +88,7 @@ class CommonClerkUserList extends Model
             'is_total_sum' => 'setTotalSum',
             'platform' => 'setPlatform',
         ];
-        return isset($array[$key]) ? $array[$key] : null;
+        return $array[$key] ?? null;
     }
 
     //持续改进
@@ -117,7 +117,7 @@ class CommonClerkUserList extends Model
 
             $list = $this->query->asArray($this->is_array)->groupBy('u.id')->all();
             foreach ($list as $key => $value) {
-                $list[$key]['card_count'] = $value['card_count'] ? $value['card_count'] : 0;
+                $list[$key]['card_count'] = $value['card_count'] ?: 0;
             }
 
             return $list;

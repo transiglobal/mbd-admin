@@ -55,7 +55,7 @@ class AttachmentController extends Controller
             return $this->mchId;
         }
         $mchId = !\Yii::$app->user->isGuest ? \Yii::$app->user->identity->mch_id : null;
-        $this->mchId = $mchId ? $mchId : null;
+        $this->mchId = $mchId ?: null;
         return $this->mchId;
     }
 
@@ -79,7 +79,7 @@ class AttachmentController extends Controller
             'mall_id' => $mall->id,
             'is_delete' => 0,
             'type' => $typeMap[$type],
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
 
         !is_null($is_recycle) && $query->andWhere(['is_recycle' => $is_recycle]);
@@ -93,7 +93,7 @@ class AttachmentController extends Controller
             ->all();
 
         foreach ($list as &$item) {
-            $item['thumb_url'] = $item['thumb_url'] ? $item['thumb_url'] : $item['url'];
+            $item['thumb_url'] = $item['thumb_url'] ?: $item['url'];
         }
         return $this->asJson([
             'code' => ApiCode::CODE_SUCCESS,
@@ -116,7 +116,7 @@ class AttachmentController extends Controller
             'mall_id' => $mall->id,
             'is_delete' => 0,
             'id' => $post['id'],
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
         if (!$attachment) {
             throw new \Exception('数据为空');
@@ -163,7 +163,7 @@ class AttachmentController extends Controller
         Attachment::updateAll($edit, [
             'id' => $ids,
             'mall_id' => $mall->id,
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
         return $this->asJson([
             'code' => ApiCode::CODE_SUCCESS,
@@ -202,7 +202,7 @@ class AttachmentController extends Controller
             'id' => $attachmentGroupId,
             'mall_id' => $mall->id,
             'is_delete' => 0,
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
         if (!$attachmentGroup) {
             return $this->asJson([
@@ -235,7 +235,7 @@ class AttachmentController extends Controller
         $query = AttachmentGroup::find()->where([
             'mall_id' => $mall->id,
             'is_delete' => 0,
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
 
         is_null($type) || $query->andWhere(['type' => $type === 'video' || $type === 'voice' ? 1 : 0]);
@@ -263,7 +263,7 @@ class AttachmentController extends Controller
         $form->attributes = \Yii::$app->request->post();
         $form->mall_id = $mall->id;
         $form->type = \Yii::$app->request->post('type') == 'video' ? 1 : 0;
-        $form->mch_id = $this->getMchId() ? $this->getMchId() : 0;
+        $form->mch_id = $this->getMchId() ?: 0;
         return $this->asJson($form->save());
     }
 
@@ -280,7 +280,7 @@ class AttachmentController extends Controller
             'id' => \Yii::$app->request->post('id'),
             'mall_id' => $mall->id,
             'is_delete' => 0,
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
         if (!$model) {
             return $this->asJson([
@@ -311,7 +311,7 @@ class AttachmentController extends Controller
         Attachment::updateAll($edit, [
             'attachment_group_id' => $model->id,
             'mall_id' => $mall->id,
-            'mch_id' => $this->getMchId() ? $this->getMchId() : 0,
+            'mch_id' => $this->getMchId() ?: 0,
         ]);
         return $this->asJson([
             'code' => ApiCode::CODE_SUCCESS,

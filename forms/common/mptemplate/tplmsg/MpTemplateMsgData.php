@@ -18,7 +18,7 @@ class MpTemplateMsgData extends Model
      * @return array
      * @throws Exception
      */
-    public function newOrderTpl($config, $params = array())
+    public function newOrderTpl($config, $params = [])
     {
         if (!isset($params['time'])) {
             throw new \Exception('数组缺少参数time');
@@ -87,7 +87,7 @@ class MpTemplateMsgData extends Model
      * 发送分销商入驻申请通知
      * @return bool
      */
-    public function shareApplyTpl($config, $params = array())
+    public function shareApplyTpl($config, $params = [])
     {
         if (!isset($params['content'])) {
             throw new \Exception('数组缺少参数goods');
@@ -127,7 +127,7 @@ class MpTemplateMsgData extends Model
     /**
      * 发送分销商提现通知
      */
-    public function shareWithdrawTpl($config, $params = array())
+    public function shareWithdrawTpl($config, $params = [])
     {
         if (!isset($params['money'])) {
             throw new \Exception('数组缺少参数money');
@@ -141,7 +141,7 @@ class MpTemplateMsgData extends Model
             throw new \Exception('数组缺少参数time');
         }
 
-        $typeName = isset($params['type_name']) ? $params['type_name'] : '分销商';
+        $typeName = $params['type_name'] ?? '分销商';
 
         $result = [
             'templateId' => $config['template_id'],
@@ -174,7 +174,7 @@ class MpTemplateMsgData extends Model
     /**
      * 发送多商户入驻申请通知
      */
-    public function mchApplyTpl($config, $params = array())
+    public function mchApplyTpl($config, $params = [])
     {
         if (!isset($params['content'])) {
             throw new \Exception('数组缺少参数content');
@@ -213,7 +213,7 @@ class MpTemplateMsgData extends Model
     /**
      * 发送入驻商商品上架申请通知
      */
-    public function mchGoodApplyTpl($config, $params = array())
+    public function mchGoodApplyTpl($config, $params = [])
     {
         if (!isset($params['goods'])) {
             throw new \Exception('数组缺少参数goods');
@@ -249,7 +249,7 @@ class MpTemplateMsgData extends Model
     /**
      * 发送订单取消申请通知
      */
-    public function cancelOrderTpl($config, $params = array())
+    public function cancelOrderTpl($config, $params = [])
     {
         if (!isset($params['order_no'])) {
             throw new \Exception('数组缺少参数order_no');
@@ -292,7 +292,7 @@ class MpTemplateMsgData extends Model
     /**
      * 发送订单售后申请通知
      */
-    public function saleOrderTpl($config, $params = array())
+    public function saleOrderTpl($config, $params = [])
     {
         if (!isset($params['order_no'])) {
             throw new \Exception('数组缺少参数order_no');
@@ -332,7 +332,7 @@ class MpTemplateMsgData extends Model
         return $result;
     }
 
-    public function applySubmitTpl($config, $params = array())
+    public function applySubmitTpl($config, $params = [])
     {
         if (!isset($params['time'])) {
             throw new \Exception('数组缺少参数time');

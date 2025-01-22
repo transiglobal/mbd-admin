@@ -23,7 +23,7 @@ class DistrictArr
     public static function getDiffCityDistrict($city_name)
     {
         $list = [];
-        return isset($list[$city_name]) ? $list[$city_name] : null;
+        return $list[$city_name] ?? null;
     }
 
     // 数组排序 先按parent_id正序再按id正序进行排列

@@ -18,7 +18,7 @@ class DiyGoodsForm extends Model
 
     public function getGoodsIds($data)
     {
-        $mchId = isset($data['mch_id']) ? $data['mch_id'] : 0;
+        $mchId = $data['mch_id'] ?? 0;
         $goodsIds = [];
         // 显示分类
         if ($data['showCat']) {

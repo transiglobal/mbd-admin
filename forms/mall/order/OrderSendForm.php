@@ -73,7 +73,7 @@ class OrderSendForm extends Model
         $highestColumm = $sheet->getHighestColumn(); // 取得总列数
 
         // 把Excel数据保存数组中
-        $data = array();
+        $data = [];
         for ($rowIndex = 1; $rowIndex <= $highestRow; $rowIndex++) {
             for ($colIndex = 'A'; $colIndex <= $highestColumm; $colIndex++) {
                 $addr = $colIndex . $rowIndex;
@@ -91,7 +91,7 @@ class OrderSendForm extends Model
 
     protected function getCSV($file)
     {
-        $arrCSV = array();
+        $arrCSV = [];
         if (($handle = fopen($file, "r")) !== false) {
             $key = 0;
             while (($data = fgetcsv($handle, 0, ",")) !== false) {

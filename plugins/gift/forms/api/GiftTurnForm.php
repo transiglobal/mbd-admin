@@ -44,7 +44,7 @@ class GiftTurnForm extends Model
                 throw new \Exception('当前礼物状态错误，无法转赠');
             }
             if (empty($user_gift->turn_no)) {
-                $user_gift->turn_no = md5(time() . rand(1, 999999));
+                $user_gift->turn_no = md5(time() . random_int(1, 999999));
             }
             if (!$user_gift->save()) {
                 throw new \Exception($user_gift->errors[0]);

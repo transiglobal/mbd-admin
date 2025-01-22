@@ -137,13 +137,7 @@ class GoodsEditForm extends BaseGoodsEdit
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-        } catch (Exception $exception) {
-            $t->rollBack();
-            return [
-                'code' => ApiCode::CODE_ERROR,
-                'msg' => $exception->getMessage()
-            ];
-        } catch (\Exception $exception) {
+        } catch (Exception|\Exception $exception) {
             $t->rollBack();
             return [
                 'code' => ApiCode::CODE_ERROR,

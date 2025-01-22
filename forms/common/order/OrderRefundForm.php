@@ -138,7 +138,7 @@ class OrderRefundForm extends Model
         $orderRefund->status = 3;
         $orderRefund->is_confirm = 1;
         $orderRefund->refund_data = json_encode([]);
-        $orderRefund->merchant_remark = $this->merchant_remark ? $this->merchant_remark : '卖家拒绝了您的售后申请';
+        $orderRefund->merchant_remark = $this->merchant_remark ?: '卖家拒绝了您的售后申请';
         $orderRefund->status_time = mysql_timestamp();
         if (!$orderRefund->save()) {
             return $this->getErrorResponse($orderRefund);

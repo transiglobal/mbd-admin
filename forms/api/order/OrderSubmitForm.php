@@ -437,10 +437,8 @@ class OrderSubmitForm extends Model
             $formMchItem = $mchItem['form_data'];
 
             $mchItem['express_price'] = price_format(0);
-            $mchItem['remark'] = isset($mchItem['form_data']['remark'])
-                ? $mchItem['form_data']['remark'] : null;
-            $mchItem['order_form_data'] = isset($mchItem['form_data']['order_form'])
-                ? $mchItem['form_data']['order_form'] : null;
+            $mchItem['remark'] = $mchItem['form_data']['remark'] ?? null;
+            $mchItem['order_form_data'] = $mchItem['form_data']['order_form'] ?? null;
 
             $totalGoodsPrice = 0;
             $totalGoodsOriginalPrice = 0;
@@ -611,7 +609,7 @@ class OrderSubmitForm extends Model
             'mch_list' => $listData,
             'total_price' => price_format($total_price),
             'price_enable' => $allPriceEnable,
-            'address' => $address ? $address : null,
+            'address' => $address ?: null,
             'address_enable' => $addressEnable,
             'has_ziti' => $hasZiti,
             'custom_currency_all' => $this->getcustomCurrencyAll($listData),
@@ -701,7 +699,7 @@ class OrderSubmitForm extends Model
         $list = [];
         foreach ($goodsList as $i => $item) {
             $result = $this->getGoodsItemData($item);
-            $result['form_data'] = isset($item['form_data']) ? $item['form_data'] : null;
+            $result['form_data'] = $item['form_data'] ?? null;
             $this->goods_num_info[$item['id']] = isset($this->goods_num_info[$item['id']]) ? $this->goods_num_info[$item['id']] + $item['num'] : $item['num'];
             $list[] = $result;
         }
@@ -1248,10 +1246,7 @@ class OrderSubmitForm extends Model
         $originalGoodsList = $mchItem['goods_list']; // 保留原先商品列表，积分抵扣完成后按原先顺序排序
         // 排序
         uasort($mchItem['goods_list'], function ($a, $b) {
-            if ($a['total_price'] == $b['total_price']) {
-                return 0;
-            }
-            return ($a['total_price'] < $b['total_price']) ? -1 : 1;
+            return $a['total_price'] <=> $b['total_price'];
         });
 
         $deductionPrice = $mchItem['integral']['deduction_price'];
@@ -2123,13 +2118,13 @@ class OrderSubmitForm extends Model
         $orderDetail->member_discount_price = $goodsItem['member_discount'];
         $orderDetail->sign = $goodsItem['sign'];
         $orderDetail->goods_no = $goodsItem['goods_attr']['no'] ?: '';
-        $orderDetail->erase_price = isset($goodsItem['erase_price']) ? $goodsItem['erase_price'] : 0;
+        $orderDetail->erase_price = $goodsItem['erase_price'] ?? 0;
         $goodsInfo = [
             'attr_list' => $goodsItem['attr_list'],
             'goods_attr' => ArrayHelper::toArray($goodsItem['goods_attr']),
         ];
         $orderDetail->goods_info = $orderDetail->encodeGoodsInfo($goodsInfo);
-        $orderDetail->form_data = \Yii::$app->serializer->encode(isset($goodsItem['form_data']) ? $goodsItem['form_data'] : null);
+        $orderDetail->form_data = \Yii::$app->serializer->encode($goodsItem['form_data'] ?? null);
         $orderDetail->form_id = (isset($goodsItem['form']) && isset($goodsItem['form']['id'])) ? $goodsItem['form']['id'] : 0;
         $orderDetail->goods_type = $goodsItem['goodsWarehouse']->type;
         $orderDetail->back_price = $goodsItem['back_price'] ?? 0;
@@ -2459,10 +2454,7 @@ class OrderSubmitForm extends Model
         $resetPrice = $subPrice;
         $originGoodsList = $mchItem['goods_list']; // 备份原商品列表
         uasort($mchItem['goods_list'], function ($a, $b) {
-            if ($a['total_price'] == $b['total_price']) {
-                return 0;
-            }
-            return ($a['total_price'] < $b['total_price']) ? -1 : 1;
+            return $a['total_price'] <=> $b['total_price'];
         });
         $mchItem['goods_list'] = array_values($mchItem['goods_list']);
         $newGoodsList = [];
@@ -2736,7 +2728,7 @@ class OrderSubmitForm extends Model
                 $hasFlashSale = true;
             }
             if (isset($goodsItem['sign']) && in_array($goodsItem['sign'], ['wholesale'])) {
-                list($goodsItem, $mchItem) = \Yii::$app->plugin->getPlugin($goodsItem['sign'])->pluginDiscount($goodsItem, $mchItem, $this->goods_num_info);
+                [$goodsItem, $mchItem] = \Yii::$app->plugin->getPlugin($goodsItem['sign'])->pluginDiscount($goodsItem, $mchItem, $this->goods_num_info);
                 $hasWholesale = true;
             }
         }

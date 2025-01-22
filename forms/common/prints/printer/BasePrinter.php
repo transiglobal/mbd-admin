@@ -54,7 +54,7 @@ abstract class BasePrinter
                     if (strlen($totalStr) > $limit) {
                         $br = $this->getBR('');
                         $begin_str = substr($totalStr, 0, $limit);
-                        $index = strripos($begin_str, $br);
+                        $index = strripos($begin_str, (string) $br);
 
                         $begin_str = substr($totalStr, 0, $index);
                         $content[$bout] = $begin_str;
@@ -106,7 +106,7 @@ abstract class BasePrinter
         $string = "";
         $count = 0;
         $c_count = 0;
-        $arr = array();
+        $arr = [];
         for ($i = 0; $i < mb_strlen($input, 'UTF-8'); $i++) {
             $char = mb_substr($input, $i, 1, 'UTF-8');
             $string .= $char;

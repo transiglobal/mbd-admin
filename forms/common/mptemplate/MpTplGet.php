@@ -50,7 +50,7 @@ class MpTplGet extends Model
         ]);
     }
 
-    private function post($url, $body = array())
+    private function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body)
@@ -70,7 +70,7 @@ class MpTplGet extends Model
         }
     }
 
-    private function get($url, $params = array())
+    private function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);

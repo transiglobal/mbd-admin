@@ -244,8 +244,8 @@ class SelfPosterModel extends StyleGrafika implements BaseStyle
             };
             if ($item['file_type'] === self::TYPE_LINE) {
                 $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Line'
-                    , array($item['start_x'], $item['start_y'])
-                    , array($item['end_x'], $item['start_y'])
+                    , [$item['start_x'], $item['start_y']]
+                    , [$item['end_x'], $item['start_y']]
                     , $item['height']
                     , new Color($item['color'])
                 ));
@@ -254,8 +254,7 @@ class SelfPosterModel extends StyleGrafika implements BaseStyle
                 $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Ellipse'
                     , $item['width']
                     , $item['height']
-                    , array($item['left']
-                    , $item['top'])
+                    , [$item['left'], $item['top']]
                     , 0
                     , null
                     , new Color($item['color'])
@@ -266,8 +265,7 @@ class SelfPosterModel extends StyleGrafika implements BaseStyle
                 $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Rectangle'
                     , $item['width']
                     , $item['height']
-                    , array($item['left']
-                    , $item['top'])
+                    , [$item['left'], $item['top']]
                     , 0
                     , null
                     , new Color($item['color'])

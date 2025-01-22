@@ -248,7 +248,7 @@ class ApiGoods extends Model
             return $this->tempGoodsDetail;
         }
         $form = new CommonGoodsDetail();
-        $form->user = $this->user ? $this->user : \Yii::$app->user->identity;
+        $form->user = $this->user ?: \Yii::$app->user->identity;
         $form->mall = \Yii::$app->mall;
         $form->goods = $this->goods;
         $this->tempGoodsDetail = $form->getAll(['attr']);

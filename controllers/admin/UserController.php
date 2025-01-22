@@ -118,7 +118,7 @@ class UserController extends AdminController
             if (\Yii::$app->request->isPost) {
                 $formData = json_decode(\Yii::$app->request->post('form'), true);
                 $form = new UserEditForm();
-                $form->user_id = isset($formData['id']) ? $formData['id'] : '';
+                $form->user_id = $formData['id'] ?? '';
                 $form->attributes = $formData['adminInfo'];
                 $form->attributes = $formData;
                 $form->page = \Yii::$app->request->post('page');

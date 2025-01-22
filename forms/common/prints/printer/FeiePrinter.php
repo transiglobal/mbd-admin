@@ -15,7 +15,7 @@ use app\forms\common\prints\config\FeieConfig;
 
 class FeiePrinter extends BasePrinter
 {
-    public function __construct($config = array())
+    public function __construct($config = [])
     {
         $this->config = new FeieConfig($config);
     }

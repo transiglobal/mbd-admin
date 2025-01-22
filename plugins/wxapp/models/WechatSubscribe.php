@@ -25,7 +25,7 @@ class WechatSubscribe extends Model
         ]);
     }
 
-    public function post($url, $body = array())
+    public function post($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'body' => json_encode($body),
@@ -33,7 +33,7 @@ class WechatSubscribe extends Model
         return json_decode($response->getBody(), true);
     }
 
-    public function postForm($url, $body = array())
+    public function postForm($url, $body = [])
     {
         $response = $this->getClient()->post($url, [
             'form_params' => $body
@@ -41,7 +41,7 @@ class WechatSubscribe extends Model
         return json_decode($response->getBody(), true);
     }
 
-    public function get($url, $params = array())
+    public function get($url, $params = [])
     {
         $response = $this->getClient()->get($this->buildParams($url, $params));
         return json_decode($response->getBody(), true);
@@ -191,7 +191,7 @@ class WechatSubscribe extends Model
      * 发送订阅消息
      * https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/subscribe-message/subscribeMessage.send.html
      */
-    public function send($arg = array())
+    public function send($arg = [])
     {
         if (!isset($arg['touser']) || !$arg['touser']) {
             throw new \Exception('touser字段缺失，请填写接收者（用户）的 openid');
@@ -233,7 +233,7 @@ class WechatSubscribe extends Model
      * 获取urlScheme
      * https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/url-scheme/urlscheme.generate.html
      */
-    public function getScheme($args = array())
+    public function getScheme($args = [])
     {
         $api = "https://api.weixin.qq.com/wxa/generatescheme?access_token={$this->accessToken}";
         $res = $this->post($api, $args);

@@ -62,7 +62,7 @@ class AdUserCouponForm extends Model
                         $this->setUserCoupon($this->template_id,$item['award_coupons'], $success);
                         break;
                     default:
-                        continue;
+                        break;
                         break;
                 }
             }

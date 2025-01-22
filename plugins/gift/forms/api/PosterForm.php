@@ -78,7 +78,7 @@ class PosterForm extends GrafikaOption
             [
                 'mall_id' => \Yii::$app->mall->id,
                 'user_id' => \Yii::$app->user->id,
-                'time' => time() . rand(1, 999999)
+                'time' => time() . random_int(1, 999999)
             ]
         );
         $this->poster_file_name = sha1(serialize($keys)) . '.jpg';

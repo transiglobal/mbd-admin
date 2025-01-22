@@ -84,7 +84,7 @@ class DiyStoreForm extends Model
         $radLat2 = $this->rad($lat2);
         $a = $radLat1 - $radLat2;
         $b = $this->rad($lng1) - $this->rad($lng2);
-        $s = 2 * asin(sqrt(pow(sin($a / 2), 2) + cos($radLat1) * cos($radLat2) * pow(sin($b / 2), 2)));
+        $s = 2 * asin(sqrt(sin($a / 2) ** 2 + cos($radLat1) * cos($radLat2) * sin($b / 2) ** 2));
         $s = $s * $EARTH_RADIUS;
         $s = round($s * 10000) / 10000;
 

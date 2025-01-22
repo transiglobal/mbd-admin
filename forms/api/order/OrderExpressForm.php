@@ -176,7 +176,7 @@ class OrderExpressForm extends Model
         }
 
         $waybillParams = [
-            'class' => 'Hejiang\Express\Waybill',
+            'class' => \Hejiang\Express\Waybill::class,
             'id' => $expressNo,
             'express' => $this->transExpressName($expressName),
             'customerName' => $this->customer_name ?: $last4Num,
@@ -184,7 +184,7 @@ class OrderExpressForm extends Model
         /** @var Waybill $waybill */
         $waybill = \Yii::createObject($waybillParams);
         $ExpressClassList = [
-            'Hejiang\Express\Trackers\Kuaidiniao',
+            \Hejiang\Express\Trackers\Kuaidiniao::class,
             // 'Hejiang\Express\Trackers\Kuaidiwang',
             // 'Hejiang\Express\Trackers\Kuaidi100',
         ];
@@ -196,7 +196,7 @@ class OrderExpressForm extends Model
                 $classArgs = [
                     'class' => $class,
                 ];
-                if ($class == 'Hejiang\Express\Trackers\Kuaidiniao') {
+                if ($class == \Hejiang\Express\Trackers\Kuaidiniao::class) {
                     $config = $this->getKuaidiniaoConfig();
                     $classArgs['EBusinessID'] = current($config);
                     // $classArgs['EBusinessID'] = '';

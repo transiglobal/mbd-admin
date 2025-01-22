@@ -88,7 +88,7 @@ class CommonOrderList extends Model
             'dateArr' => 'setDate',
             'relations' => 'setRelations',
         ];
-        return isset($array[$key]) ? $array[$key] : null;
+        return $array[$key] ?? null;
     }
 
     public function getQuery()

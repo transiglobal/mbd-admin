@@ -53,7 +53,7 @@ class ShareCustomForm extends Model
     }
 
     //检查是否有新增的值
-    private function checkData($list = array(), $default_list = array())
+    private function checkData($list = [], $default_list = [])
     {
         $ignore = ['menu'];
         $new_list = [];

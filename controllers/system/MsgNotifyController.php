@@ -139,9 +139,9 @@ class MsgNotifyController extends Controller
 
     private function checkSignature()
     {
-        $signature = isset($_GET["signature"]) ? $_GET["signature"] : '';
-        $timestamp = isset($_GET["timestamp"]) ? $_GET["timestamp"] : '';
-        $nonce = isset($_GET["nonce"]) ? $_GET["nonce"] : '';
+        $signature = $_GET["signature"] ?? '';
+        $timestamp = $_GET["timestamp"] ?? '';
+        $nonce = $_GET["nonce"] ?? '';
 
         if (!\Yii::$app->mall) {
             return false;
@@ -151,7 +151,7 @@ class MsgNotifyController extends Controller
             return false;
         }
         $token = $config['token'];
-        $tmpArr = array($token, $timestamp, $nonce);
+        $tmpArr = [$token, $timestamp, $nonce];
         sort($tmpArr, SORT_STRING);
         $tmpStr = implode($tmpArr);
         $tmpStr = sha1($tmpStr);

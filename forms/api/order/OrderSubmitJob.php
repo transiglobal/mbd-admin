@@ -102,7 +102,7 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                 $order->user_id = \Yii::$app->user->identity->getId();
                 $order->mch_id = $mchItem['mch']['id'];
 
-                $order->order_no = date('YmdHis') . rand(100000, 999999);
+                $order->order_no = date('YmdHis') . random_int(100000, 999999);
 
                 $order->total_price = $mchItem['total_price'];
                 $order->total_pay_price = $mchItem['total_price'];
@@ -138,7 +138,7 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                 }
                 $order->remark = $mchItem['remark'];
                 $order->order_form = $order->encodeOrderForm($mchItem['order_form_data']);
-                $order->distance = isset($mchItem['form_data']['distance']) ? $mchItem['form_data']['distance'] : 0; //同城距离
+                $order->distance = $mchItem['form_data']['distance'] ?? 0; //同城距离
                 $order->words = '';
 
                 $order->is_pay = 0;
@@ -168,7 +168,7 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                     $order->store_id = 0;
                 }
 
-                $order->sign = $this->sign !== null ? $this->sign : '';
+                $order->sign = $this->sign ?? '';
                 $order->token = $this->token;
                 $order->status = $this->status;
 

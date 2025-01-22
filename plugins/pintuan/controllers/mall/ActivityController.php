@@ -44,8 +44,8 @@ class ActivityController extends Controller
                 $data = \Yii::$app->request->post();
                 $dataForm = json_decode($data['form'], true);
                 $attrGroups = json_decode($data['attrGroups'], true);
-                $form->attributes = isset($dataForm) ? $dataForm : [];
-                $form->attrGroups = isset($attrGroups) ? $attrGroups : [];
+                $form->attributes = $dataForm ?? [];
+                $form->attrGroups = $attrGroups ?? [];
                 return $this->asJson($form->save());
             }
         } else {

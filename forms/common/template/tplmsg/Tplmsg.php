@@ -159,15 +159,15 @@ class Tplmsg extends Model
                     'color' => '#333333',
                 ],
                 'keyword2' => [
-                    'value' => $express ? $express : '商家自己发货',
+                    'value' => $express ?: '商家自己发货',
                     'color' => '#333333',
                 ],
                 'keyword3' => [
-                    'value' => $expressNo ? $expressNo : '-',
+                    'value' => $expressNo ?: '-',
                     'color' => '#333333',
                 ],
                 'keyword4' => [
-                    'value' => $merchantRemark ? $merchantRemark : '商品已发货，注意查收！',
+                    'value' => $merchantRemark ?: '商品已发货，注意查收！',
                     'color' => '#333333',
                 ],
             ];

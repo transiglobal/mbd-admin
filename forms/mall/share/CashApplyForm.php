@@ -167,7 +167,7 @@ class CashApplyForm extends Model
                 'price' => $shareCash->price,
                 'serviceChange' => price_format($serviceCharge),
                 'type' => $shareCash->getTypeText2($shareCash->type),
-                'remark' => $this->content ? $this->content : '提现成功',
+                'remark' => $this->content ?: '提现成功',
                 'user' => $shareCash->user,
                 'page' => 'pages/share/cash-detail/cash-detail'
             ]);
@@ -209,7 +209,7 @@ class CashApplyForm extends Model
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $shareCash->price,
-                'remark' => $extra['reject_content'] ? $extra['reject_content'] : '拒绝提现',
+                'remark' => $extra['reject_content'] ?: '拒绝提现',
                 'time' => $shareCash->created_at,
                 'user' => $shareCash->user,
                 'page' => 'pages/share/cash-detail/cash-detail'

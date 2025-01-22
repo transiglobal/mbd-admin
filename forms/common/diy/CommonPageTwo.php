@@ -783,8 +783,8 @@ class CommonPageTwo extends Model
                     $arr['data']['web']['url'] = urlencode($arr['data']['web']['url']);
                 }
                 $location = explode(',', $arr['data']['mapNav']['location']);
-                $arr['data']['mapNav']['latitude'] = isset($location[0]) ? $location[0] : 0;
-                $arr['data']['mapNav']['longitude'] = isset($location[1]) ? $location[1] : 0;
+                $arr['data']['mapNav']['latitude'] = $location[0] ?? 0;
+                $arr['data']['mapNav']['longitude'] = $location[1] ?? 0;
             }
             return $arr;
         }
@@ -912,8 +912,8 @@ class CommonPageTwo extends Model
     {
         if ($is_show) {
             $location = explode(',', $arr['data']['location']);
-            $arr['data']['latitude'] = isset($location[0]) ? $location[0] : 0;
-            $arr['data']['longitude'] = isset($location[1]) ? $location[1] : 0;
+            $arr['data']['latitude'] = $location[0] ?? 0;
+            $arr['data']['longitude'] = $location[1] ?? 0;
             return $arr;
         }
     }

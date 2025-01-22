@@ -121,7 +121,7 @@ class OrderRefundListForm extends Model
             if ($item->order->sign == '' && $item->order->mch_id == 0) {
                 $newItem['plugin_name'] = '商城';
             } elseif ($item->order->mch_id > 0) {
-                $newItem['plugin_name'] = isset($item->order->mch->store->name) ? $item->order->mch->store->name : '多商户';
+                $newItem['plugin_name'] = $item->order->mch->store->name ?? '多商户';
             } else {
                 try {
                     $newItem['plugin_name'] = \Yii::$app->plugin->getPlugin($item->order->sign)->getDisplayName();

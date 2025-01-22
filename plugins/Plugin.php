@@ -156,7 +156,7 @@ abstract class Plugin
                 $baseUrl = rtrim($baseUrl, '/');
             }
             $url = $baseUrl . '/plugins/' . $fileName;
-            return $url ? $url : $default;
+            return $url ?: $default;
         } else {
             return $default;
         }
@@ -178,7 +178,7 @@ abstract class Plugin
                 $baseUrl = rtrim($baseUrl, '/');
             }
             $url = $baseUrl . '/web/statics/img/mall/statistic/plugin/' . $fileName;
-            return $url ? $url : $default;
+            return $url ?: $default;
         } else {
             return $default;
         }

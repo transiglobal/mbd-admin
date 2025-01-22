@@ -37,7 +37,7 @@ class RsaSign
 
         ksort($assocArr); //按字母升序排序
 
-        $parts = array();
+        $parts = [];
         foreach ($assocArr as $k => $v) {
             $parts[] = $k . '=' . $v;
         }
@@ -72,7 +72,7 @@ class RsaSign
             return false;
         }
         ksort($assocArr); //按字母升序排序
-        $parts = array();
+        $parts = [];
         foreach ($assocArr as $k => $v) {
             $parts[] = $k . '=' . $v;
         }
