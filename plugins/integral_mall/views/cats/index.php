@@ -32,7 +32,7 @@
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -260,7 +260,7 @@ const app = new Vue({
             this.page = 1;
             this.getList();
         },
-            
+
         quit() {
             this.id = null;
         },

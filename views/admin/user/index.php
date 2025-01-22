@@ -282,7 +282,7 @@
                             if(item.adminInfo.remark.length > 16) {
                                 item.remark = item.adminInfo.remark.slice(0,16) + '...'
                             }
-                            
+
                         })
                     }
                     self.isPageShow = true;

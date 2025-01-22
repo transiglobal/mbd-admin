@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -68,7 +69,6 @@ class OrderSubmitJob extends BaseJob implements JobInterface
         \Yii::$app->setAppVersion($this->appVersion);
         \Yii::$app->setAppPlatform($this->platform);
         $this->setRequest();
-
         $t = \Yii::$app->db->beginTransaction();
         try {
             $oldOrder = Order::findOne(['token' => $this->token, 'sign' => $this->sign, 'is_delete' => 0]);
@@ -138,7 +138,7 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                 }
                 $order->remark = $mchItem['remark'];
                 $order->order_form = $order->encodeOrderForm($mchItem['order_form_data']);
-                $order->distance = isset($mchItem['form_data']['distance']) ? $mchItem['form_data']['distance'] : 0;//同城距离
+                $order->distance = isset($mchItem['form_data']['distance']) ? $mchItem['form_data']['distance'] : 0; //同城距离
                 $order->words = '';
 
                 $order->is_pay = 0;
@@ -248,7 +248,6 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                         'orderDetailVipCardInfoData' => $orderDetailVipCardInfoData,
                     ]);
                     $vipCardJob->execute($queue);
-
                 }
 
                 $event = new OrderEvent();

@@ -29,7 +29,7 @@ class AppPageController extends MallController
             exit;
         }
         /* 请勿删除上面代码↑↑↑↑ */
-        return parent::init();
+        parent::init();
     }
 
     public function actionIndex()

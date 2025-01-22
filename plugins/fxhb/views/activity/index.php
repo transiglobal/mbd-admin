@@ -37,7 +37,7 @@
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -176,7 +176,7 @@
                 this.page = 1;
                 this.getList();
             },
-            
+
             pagination(currentPage) {
                 let self = this;
                 self.page = currentPage;

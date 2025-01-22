@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
@@ -41,7 +42,7 @@ class LimitBuy extends Model
             $plugin = \Yii::$app->plugin->getPlugin($sign);
             $limitBuy = $plugin->limitBuy($config);
         } catch (\Exception $exception) {
-            \Yii::warning($exception);
+            \Yii::info('不是插件，按普通商品初始化limitBuy');
             $limitBuy = new LimitBuy($config);
         }
 

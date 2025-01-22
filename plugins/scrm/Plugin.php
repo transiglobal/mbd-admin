@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
@@ -63,7 +64,7 @@ class Plugin extends \app\plugins\Plugin
                     'parent_id' => $event->user->userInfo->parent_id,
                 ]);
             } catch (\Exception $exception) {
-                \Yii::error('scrm登陆事件异常补货');
+                \Yii::error('scrm登陆事件异常');
                 \Yii::error($exception);
             }
         });

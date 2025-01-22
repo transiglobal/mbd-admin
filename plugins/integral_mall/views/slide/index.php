@@ -7,7 +7,7 @@
 ?>
 
 <div id="app" v-cloak>
-    
+
 </div>
 <script>
     const app = new Vue({

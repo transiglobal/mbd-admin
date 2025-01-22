@@ -30,7 +30,7 @@
         width: 250px;
         margin: 0 0 20px;
     }
-    
+
     .app-comment-body .input-item .el-input-group__prepend {
         background-color: #fff;
     }
@@ -50,7 +50,7 @@
         border-right: 0;
         outline: 0;
     }
-    
+
     .app-comment-body .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -139,7 +139,7 @@
                         <div>
                             <div v-for="item in scope.row.pic_url" @click="openImg(item)" style="margin: 10px;display: inline-block;cursor: pointer" >
                                 <app-image mode="aspectFill" :key="item.id" :src="item"></app-image>
-                                
+
                             </div>
                         </div>
                     </template>

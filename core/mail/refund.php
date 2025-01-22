@@ -6,7 +6,10 @@
  * Time: 20:21
  * @copyright: ©2019 云南蘑菇云科技
  * @link: http://www.mgy.cn
+ * @var \app\models\Mall $mall
+ * @var \app\models\Order $order
  */
+
 ?>
 <p>尊敬的:<b><?= $mall->name; ?></b></p>
 <h1>您有一个新的退款订单</h1>

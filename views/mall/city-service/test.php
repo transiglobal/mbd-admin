@@ -42,7 +42,7 @@
             </el-tabs>
             <!-- 顺丰 -->
             <template v-if="activeName == 'SF'">
-                
+
             </template>
             <!-- 美团 -->
             <template v-if="activeName == 'MT'">

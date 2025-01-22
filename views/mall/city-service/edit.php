@@ -252,7 +252,7 @@
                     name: '',
                     distribution_corporation: 0,
                     data: {
-                        
+
                     }
                 },
                 rules: {

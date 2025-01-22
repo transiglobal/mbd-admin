@@ -32,7 +32,7 @@
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -81,7 +81,7 @@
         padding: 0 10px;
         border: 0;
     }
-    
+
     .el-alert .el-alert__description {
         margin-top: 0;
     }

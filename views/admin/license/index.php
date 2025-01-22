@@ -262,7 +262,7 @@
                     this.btnLoading = true;
                     row.destroyPopoverVisible = false;
                     if (e.data.code === 0) {
-                        
+
                         this.loadList()
                     } else {
                         this.$message.error(e.data.msg);
@@ -304,7 +304,7 @@
                     this.licenseDialog.submitUrl = 'admin/license/update';
                     this.licenseDialog.form = JSON.parse(JSON.stringify(row));
                 }
-                
+
                 this.licenseDialog.visible = true;
             }
         }

@@ -12,7 +12,7 @@
         background-color: #fff;
         margin-bottom: 20px;
     }
-    
+
     .table-body .el-button {
         padding: 0!important;
         border: 0;
@@ -39,7 +39,7 @@
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;

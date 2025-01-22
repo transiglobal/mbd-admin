@@ -46,7 +46,7 @@
         content: " ";
         border: 4px solid #fff;
     }
-    
+
 
     .app-radio .app-radio-point:hover,
     .app-radio.is-checked .app-radio-point {

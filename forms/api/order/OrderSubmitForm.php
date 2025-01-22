@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -311,19 +312,11 @@ class OrderSubmitForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse($this);
         }
-        try {
-            $this->changeParam();
-            $data = $this->getAllData();
+        $this->changeParam();
+        $data = $this->getAllData();
 
-            $this->checkAddress($data);
-            $this->checkSupportPayTypes($data);
-        } catch (OrderException $orderException) {
-            return [
-                'code' => 1,
-                'msg' => $orderException->getMessage(),
-                'line' => $orderException->getLine()
-            ];
-        }
+        $this->checkAddress($data);
+        $this->checkSupportPayTypes($data);
 
         $token = $this->getToken();
         $dataArr = [
@@ -863,7 +856,7 @@ class OrderSubmitForm extends Model
         if ($totalSubPrice) {
             $mchItem['member_discount'] = price_format($totalSubPrice);
         }
-        
+
         return $mchItem;
     }
 
@@ -1368,12 +1361,14 @@ class OrderSubmitForm extends Model
         $sendType = $this->getSendType($mchItem);
         $sendType = $this->getGoodsSendType($mchItem, $sendType);
         $sendType = $this->getNewSendType($sendType);
-        if (!isset($formMchItem['send_type'])
+        if (
+            !isset($formMchItem['send_type'])
             || $formMchItem['send_type'] === ''
-            || $formMchItem['send_type'] === null) {
+            || $formMchItem['send_type'] === null
+        ) {
             $formMchItem['send_type'] = isset($this->form_data['send_type']) && $this->form_data['send_type'] ? $this->form_data['send_type'] : $sendType[0];
         }
-        \Yii::warning($sendType);
+        //\Yii::warning($sendType);
         if (!in_array($formMchItem['send_type'], $sendType)) {
             if (in_array(\Yii::$app->appPlatform, ['ttapp']) && $formMchItem['send_type'] == 'city') {
                 throw new OrderException('客户端不支持同城配送');
@@ -1461,12 +1456,14 @@ class OrderSubmitForm extends Model
         if (!$store) {
             return $mchItem;
         }
-        if ($store['longitude']
+        if (
+            $store['longitude']
             && $store['latitude']
             && !empty($formData['longitude'])
             && !empty($formData['latitude'])
             && is_numeric($formData['longitude'])
-            && is_numeric($formData['latitude'])) {
+            && is_numeric($formData['latitude'])
+        ) {
             $store['distance'] = get_distance($store['longitude'], $store['latitude'], $formData['longitude'], $formData['latitude']);
         } else {
             $store['distance'] = '-m';
@@ -2166,9 +2163,11 @@ class OrderSubmitForm extends Model
                 if (isset($group['list']) && is_array($group['list'])) {
                     foreach ($group['list'] as $item) {
                         if (isset($item['id'])) {
-                            if ($item['id'] == $address->province_id
+                            if (
+                                $item['id'] == $address->province_id
                                 || $item['id'] == $address->city_id
-                                || $item['id'] == $address->district_id) {
+                                || $item['id'] == $address->district_id
+                            ) {
                                 return true;
                             }
                         }
@@ -2298,9 +2297,11 @@ class OrderSubmitForm extends Model
             return true;
         }
         $mchId = $mchItem['mch']['id'];
-        if (isset($mchItem['delivery'])
+        if (
+            isset($mchItem['delivery'])
             && isset($mchItem['delivery']['send_type'])
-            && $mchItem['delivery']['send_type'] == 'city') {
+            && $mchItem['delivery']['send_type'] == 'city'
+        ) {
             return true;
         }
         $model = CommonOption::get(
@@ -2323,8 +2324,8 @@ class OrderSubmitForm extends Model
                 foreach ($group['list'] as $item) {
                     if (isset($item['id'])) {
                         if ($address && ($item['id'] == $address->province_id
-                                || $item['id'] == $address->city_id
-                                || $item['id'] == $address->district_id)) {
+                            || $item['id'] == $address->city_id
+                            || $item['id'] == $address->district_id)) {
                             $inArr = true;
                             break;
                         }
@@ -2674,7 +2675,7 @@ class OrderSubmitForm extends Model
             $arr = ['order_pay_tpl', 'order_cancel_tpl', 'order_send_tpl'];
             $list = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, $arr);
             return $list;
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
     }

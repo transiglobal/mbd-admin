@@ -63,7 +63,7 @@
         margin-bottom: 20px;
         display: inline-block;
     }
-    
+
     .item-input {
         height: 50px;
     }

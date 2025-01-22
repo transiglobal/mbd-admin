@@ -135,7 +135,7 @@
             this.loadData(1);
         },
         methods: {
-            
+
             search() {
                 this.loadData(1);
             },

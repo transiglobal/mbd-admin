@@ -128,7 +128,7 @@ class ValidateForm extends BaseValidate
         } catch(\Exception $exception) {
             throw new \Exception('公式计算异常:' . $exception->getMessage());
         } catch(\Error $error) {
-            throw new \Exception('公式计算异常:' . $exception->getMessage());
+            throw new \Exception('公式计算异常:' . $error->getMessage());
         }
 
         return $eavlCalc;

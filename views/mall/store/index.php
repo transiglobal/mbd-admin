@@ -11,7 +11,7 @@
         border: 0;
         margin: 0 5px;
     }
-    
+
     .input-item {
         display: inline-block;
         width: 250px;

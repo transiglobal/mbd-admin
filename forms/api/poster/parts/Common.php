@@ -12,6 +12,6 @@ class Common
 {
     public function qrcode(array $params, $class): string
     {
-
+        return;
     }
 }

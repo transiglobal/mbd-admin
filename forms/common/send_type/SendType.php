@@ -53,7 +53,7 @@ class SendType extends Model
                         version_compare(\Yii::$app->appVersion, '4.1.5', '<')
                         || in_array(\Yii::$app->appPlatform, ['ttapp'])
                     ) {
-                        continue;
+                        continue 2;
                     }
                     break;
                 default:

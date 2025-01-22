@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -38,7 +39,7 @@ class OrderEditForm extends Model
 
     public function getDetail()
     {
-        try {
+
             if (!$this->validate()) {
                 return $this->getErrorResponse();
             }
@@ -197,15 +198,6 @@ class OrderEditForm extends Model
                     'detail' => $order,
                 ],
             ];
-        } catch (\Exception $e) {
-            return [
-                'code' => ApiCode::CODE_ERROR,
-                'msg' => $e->getMessage(),
-                'error' => [
-                    'line' => $e->getLine(),
-                ],
-            ];
-        }
     }
 
     private function getTemplateMessage()
