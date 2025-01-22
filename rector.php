@@ -5,12 +5,12 @@
 declare(strict_types=1);
 
 use Rector\Core\Configuration\Option;
-use Rector\Set\ValueObject\SetList;
+use Rector\Set\ValueObject\LevelSetList;
 use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     // 使用 PHP 7.4 的规则集
-    $rectorConfig->sets([SetList::PHP_74]);
+    $rectorConfig->sets([LevelSetList::UP_TO_PHP_74]);
 
     // 设置要处理的目录或文件
     $rectorConfig->paths([__DIR__ . '/']);
