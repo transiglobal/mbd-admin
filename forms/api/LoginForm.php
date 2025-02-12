@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -86,12 +87,12 @@ abstract class LoginForm extends Model
             $user->access_token = \Yii::$app->security->generateRandomString();
             $user->auth_key = \Yii::$app->security->generateRandomString();
             $user->username = $userInfo->username;
+            //$user->nickname = $userInfo->nickname;
+            $user->nickname = '用户' . substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 5);
             $user->password = \Yii::$app->security
                 ->generatePasswordHash(\Yii::$app->security->generateRandomString(), 5);
-
         }
         $user->unionid = $userInfo->unionId;
-        $user->nickname = $userInfo->nickname;
         if (!$user->save()) {
             $t->rollBack();
             return $this->getErrorResponse($user);
@@ -126,13 +127,14 @@ abstract class LoginForm extends Model
         if (!$uInfo) {
             $uInfo = new UserInfo();
             $uInfo->user_id = $user->id;
-            $uInfo->avatar = $userInfo->avatar;
+            //$uInfo->avatar = $userInfo->avatar;
+            $uInfo->avatar = \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/mall/avatar.png';
             $uInfo->platform_user_id = $userInfo->platform_user_id;
             $uInfo->platform = $userInfo->platform;
             $uInfo->is_delete = 0;
-        } else {
+        } /* else {
             $uInfo->avatar = $userInfo->avatar;
-        }
+        } */
         if (!$uInfo->save()) {
             $t->rollBack();
             return $this->getErrorResponse($uInfo);

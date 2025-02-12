@@ -29,7 +29,11 @@
                         </div>
                         <div :style="cNameBoxStyle">
                             <div>用户昵称</div>
-                            <div>18888888888</div>
+
+                        </div>
+                        <div :style="cNameBoxStyle" style="display: flex; align-items: center;">
+                            <img src="statics/img/mall/user-center/icon-member.png" />
+                            <span style="margin-left: 10px;">会员等级</span>
                         </div>
                     </div>
                 </div>
