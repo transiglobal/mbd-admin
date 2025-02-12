@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -190,7 +191,7 @@ class PickLinkForm extends Model
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'mall/article/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/article-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/article-id.png',
                         'page_url_text' => '内容管理->文章列表'
                     ]
                 ]
@@ -216,23 +217,23 @@ class PickLinkForm extends Model
                 'icon' => $iconUrlPrefix . 'icon-password.png',
                 'value' => '/pages/balance/password',
             ],
-//            [
-//                'type' => 'order',
-//                'name' => '我的订单',
-//                'open_type' => '',
-//                'icon' => $iconUrlPrefix . 'icon-order.png',
-//                'value' => '/pages/order/index/index',
-//                'params' => [
-//                    [
-//                        'key' => 'status',
-//                        'value' => '',
-//                        'desc' => "status 请填写状态, 为空则跳转为 全部订单",
-//                        'is_required' => false,
-//                        'data_type' => 'number'
-//                    ]
-//                ],
-//                'ignore' => [PickLinkForm::IGNORE_TITLE],
-//            ],
+            //            [
+            //                'type' => 'order',
+            //                'name' => '我的订单',
+            //                'open_type' => '',
+            //                'icon' => $iconUrlPrefix . 'icon-order.png',
+            //                'value' => '/pages/order/index/index',
+            //                'params' => [
+            //                    [
+            //                        'key' => 'status',
+            //                        'value' => '',
+            //                        'desc' => "status 请填写状态, 为空则跳转为 全部订单",
+            //                        'is_required' => false,
+            //                        'data_type' => 'number'
+            //                    ]
+            //                ],
+            //                'ignore' => [PickLinkForm::IGNORE_TITLE],
+            //            ],
             [
                 'type' => 'order',
                 'name' => '全部订单',
@@ -310,7 +311,7 @@ class PickLinkForm extends Model
                         'is_required' => false,
                         'data_type' => 'number',
                         'page_url' => 'mall/cat/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
                         'page_url_text' => '商品管理->分类'
                     ]
                 ]
@@ -332,6 +333,14 @@ class PickLinkForm extends Model
             ],
             [
                 'type' => 'base',
+                'name' => '设置',
+                'open_type' => '',
+                'icon' => $iconUrlPrefix . 'icon-user-center.png',
+                'value' => '/pages/registered/setting',
+                'ignore' => [PickLinkForm::IGNORE_TITLE],
+            ],
+            [
+                'type' => 'base',
                 'name' => '商品列表',
                 'open_type' => '',
                 'icon' => $iconUrlPrefix . 'icon-goods.png',
@@ -344,7 +353,7 @@ class PickLinkForm extends Model
                         'is_required' => false,
                         'data_type' => 'number',
                         'page_url' => 'mall/cat/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
                         'page_url_text' => '商品管理->分类'
                     ]
                 ]
@@ -363,7 +372,7 @@ class PickLinkForm extends Model
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'mall/goods/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/goods-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/goods-id.png',
                         'page_url_text' => '商品管理->商品列表'
                     ]
                 ],
@@ -383,7 +392,7 @@ class PickLinkForm extends Model
                         'is_required' => false,
                         'data_type' => 'number',
                         'page_url' => 'mall/topic-type/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/topic-cat-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/topic-cat-id.png',
                         'page_url_text' => '内容管理->专题标签'
                     ]
                 ],
@@ -403,7 +412,7 @@ class PickLinkForm extends Model
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'mall/topic/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/topic-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/topic-id.png',
                         'page_url_text' => '内容管理->专题'
                     ]
                 ],
@@ -416,8 +425,8 @@ class PickLinkForm extends Model
                 'open_type' => self::OPEN_TYPE_3,
                 'icon' => $iconUrlPrefix . 'icon-mini.png',
                 'value' => self::OPEN_TYPE_3,
-//                'page_url' => 'plugin/wxapp/app-upload',
-//                'page_url_text' => '小程序发布->可跳转小程序设置',
+                //                'page_url' => 'plugin/wxapp/app-upload',
+                //                'page_url_text' => '小程序发布->可跳转小程序设置',
                 'remark' => '',
                 'params' => [
                     [
@@ -705,7 +714,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择商品",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                     ],
                     [
                         'key' => 'mch_id',
@@ -714,7 +723,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
             ],
@@ -732,7 +741,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
             ],
@@ -750,7 +759,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                     [
                         'key' => 'cat_id',
@@ -759,7 +768,7 @@ class PickLinkForm extends Model
                         'is_required' => false,
                         'data_type' => 'number',
                         'page_url' => 'mall/cat/index',
-//                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
+                        //                        'pic_url' => $iconUrlPrefix . 'example_image/cat-id.png',
                         'page_url_text' => '商品管理->分类'
                     ]
                 ],
@@ -778,7 +787,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
             ],
@@ -795,7 +804,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择微淘",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                     ],
                     [
                         'key' => 'mch_id',
@@ -804,7 +813,7 @@ class PickLinkForm extends Model
                         'desc' => "填写店铺的ID",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ]
             ],
@@ -822,7 +831,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
             ],
@@ -840,7 +849,7 @@ class PickLinkForm extends Model
                         'desc' => "请选择店铺",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
             ],
