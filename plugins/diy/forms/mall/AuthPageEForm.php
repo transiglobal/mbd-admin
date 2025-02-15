@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -26,14 +27,15 @@ class AuthPageEForm extends Model
     public $pic_url;
     public $is_open;
     public $hotspot;
-    public $hotspot_cancel;
+    public $hotspot_agree;
+    public $hotspot_disagree;
     public $hotspot_link;
 
     public function rules()
     {
         $picUrl = \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/app/mall';
         return [
-            [['pic_url', 'is_open', 'hotspot', 'hotspot_cancel', 'hotspot_link'], 'trim'],
+            [['pic_url', 'is_open', 'hotspot', 'hotspot_agree', 'hotspot_disagree', 'hotspot_link'], 'trim'],
             [['pic_url'], 'default', 'value' => $picUrl . '/auth-default.png']
         ];
     }
@@ -56,15 +58,19 @@ class AuthPageEForm extends Model
             if (!$this->hotspot) {
                 throw new \Exception('需要添加登录按钮热区');
             }
-            if (!$this->hotspot_cancel) {
-                throw new \Exception('需要添加暂不登录按钮热区');
+            if (!$this->hotspot_agree) {
+                throw new \Exception('需要添加同意按钮热区');
+            }
+            if (!$this->hotspot_disagree) {
+                throw new \Exception('需要添加不同意按钮热区');
             }
             $commonAlonePage = CommonAlonePage::getCommon($this->mall);
             $attributes = [
                 'params' => \Yii::$app->serializer->encode([
                     'pic_url' => $this->pic_url,
                     'hotspot' => $this->hotspot,
-                    'hotspot_cancel' => $this->hotspot_cancel,
+                    'hotspot_agree' => $this->hotspot_agree,
+                    'hotspot_disagree' => $this->hotspot_disagree,
                     'hotspot_link' => $this->hotspot_link,
                 ]),
                 'type' => 'auth',
@@ -95,8 +101,9 @@ class AuthPageEForm extends Model
                 'is_open' => $model->is_open,
                 'pic_url' => $model->params ? $model->params->pic_url : '',
                 'hotspot' => $model->params ? $model->params->hotspot : '',
-                'hotspot_cancel' => $model->params && isset($model->params->hotspot_cancel) ? $model->params->hotspot_cancel : '',
-                'hotspot_link' => $model->params && isset($model->params->hotspot_link) ? $model->params->hotspot_link: '',
+                'hotspot_agree' => $model->params && isset($model->params->hotspot_agree) ? $model->params->hotspot_agree : '',
+                'hotspot_disagree' => $model->params && isset($model->params->hotspot_disagree) ? $model->params->hotspot_disagree : '',
+                'hotspot_link' => $model->params && isset($model->params->hotspot_link) ? $model->params->hotspot_link : '',
             ]
         ];
     }

@@ -99,7 +99,7 @@ Vue.component('app-map', {
         // 初始化地图
         initMap() {
             let self = this;
-            let center = new qq.maps.LatLng(self.latitude, self.longitude); // 默认坐标
+            let center = new qq.maps.LatLng(-34.397, 150.644); // 默认坐标
             self.map = new qq.maps.Map(
                 document.getElementById("container"), {
                     center: center,

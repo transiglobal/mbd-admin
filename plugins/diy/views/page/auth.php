@@ -72,13 +72,24 @@ $picUrl = str_replace('http://', 'https://', $picUrl);
                     </el-form-item>
                     <el-form-item prop="pic_url" label="热区">
                         <div flex="dir:left">
-                            <app-hotspot :multiple="true" width="650px" height="700px" @confirm="confirm" :max="3"
+                            <app-hotspot :multiple="true" width="650px" height="700px" @confirm="confirm" :max="4"
                                 mode="auth" :hotspot-array="hotspot()"
                                 :pic-url="ruleForm.pic_url ? ruleForm.pic_url : default_pic_url">
                                 <el-button>划分热区</el-button>
                             </app-hotspot>
                         </div>
-                        <div>注：需要划分两个热区：一个是登录按钮热区，一个是暂不登录按钮热区</div>
+                        <div>
+                            <p style="font-size: 12px; color: grey;">
+                                注：需要划分4个热区：
+                            <ul style="font-size: 12px; line-height: 1;color: grey;">
+                                <li>登录按钮区</li>
+                                <li>同意协议热区</li>
+                                <li>不同意协议热区</li>
+                                <li>链接热区（通常为用户协议内容</li>
+                            </ul>
+                            </p>
+
+                        </div>
                     </el-form-item>
                 </el-card>
                 <el-button class="button-item" type="primary" size="small" :loading="submitLoading"
@@ -102,7 +113,8 @@ const app = new Vue({
                 pic_url: '',
                 is_open: 0,
                 hotspot: '',
-                hotspot_cancel: '',
+                hotspot_agree: '',
+                hotspot_disagree: '',
                 hotspot_link: '',
             },
             rules: {},
@@ -119,15 +131,19 @@ const app = new Vue({
         // 划分热区
         confirm(e) {
             this.ruleForm.hotspot = '';
-            this.ruleForm.hotspot_cancel = '';
+            this.ruleForm.hotspot_disagree = '';
+            this.ruleForm.hotspot_agree = '';
             this.ruleForm.hotspot_link = '';
             for (let i of e) {
 
                 if (i.open_type == 'login') {
                     this.ruleForm.hotspot = i;
                 }
-                if (i.open_type == 'cancel') {
-                    this.ruleForm.hotspot_cancel = i;
+                if (i.open_type == 'agree') {
+                    this.ruleForm.hotspot_agree = i;
+                }
+                if (i.open_type == 'disagree') {
+                    this.ruleForm.hotspot_disagree = i;
                 }
                 if (i.open_type == 'link') {
                     this.ruleForm.hotspot_link = i;
@@ -144,8 +160,12 @@ const app = new Vue({
                 this.$message.error('请先选择登录按钮热区');
                 return;
             }
-            if (!this.ruleForm.hotspot_cancel) {
-                this.$message.error('请先选择不登录按钮热区');
+            if (!this.ruleForm.hotspot_agree) {
+                this.$message.error('请先选择同意按钮热区');
+                return;
+            }
+            if (!this.ruleForm.hotspot_disagree) {
+                this.$message.error('请先选择不同意按钮热区');
                 return;
             }
             this.$refs[formName].validate(valid => {
@@ -192,8 +212,11 @@ const app = new Vue({
             if (this.ruleForm.hotspot) {
                 res.push(this.ruleForm.hotspot);
             }
-            if (this.ruleForm.hotspot_cancel) {
-                res.push(this.ruleForm.hotspot_cancel);
+            if (this.ruleForm.hotspot_agree) {
+                res.push(this.ruleForm.hotspot_agree);
+            }
+            if (this.ruleForm.hotspot_disagree) {
+                res.push(this.ruleForm.hotspot_disagree);
             }
             if (this.ruleForm.hotspot_link) {
                 res.push(this.ruleForm.hotspot_link);
