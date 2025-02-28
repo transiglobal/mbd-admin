@@ -25,7 +25,6 @@ $static = Yii::$app->request->hostInfo . Yii::$app->request->baseUrl;
     position: absolute;
     left: 0;
     top: 0;
-    border: 1px dashed #5CB3FD;
     z-index: 100;
 }
 
@@ -100,11 +99,8 @@ $static = Yii::$app->request->hostInfo . Yii::$app->request->baseUrl;
                     <div style="position: relative;" ref="box">
                         <div class="shadow" :style="{zIndex: zIndex}" @click="click" @mousedown="mousedown"
                             @mouseup="mouseup" @mousemove="mousemove" @mouseout="mouseout "></div>
-                        <div class="hotspot"
-                            :style="{width:item.width+'px',height:item.height+'px',left:item.left+'px',
-                             top:item.top+'px', maxWidth:'calc('+width+' - '+item.left+'px)',
-                             maxHeight:'calc('+height+' - '+item.top+'px)', backgroundColor: index == key ? 'rgba(92, 179, 253, 0.2)' : ''}"
-                            @click="select(key)" v-for="(item, key) in hotspotList" :data-index="key">
+                        <div class="hotspot" :style="getHotspotStyle(item, key)" @click="select(key)"
+                            v-for="(item, key) in hotspotList" :data-index="key">
                             <div class="close" @click.stop="del(key)" v-if="item.is_close">
                                 <img style="width: 32px;height: 32px"
                                     src="<?= $static ?>/statics/img/mall/icon-close.png">
@@ -186,6 +182,11 @@ $static = Yii::$app->request->hostInfo . Yii::$app->request->baseUrl;
                             </el-radio-group>
                         </el-form-item>
 
+                        <el-form-item label="选中边框颜色"
+                            v-if="mode == 'auth' && (hotspotList[index].open_type == 'agree' || hotspotList[index].open_type == 'disagree')">
+                            <el-color-picker v-model="hotspotList[index].border_color" show-alpha></el-color-picker>
+                        </el-form-item>
+
                         <el-form-item prop="params" label="自定义按钮"
                             v-if="mode == 'auth' && hotspotList[index].open_type == 'link'">
                             <div @click="searchIndex(index)">
@@ -249,7 +250,8 @@ Vue.component('app-hotspot', {
                 defaultY: 0,
                 is_close: false,
                 link: '',
-                open_type: ''
+                open_type: '',
+                border_color: '#5CB3FD'
             },
             hotspotList: [],
             index: -1,
@@ -349,6 +351,7 @@ Vue.component('app-hotspot', {
             hotspot.top = position.y;
             hotspot.defaultX = position.x;
             hotspot.defaultY = position.y;
+            hotspot.border_color = this.hotspot.border_color;
             this.hotspotList.push(hotspot);
             this.index = this.hotspotList.length - 1;
             this.zIndex = 102;
@@ -416,6 +419,25 @@ Vue.component('app-hotspot', {
                 }
             }
             return false;
+        },
+        getHotspotStyle(item, key) {
+            const isAgreeOrDisagree = item.open_type == 'agree' || item.open_type == 'disagree';
+            const hasCustomColor = item.border_color && item.border_color != '#5CB3FD';
+
+            return {
+                width: item.width + 'px',
+                height: item.height + 'px',
+                left: item.left + 'px',
+                top: item.top + 'px',
+                maxWidth: 'calc(' + this.width + ' - ' + item.left + 'px)',
+                maxHeight: 'calc(' + this.height + ' - ' + item.top + 'px)',
+                backgroundColor: this.index == key ? 'rgba(92, 179, 253, 0.2)' : '',
+                border: (isAgreeOrDisagree && hasCustomColor ?
+                        '3px solid ' :
+                        (isAgreeOrDisagree ? '1px dashed ' : '1px dashed ')) +
+                    (item.border_color || '#5CB3FD'),
+                borderRadius: (isAgreeOrDisagree && hasCustomColor) ? '8px' : '0'
+            };
         }
     }
 })
