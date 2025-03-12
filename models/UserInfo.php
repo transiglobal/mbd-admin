@@ -10,6 +10,7 @@ use Yii;
  * @property string $id
  * @property int $user_id
  * @property string $avatar 头像
+ * @property string $birthday 生日
  * @property string $platform_user_id 用户所属平台的用户id
  * @property int $integral 积分
  * @property int $total_integral 最高积分
@@ -58,7 +59,7 @@ class UserInfo extends ModelActiveRecord
             [['user_id', 'integral', 'total_integral', 'parent_id', 'is_blacklist', 'is_delete', 'temp_parent_id'], 'integer'],
             [['balance', 'total_balance'], 'number'],
             [['junior_at'], 'safe'],
-            [['avatar', 'platform_user_id', 'contact_way', 'remark', 'platform', 'remark_name', 'pay_password'], 'string', 'max' => 255],
+            [['avatar', 'platform_user_id', 'contact_way', 'remark', 'platform', 'remark_name', 'pay_password', 'birthday'], 'string', 'max' => 255],
         ];
     }
 
@@ -86,6 +87,7 @@ class UserInfo extends ModelActiveRecord
             'temp_parent_id' => '临时上级',
             'remark_name' => '备注名',
             'pay_password' => '支付密码',
+            'birthday' => '生日',
         ];
     }
 

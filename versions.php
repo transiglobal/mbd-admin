@@ -1852,6 +1852,7 @@ EOF;
         $sql = <<<EOF
 ALTER TABLE `zjhj_bd_city_preview_order` ADD COLUMN `city_service_type` VARCHARACTER(255) DEFAULT '' COMMENT '配送服务类型';
 ALTER TABLE `zjhj_bd_city_preview_order` ADD COLUMN `mall_id` int(11) DEFAULT 0 COMMENT '商城ID';
+ALTER TABLE `zjhj_bd_user_info` ADD `birthday` DATE NULL COMMENT '用户生日' AFTER `platform_user_id`;
 EOF;
         sql_execute($sql);
     },

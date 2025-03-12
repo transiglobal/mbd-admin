@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -111,7 +112,7 @@ class UserForm extends Model
 
             $list = $query->select('u.id,u.nickname,s.name')->apiPage()->asArray()->all();
             foreach ($list as $k => $v) {
-                $list[$k]['new_name'] = "(".$v['id'].")" . $v['nickname'];
+                $list[$k]['new_name'] = "(" . $v['id'] . ")" . $v['nickname'];
                 if ($v['name']) {
                     $list[$k]['new_name'] .= '/' . $v['name'];
                 }
@@ -227,12 +228,21 @@ class UserForm extends Model
             ->select(['COALESCE(SUM(`refund_price`),0)']);
         $mall_members = MallMembers::findAll(['mall_id' => \Yii::$app->mall->id, 'status' => 1, 'is_delete' => 0]);
 
-        $query->select(['i.*', 'u.nickname', 'u.mobile', 'd.member_level', 'd.is_admin', 'coupon_count' => $couponQuery, 'u.mobile',
+        $query->select([
+            'i.*',
+            'u.nickname',
+            'u.mobile',
+            'd.member_level',
+            'd.is_admin',
+            'coupon_count' => $couponQuery,
+            'u.mobile',
             'order_count' => $orderQuery,
             'order_sum' => $orderSum,
             'order_sum_cancel' => $orderSumCancel,
             'order_sum_refund' => $orderSumRefund,
-            'card_count' => $cardQuery, 'u.created_at']);
+            'card_count' => $cardQuery,
+            'u.created_at'
+        ]);
 
         switch ($this->sort) {
             case 'price_count_desc':
@@ -346,10 +356,11 @@ class UserForm extends Model
             'nickname' => $user->nickname,
             'mobile' => $user->mobile,
             'avatar' => $user->userInfo->avatar,
+            'birthday' => $user->userInfo->birthday,
             'contact_way' => $user->userInfo->contact_way,
             'remark' => $user->userInfo->remark,
             'is_blacklist' => $user->userInfo->is_blacklist,
-            'new_name' => $user->parent ? "(".$user->parent->id.")" . $user->parent->nickname : $parentName,
+            'new_name' => $user->parent ? "(" . $user->parent->id . ")" . $user->parent->nickname : $parentName,
             'money' => $user->share ? $user->share->money : 0,
             'member_level' => (int) $user->identity->member_level,
             'created_at' => $user->created_at,
@@ -599,7 +610,7 @@ class UserForm extends Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             if (!$this->num) {
-               throw new \Exception('请填写积分');
+                throw new \Exception('请填写积分');
             }
 
             $userList = User::find()->andWhere(['mall_id' => \Yii::$app->mall->id, 'id' => $this->batch_ids])->with('userInfo')->all();
@@ -652,7 +663,7 @@ class UserForm extends Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             if (!$this->price) {
-               throw new \Exception('请填写余额');
+                throw new \Exception('请填写余额');
             }
 
             $userList = User::find()->andWhere(['mall_id' => \Yii::$app->mall->id, 'id' => $this->batch_ids])->with('userInfo')->all();

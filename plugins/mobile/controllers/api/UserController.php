@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
@@ -31,6 +32,15 @@ class UserController extends ApiController
         $form->scenario = 'u_avatar';
         $form->attributes = \Yii::$app->request->post();
         return $this->asJson($form->avatar());
+    }
+
+    // 修改生日
+    public function actionBirthday()
+    {
+        $form = new UserForm();
+        $form->scenario = 'u_birthday';
+        $form->attributes = \Yii::$app->request->post();
+        return $this->asJson($form->birthday());
     }
 
     // 修改昵称

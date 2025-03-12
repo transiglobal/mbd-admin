@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
@@ -25,6 +26,8 @@ class UserForm extends Model
 
     public $nickname;
 
+    public $birthday;
+
     public $password;
 
     public $validate_code_id;
@@ -44,6 +47,7 @@ class UserForm extends Model
         $scenarios = parent::scenarios();
         $scenarios['u_avatar'] = ['avatar'];
         $scenarios['u_nickname'] = ['nickname'];
+        $scenarios['u_birthday'] = ['birthday'];
         $scenarios['u_password'] = ['old_password', 'new_password', 'again_password'];
         $scenarios['u_mobile'] = ['mobile', 'sms_captcha', 'validate_code_id', 'key'];
         $scenarios['validate_by_password'] = ['password'];
@@ -58,20 +62,27 @@ class UserForm extends Model
             ['avatar', 'required', 'on' => 'u_avatar'],
             ['nickname', 'required', 'on' => 'u_nickname'],
             ['password', 'required', 'on' => 'validate_by_password'],
-            [['mobile', 'sms_captcha', 'validate_code_id'], 'required',
-                'on' => ['validate_by_mobile', 'u_mobile', 'u_mobile_password']],
+            ['birthday', 'required', 'on' => 'u_birthday'],
+            [
+                ['mobile', 'sms_captcha', 'validate_code_id'],
+                'required',
+                'on' => ['validate_by_mobile', 'u_mobile', 'u_mobile_password']
+            ],
             [['key'], 'required', 'on' => 'u_mobile'],
-            [['sms_captcha'], ValidateCodeValidator::class,
+            [
+                ['sms_captcha'],
+                ValidateCodeValidator::class,
                 'mobileAttribute' => 'mobile',
                 'validateCodeIdAttribute' => 'validate_code_id',
                 'on' => ['validate_by_mobile', 'u_mobile']
             ],
             [['old_password'], 'required', 'on' => 'u_password'],
             [['new_password', 'again_password'], 'required', 'on' => ['u_password', 'u_mobile_password']],
-            [['avatar', 'nickname', 'key', 'old_password', 'new_password', 'again_password'], 'trim'],
-            [['avatar', 'nickname', 'key', 'old_password', 'new_password', 'again_password'], 'string'],
+            [['avatar', 'nickname', 'birthday', 'key', 'old_password', 'new_password', 'again_password'], 'trim'],
+            [['avatar', 'nickname', 'birthday', 'key', 'old_password', 'new_password', 'again_password'], 'string'],
             [['old_password', 'new_password', 'again_password'], 'string', 'min' => 6, 'max' => 15],
-            ['nickname', 'string', 'min' => 1, 'max' => 16]
+            ['nickname', 'string', 'min' => 1, 'max' => 16],
+            ['birthday', 'date', 'format' => 'php:Y-m-d']
         ];
     }
 
@@ -81,6 +92,7 @@ class UserForm extends Model
             'avatar' => '头像',
             'nickname' => '昵称',
             'mobile' => '手机号',
+            'birthday' => '生日',
             'sms_captcha' => '手机验证码',
             'validate_code_id' => '验证id',
             'password' => '验证密码',
@@ -123,6 +135,29 @@ class UserForm extends Model
         $user->nickname = $this->nickname;
         if (!$user->save()) {
             return $this->getErrorResponse($user);
+        }
+        return $this->success(['msg' => '设置成功']);
+    }
+
+    /**
+     * @return array
+     * 修改生日
+     */
+    public function birthday()
+    {
+        if (!$this->validate()) {
+            return $this->getErrorResponse();
+        }
+        /** @var User $user */
+        $user = \Yii::$app->user->identity;
+
+        if (!$user->userInfo) {
+            return $this->fail(['msg' => '用户信息不存在']);
+        }
+
+        $user->userInfo->birthday = $this->birthday;
+        if (!$user->userInfo->save()) {
+            return $this->getErrorResponse($user->userInfo);
         }
         return $this->success(['msg' => '设置成功']);
     }

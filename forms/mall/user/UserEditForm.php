@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -27,6 +28,7 @@ class UserEditForm extends Model
 
     public $is_blacklist;
     public $remark;
+    public $birthday;
     public $contact_way;
     public $parent_id;
     public $remark_name;
@@ -36,7 +38,8 @@ class UserEditForm extends Model
         return [
             [['parent_id', 'is_blacklist', 'id', 'member_level'], 'integer'],
             [['money'], 'number', 'max' => 999999],
-            [['contact_way', 'remark', 'remark_name'], 'string', 'max' => 255],
+            [['contact_way', 'remark', 'remark_name',], 'string', 'max' => 255],
+            [['birthday'], 'date', 'format' => 'php:Y-m-d'],
         ];
     }
 
@@ -51,6 +54,7 @@ class UserEditForm extends Model
             'remark' => '备注',
             'money' => '佣金',
             'remark_name' => '备注名',
+            'birthday' => '生日',
         ];
     }
 
@@ -82,6 +86,7 @@ class UserEditForm extends Model
         $form->userInfo->parent_id = $this->parent_id;
         $form->userInfo->junior_at = mysql_timestamp();
         $form->userInfo->remark = $this->remark;
+        $form->userInfo->birthday = $this->birthday;
         $form->userInfo->contact_way = $this->contact_way;
         $form->userInfo->remark_name = $this->remark_name;
         $form->identity->member_level = $this->member_level;
@@ -117,7 +122,9 @@ class UserEditForm extends Model
                     $name = '普通会员';
                     if ($this->member_level > 0) {
                         $mallMember = MallMembers::findOne([
-                            'level' => $this->member_level, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                            'level' => $this->member_level,
+                            'mall_id' => \Yii::$app->mall->id,
+                            'is_delete' => 0
                         ]);
                         $name = $mallMember->name;
                     }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -77,7 +78,8 @@ class UserInfoForm extends Model
             $level = MallMembers::findOne([
                 'mall_id' => \Yii::$app->mall->id,
                 'level' => $user->identity->member_level,
-                'status' => 1, 'is_delete' => 0
+                'status' => 1,
+                'is_delete' => 0
             ]);
             if ($level) {
                 $levelName = $level->name;
@@ -107,6 +109,7 @@ class UserInfoForm extends Model
             'nickname' => $user->nickname,
             'mobile' => $user->mobile,
             'avatar' => $userInfo->avatar,
+            'birthday' => $userInfo->birthday,
             'integral' => $userInfo->integral,
             'balance' => $userInfo->balance,
             'options' => $userInfo,

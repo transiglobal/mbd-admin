@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -14,7 +15,7 @@ Yii::$app->loadViewComponent('app-user-batch');
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -29,13 +30,13 @@ Yii::$app->loadViewComponent('app-user-batch');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -74,6 +75,7 @@ Yii::$app->loadViewComponent('app-user-batch');
         height: 15px;
         line-height: 15px;
     }
+
     .remark {
         word-break: break-all;
         text-overflow: ellipsis;
@@ -96,12 +98,8 @@ Yii::$app->loadViewComponent('app-user-batch');
         <div slot="header">
             <div>
                 <span>用户管理</span>
-                <app-new-export-dialog-2 
-                    style="float: right;margin-top: -5px" 
-                    :field_list='exportList' 
-                    :params="searchData"
-                    action_url="mall/user/index"
-                    @selected="exportConfirm">
+                <app-new-export-dialog-2 style="float: right;margin-top: -5px" :field_list='exportList'
+                    :params="searchData" action_url="mall/user/index" @selected="exportConfirm">
                 </app-new-export-dialog-2>
             </div>
         </div>
@@ -112,10 +110,12 @@ Yii::$app->loadViewComponent('app-user-batch');
             </el-select>
             <el-select size="small" v-model="searchData.platform" @change='search' class="select">
                 <el-option key="0" label="全部平台" value="0"></el-option>
-                <el-option v-for="(item, index) in platformList" :key="item.key" :label="item.name" :value="item.key"></el-option>
+                <el-option v-for="(item, index) in platformList" :key="item.key" :label="item.name" :value="item.key">
+                </el-option>
             </el-select>
             <div class="input-item">
-                <el-input @keyup.enter.native="search" size="small" placeholder="请输入ID/昵称/手机号/备注/联系方式" v-model="searchData.keyword" clearable @clear="search">
+                <el-input @keyup.enter.native="search" size="small" placeholder="请输入ID/昵称/手机号/备注/联系方式"
+                    v-model="searchData.keyword" clearable @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
@@ -124,35 +124,30 @@ Yii::$app->loadViewComponent('app-user-batch');
                     <slot name="batch" :item="item.item"></slot>
                 </template>
             </app-user-batch>
-            <el-table
-            ref="multipleTable"
-            class="table-info"
-            :data="form"
-            border
-            style="width: 100%"
-            v-loading="listLoading"
-            @selection-change="handleSelectionChange">
-                <el-table-column
-                  type="selection"
-                  width="55">
+            <el-table ref="multipleTable" class="table-info" :data="form" border style="width: 100%"
+                v-loading="listLoading" @selection-change="handleSelectionChange">
+                <el-table-column type="selection" width="55">
                 </el-table-column>
                 <el-table-column prop="user_id" label="ID" width="75"></el-table-column>
                 <el-table-column label="头像" width="300">
                     <template slot-scope="scope">
                         <div>
                             <div flex="dir:left cross:center">
-                                <app-image mode="aspectFill" style="margin-right: 8px;flex-shrink: 0" :src="scope.row.avatar"></app-image>
+                                <app-image mode="aspectFill" style="margin-right: 8px;flex-shrink: 0"
+                                    :src="scope.row.avatar"></app-image>
                                 <div style="width: 100%;">
                                     <!--                             <el-button class="edit-sort" type="text" @click="editRemark(scope.row)">
                                                                     <img src="statics/img/mall/order/edit.png" alt="">
                                                                 </el-button> -->
                                     <div>{{scope.row.nickname}}</div>
-                                    <el-tooltip v-if="scope.row.remark_name" effect="dark" placement="bottom-start" :content="`备注名：${scope.row.remark_name}`">
+                                    <el-tooltip v-if="scope.row.remark_name" effect="dark" placement="bottom-start"
+                                        :content="`备注名：${scope.row.remark_name}`">
                                         <div class="remark_name">备注名：{{scope.row.remark_name}}</div>
                                     </el-tooltip>
                                     <div flex="main:justify" style="width: 100%;">
                                         <img class="platform-img" :src="scope.row.platform_icon" alt="">
-                                        <el-button v-if="scope.row.platform_user_id" @click="openId(scope.$index)" type="success" style="padding:5px !important;">显示OpenId</el-button>
+                                        <el-button v-if="scope.row.platform_user_id" @click="openId(scope.$index)"
+                                            type="success" style="padding:5px !important;">显示OpenId</el-button>
                                     </div>
                                 </div>
                             </div>
@@ -169,7 +164,8 @@ Yii::$app->loadViewComponent('app-user-batch');
                 </el-table-column>
                 <el-table-column prop="remark" label="备注" width="180">
                     <template slot-scope="scope">
-                        <el-tooltip class="item" v-if="scope.row.showRemark" effect="dark" :content="scope.row.remark" placement="top">
+                        <el-tooltip class="item" v-if="scope.row.showRemark" effect="dark" :content="scope.row.remark"
+                            placement="top">
                             <div class="remark">{{scope.row.remark}}</div>
                         </el-tooltip>
                         <div v-else class="remark">{{scope.row.remark}}</div>
@@ -177,47 +173,56 @@ Yii::$app->loadViewComponent('app-user-batch');
                 </el-table-column>
                 <el-table-column prop="mobile" label="手机号" width="120">
                 </el-table-column>
+                <el-table-column prop="birthday" label="生日" width="120">
+                    <template slot-scope="scope">
+                        <span>{{scope.row.birthday || '--'}}</span>
+                    </template>
+                </el-table-column>
                 <el-table-column prop="member_level" label="会员类型" width="120">
                     <template slot-scope="scope">
-                        <div v-if="scope.row.member_level == item.level" v-for="item in mall_members">{{item.name}}</div>
+                        <div v-if="scope.row.member_level == item.level" v-for="item in mall_members">{{item.name}}
+                        </div>
                         <div v-if="scope.row.member_level == 0">普通用户</div>
                     </template>
                 </el-table-column>
                 <el-table-column prop="order_count" label="订单数">
                     <template slot-scope="scope">
                         <el-button type="text" @click="$navigate({r: 'mall/order/index', user_id:scope.row.user_id})"
-                                   v-text="scope.row.order_count"></el-button>
+                            v-text="scope.row.order_count"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="coupon_count" label="优惠券数量">
                     <template slot-scope="scope">
                         <el-button type="text" @click="$navigate({r: 'mall/user/coupon', user_id:scope.row.user_id})"
-                                   v-text="scope.row.coupon_count"></el-button>
+                            v-text="scope.row.coupon_count"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="card_count" label="卡券数量">
                     <template slot-scope="scope">
                         <el-button type="text" @click="$navigate({r: 'mall/user/card', user_id:scope.row.user_id})"
-                                   v-text="scope.row.card_count"></el-button>
+                            v-text="scope.row.card_count"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="balance" label="余额">
                     <template slot-scope="scope">
-                        <el-button type="text" @click="$navigate({r: 'mall/user/balance-log', user_id:scope.row.user_id})"
-                                   v-text="scope.row.balance"></el-button>
+                        <el-button type="text"
+                            @click="$navigate({r: 'mall/user/balance-log', user_id:scope.row.user_id})"
+                            v-text="scope.row.balance"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="integral" label="积分">
                     <template slot-scope="scope">
-                        <el-button type="text" @click="$navigate({r: 'mall/user/integral-log', user_id:scope.row.user_id})"
-                                   v-text="scope.row.integral"></el-button>
+                        <el-button type="text"
+                            @click="$navigate({r: 'mall/user/integral-log', user_id:scope.row.user_id})"
+                            v-text="scope.row.integral"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="created_at" label="加入时间" width="180"></el-table-column>
-                <el-table-column label="操作" width="220"  fixed="right">
+                <el-table-column label="操作" width="220" fixed="right">
                     <template slot-scope="scope">
                         <el-tooltip class="item" effect="dark" content="编辑" placement="top">
-                            <el-button circle type="text" size="mini" @click="$navigate({r: 'mall/user/edit', id:scope.row.user_id, page: page})">
+                            <el-button circle type="text" size="mini"
+                                @click="$navigate({r: 'mall/user/edit', id:scope.row.user_id, page: page})">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-button>
                         </el-tooltip>
@@ -240,8 +245,9 @@ Yii::$app->loadViewComponent('app-user-batch');
                 </el-table-column>
             </el-table>
             <div flex="dir:right" style="margin-top: 20px;">
-                <el-pagination @current-change="pagination" hide-on-single-page background layout="total, prev, pager, next, jumper"
-                               :total="pageCount" :page-size="pageSize" :current-page="currentPage"></el-pagination>
+                <el-pagination @current-change="pagination" hide-on-single-page background
+                    layout="total, prev, pager, next, jumper" :total="pageCount" :page-size="pageSize"
+                    :current-page="currentPage"></el-pagination>
             </div>
         </div>
         <!-- 编辑积分 -->
@@ -252,7 +258,8 @@ Yii::$app->loadViewComponent('app-user-batch');
                     <el-radio v-model="integralForm.type" label="2">扣除</el-radio>
                 </el-form-item>
                 <el-form-item label="积分数" prop="num" size="small">
-                    <el-input oninput="this.value = this.value.replace(/[^0-9]/g, '');" v-model="integralForm.num" :max="999999999"></el-input>
+                    <el-input oninput="this.value = this.value.replace(/[^0-9]/g, '');" v-model="integralForm.num"
+                        :max="999999999"></el-input>
                 </el-form-item>
                 <el-form-item label="充值图片" prop="pic_url">
                     <app-attachment :multiple="false" :max="1" @selected="integralPicUrl">
@@ -332,12 +339,16 @@ Yii::$app->loadViewComponent('app-user-batch');
                     remark: '',
                 },
                 integralFormRules: {
-                    type: [
-                        {required: true, message: '操作不能为空', trigger: 'blur'},
-                    ],
-                    num: [
-                        {required: true, message: '积分数不能为空', trigger: 'blur'},
-                    ],
+                    type: [{
+                        required: true,
+                        message: '操作不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    num: [{
+                        required: true,
+                        message: '积分数不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
 
                 //余额
@@ -349,12 +360,16 @@ Yii::$app->loadViewComponent('app-user-batch');
                     remark: '',
                 },
                 balanceFormRules: {
-                    type: [
-                        {required: true, message: '操作不能为空', trigger: 'blur'},
-                    ],
-                    num: [
-                        {required: true, message: '金额不能为空', trigger: 'blur'},
-                    ],
+                    type: [{
+                        required: true,
+                        message: '操作不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    num: [{
+                        required: true,
+                        message: '金额不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
 
                 multipleSelection: [],
@@ -362,17 +377,16 @@ Yii::$app->loadViewComponent('app-user-batch');
             };
         },
         methods: {
-            strlen(str){
+            strlen(str) {
                 var len = 0;
-                for (var i=0; i<str.length; i++) {
-                 var c = str.charCodeAt(i);
-                //单字节加1
-                 if ((c >= 0x0001 && c <= 0x007e) || (0xff60<=c && c<=0xff9f)) {
-                   len++;
-                 }
-                 else {
-                  len+=2;
-                 }
+                for (var i = 0; i < str.length; i++) {
+                    var c = str.charCodeAt(i);
+                    //单字节加1
+                    if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+                        len++;
+                    } else {
+                        len += 2;
+                    }
                 }
                 return len;
             },
@@ -417,7 +431,9 @@ Yii::$app->loadViewComponent('app-user-batch');
                 }
             },
             handleIntegral(row) {
-                this.integralForm = Object.assign(this.integralForm, {user_id: row.user_id});
+                this.integralForm = Object.assign(this.integralForm, {
+                    user_id: row.user_id
+                });
                 this.dialogIntegral = true;
             },
             integralSubmit() {
@@ -453,7 +469,9 @@ Yii::$app->loadViewComponent('app-user-batch');
                 }
             },
             handleBalance(row) {
-                this.balanceForm = Object.assign(this.balanceForm, {user_id: row.user_id});
+                this.balanceForm = Object.assign(this.balanceForm, {
+                    user_id: row.user_id
+                });
                 this.dialogBalance = true;
             },
             balanceSubmit() {
@@ -504,9 +522,9 @@ Yii::$app->loadViewComponent('app-user-batch');
                 }).then(e => {
                     if (e.data.code === 0) {
                         this.form = e.data.data.list;
-                        for(item of this.form) {
+                        for (item of this.form) {
                             item.showRemark = false;
-                            if(this.strlen(item.remark) > 42) {
+                            if (this.strlen(item.remark) > 42) {
                                 item.showRemark = true;
                             }
                         }
@@ -532,10 +550,10 @@ Yii::$app->loadViewComponent('app-user-batch');
                     },
                     method: 'get',
                 }).then(e => {
-                    if(e.data.data.list.length > 0) {
-                        if(self.member_page == 1) {
+                    if (e.data.data.list.length > 0) {
+                        if (self.member_page == 1) {
                             self.member = e.data.data.list;
-                        }else {
+                        } else {
                             self.member = self.member.concat(e.data.data.list);
                         }
                         self.member_page++;
@@ -547,11 +565,11 @@ Yii::$app->loadViewComponent('app-user-batch');
             },
             toggleSelection(rows) {
                 if (rows) {
-                  rows.forEach(row => {
-                    this.$refs.multipleTable.toggleRowSelection(row);
-                  });
+                    rows.forEach(row => {
+                        this.$refs.multipleTable.toggleRowSelection(row);
+                    });
                 } else {
-                  this.$refs.multipleTable.clearSelection();
+                    this.$refs.multipleTable.clearSelection();
                 }
             },
             handleSelectionChange(val) {
@@ -568,7 +586,7 @@ Yii::$app->loadViewComponent('app-user-batch');
                     },
                     method: 'get',
                 }).then(e => {
-                    if(e.data.code === 0) {
+                    if (e.data.code === 0) {
                         this.platformList = e.data.data
                     }
                 }).catch(e => {
@@ -576,7 +594,7 @@ Yii::$app->loadViewComponent('app-user-batch');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.page = getQuery('page') ? getQuery('page') : 1;
             this.getList();
             this.getMember();
