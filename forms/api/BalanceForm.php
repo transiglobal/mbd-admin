@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -14,6 +15,7 @@ use app\forms\mall\recharge\RechargeSettingForm;
 use app\models\BalanceLog;
 use app\models\Model;
 use app\models\Option;
+use app\models\Order;
 
 class BalanceForm extends Model
 {
@@ -120,12 +122,20 @@ class BalanceForm extends Model
             'mall_id' => \Yii::$app->mall->id,
             'user_id' => \Yii::$app->user->id
         ])->one();
+        $order_id = '';
+        if ($detail && $detail->order_no) {
+            $order = Order::find()->where(['order_no' => $detail->order_no])->select('id')->one();
+            if ($order) {
+                $order_id = $order->id;
+            }
+        }
 
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'msg' => '请求成功',
             'data' => [
-                'detail' => $detail
+                'detail' => $detail,
+                'order_id' => $order_id
             ]
         ];
     }

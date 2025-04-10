@@ -123,8 +123,8 @@ class ApiGoods extends Model
             'buy_goods_auth' => $goodsAuth->checkBuyAuth($this->goods),
             'sell_time' => $goodsAuth->getSellTime($this->goods),
             'is_finish_sell' => $goodsAuth->checkFinishSell($this->goods),
-            'calendar_start' => $formGoods['calendar_start'],
-            'calendar_end' => $formGoods['calendar_end'],
+            'calendar_start' => $formGoods ? $formGoods['calendar_start'] : '',
+            'calendar_end' => $formGoods ? $formGoods['calendar_end'] : '',
         ];
         $this->hasMember && $data['level_show'] = $this->getGoodsDetail()['level_show'];
         // 插件
