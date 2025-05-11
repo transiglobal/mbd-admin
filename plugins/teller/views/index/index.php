@@ -59,7 +59,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
     .y-card .y-input {
         width: 30vw;
     }
-    .el-alert__content .el-alert__title.is-bold{
+
+    .el-alert__content .el-alert__title.is-bold {
         padding-top: 5px;
     }
 </style>
@@ -72,7 +73,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             </div>
         </div>
         <el-form v-loading="listLoading" label-width="172px" size="small" :model="ruleForm" :rules="ruleFormRules"
-                 ref="ruleForm">
+            ref="ruleForm">
             <!-- 基础设置 -->
             <el-card shadow="never" class="y-card" body-style="background-color: #ffffff;padding: 10px 0 0;">
                 <div slot="header">
@@ -91,17 +92,11 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     </div>
                     <el-form-item label="是否开启交班" prop="is_shifts">
                         <el-switch v-model="ruleForm.is_shifts" :active-value="1" :inactive-value="0"></el-switch>
-                        <el-select v-if="ruleForm.is_shifts == 1"
-                                   class="rig"
-                                   size="small"
-                                   v-model="ruleForm.shifts_print"
-                                   placeholder="请选择小票打印机">
-                            <el-option v-for="(item,index) in printList"
-                                       :key="index"
-                                       :label="item.printer_name"
-                                       :value="parseInt(item.id)"
-                            ></el-option>
-                        </el-select>
+                        <!-- <el-select v-if="ruleForm.is_shifts == 1" class="rig" size="small"
+                            v-model="ruleForm.shifts_print" placeholder="请选择小票打印机">
+                            <el-option v-for="(item,index) in printList" :key="index" :label="item.printer_name"
+                                :value="parseInt(item.id)"></el-option>
+                        </el-select> -->
                     </el-form-item>
                     <el-form-item label="是否开启会员充值" prop="is_member_topup">
                         <el-switch v-model="ruleForm.is_member_topup" :active-value="1" :inactive-value="0"></el-switch>
@@ -124,9 +119,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <el-switch v-model="ruleForm.is_share" :active-value="1" :inactive-value="0"></el-switch>
                         <span class="rig" style="font-size: 14px">
                             <span style="color:#ff4544">注：必须在“</span>
-                            <el-button style="font-size: inherit"
-                                       @click="$navigate({r:'mall/share/basic'},true)"
-                                       type="text">分销中心=>基础设置</el-button>
+                            <el-button style="font-size: inherit" @click="$navigate({r:'mall/share/basic'},true)"
+                                type="text">分销中心=>基础设置</el-button>
                             <span style="color:#ff4544">”中开启，才能使用</span>
                         </span>
                     </el-form-item>
@@ -143,58 +137,51 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 <div class="form-body">
                     <el-form-item label="微信支付" prop="is_wechat_pay">
                         <el-switch v-model="ruleForm.is_wechat_pay" :active-value="1" :inactive-value="0"
-                                   :disabled="!!ruleForm.is_wechat_pay && ['is_ali_pay', 'is_cash', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})"
-                        ></el-switch>
+                            :disabled="!!ruleForm.is_wechat_pay && ['is_ali_pay', 'is_cash', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})">
+                        </el-switch>
                         <el-select v-if="ruleForm.is_wechat_pay == 1" class="rig" size="small" filterable
-                                   v-model.number="ruleForm.wechat_pay_id"
-                                   placeholder="请选择">
-                            <el-option
-                                    v-for="item in wxOption"
-                                    :key="item.label"
-                                    :label="item.label"
-                                    :value="item.value">
+                            v-model.number="ruleForm.wechat_pay_id" placeholder="请选择">
+                            <el-option v-for="item in wxOption" :key="item.label" :label="item.label"
+                                :value="item.value">
                             </el-option>
                         </el-select>
                     </el-form-item>
                     <el-form-item label="支付宝支付" prop="is_ali_pay">
                         <el-switch v-model="ruleForm.is_ali_pay" :active-value="1" :inactive-value="0"
-                                   :disabled="!!ruleForm.is_ali_pay && ['is_wechat_pay', 'is_cash', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})"
-                        ></el-switch>
+                            :disabled="!!ruleForm.is_ali_pay && ['is_wechat_pay', 'is_cash', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})">
+                        </el-switch>
                         <el-select v-if="ruleForm.is_ali_pay == 1" class="rig" size="small" filterable
-                                   v-model.number="ruleForm.ali_pay_id"
-                                   placeholder="请选择">
-                            <el-option
-                                    v-for="item in aliOption"
-                                    :key="item.label"
-                                    :label="item.label"
-                                    :value="item.value">
+                            v-model.number="ruleForm.ali_pay_id" placeholder="请选择">
+                            <el-option v-for="item in aliOption" :key="item.label" :label="item.label"
+                                :value="item.value">
                             </el-option>
                         </el-select>
                     </el-form-item>
                     <el-form-item label="现金支付" prop="is_cash">
-                    <el-switch v-model="ruleForm.is_cash" :active-value="1" :inactive-value="0"
-                               :disabled="!!ruleForm.is_cash && ['is_wechat_pay','is_ali_pay', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})"
-                    ></el-switch>
+                        <el-switch v-model="ruleForm.is_cash" :active-value="1" :inactive-value="0"
+                            :disabled="!!ruleForm.is_cash && ['is_wechat_pay','is_ali_pay', 'is_balance', 'is_pos'].every(i => {return ruleForm[i] == 0})">
+                        </el-switch>
                     </el-form-item>
                     <el-form-item v-if="ruleForm.is_balance != -1" label="余额支付" prop="is_balance">
                         <el-switch v-model="ruleForm.is_balance" :active-value="1" :inactive-value="0"
-                                   :disabled="!!ruleForm.is_balance && ['is_wechat_pay','is_ali_pay', 'is_cash', 'is_pos'].every(i => {return ruleForm[i] == 0})"
-                        ></el-switch>
+                            :disabled="!!ruleForm.is_balance && ['is_wechat_pay','is_ali_pay', 'is_cash', 'is_pos'].every(i => {return ruleForm[i] == 0})">
+                        </el-switch>
                     </el-form-item>
-                    <el-form-item v-if="ruleForm.is_balance_pay_password != -1 && ruleForm.is_balance == 1" label="余额支付密码开关" prop="is_balance_pay_password">
-                        <el-switch v-model="ruleForm.is_balance_pay_password" :active-value="1" :inactive-value="0"></el-switch>
+                    <el-form-item v-if="ruleForm.is_balance_pay_password != -1 && ruleForm.is_balance == 1"
+                        label="余额支付密码开关" prop="is_balance_pay_password">
+                        <el-switch v-model="ruleForm.is_balance_pay_password" :active-value="1" :inactive-value="0">
+                        </el-switch>
                         <span class="rig" style="font-size: 14px">
                             <span style="color:#ff4544">注：必须在“</span>
-                            <el-button style="font-size: inherit"
-                                       @click="$navigate({r:'mall/index/setting'},true)"
-                                       type="text">设置=>基础设置</el-button>
+                            <el-button style="font-size: inherit" @click="$navigate({r:'mall/index/setting'},true)"
+                                type="text">设置=>基础设置</el-button>
                             <span style="color:#ff4544">”设置支付密码，才能使用</span>
                         </span>
                     </el-form-item>
                     <el-form-item label="POS支付" prop="is_pos">
                         <el-switch v-model="ruleForm.is_pos" :active-value="1" :inactive-value="0"
-                                   :disabled="!!ruleForm.is_pos && ['is_wechat_pay','is_ali_pay', 'is_cash', 'is_balance'].every(i => {return ruleForm[i] == 0})"
-                        ></el-switch>
+                            :disabled="!!ruleForm.is_pos && ['is_wechat_pay','is_ali_pay', 'is_cash', 'is_balance'].every(i => {return ruleForm[i] == 0})">
+                        </el-switch>
                     </el-form-item>
                 </div>
             </el-card>
@@ -213,16 +200,15 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     </el-form-item>
                     <el-form-item v-if="ruleForm.is_tab == 1" label="分类" prop="tab_list">
                         <draggable v-model="ruleForm.new_tab_list"
-                                   :options="{filter:'.item-drag',preventOnFilter:false}">
+                            :options="{filter:'.item-drag',preventOnFilter:false}">
                             <el-tag style="margin-right: 5px;margin-bottom:5px;cursor:move"
-                                    v-for="(item,index) in ruleForm.new_tab_list"
-                                    :key="index" type="warning" closable disable-transitions
-                                    @close="destroyCat(item,index)"
-                            >{{item.label}}
+                                v-for="(item,index) in ruleForm.new_tab_list" :key="index" type="warning" closable
+                                disable-transitions @close="destroyCat(item,index)">{{item.label}}
                             </el-tag>
                             <el-button class="item-drag" @click="$refs.tab_list.openDialog()">选择分类</el-button>
                         </draggable>
-                        <app-add-cat ref="tab_list" :select-max="10" :new-cats="ruleForm.tab_list" @select="selectCat"></app-add-cat>
+                        <app-add-cat ref="tab_list" :select-max="10" :new-cats="ruleForm.tab_list" @select="selectCat">
+                        </app-add-cat>
                     </el-form-item>
                 </div>
             </el-card>
@@ -243,8 +229,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <span class="rig" style="font-size: 14px">
                             <span style="color:#ff4544">注：必须在“</span>
                             <el-button style="font-size: inherit"
-                                       @click="$navigate({r:'plugin/vip_card/mall/setting/index'},true)"
-                                       type="text">插件中心=>超级会员卡</el-button>
+                                @click="$navigate({r:'plugin/vip_card/mall/setting/index'},true)" type="text">
+                                插件中心=>超级会员卡</el-button>
                             <span style="color:#ff4544">”中开启，才能使用</span>
                         </span>
                     </el-form-item>
@@ -293,7 +279,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             </el-card>
 
             <!-- 提成设置 -->
-            <el-card shadow="never" class="y-card" body-style="background-color: #ffffff;padding: 10px 0 0;">
+            <!-- <el-card shadow="never" class="y-card" body-style="background-color: #ffffff;padding: 10px 0 0;">
                 <div slot="header">
                     <div style="he">
                         <span>提成设置</span>
@@ -361,7 +347,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         </el-input>
                     </el-form-item>
                 </div>
-            </el-card>
+            </el-card> -->
 
             <!-- 改价设置 -->
             <el-card shadow="never" class="y-card" body-style="background-color: #ffffff;padding: 10px 0 0;">
@@ -372,8 +358,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 </div>
                 <div class="form-body">
                     <el-form-item label="商品改价开关" prop="is_goods_change_price">
-                        <el-switch v-model="ruleForm.is_goods_change_price" :active-value="1"
-                                   :inactive-value="0"></el-switch>
+                        <el-switch v-model="ruleForm.is_goods_change_price" :active-value="1" :inactive-value="0">
+                        </el-switch>
                     </el-form-item>
                     <template v-if="ruleForm.is_goods_change_price == 1">
                         <el-form-item label="改价类型" prop="is_goods_change_price_type">
@@ -384,15 +370,15 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <template v-if="ruleForm.is_goods_change_price_type == 1">
                             <el-form-item label="最多可加" prop="most_plus">
                                 <el-input type="number" min="0"
-                                          oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                          class="y-input" size="small" v-model="ruleForm.most_plus">
+                                    oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)" class="y-input"
+                                    size="small" v-model="ruleForm.most_plus">
                                     <template slot="append">元</template>
                                 </el-input>
                             </el-form-item>
                             <el-form-item label="最多可减" prop="most_subtract">
                                 <el-input type="number" min="0"
-                                          oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                          class="y-input" size="small" v-model="ruleForm.most_subtract">
+                                    oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)" class="y-input"
+                                    size="small" v-model="ruleForm.most_subtract">
                                     <template slot="append">元</template>
                                 </el-input>
                             </el-form-item>
@@ -400,15 +386,15 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <template v-if="ruleForm.is_goods_change_price_type == 2">
                             <el-form-item label="最多可加" prop="most_plus_percent">
                                 <el-input type="number" min="0"
-                                          oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                          class="y-input" size="small" v-model="ruleForm.most_plus_percent">
+                                    oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)" class="y-input"
+                                    size="small" v-model="ruleForm.most_plus_percent">
                                     <template slot="append">%</template>
                                 </el-input>
                             </el-form-item>
                             <el-form-item label="最多可减" prop="most_subtract_percent">
                                 <el-input type="number" min="0"
-                                          oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                          class="y-input" size="small" v-model="ruleForm.most_subtract_percent">
+                                    oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)" class="y-input"
+                                    size="small" v-model="ruleForm.most_subtract_percent">
                                     <template slot="append">%</template>
                                 </el-input>
                             </el-form-item>
@@ -426,53 +412,36 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 </div>
                 <div class="form-body">
                     <el-form-item label="收银台登录页logo" prop="logo_url">
-                        <app-attachment style="margin-bottom:10px" :multiple="false" :max="1"
-                                        @selected="tellerLogoPic">
-                            <el-tooltip effect="dark"
-                                        content="建议尺寸:120 * 120"
-                                        placement="top">
+                        <app-attachment style="margin-bottom:10px" :multiple="false" :max="1" @selected="tellerLogoPic">
+                            <el-tooltip effect="dark" content="建议尺寸:120 * 120" placement="top">
                                 <el-button size="mini">选择图标</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
-                            <app-attachment :multiple="false" :max="1"
-                                            @selected="tellerLogoPic">
-                                <app-image mode="aspectFill"
-                                           width="80px"
-                                           height='80px'
-                                           :src="ruleForm.logo_url">
+                            <app-attachment :multiple="false" :max="1" @selected="tellerLogoPic">
+                                <app-image mode="aspectFill" width="80px" height='80px' :src="ruleForm.logo_url">
                                 </app-image>
                             </app-attachment>
-                            <el-button v-if="ruleForm.logo_url" class="del-btn"
-                                       size="mini" type="danger" icon="el-icon-close"
-                                       circle
-                                       @click="removeTellerLogoPic"></el-button>
+                            <el-button v-if="ruleForm.logo_url" class="del-btn" size="mini" type="danger"
+                                icon="el-icon-close" circle @click="removeTellerLogoPic"></el-button>
                         </div>
                         <el-button size="mini" @click="resetImg('logo_url')" class="reset" type="primary">恢复默认
                         </el-button>
                     </el-form-item>
                     <el-form-item label="收银台登录页背景图" prop="background_image_url">
-                        <app-attachment style="margin-bottom:10px" :multiple="false" :max="1"
-                                        @selected="tellerBgPic">
-                            <el-tooltip effect="dark"
-                                        content="建议尺寸:1980 * 1080"
-                                        placement="top">
+                        <app-attachment style="margin-bottom:10px" :multiple="false" :max="1" @selected="tellerBgPic">
+                            <el-tooltip effect="dark" content="建议尺寸:1980 * 1080" placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
-                            <app-attachment :multiple="false" :max="1"
-                                            @selected="tellerBgPic">
-                                <app-image mode="aspectFill"
-                                           width="80px"
-                                           height='80px'
-                                           :src="ruleForm.background_image_url">
+                            <app-attachment :multiple="false" :max="1" @selected="tellerBgPic">
+                                <app-image mode="aspectFill" width="80px" height='80px'
+                                    :src="ruleForm.background_image_url">
                                 </app-image>
                             </app-attachment>
-                            <el-button v-if="ruleForm.background_image_url" class="del-btn"
-                                       size="mini" type="danger" icon="el-icon-close"
-                                       circle
-                                       @click="removeTellerBgPic"></el-button>
+                            <el-button v-if="ruleForm.background_image_url" class="del-btn" size="mini" type="danger"
+                                icon="el-icon-close" circle @click="removeTellerBgPic"></el-button>
                         </div>
                         <el-button size="mini" @click="resetImg('background_image_url')" class="reset" type="primary">
                             恢复默认
@@ -483,7 +452,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     </el-form-item>
                     <el-form-item label="底部版权链接" prop="copyright_url">
                         <el-input class="y-input" size="small" placeholder="例如 https://www.baidu.com"
-                                  v-model="ruleForm.copyright_url"></el-input>
+                            v-model="ruleForm.copyright_url"></el-input>
                     </el-form-item>
                 </div>
             </el-card>
@@ -511,11 +480,11 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     is_balance_pay_password: '',
                     is_pos: '',
                     new_tab_list: [],
-                    is_shifts: 0,// 是否开启交班
-                    shifts_print: '',// 交班打印机
-                    is_member_topup: 0,// 是否开启会员充值
-                    is_add_money: 0,// 是否开启加钱开关
-                    is_tab: 0,// 是否开启tab标签
+                    is_shifts: 0, // 是否开启交班
+                    shifts_print: '', // 交班打印机
+                    is_member_topup: 0, // 是否开启会员充值
+                    is_add_money: 0, // 是否开启加钱开关
+                    is_tab: 0, // 是否开启tab标签
                     tab_list: [], // tab标签列表
 
                     is_coupon: 1, // 是否使用优惠券
@@ -525,10 +494,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     is_full_reduce: 1, // 是否优惠满减
 
                     is_price: 0, // 是否开启抹零设置
-                    price_type: 1,// 1.抹分|2.抹角|3.四舍分|4.五入到角
+                    price_type: 1, // 1.抹分|2.抹角|3.四舍分|4.五入到角
 
                     is_cashier_push: 0, // 是否开启收银员提成
-                    cashier_push_type: 1,// 1.按订单|2.按金额百分比
+                    cashier_push_type: 1, // 1.按订单|2.按金额百分比
                     cashier_push: 0, // 收银员提成按订单
                     cashier_push_percent: 0, // 收银员提成按金额百分比
 
@@ -559,7 +528,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 btnLoading: false,
             };
         },
-        mounted: function () {
+        mounted: function() {
             this.getSetting();
             this.getPrint();
             this.getOption();
@@ -583,14 +552,26 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     }
                 }).then(e => {
                     if (e.data.code === 0) {
-                        let wxOption = [{label: '不启用', value: 0}];
-                        let aliOption = [{label: '不启用', value: 0}];
+                        let wxOption = [{
+                            label: '不启用',
+                            value: 0
+                        }];
+                        let aliOption = [{
+                            label: '不启用',
+                            value: 0
+                        }];
                         e.data.data.list.forEach(item => {
                             if (item.type == 2) {
-                                aliOption.push({label: item.name, value: item.id});
+                                aliOption.push({
+                                    label: item.name,
+                                    value: item.id
+                                });
                             }
                             if (item.type == 1) {
-                                wxOption.push({label: item.name, value: item.id});
+                                wxOption.push({
+                                    label: item.name,
+                                    value: item.id
+                                });
                             }
                         })
                         this.wxOption = wxOption;

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -68,7 +69,7 @@ class TellerPassportForm extends Model
 
             $userId = User::find()->andWhere(['username' => $this->username, 'mall_id' => $this->mall_id, 'is_delete' => 0])->select('id');
             $cashier = TellerCashier::find()->andWhere([
-                'user_id' => $userId, 
+                'user_id' => $userId,
                 'is_delete' => 0,
                 'mall_id' => $this->mall_id
             ])->with('user', 'store')->one();

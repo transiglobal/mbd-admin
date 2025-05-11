@@ -51,9 +51,25 @@ class CommonOrderList extends Model
     {
         return [
             [['sign_id', 'keyword'], 'string'],
-            [['mall_id', 'limit', 'mch_id', 'is_detail', 'is_refund', 'is_array', 'limit', 'sort',
-                'is_pagination', 'is_mch_order', 'is_user', 'is_goods', 'all_mch', 'status',
-                'is_comment', 'user_id', 'is_recycle'], 'integer'],
+            [[
+                'mall_id',
+                'limit',
+                'mch_id',
+                'is_detail',
+                'is_refund',
+                'is_array',
+                'limit',
+                'sort',
+                'is_pagination',
+                'is_mch_order',
+                'is_user',
+                'is_goods',
+                'all_mch',
+                'status',
+                'is_comment',
+                'user_id',
+                'is_recycle'
+            ], 'integer'],
             [['limit'], 'default', 'value' => 10],
             [['is_array', 'status'], 'default', 'value' => 0],
             [['page', 'is_pagination', 'sort'], 'default', 'value' => 1],
@@ -143,9 +159,9 @@ class CommonOrderList extends Model
                 ['LIKE', 'o.name', $this->keyword],
                 ['LIKE', 'o.mobile', $this->keyword],
                 ['exists', (OrderDetail::find()->alias('od')
-                        ->innerJoinWith(['goodsWarehouse gw' => function ($query1) {
-                            $query1->where(['like', 'gw.name', $this->keyword]);
-                        }])->where("o.id = od.order_id"))],
+                    ->innerJoinWith(['goodsWarehouse gw' => function ($query1) {
+                        $query1->where(['like', 'gw.name', $this->keyword]);
+                    }])->where("o.id = od.order_id"))],
             ]);
         }
     }
@@ -167,7 +183,7 @@ class CommonOrderList extends Model
 
     private function setCancelStatus()
     {
-        if ($this->status != 0) {
+        if ($this->status != 0 && $this->status != 6) {
             $this->query->andWhere(['<>', 'o.cancel_status', 1]);
         }
     }
@@ -199,7 +215,8 @@ class CommonOrderList extends Model
                         'and',
                         ['o.sign' => 'gift',],
                         '!isNull(o.auto_cancel_time)',
-                    ], ['not in', 'o.sign', ['gift']],
+                    ],
+                    ['not in', 'o.sign', ['gift']],
                 ]);
                 break;
             // 待收货
@@ -224,7 +241,7 @@ class CommonOrderList extends Model
                 break;
             case 8:
                 $this->query->andWhere(['is_sale' => 1]);
-            // 待评价
+                // 待评价
             case 9:
                 $this->query->joinWith(['comments c' => function ($query) {
                     $this->query->andWhere('ISNULL(c.id)');

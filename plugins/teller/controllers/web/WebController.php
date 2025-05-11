@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -17,6 +18,7 @@ class WebController extends Controller
 {
     public function init()
     {
+        parent::init();
         if (property_exists(\Yii::$app, 'appIsRunning') === false) {
             exit('property not found.');
         }

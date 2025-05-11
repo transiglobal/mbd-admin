@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -27,6 +28,7 @@ class TellerController extends WebController
                 ->set('Pragma', 'no-cache');
         }
         $this->loadMall();
+        return parent::init();
     }
 
     public function behaviors()

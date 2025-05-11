@@ -37,7 +37,7 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ],
             ],
-            [
+            /* [
                 'name' => '导购员',
                 'icon' => 'el-icon-star-on',
                 'route' => 'plugin/teller/mall/sales/index',
@@ -47,7 +47,7 @@ class Plugin extends \app\plugins\Plugin
                         'route' => 'plugin/teller/mall/sales/detail',
                     ],
                 ],
-            ],
+            ], */
             [
                 'name' => '业绩明细',
                 'icon' => 'el-icon-star-on',
@@ -64,11 +64,11 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ],
             ],
-            [
+            /* [
                 'name' => '打印设置',
                 'icon' => 'el-icon-star-on',
                 'route' => 'plugin/teller/mall/printer/index',
-            ],
+            ], */
         ];
     }
 
@@ -112,7 +112,7 @@ class Plugin extends \app\plugins\Plugin
     {
         return new TellerOrderSalesEventHandler();
     }
-    
+
     public function getOrderCreatedHandleClass()
     {
         return new TellerOrderCreatedEventHandler();

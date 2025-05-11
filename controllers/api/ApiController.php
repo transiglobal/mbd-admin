@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -90,8 +91,8 @@ class ApiController extends Controller
             'mall_id' => \Yii::$app->mall->id,
             'is_delete' => 0,
         ]);
-//        \Yii::$app->setMall(Mall::findOne(2));
-//        $user = User::findOne(311837);
+        //        \Yii::$app->setMall(Mall::findOne(2));
+        //        $user = User::findOne(311837);
 
         if ($user) {
             \Yii::$app->user->login($user);
@@ -151,7 +152,7 @@ class ApiController extends Controller
         return $this;
     }
 
-    private $second = 5;//记录间隔秒
+    private $second = 5; //记录间隔秒
 
     //记录访问数
     private function setVisits()
@@ -194,4 +195,3 @@ class ApiController extends Controller
         }
     }
 }
-
