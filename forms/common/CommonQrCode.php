@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -297,15 +298,15 @@ class CommonQrCode extends Model
         if ($this->qr_code_token) {
             return $this->qr_code_token;
         }
-        
+
         $token = \Yii::$app->security->generateRandomString(30);
         return $token;
     }
 
-    private function saveQrCodeParameter($token, $data, $page)
+    private function saveQrCodeParameterByUserId($token, $data, $page, $user_id = 0)
     {
         $model = new QrCodeParameter();
-        $model->user_id = \Yii::$app->user->id ?: 0;
+        $model->user_id = $user_id;
         $model->mall_id = \Yii::$app->mall->id;
         $model->token = $token;
         $model->path = $page;
@@ -319,8 +320,13 @@ class CommonQrCode extends Model
         return $model;
     }
 
+    private function saveQrCodeParameter($token, $data, $page)
+    {
+        return $this->saveQrCodeParameterByUserId($token, $data, $page, \Yii::$app->user->id);
+    }
+
     // 收银台会员付款码
-    public function getGeneralQrcode($args = [])
+    public function getGeneralQrcodeByUserId($args = [], $user_id = 0)
     {
         $token = $this->getQrCodeToken();
 
@@ -336,11 +342,16 @@ class CommonQrCode extends Model
         $size = floor($args['width'] / 37 * 100) / 100 + 0.01;
         \QRcode::png($token, $save_path, QR_ECLEVEL_L, $size, 2);
 
-        $parameter = $this->saveQrCodeParameter($token, $args['scene'], $args['page']);
+        $parameter = $this->saveQrCodeParameterByUserId($token, $args['scene'], $args['page'], $user_id);
 
         return [
             'file_path' => $webUri . $imgName,
             'created_at' => $parameter->created_at
         ];
+    }
+
+    public function getGeneralQrcode($args = [])
+    {
+        return $this->getGeneralQrcodeByUserId($args, \Yii::$app->user->id);
     }
 }

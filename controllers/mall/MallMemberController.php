@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -11,6 +12,7 @@ use app\core\response\ApiCode;
 use app\forms\mall\mall_member\MallMemberEditForm;
 use app\forms\mall\mall_member\MallMemberForm;
 use app\forms\mall\vip_card\VipCardForm;
+use app\plugins\teller\forms\mall\MemberQrCodeForm;
 
 class MallMemberController extends MallController
 {
@@ -121,5 +123,18 @@ class MallMemberController extends MallController
             'code' => ApiCode::CODE_ERROR,
             'msg' => '无会员卡权限或会员卡已经关闭',
         ];
+    }
+
+    /**
+     * 获取用户付款码
+     * @return \yii\web\Response
+     */
+    public function actionPayCode()
+    {
+        $form = new MemberQrCodeForm();
+        $form->attributes = \Yii::$app->request->post();
+        $res = $form->search();
+
+        return $this->asJson($res);
     }
 }

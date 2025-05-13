@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -37,6 +38,13 @@ class Controller extends MallController
         $id = \Yii::$app->getSessionMallId();
         $url = \Yii::$app->urlManager->createUrl('admin/index/index');
         if (!$id) {
+            $id = \Yii::$app->getMallId();
+        }
+        if (!$id) {
+            //base64解码
+            $id = base64_decode(\Yii::$app->request->get('mall_id'));
+        }
+        if (!$id) {
             return $this->redirect($url)->send();
         }
         $mall = Mall::find()->where(['id' => $id, 'is_delete' => 0])->with('option')->one();
@@ -46,7 +54,9 @@ class Controller extends MallController
         if ($mall->is_delete !== 0 || $mall->is_recycle !== 0) {
             return $this->redirect($url)->send();
         }
-
+        \Yii::$app->setSessionMallId($id);
+        \Yii::error("teller loadMall id from url: " . $id);
+        // \Yii::error("loadMall mall: " . json_encode($mall));
         $newOptions = [];
         foreach ($mall['option'] as $item) {
             $newOptions[$item['key']] = $item['value'];

@@ -9,89 +9,89 @@
 Yii::$app->loadViewComponent('app-user-batch');
 ?>
 <style>
-    .table-body {
-        padding: 20px 20px 0 20px;
-        background-color: #fff;
-    }
+.table-body {
+    padding: 20px 20px 0 20px;
+    background-color: #fff;
+}
 
-    .table-info .el-button {
-        padding: 0 !important;
-        border: 0;
-        margin: 0 5px;
-    }
+.table-info .el-button {
+    padding: 0 !important;
+    border: 0;
+    margin: 0 5px;
+}
 
-    .input-item {
-        display: inline-block;
-        width: 290px;
-        margin: 0 0 20px;
-    }
+.input-item {
+    display: inline-block;
+    width: 290px;
+    margin: 0 0 20px;
+}
 
-    .input-item .el-input__inner {
-        border-right: 0;
-    }
+.input-item .el-input__inner {
+    border-right: 0;
+}
 
-    .input-item .el-input__inner:hover {
-        border: 1px solid #dcdfe6;
-        border-right: 0;
-        outline: 0;
-    }
+.input-item .el-input__inner:hover {
+    border: 1px solid #dcdfe6;
+    border-right: 0;
+    outline: 0;
+}
 
-    .input-item .el-input__inner:focus {
-        border: 1px solid #dcdfe6;
-        border-right: 0;
-        outline: 0;
-    }
+.input-item .el-input__inner:focus {
+    border: 1px solid #dcdfe6;
+    border-right: 0;
+    outline: 0;
+}
 
-    .input-item .el-input-group__append {
-        background-color: #fff;
-        border-left: 0;
-        width: 10%;
-        padding: 0;
-    }
+.input-item .el-input-group__append {
+    background-color: #fff;
+    border-left: 0;
+    width: 10%;
+    padding: 0;
+}
 
-    .input-item .el-input-group__append .el-button {
-        padding: 0;
-    }
+.input-item .el-input-group__append .el-button {
+    padding: 0;
+}
 
-    .input-item .el-input-group__append .el-button {
-        margin: 0;
-    }
+.input-item .el-input-group__append .el-button {
+    margin: 0;
+}
 
-    .select {
-        float: left;
-        width: 100px;
-        margin-right: 10px;
-    }
+.select {
+    float: left;
+    width: 100px;
+    margin-right: 10px;
+}
 
-    .remark_name {
-        color: #888888;
-        font-size: 12px;
-        margin-top: -5px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        max-width: 200px;
-        display: inline-block;
-        height: 15px;
-        line-height: 15px;
-    }
+.remark_name {
+    color: #888888;
+    font-size: 12px;
+    margin-top: -5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+    display: inline-block;
+    height: 15px;
+    line-height: 15px;
+}
 
-    .remark {
-        word-break: break-all;
-        text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 4;
-        overflow: hidden;
-        line-height: 25px;
-        max-height: 100px;
-    }
+.remark {
+    word-break: break-all;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    line-height: 25px;
+    max-height: 100px;
+}
 
-    .platform-img {
-        width: 24px;
-        height: 24px;
-        margin-right: 4px;
-    }
+.platform-img {
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+}
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
@@ -106,7 +106,8 @@ Yii::$app->loadViewComponent('app-user-batch');
         <div class="table-body">
             <el-select size="small" v-model="searchData.member_level" @change='search' class="select">
                 <el-option key="0" label="全部会员" value="0"></el-option>
-                <el-option :key="item.level" :label="item.name" :value="item.level" v-for="item in member"></el-option>
+                <el-option :key="item.level" :label="item.name" :value="item.level" v-for="item in member">
+                </el-option>
             </el-select>
             <el-select size="small" v-model="searchData.platform" @change='search' class="select">
                 <el-option key="0" label="全部平台" value="0"></el-option>
@@ -183,6 +184,11 @@ Yii::$app->loadViewComponent('app-user-batch');
                         <div v-if="scope.row.member_level == item.level" v-for="item in mall_members">{{item.name}}
                         </div>
                         <div v-if="scope.row.member_level == 0">普通用户</div>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="order_count" label="付款码">
+                    <template slot-scope="scope">
+                        <el-button type="text" @click="handleMemberQrCode(scope.row.user_id)">生成</el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="order_count" label="订单数">
@@ -301,112 +307,201 @@ Yii::$app->loadViewComponent('app-user-batch');
                 <el-button :loading="btnLoading" type="primary" @click="balanceSubmit">确认</el-button>
             </div>
         </el-dialog>
+        <!-- 显示付款码 -->
+        <el-dialog title="付款码" :visible.sync="dialogMemberQrCode" width="20%" center>
+            <!--付款码文本 -->
+            <div style="text-align: center; font-size: 20px; color:red;">
+                <span>{{payCode}}</span>
+                <el-button type="text" @click="copyPayCode">复制</el-button>
+            </div>
+            <div slot="footer" class="dialog-footer">
+                <el-button @click="dialogMemberQrCode = false">关闭</el-button>
+            </div>
+        </el-dialog>
     </el-card>
 </div>
 <script>
-    const app = new Vue({
-        el: '#app',
-        data() {
-            return {
-                searchData: {
-                    keyword: '',
-                    platform: '0',
-                    member_level: '0',
-                },
+const app = new Vue({
+    el: '#app',
+    data() {
+        return {
+            searchData: {
+                keyword: '',
                 platform: '0',
                 member_level: '0',
-                mall_members: [],
-                keyword: '',
-                form: [],
-                member: [],
-                pageCount: 0,
-                pageSize: 10,
-                page: 1,
-                member_page: 1,
-                currentPage: null,
-                listLoading: false,
-                btnLoading: false,
-
-                // 导出
-                exportList: [],
-
-                //积分
-                dialogIntegral: false,
-                integralForm: {
-                    type: '1',
-                    num: '',
-                    pic_url: '',
-                    remark: '',
-                },
-                integralFormRules: {
-                    type: [{
-                        required: true,
-                        message: '操作不能为空',
-                        trigger: 'blur'
-                    }, ],
-                    num: [{
-                        required: true,
-                        message: '积分数不能为空',
-                        trigger: 'blur'
-                    }, ],
-                },
-
-                //余额
-                dialogBalance: false,
-                balanceForm: {
-                    type: '1',
-                    price: '',
-                    pic_url: '',
-                    remark: '',
-                },
-                balanceFormRules: {
-                    type: [{
-                        required: true,
-                        message: '操作不能为空',
-                        trigger: 'blur'
-                    }, ],
-                    num: [{
-                        required: true,
-                        message: '金额不能为空',
-                        trigger: 'blur'
-                    }, ],
-                },
-
-                multipleSelection: [],
-                platformList: []
-            };
-        },
-        methods: {
-            strlen(str) {
-                var len = 0;
-                for (var i = 0; i < str.length; i++) {
-                    var c = str.charCodeAt(i);
-                    //单字节加1
-                    if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
-                        len++;
-                    } else {
-                        len += 2;
-                    }
-                }
-                return len;
             },
-            resetPassword(item) {
-                this.$confirm('重置该用户支付密码, 是否继续?', '提示', {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
-                    type: 'warning'
-                }).then(() => {
+            platform: '0',
+            member_level: '0',
+            mall_members: [],
+            keyword: '',
+            form: [],
+            member: [],
+            pageCount: 0,
+            pageSize: 10,
+            page: 1,
+            member_page: 1,
+            currentPage: null,
+            listLoading: false,
+            btnLoading: false,
+
+            // 导出
+            exportList: [],
+
+            // 付款码
+            dialogMemberQrCode: false,
+            payCode: '',
+
+            //积分
+            dialogIntegral: false,
+            integralForm: {
+                type: '1',
+                num: '',
+                pic_url: '',
+                remark: '',
+            },
+            integralFormRules: {
+                type: [{
+                    required: true,
+                    message: '操作不能为空',
+                    trigger: 'blur'
+                }, ],
+                num: [{
+                    required: true,
+                    message: '积分数不能为空',
+                    trigger: 'blur'
+                }, ],
+            },
+
+            //余额
+            dialogBalance: false,
+            balanceForm: {
+                type: '1',
+                price: '',
+                pic_url: '',
+                remark: '',
+            },
+            balanceFormRules: {
+                type: [{
+                    required: true,
+                    message: '操作不能为空',
+                    trigger: 'blur'
+                }, ],
+                num: [{
+                    required: true,
+                    message: '金额不能为空',
+                    trigger: 'blur'
+                }, ],
+            },
+
+            multipleSelection: [],
+            platformList: []
+        };
+    },
+    methods: {
+        strlen(str) {
+            var len = 0;
+            for (var i = 0; i < str.length; i++) {
+                var c = str.charCodeAt(i);
+                //单字节加1
+                if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+                    len++;
+                } else {
+                    len += 2;
+                }
+            }
+            return len;
+        },
+        resetPassword(item) {
+            this.$confirm('重置该用户支付密码, 是否继续?', '提示', {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+            }).then(() => {
+                request({
+                    params: {
+                        r: 'mall/user/reset-pay-password',
+                    },
+                    method: 'post',
+                    data: {
+                        user_id: item.user_id
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.$message.success('重置成功');
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                    this.btnLoading = false;
+                }).catch(e => {
+                    this.btnLoading = false;
+                });
+            })
+        },
+        openId(index) {
+            let item = this.form;
+            item[index].is_open_id = !item[index].is_open_id;
+            this.form = JSON.parse(JSON.stringify(this.form));
+        },
+        exportConfirm() {
+            this.searchData.keyword = this.keyword;
+        },
+        //积分
+        integralPicUrl(e) {
+            if (e.length) {
+                this.integralForm.pic_url = e[0].url;
+            }
+        },
+        handleIntegral(row) {
+            this.integralForm = Object.assign(this.integralForm, {
+                user_id: row.user_id
+            });
+            this.dialogIntegral = true;
+        },
+        handleMemberQrCode(user_id) {
+            request({
+                params: {
+                    r: 'mall/mall-member/pay-code',
+                },
+                method: 'post',
+                data: {
+                    user_id
+                },
+            }).then(e => {
+                if (e.data.code === 0) {
+                    console.log(e.data);
+                    this.payCode = e.data.data.pay_code;
+                    this.dialogMemberQrCode = true;
+
+                } else {
+                    this.$message.error(e.data.msg);
+                }
+            }).catch(e => {
+                this.$message.error(e.msg);
+            });
+        },
+        copyPayCode() {
+            navigator.clipboard.writeText(this.payCode).then(() => {
+                this.$message.success('付款码已复制到剪贴板');
+            }).catch(err => {
+                this.$message.error('无法复制付款码');
+                console.error('复制文本失败:', err);
+            });
+        },
+        integralSubmit() {
+            this.$refs.integralForm.validate((valid) => {
+                if (valid) {
+                    let para = Object.assign({}, this.integralForm);
+                    this.btnLoading = true;
+                    this.dialogIntegral = false;
                     request({
                         params: {
-                            r: 'mall/user/reset-pay-password',
+                            r: 'mall/user/integral',
                         },
                         method: 'post',
-                        data: {
-                            user_id: item.user_id
-                        },
+                        data: para,
                     }).then(e => {
                         if (e.data.code === 0) {
-                            this.$message.success('重置成功');
+                            location.reload();
                         } else {
                             this.$message.error(e.data.msg);
                         }
@@ -414,191 +509,147 @@ Yii::$app->loadViewComponent('app-user-batch');
                     }).catch(e => {
                         this.btnLoading = false;
                     });
-                })
-            },
-            openId(index) {
-                let item = this.form;
-                item[index].is_open_id = !item[index].is_open_id;
-                this.form = JSON.parse(JSON.stringify(this.form));
-            },
-            exportConfirm() {
-                this.searchData.keyword = this.keyword;
-            },
-            //积分
-            integralPicUrl(e) {
-                if (e.length) {
-                    this.integralForm.pic_url = e[0].url;
                 }
-            },
-            handleIntegral(row) {
-                this.integralForm = Object.assign(this.integralForm, {
-                    user_id: row.user_id
-                });
-                this.dialogIntegral = true;
-            },
-            integralSubmit() {
-                this.$refs.integralForm.validate((valid) => {
-                    if (valid) {
-                        let para = Object.assign({}, this.integralForm);
-                        this.btnLoading = true;
-                        this.dialogIntegral = false;
-                        request({
-                            params: {
-                                r: 'mall/user/integral',
-                            },
-                            method: 'post',
-                            data: para,
-                        }).then(e => {
-                            if (e.data.code === 0) {
-                                location.reload();
-                            } else {
-                                this.$message.error(e.data.msg);
-                            }
-                            this.btnLoading = false;
-                        }).catch(e => {
-                            this.btnLoading = false;
-                        });
-                    }
-                });
-            },
+            });
+        },
 
-            //余额
-            balancePicUrl(e) {
-                if (e.length) {
-                    this.balanceForm.pic_url = e[0].url;
-                }
-            },
-            handleBalance(row) {
-                this.balanceForm = Object.assign(this.balanceForm, {
-                    user_id: row.user_id
-                });
-                this.dialogBalance = true;
-            },
-            balanceSubmit() {
-                this.$refs.integralForm.validate((valid) => {
-                    if (valid) {
-                        let para = Object.assign({}, this.balanceForm);
-                        this.btnLoading = true;
-                        this.dialogBalance = false;
-                        request({
-                            params: {
-                                r: 'mall/user/balance',
-                            },
-                            method: 'post',
-                            data: para,
-                        }).then(e => {
-                            if (e.data.code === 0) {
-                                location.reload();
-                            } else {
-                                this.$message.error(e.data.msg);
-                            }
-                            this.btnLoading = false;
-                        }).catch(e => {
-                            this.btnLoading = false;
-                        });
-                    }
-                });
-            },
-            //
-            search() {
-                this.page = 1;
-                this.getList();
-            },
-
-            pagination(currentPage) {
-                this.page = currentPage;
-                this.getList();
-            },
-            getList() {
-                this.listLoading = true;
-                request({
-                    params: {
-                        r: 'mall/user/index',
-                        page: this.page,
-                        member_level: this.searchData.member_level,
-                        platform: this.searchData.platform,
-                        keyword: this.searchData.keyword,
-                    },
-                }).then(e => {
-                    if (e.data.code === 0) {
-                        this.form = e.data.data.list;
-                        for (item of this.form) {
-                            item.showRemark = false;
-                            if (this.strlen(item.remark) > 42) {
-                                item.showRemark = true;
-                            }
-                        }
-                        this.exportList = e.data.data.exportList;
-                        this.pageCount = e.data.data.pagination.total_count;
-                        this.pageSize = e.data.data.pagination.pageSize;
-                        this.currentPage = e.data.data.pagination.current_page;
-                        this.mall_members = e.data.data.mall_members;
-                    } else {
-                        this.$message.error(e.data.msg);
-                    }
-                    this.listLoading = false;
-                }).catch(e => {
-                    this.listLoading = false;
-                });
-            },
-            getMember() {
-                let self = this;
-                request({
-                    params: {
-                        r: 'mall/mall-member/index',
-                        page: self.member_page
-                    },
-                    method: 'get',
-                }).then(e => {
-                    if (e.data.data.list.length > 0) {
-                        if (self.member_page == 1) {
-                            self.member = e.data.data.list;
-                        } else {
-                            self.member = self.member.concat(e.data.data.list);
-                        }
-                        self.member_page++;
-                        self.getMember();
-                    }
-                }).catch(e => {
-                    console.log(e);
-                });
-            },
-            toggleSelection(rows) {
-                if (rows) {
-                    rows.forEach(row => {
-                        this.$refs.multipleTable.toggleRowSelection(row);
-                    });
-                } else {
-                    this.$refs.multipleTable.clearSelection();
-                }
-            },
-            handleSelectionChange(val) {
-                let self = this;
-                self.multipleSelection = [];
-                val.forEach(function(item) {
-                    self.multipleSelection.push(item.user_id);
-                })
-            },
-            getPlatform() {
-                request({
-                    params: {
-                        r: 'mall/index/platform',
-                    },
-                    method: 'get',
-                }).then(e => {
-                    if (e.data.code === 0) {
-                        this.platformList = e.data.data
-                    }
-                }).catch(e => {
-                    console.log(e);
-                });
+        //余额
+        balancePicUrl(e) {
+            if (e.length) {
+                this.balanceForm.pic_url = e[0].url;
             }
         },
-        mounted: function() {
-            this.page = getQuery('page') ? getQuery('page') : 1;
+        handleBalance(row) {
+            this.balanceForm = Object.assign(this.balanceForm, {
+                user_id: row.user_id
+            });
+            this.dialogBalance = true;
+        },
+        balanceSubmit() {
+            this.$refs.integralForm.validate((valid) => {
+                if (valid) {
+                    let para = Object.assign({}, this.balanceForm);
+                    this.btnLoading = true;
+                    this.dialogBalance = false;
+                    request({
+                        params: {
+                            r: 'mall/user/balance',
+                        },
+                        method: 'post',
+                        data: para,
+                    }).then(e => {
+                        if (e.data.code === 0) {
+                            location.reload();
+                        } else {
+                            this.$message.error(e.data.msg);
+                        }
+                        this.btnLoading = false;
+                    }).catch(e => {
+                        this.btnLoading = false;
+                    });
+                }
+            });
+        },
+        //
+        search() {
+            this.page = 1;
             this.getList();
-            this.getMember();
-            this.getPlatform();
+        },
+
+        pagination(currentPage) {
+            this.page = currentPage;
+            this.getList();
+        },
+        getList() {
+            this.listLoading = true;
+            request({
+                params: {
+                    r: 'mall/user/index',
+                    page: this.page,
+                    member_level: this.searchData.member_level,
+                    platform: this.searchData.platform,
+                    keyword: this.searchData.keyword,
+                },
+            }).then(e => {
+                if (e.data.code === 0) {
+                    this.form = e.data.data.list;
+                    for (item of this.form) {
+                        item.showRemark = false;
+                        if (this.strlen(item.remark) > 42) {
+                            item.showRemark = true;
+                        }
+                    }
+                    this.exportList = e.data.data.exportList;
+                    this.pageCount = e.data.data.pagination.total_count;
+                    this.pageSize = e.data.data.pagination.pageSize;
+                    this.currentPage = e.data.data.pagination.current_page;
+                    this.mall_members = e.data.data.mall_members;
+                } else {
+                    this.$message.error(e.data.msg);
+                }
+                this.listLoading = false;
+            }).catch(e => {
+                this.listLoading = false;
+            });
+        },
+        getMember() {
+            let self = this;
+            request({
+                params: {
+                    r: 'mall/mall-member/index',
+                    page: self.member_page
+                },
+                method: 'get',
+            }).then(e => {
+                if (e.data.data.list.length > 0) {
+                    if (self.member_page == 1) {
+                        self.member = e.data.data.list;
+                    } else {
+                        self.member = self.member.concat(e.data.data.list);
+                    }
+                    self.member_page++;
+                    self.getMember();
+                }
+            }).catch(e => {
+                console.log(e);
+            });
+        },
+        toggleSelection(rows) {
+            if (rows) {
+                rows.forEach(row => {
+                    this.$refs.multipleTable.toggleRowSelection(row);
+                });
+            } else {
+                this.$refs.multipleTable.clearSelection();
+            }
+        },
+        handleSelectionChange(val) {
+            let self = this;
+            self.multipleSelection = [];
+            val.forEach(function(item) {
+                self.multipleSelection.push(item.user_id);
+            })
+        },
+        getPlatform() {
+            request({
+                params: {
+                    r: 'mall/index/platform',
+                },
+                method: 'get',
+            }).then(e => {
+                if (e.data.code === 0) {
+                    this.platformList = e.data.data
+                }
+            }).catch(e => {
+                console.log(e);
+            });
         }
-    });
+    },
+    mounted: function() {
+        this.page = getQuery('page') ? getQuery('page') : 1;
+        this.getList();
+        this.getMember();
+        this.getPlatform();
+    }
+});
 </script>
