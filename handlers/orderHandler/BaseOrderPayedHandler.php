@@ -402,7 +402,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
             $tplMsg = new MpTplMsgSend();
             $tplMsg->method = 'newOrderTpl';
             $tplMsg->params = [
-                'sign' => $this->event->order->sign,
+                'oid' => $this->event->order->order_no,
                 'goods' => $goodsName,
                 'time' => date('Y-m-d H:i:s'),
                 'user' => $this->user->nickname,
@@ -410,7 +410,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
             ];
             $tplMsg->sendTemplate(new MpTplMsgDSend());
         } catch (\Exception $exception) {
-            \Yii::error('公众号模板消息发送: ' . $exception->getMessage());
+            \Yii::error('公众号模板消息发送异常: ' . $exception->getMessage());
         }
         return $this;
     }
