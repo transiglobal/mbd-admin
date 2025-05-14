@@ -141,20 +141,16 @@ class MpTemplateMsgData extends Model
                 'pagepath' => $params['page'] ?? '',
             ],
             'data' => [
-                'first' => [
-                    'value' => sprintf('有%s申请提现，请及时处理', $typeName),
-                    'color' => '#666666',
-                ],
-                'keyword1' => [
+                'time6' => [
                     'value' => $params['time'],
                     'color' => '#000000',
                 ],
-                'keyword2' => [
+                'amount8' => [
                     'value' => $params['money'],
                     'color' => '#000000',
                 ],
-                'remark' => [
-                    'value' => "申请用户：{$params['user']}",
+                'thing2' => [
+                    'value' => $params['user'],
                     'color' => '#000000',
                 ],
             ],
