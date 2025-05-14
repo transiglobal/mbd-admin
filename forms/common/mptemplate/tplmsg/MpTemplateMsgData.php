@@ -23,8 +23,8 @@ class MpTemplateMsgData extends Model
         if (!isset($params['time'])) {
             throw new \Exception('数组缺少参数time');
         }
-        if (!isset($params['sign'])) {
-            throw new \Exception('数组缺少参数sign');
+        if (!isset($params['oid'])) {
+            throw new \Exception('oid');
         }
         if (!isset($params['user'])) {
             throw new \Exception('数组缺少参数user');
@@ -42,7 +42,6 @@ class MpTemplateMsgData extends Model
                 continue;
             }
         }
-        $remark = isset($params['total_pay_price']) ? "订单金额：" . $params['total_pay_price'] . " " : '';
         $result = [
             'templateId' => $config['template_id'],
             'miniprogram' => [
@@ -50,32 +49,24 @@ class MpTemplateMsgData extends Model
                 'pagepath' => $params['page'] ?? '',
             ],
             'data' => [
-                'first' => [
-                    'value' => '您有一笔新订单，请及时处理。',
-                    'color' => '#666666',
-                ],
-                'tradeDateTime' => [
-                    'value' => $params['time'],
-                    'color' => '#000000',
-                ],
-                'orderType' => [
-                    'value' => $select[$params['sign']] ?? '商城订单',
-                    'color' => '#000000',
-                ],
-                'customerInfo' => [
-                    'value' => $params['user'],
-                    'color' => '#000000',
-                ],
-                'orderItemName' => [
-                    'value' => '商品信息',
-                    'color' => '#000000',
-                ],
-                'orderItemData' => [
+                'thing15' => [
                     'value' => $params['goods'],
                     'color' => '#000000',
                 ],
-                'remark' => [
-                    'value' => $remark,
+                'time6' => [
+                    'value' => $params['time'],
+                    'color' => '#000000',
+                ],
+                'character_string9' => [
+                    'value' => $params['oid'],
+                    'color' => '#000000',
+                ],
+                'thing18' => [
+                    'value' => $params['user'],
+                    'color' => '#000000',
+                ],
+                'amount8' => [
+                    'value' => $params['total_pay_price'],
                     'color' => '#000000',
                 ],
             ],

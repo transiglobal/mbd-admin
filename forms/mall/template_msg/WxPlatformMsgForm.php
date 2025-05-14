@@ -225,11 +225,11 @@ class WxPlatformMsgForm extends Model
             if ($this->key == 'new_order_tpl') {
                 $tplMsg->method = self::NEWORDER;
                 $tplMsg->params = [
-                    'data.character_string9' => '1234567890',
-                    'data.thing15' => '测试商品',
-                    'data.time6' => date('Y-m-d H:i:s'),
-                    'data.amount8' => 19.99,
-                    'data.thing18' => '张三',
+                    'oid' => '1234567890',
+                    'goods' => '测试商品',
+                    'time' => date('Y-m-d H:i:s'),
+                    'total_pay_price' => 19.99,
+                    'user' => '张三',
                 ];
             } elseif ($this->key == 'share_apply_tpl') {
                 $tplMsg->method = self::SHAREAPPLY;
