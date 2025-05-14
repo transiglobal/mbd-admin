@@ -67,7 +67,7 @@ class MpTemplateMsgData extends Model
                 ],
                 'amount8' => [
                     'value' => $params['total_pay_price'],
-                    'color' => '#000000',
+                    'color' => '#ff4544',
                 ],
             ],
         ];
@@ -255,24 +255,16 @@ class MpTemplateMsgData extends Model
                 'pagepath' => $params['page'] ?? '',
             ],
             'data' => [
-                'first' => [
-                    'value' => '订单申请取消通知',
-                    'color' => '#666666',
-                ],
-                'keyword1' => [
+                'character_string15' => [
                     'value' => $params['order_no'],
                     'color' => '#000000',
                 ],
-                'keyword2' => [
+                'amount6' => [
                     'value' => $params['price'],
                     'color' => '#000000',
                 ],
-                'keyword3' => [
+                'time4' => [
                     'value' => date('Y-m-d H:i'),
-                    'color' => '#000000',
-                ],
-                'remark' => [
-                    'value' => '您有新的订单取消申请，请尽快处理。',
                     'color' => '#000000',
                 ],
             ],
