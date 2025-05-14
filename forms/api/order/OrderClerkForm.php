@@ -12,6 +12,7 @@ use app\core\exceptions\ClassNotFoundException;
 use app\core\response\ApiCode;
 use app\forms\common\CommonQrCode;
 use app\forms\common\order\CommonOrderClerk;
+use app\forms\common\mptemplate\MpTplMsgDSend;
 use app\forms\common\mptemplate\MpTplMsgSend;
 use app\models\ClerkUser;
 use app\models\Model;
@@ -131,7 +132,7 @@ class OrderClerkForm extends Model
                 'time' => $time,
                 'goods' => $goods,
             ];
-            $tplMsg->sendTemplate(new MpTplMsgSend());
+            $tplMsg->sendTemplate(new MpTplMsgDSend());
         } catch (\Exception $exception) {
             \Yii::error('公众号模板消息发送异常: ' . $exception->getMessage());
         }
