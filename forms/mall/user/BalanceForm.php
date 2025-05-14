@@ -11,6 +11,8 @@ namespace app\forms\mall\user;
 use app\core\response\ApiCode;
 use app\models\Model;
 use app\models\User;
+use app\forms\common\mptemplate\MpTplMsgDSend;
+use app\forms\common\mptemplate\MpTplMsgSend;
 
 class BalanceForm extends Model
 {
@@ -88,7 +90,7 @@ class BalanceForm extends Model
                     json_encode($custom_desc)
                 );
             }
-
+            $this->sendRechargeSuccessTplMsg($user->nickname, $this->type == 1 ? $this->price : "-" . $this->price, date('Y-m-d H:i'), $admin->nickname);
             return [
                 'code' => 0,
                 'msg' => 'success'
@@ -101,6 +103,24 @@ class BalanceForm extends Model
                     'line' => $e->getLine()
                 ]
             ];
+        }
+    }
+
+    private function sendRechargeSuccessTplMsg($user, $amount, $time, $operator)
+    {
+        try {
+
+            $tplMsg = new MpTplMsgSend();
+            $tplMsg->method = 'rechargeSuccessTpl';
+            $tplMsg->params = [
+                'user' => $user,
+                'amount' => $amount,
+                'time' => $time,
+                'operator' => $operator,
+            ];
+            $tplMsg->sendTemplate(new MpTplMsgDSend());
+        } catch (\Exception $exception) {
+            \Yii::error('充值成功的公众号模板消息发送异常: ' . $exception->getMessage());
         }
     }
 }
