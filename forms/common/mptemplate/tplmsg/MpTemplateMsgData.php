@@ -245,10 +245,10 @@ class MpTemplateMsgData extends Model
             throw new \Exception('数组缺少参数price');
         }
         if (!isset($params['time'])) {
-            throw new \Exception('数组缺少参数price');
+            throw new \Exception('数组缺少参数time');
         }
         if (!isset($params['goods'])) {
-            throw new \Exception('数组缺少参数order_no');
+            throw new \Exception('数组缺少参数goods');
         }
         $result = [
             'templateId' => $config['template_id'],
@@ -382,6 +382,51 @@ class MpTemplateMsgData extends Model
                 ],
                 'remark' => [
                     'value' => '您有一个新的表单提交信息，请到管理后台处理',
+                    'color' => '#000000',
+                ],
+            ],
+        ];
+        return $result;
+    }
+
+    /**
+     * 充值成功通知
+     */
+    public function rechargeSuccessTpl($config, $params = [])
+    {
+        if (!isset($params['user'])) {
+            throw new \Exception('数组缺少参数user');
+        }
+        if (!isset($params['amount'])) {
+            throw new \Exception('数组缺少参数amount');
+        }
+        if (!isset($params['time'])) {
+            throw new \Exception('数组缺少参数time');
+        }
+        if (!isset($params['operator'])) {
+            throw new \Exception('数组缺少参数operator');
+        }
+        $result = [
+            'templateId' => $config['template_id'],
+            'miniprogram' => [
+                'appid' => $config['app_id'],
+                'pagepath' => $params['page'] ?? '',
+            ],
+            'data' => [
+                'thing8' => [
+                    'value' => $params['user'],
+                    'color' => '#000000',
+                ],
+                'amount2' => [
+                    'value' => $params['amount'],
+                    'color' => '#000000',
+                ],
+                'time4' => [
+                    'value' => $params['time'],
+                    'color' => '#000000',
+                ],
+                'thing21' => [
+                    'value' => $params['operator'],
                     'color' => '#000000',
                 ],
             ],

@@ -261,6 +261,12 @@ Yii::$app->loadViewComponent('app-wechat-info');
                             if (v.key_name == 'apply_submit_tpl') {
                                 v.apply_submit_tpl = e.data.data.applySubmitTpl;
                             }
+                            if (v.key_name == 'clerk_order_tpl') {
+                                v.clerk_order_tpl = e.data.data.clerkOrderTpl;
+                            }
+                            if (v.key_name == 'recharge_success_tpl') {
+                                v.recharge_success_tpl = e.data.data.rechargeSuccessTpl;
+                            }
                         });
                         this.$message.success(e.data.msg);
                     } else {
@@ -303,6 +309,9 @@ Yii::$app->loadViewComponent('app-wechat-info');
                         break;
                     case '订单核销成功通知':
                         this.selectName = '核销成功通知';
+                        break;
+                    case '充值成功通知':
+                        this.selectName = '充值成功通知';
                         break;
                     case '订单申请售后通知':
                         this.selectName = '订单售后通知';

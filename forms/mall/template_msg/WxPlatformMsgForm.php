@@ -34,6 +34,7 @@ class WxPlatformMsgForm extends Model
     const CLERKORDER = 'clerkOrderTpl';
     const SALEORDER = 'saleOrderTpl';
     const APPLYSUBMIT = 'applySubmitTpl';
+    const RECHARGESUCCESS = 'rechargeSuccessTpl';
 
     public function rules()
     {
@@ -282,6 +283,14 @@ class WxPlatformMsgForm extends Model
                 $tplMsg->params = [
                     'time' => mysql_timestamp()
                 ];
+            } elseif ($this->key == 'recharge_success_tpl') {
+                $tplMsg->method = self::RECHARGESUCCESS;
+                $tplMsg->params = [
+                    'user' => '张三',
+                    'amount' => '100',
+                    'time' => mysql_timestamp(),
+                    'operator' => '管理员',
+                ];
             } else {
                 throw new \Exception('模板消息提交异常');
             }
@@ -369,6 +378,12 @@ class WxPlatformMsgForm extends Model
                     'key_name' => 'cancel_order_tpl',
                     'cancel_order_tpl' => '',
                     'pic_url' => $iconUrlPrefix . 'order_cancel.png',
+                ],
+                [
+                    'name' => '充值成功通知',
+                    'key_name' => 'recharge_success_tpl',
+                    'recharge_success_tpl' => '',
+                    'pic_url' => $iconUrlPrefix . 'recharge_success.png',
                 ],
                 [
                     'name' => '订单核销成功通知',
