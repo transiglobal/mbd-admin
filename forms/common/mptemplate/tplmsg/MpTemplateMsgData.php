@@ -244,9 +244,6 @@ class MpTemplateMsgData extends Model
         if (!isset($params['price'])) {
             throw new \Exception('数组缺少参数price');
         }
-        if (!isset($params['user'])) {
-            throw new \Exception('数组缺少参数order_no');
-        }
         if (!isset($params['time'])) {
             throw new \Exception('数组缺少参数price');
         }
@@ -269,11 +266,7 @@ class MpTemplateMsgData extends Model
                     'color' => '#000000',
                 ],
                 'time8' => [
-                    'value' => date('Y-m-d H:i'),
-                    'color' => '#000000',
-                ],
-                'thing10' => [
-                    'value' => $params['user'],
+                    'value' => $params['time'],
                     'color' => '#000000',
                 ],
                 'thing6' => [

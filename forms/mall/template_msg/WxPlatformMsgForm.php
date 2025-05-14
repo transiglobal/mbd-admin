@@ -269,7 +269,6 @@ class WxPlatformMsgForm extends Model
                     'order_no' => '20190517165553459179',
                     'price' => '1',
                     'time' => mysql_timestamp(),
-                    'user' => '张三',
                     'goods' => '测试商品',
                 ];
             } elseif ($this->key == 'sale_order_tpl') {
