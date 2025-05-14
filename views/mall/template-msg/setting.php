@@ -298,7 +298,7 @@ Yii::$app->loadViewComponent('app-wechat-info');
                     case '入驻商商品上架申请通知':
                         this.selectName = '服务申请通知';
                         break;
-                    case '订单已取消通知':
+                    case '退款申请通知':
                         this.selectName = '订单取消通知';
                         break;
                     case '订单核销成功通知':

@@ -296,15 +296,15 @@ class MpTemplateMsgData extends Model
                 'pagepath' => $params['page'] ?? '',
             ],
             'data' => [
-                'character_string15' => [
+                'character_string8' => [
                     'value' => $params['order_no'],
                     'color' => '#000000',
                 ],
-                'amount6' => [
+                'amount5' => [
                     'value' => $params['price'],
                     'color' => '#000000',
                 ],
-                'time4' => [
+                'time6' => [
                     'value' => date('Y-m-d H:i'),
                     'color' => '#000000',
                 ],

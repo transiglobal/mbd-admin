@@ -289,7 +289,7 @@ defined('YII_ENV') or exit('Access Denied'); ?>
                     case '订单核销成功通知':
                         this.selectName = '核销成功通知';
                         break;
-                    case '订单已取消通知':
+                    case '退款申请通知':
                         this.selectName = '订单取消通知';
                         break;
                     case '订单申请售后通知':

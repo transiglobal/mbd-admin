@@ -365,7 +365,7 @@ class WxPlatformMsgForm extends Model
                     'pic_url' => $iconUrlPrefix . 'service_apply.png',
                 ],
                 [
-                    'name' => '订单已取消通知',
+                    'name' => '退款申请通知',
                     'key_name' => 'cancel_order_tpl',
                     'cancel_order_tpl' => '',
                     'pic_url' => $iconUrlPrefix . 'order_cancel.png',
