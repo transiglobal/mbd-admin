@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -51,7 +52,7 @@ class WxPlatformMsgForm extends Model
 
     public function formatOption($option)
     {
-        if(!$option) {
+        if (!$option) {
             return $this->getDefault();
         }
         try {
@@ -217,18 +218,18 @@ class WxPlatformMsgForm extends Model
             $customize = new MpTplMsgCSend();
             $customize->admin_open_list = $this->admin_open_list;
             $customize->template_id = $this->template_id;
-//            $customize->app_id = $this->app_id;
-//            $customize->app_secret = $this->app_secret;
+            //            $customize->app_id = $this->app_id;
+            //            $customize->app_secret = $this->app_secret;
 
             $tplMsg = new MpTplMsgSend();
             if ($this->key == 'new_order_tpl') {
                 $tplMsg->method = self::NEWORDER;
                 $tplMsg->params = [
-                    'sign' => '',
-                    'goods' => '测试商品',
-                    'time' => date('Y-m-d H:i:s'),
-                    'total_pay_price' => 19.99,
-                    'user' => '张三',
+                    'data.character_string9' => '1234567890',
+                    'data.thing15' => '测试商品',
+                    'data.time6' => date('Y-m-d H:i:s'),
+                    'data.amount8' => 19.99,
+                    'data.thing18' => '张三',
                 ];
             } elseif ($this->key == 'share_apply_tpl') {
                 $tplMsg->method = self::SHAREAPPLY;
