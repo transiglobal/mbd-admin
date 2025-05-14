@@ -269,7 +269,7 @@ class MpTemplateMsgData extends Model
                     'value' => $params['time'],
                     'color' => '#000000',
                 ],
-                'thing6' => [
+                'thing12' => [
                     'value' => $params['goods'],
                     'color' => '#000000',
                 ],

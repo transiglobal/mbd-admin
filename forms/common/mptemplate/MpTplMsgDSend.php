@@ -25,7 +25,7 @@ class MpTplMsgDSend extends MpTplMsgSend
         //        $templateMsg['app_id'] = $this->option['app_id'];
         //        $templateMsg['app_secret'] = $this->option['app_secret'];
         $templateMsg['admin_open_list'] = $this->option['admin_open_list'];
-        \Yii::warning('公众号模板消息发送的管理员openid ' . json_encode($templateMsg['admin_open_list']));
+        //\Yii::warning('公众号模板消息发送的管理员openid ' . json_encode($templateMsg['admin_open_list']));
         return $templateMsg;
     }
 
