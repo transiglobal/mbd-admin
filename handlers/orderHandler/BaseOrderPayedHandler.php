@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -101,7 +102,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
                         $data['send_num'] = floor($price / $setting['send_num_money_max']) * $setting['send_num'];
                     } else {
                         $data['send_num'] = $price > $setting['send_num_money_max'] ? $setting['send_num'] : 0;
-                    }  
+                    }
                 } else {
                     $data['send_num'] = $setting['send_num'];
                 }
@@ -109,8 +110,8 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
                 $startTime = date('Y-m-d', time()) . ' 00:00:00';
                 $endTime = date('Y-m-d', time()) . ' 23:59:59';
                 $orderIds = Order::find()->andWhere([
-                    'mall_id' => \Yii::$app->mall->id, 
-                    'is_delete' => 0, 
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
                     'is_pay' => 1,
                     'user_id' => $this->event->order->user_id
                 ])
@@ -132,7 +133,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
                     $data['send_num'] = 0;
                 } else if ($number > $setting['send_limit']) {
                     $data['send_num'] = $setting['send_limit'] - $oldSendNum;
-                } 
+                }
 
                 $permission = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);
                 if ($data['send_num'] > 0 && is_array($permission) && in_array($data['give_type'], $permission)) {
@@ -145,7 +146,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
                 $newData['rubik_data'] = $setting['rubik_data'];
             }
             return $newData;
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('订单赠送数据异常');
             \Yii::error($exception);
             return [];
@@ -184,7 +185,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
 
             $newLimit = $limit;
             \Yii::warning('赠送抽奖次数完成');
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::warning('赠送抽奖次数异常');
             \Yii::error($exception);
         }
@@ -395,8 +396,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
 
         $goodsName = '';
         foreach ($this->event->order->detail as $detail) {
-            $goodsInfo = json_decode($detail->goods_info, true);
-            $goodsName .= $goodsInfo['goods_attr']['name'] ?? '';
+            $goodsName .= $detail->goods->name;
         }
         try {
             $tplMsg = new MpTplMsgSend();
@@ -543,7 +543,7 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
         try {
             $plugin = \Yii::$app->plugin->getPlugin('ttapp');
             $plugin->saveTtOrder($this->event->order->order_no, 'order');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('分账订单创建异常');
             \Yii::error($exception);
         }
