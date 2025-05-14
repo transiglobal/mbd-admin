@@ -1594,7 +1594,7 @@ class Menus
                         'route' => 'mall/attachment/attachment',
                     ],
                     [
-                        //                        'key' => 'mall_wechat',
+                        //'key' => 'mall_wechat',注意，加上key，会导致小程序管理员菜单不显示
                         'name' => '公众号管理',
                         'route' => 'mall/wechat/setting',
                         'children' => [
@@ -1608,12 +1608,12 @@ class Menus
                                 'route' => 'mall/wechat/video',
                             ],
                             [
-                                'key' => 'mpvideo',
+                                //'key' => 'mpserver',
                                 'name' => '服务器配置',
                                 'route' => 'mall/wechat/server',
                             ],
                             [
-                                'key' => 'mpvideo',
+                                //'key' => 'mpreply',
                                 'name' => '自动回复',
                                 'route' => 'mall/wechat/reply',
                                 'action' => [
@@ -1624,7 +1624,7 @@ class Menus
                                 ]
                             ],
                             [
-                                'key' => 'mpvideo',
+                                //'key' => 'mpmenu',
                                 'name' => '菜单设置',
                                 'route' => 'mall/wechat/menus',
                             ],
