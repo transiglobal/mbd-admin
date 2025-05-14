@@ -31,6 +31,7 @@ class WxPlatformMsgForm extends Model
     const MCHAPPLY = 'mchApplyTpl';
     const MCHGOODAPPLY = 'mchGoodApplyTpl';
     const CANCELORDER = 'cancelOrderTpl';
+    const CLERKORDER = 'clerkOrderTpl';
     const SALEORDER = 'saleOrderTpl';
     const APPLYSUBMIT = 'applySubmitTpl';
 
@@ -260,6 +261,16 @@ class WxPlatformMsgForm extends Model
                 $tplMsg->params = [
                     'order_no' => '20190517165553459179',
                     'price' => '1',
+
+                ];
+            } elseif ($this->key == 'clerk_order_tpl') {
+                $tplMsg->method = self::CLERKORDER;
+                $tplMsg->params = [
+                    'order_no' => '20190517165553459179',
+                    'price' => '1',
+                    'time' => mysql_timestamp(),
+                    'user' => '张三',
+                    'goods' => '测试商品',
                 ];
             } elseif ($this->key == 'sale_order_tpl') {
                 $tplMsg->method = self::SALEORDER;
@@ -355,10 +366,16 @@ class WxPlatformMsgForm extends Model
                     'pic_url' => $iconUrlPrefix . 'service_apply.png',
                 ],
                 [
-                    'name' => '订单申请取消通知',
+                    'name' => '订单已取消通知',
                     'key_name' => 'cancel_order_tpl',
                     'cancel_order_tpl' => '',
                     'pic_url' => $iconUrlPrefix . 'order_cancel.png',
+                ],
+                [
+                    'name' => '订单核销成功通知',
+                    'key_name' => 'clerk_order_tpl',
+                    'clerk_order_tpl' => '',
+                    'pic_url' => $iconUrlPrefix . 'order_clerk.png',
                 ],
 
                 [

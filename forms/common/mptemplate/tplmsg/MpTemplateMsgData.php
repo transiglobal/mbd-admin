@@ -234,6 +234,58 @@ class MpTemplateMsgData extends Model
     }
 
     /**
+     * 发送订单核销成功通知
+     */
+    public function clerkOrderTpl($config, $params = [])
+    {
+        if (!isset($params['order_no'])) {
+            throw new \Exception('数组缺少参数order_no');
+        }
+        if (!isset($params['price'])) {
+            throw new \Exception('数组缺少参数price');
+        }
+        if (!isset($params['user'])) {
+            throw new \Exception('数组缺少参数order_no');
+        }
+        if (!isset($params['time'])) {
+            throw new \Exception('数组缺少参数price');
+        }
+        if (!isset($params['goods'])) {
+            throw new \Exception('数组缺少参数order_no');
+        }
+        $result = [
+            'templateId' => $config['template_id'],
+            'miniprogram' => [
+                'appid' => $config['app_id'],
+                'pagepath' => $params['page'] ?? '',
+            ],
+            'data' => [
+                'character_string1' => [
+                    'value' => $params['order_no'],
+                    'color' => '#000000',
+                ],
+                'amount9' => [
+                    'value' => $params['price'],
+                    'color' => '#000000',
+                ],
+                'time8' => [
+                    'value' => date('Y-m-d H:i'),
+                    'color' => '#000000',
+                ],
+                'thing10' => [
+                    'value' => $params['user'],
+                    'color' => '#000000',
+                ],
+                'thing6' => [
+                    'value' => $params['goods'],
+                    'color' => '#000000',
+                ],
+            ],
+        ];
+        return $result;
+    }
+
+    /**
      * 发送订单取消申请通知
      */
     public function cancelOrderTpl($config, $params = [])

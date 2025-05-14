@@ -50,12 +50,13 @@ Yii::$app->loadViewComponent('app-wechat-info');
     }
 </style>
 <section id="app" v-cloak>
-    <el-card v-loading="listLoading" style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;">
+    <el-card v-loading="listLoading" style="border:0" shadow="never"
+        body-style="background-color: #f3f3f3;padding: 0 0;">
         <div class="text item">
             <el-form :model="form" label-width="210px" :rules="FormRules" ref="form">
                 <el-tabs v-model="activeName" @tab-click="handleClick">
                     <el-tab-pane label="管理员使用" name="first">
-<!--                         <el-card shadow="never" style="margin-top: 12px;">
+                        <!--                         <el-card shadow="never" style="margin-top: 12px;">
                             <div slot="header">
                                 <span>公众号配置</span>
                             </div>
@@ -74,12 +75,15 @@ Yii::$app->loadViewComponent('app-wechat-info');
                             </div>
                             <app-wechat-info :float="true" :setting="form.is_setting" :top="56"></app-wechat-info>
                             <el-row>
-                                <div class="title">温馨提示：获取前请先确认您已获得模板消息的使用权限，并且模板消息中没有任何数据。获取后请不要到公众号后台 删除相应的模板消息，否则会影响模板消息正常使用。</div>
+                                <div class="title">温馨提示：获取前请先确认您已获得模板消息的使用权限，并且模板消息中没有任何数据。获取后请不要到公众号后台
+                                    删除相应的模板消息，否则会影响模板消息正常使用。</div>
                                 <el-form-item style="margin: 10px 0">
                                     <el-button type="primary" size="mini" @click="getTemplate">一键添加模板消息</el-button>
                                 </el-form-item>
-                                <el-form-item v-for="(item, index) in form.template_list" :label="item.name" prop="app_id">
-                                    <el-input size="small" class="mp-input" v-model="item[item.key_name]" placeholder="请输入模板Id" autocomplete="off"></el-input>
+                                <el-form-item v-for="(item, index) in form.template_list" :label="item.name"
+                                    prop="app_id">
+                                    <el-input size="small" class="mp-input" v-model="item[item.key_name]"
+                                        placeholder="请输入模板Id" autocomplete="off"></el-input>
                                     <el-button size="small" @click="openDialog(item)">查看模板消息示例</el-button>
                                     <el-button size="small" @click="test(item)">发送测试</el-button>
                                 </el-form-item>
@@ -90,16 +94,19 @@ Yii::$app->loadViewComponent('app-wechat-info');
                                 <span>管理员配置</span>
                             </div>
                             <el-row>
-                                <el-form-item v-for="(item, index) in form.admin_open_list" :prop="'admin_open_list.' + index + '.open_id'" :rules="{
+                                <el-form-item v-for="(item, index) in form.admin_open_list"
+                                    :prop="'admin_open_list.' + index + '.open_id'" :rules="{
                                         required: true, message: 'openId不能为空', trigger: 'blur'
                                     }" :label="'管理员公众号OpenId' + index">
-                                    <el-input size="small" class="mp-input" v-model="item.open_id" placeholder="请输入OpenId" autocomplete="off"></el-input>
+                                    <el-input size="small" class="mp-input" v-model="item.open_id"
+                                        placeholder="请输入OpenId" autocomplete="off"></el-input>
                                     <div v-if="form.admin_open_list.length > 1" class="outline">
                                         <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                             <i @click.prevent="removeOpenid(item)" class="el-icon-remove-outline"></i>
                                         </el-tooltip>
                                     </div>
-                                    <el-button v-if="index == 0" size="small" @click="openDialog2">查看获取管理员openid示例</el-button>
+                                    <el-button v-if="index == 0" size="small" @click="openDialog2">查看获取管理员openid示例
+                                    </el-button>
                                 </el-form-item>
                                 <el-form-item style="margin-bottom: 5px">
                                     <el-button size="small" type="text" @click="addOpenid">
@@ -110,22 +117,25 @@ Yii::$app->loadViewComponent('app-wechat-info');
                             </el-row>
                         </el-card>
                     </el-tab-pane>
-                     <el-tab-pane label="用户使用" name="two" v-if="form.show_user == 1">
-                         <el-card shadow="never" style="margin-top: 12px;">
-                             <el-row>
-                                 <div class="title">温馨提示：获取前请先确认您已获得模板消息的使用权限，并且模板消息中没有任何数据。获取后请不要到公众号后台 删除相应的模板消息，否则会影响模板消息正常使用。</div>
-                                 <el-form-item style="margin: 10px 0">
-                                     <el-button type="primary" size="mini" @click="getUserTemplate">一键添加模板消息</el-button>
-                                     <el-button type="primary" size="mini" @click="testQrcode">生成测试二维码</el-button>
-                                 </el-form-item>
-                                 <el-form-item v-for="(item, index) in form.user_template" :label="item.name">
-                                     <el-input size="small" class="mp-input" v-model="item[item.tpl_name]" placeholder="请输入模板Id" autocomplete="off"></el-input>
-                                 </el-form-item>
-                             </el-row>
-                         </el-card>
-                     </el-tab-pane>
+                    <el-tab-pane label="用户使用" name="two" v-if="form.show_user == 1">
+                        <el-card shadow="never" style="margin-top: 12px;">
+                            <el-row>
+                                <div class="title">温馨提示：获取前请先确认您已获得模板消息的使用权限，并且模板消息中没有任何数据。获取后请不要到公众号后台
+                                    删除相应的模板消息，否则会影响模板消息正常使用。</div>
+                                <el-form-item style="margin: 10px 0">
+                                    <el-button type="primary" size="mini" @click="getUserTemplate">一键添加模板消息</el-button>
+                                    <el-button type="primary" size="mini" @click="testQrcode">生成测试二维码</el-button>
+                                </el-form-item>
+                                <el-form-item v-for="(item, index) in form.user_template" :label="item.name">
+                                    <el-input size="small" class="mp-input" v-model="item[item.tpl_name]"
+                                        placeholder="请输入模板Id" autocomplete="off"></el-input>
+                                </el-form-item>
+                            </el-row>
+                        </el-card>
+                    </el-tab-pane>
                 </el-tabs>
-                <el-button size="small" class="button-item" :loading="btnLoading" type="primary" @click="onSubmit" size="small">保存
+                <el-button size="small" class="button-item" :loading="btnLoading" type="primary" @click="onSubmit"
+                    size="small">保存
                 </el-button>
             </el-form>
         </div>
@@ -171,231 +181,238 @@ Yii::$app->loadViewComponent('app-wechat-info');
     </el-card>
 </section>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            dialogImgUrl: '',
-            dialogVisible: false,
-            dialogVisible2: false,
-            openIdPicUrl_1: _baseUrl + '/statics/img/mall/wechatplatform/open_id_1.png',
-            openIdPicUrl_2: _baseUrl + '/statics/img/mall/wechatplatform/open_id_2.png',
-            activeName: 'first',
-            form: {},
-            listLoading: false,
-            btnLoading: false,
-            FormRules: {},
-            testModel: false,
-            testForm: [],
-            selectName: '',
-            templateVisible: false,
-            qrcode: '',
-        };
-    },
-    methods: {
-        test(item) {
-            request({
-                params: {
-                    r: 'mall/template-msg/test',
-                    key: item.key_name,
-                    template_id: item[item.key_name],
-                    app_id: this.form.app_id,
-                    app_secret: this.form.app_secret,
-                    admin_open_list: this.form.admin_open_list,
-                },
-            }).then(e => {
-                if (e.data.code == 0) {
-                    this.testModel = true;
-                    this.testForm = e.data.data;
-                    this.$message.success(e.data.msg);
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.listLoading = false;
-            }).catch(e => {
-                this.listLoading = false;
-            });
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                dialogImgUrl: '',
+                dialogVisible: false,
+                dialogVisible2: false,
+                openIdPicUrl_1: _baseUrl + '/statics/img/mall/wechatplatform/open_id_1.png',
+                openIdPicUrl_2: _baseUrl + '/statics/img/mall/wechatplatform/open_id_2.png',
+                activeName: 'first',
+                form: {},
+                listLoading: false,
+                btnLoading: false,
+                FormRules: {},
+                testModel: false,
+                testForm: [],
+                selectName: '',
+                templateVisible: false,
+                qrcode: '',
+            };
         },
-
-        getTemplate() {
-            request({
-                params: {
-                    r: 'mall/template-msg/mp-template',
-                    app_id: this.form.app_id,
-                    app_secret: this.form.app_secret,
-                },
-            }).then(e => {
-                if (e.data.code == 0) {
-                    this.form.template_list.forEach(v => {
-                        if (v.key_name == 'new_order_tpl') {
-                            v.new_order_tpl = e.data.data.newOrderTpl;
-                        }
-                        if (v.key_name == 'share_apply_tpl') {
-                            v.share_apply_tpl = e.data.data.shareApplyTpl;
-                        }
-                        if (v.key_name == 'share_withdraw_tpl') {
-                            v.share_withdraw_tpl = e.data.data.shareWithdrawTpl;
-                        }
-                        if (v.key_name == 'mch_apply_tpl') {
-                            v.mch_apply_tpl = e.data.data.mchApplyTpl;
-                        }
-                        if (v.key_name == 'mch_good_apply_tpl') {
-                            v.mch_good_apply_tpl = e.data.data.mchGoodApplyTpl;
-                        }
-                        if (v.key_name == 'cancel_order_tpl') {
-                            v.cancel_order_tpl = e.data.data.cancelOrderTpl;
-                        }
-                        if (v.key_name == 'sale_order_tpl') {
-                            v.sale_order_tpl = e.data.data.saleOrderTpl;
-                        }
-                        if(v.key_name == 'apply_submit_tpl') {
-                            v.apply_submit_tpl = e.data.data.applySubmitTpl;
-                        }
-                    });
-                    this.$message.success(e.data.msg);
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {});
-        },
-
-        //
-        addOpenid() {
-            this.form.admin_open_list.push({
-                open_id: '',
-            });
-        },
-        removeOpenid(item) {
-            let index = this.form.admin_open_list.indexOf(item)
-            if (index !== -1) {
-                this.form.admin_open_list.splice(index, 1)
-            }
-        },
-        openDialog(item) {
-            switch(item.name) {
-                case '新订单通知':
-                    this.selectName = '新订单通知';
-                    break;
-                case '分销商入驻申请通知':
-                    this.selectName = '入驻申请提醒';
-                    break;
-                case '多商户入驻申请通知':
-                    this.selectName = '入驻申请提醒';
-                    break;
-                case '分销商提现通知':
-                    this.selectName = '提现申请通知';
-                    break;
-                case '入驻商商品上架申请通知':
-                    this.selectName = '服务申请通知';
-                    break;
-                case '订单申请取消通知':
-                    this.selectName = '订单取消通知';
-                    break;
-                case '订单申请售后通知':
-                    this.selectName = '订单售后通知';
-                    break;
-                case '自定义表单通知':
-                    this.selectName = '申请提交成功通知';
-                    break;
-                default:
-            }
-            this.dialogVisible = true;
-            this.dialogImgUrl = item.pic_url;
-        },
-        openDialog2() {
-            this.dialogVisible2 = true;
-        },
-        handleClick(tab, event) {
-            console.log(tab, event);
-        },
-        //
-
-        onSubmit() {
-            this.$refs.form.validate((valid) => {
-                if (valid) {
-                    this.btnLoading = true;
-                    let para = Object.assign({}, { form: this.form });
-                    request({
-                        params: {
-                            r: 'mall/template-msg/setting'
-                        },
-                        data: para,
-                        method: 'post'
-                    }).then(e => {
-                        if (e.data.code === 0) {
-                            navigateTo({ r: 'mall/template-msg/setting' });
-                        } else {
-                            this.$message.error(e.data.msg);
-                        }
-                        this.btnLoading = false;
-                    }).catch(e => {
-                        this.btnLoading = false;
-                    });
-                }
-            });
-        },
-
-        getList() {
-            this.listLoading = true;
-            request({
-                params: {
-                    r: 'mall/template-msg/setting',
-                    id: getQuery('id'),
-                },
-            }).then(e => {
-                if (e.data.code == 0) {
-                    if (e.data.data) {
-                        this.form = e.data.data.detail;
+        methods: {
+            test(item) {
+                request({
+                    params: {
+                        r: 'mall/template-msg/test',
+                        key: item.key_name,
+                        template_id: item[item.key_name],
+                        app_id: this.form.app_id,
+                        app_secret: this.form.app_secret,
+                        admin_open_list: this.form.admin_open_list,
+                    },
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        this.testModel = true;
+                        this.testForm = e.data.data;
+                        this.$message.success(e.data.msg);
+                    } else {
+                        this.$message.error(e.data.msg);
                     }
-                }
-                this.listLoading = false;
-            }).catch(e => {
-                this.listLoading = false;
-            });
-        },
-        getUserTemplate() {
-            request({
-                params: {
-                    r: 'mall/index/template-one',
-                    add: true,
-                    platform: 'wechat',
-                },
-                method: 'get',
-            }).then(e => {
-                if (e.data.code == 0) {
-                    this.form.user_template = e.data.data.list[0]['list'];
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                console.log(e);
-            });
-        },
-        testQrcode() {
-            this.templateVisible = true;
-            if (this.qrcode) {
-                return ;
-            }
-            this.$request({
-                params: {
-                    r: 'mall/template-msg/qrcode',
-                    platform: 'wechat',
-                },
-                method: 'get',
-            }).then(e => {
-                if (e.data.code == 0) {
-                    this.qrcode = e.data.data
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                console.log(e);
-            });
-        }
-    },
+                    this.listLoading = false;
+                }).catch(e => {
+                    this.listLoading = false;
+                });
+            },
 
-    mounted() {
-        this.getList();
-    }
-})
+            getTemplate() {
+                request({
+                    params: {
+                        r: 'mall/template-msg/mp-template',
+                        app_id: this.form.app_id,
+                        app_secret: this.form.app_secret,
+                    },
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        this.form.template_list.forEach(v => {
+                            if (v.key_name == 'new_order_tpl') {
+                                v.new_order_tpl = e.data.data.newOrderTpl;
+                            }
+                            if (v.key_name == 'share_apply_tpl') {
+                                v.share_apply_tpl = e.data.data.shareApplyTpl;
+                            }
+                            if (v.key_name == 'share_withdraw_tpl') {
+                                v.share_withdraw_tpl = e.data.data.shareWithdrawTpl;
+                            }
+                            if (v.key_name == 'mch_apply_tpl') {
+                                v.mch_apply_tpl = e.data.data.mchApplyTpl;
+                            }
+                            if (v.key_name == 'mch_good_apply_tpl') {
+                                v.mch_good_apply_tpl = e.data.data.mchGoodApplyTpl;
+                            }
+                            if (v.key_name == 'cancel_order_tpl') {
+                                v.cancel_order_tpl = e.data.data.cancelOrderTpl;
+                            }
+                            if (v.key_name == 'sale_order_tpl') {
+                                v.sale_order_tpl = e.data.data.saleOrderTpl;
+                            }
+                            if (v.key_name == 'apply_submit_tpl') {
+                                v.apply_submit_tpl = e.data.data.applySubmitTpl;
+                            }
+                        });
+                        this.$message.success(e.data.msg);
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+
+            //
+            addOpenid() {
+                this.form.admin_open_list.push({
+                    open_id: '',
+                });
+            },
+            removeOpenid(item) {
+                let index = this.form.admin_open_list.indexOf(item)
+                if (index !== -1) {
+                    this.form.admin_open_list.splice(index, 1)
+                }
+            },
+            openDialog(item) {
+                switch (item.name) {
+                    case '新订单通知':
+                        this.selectName = '新订单通知';
+                        break;
+                    case '分销商入驻申请通知':
+                        this.selectName = '入驻申请提醒';
+                        break;
+                    case '多商户入驻申请通知':
+                        this.selectName = '入驻申请提醒';
+                        break;
+                    case '分销商提现通知':
+                        this.selectName = '提现申请通知';
+                        break;
+                    case '入驻商商品上架申请通知':
+                        this.selectName = '服务申请通知';
+                        break;
+                    case '订单已取消通知':
+                        this.selectName = '订单取消通知';
+                        break;
+                    case '订单核销成功通知':
+                        this.selectName = '核销成功通知';
+                        break;
+                    case '订单申请售后通知':
+                        this.selectName = '订单售后通知';
+                        break;
+                    case '自定义表单通知':
+                        this.selectName = '申请提交成功通知';
+                        break;
+                    default:
+                }
+                this.dialogVisible = true;
+                this.dialogImgUrl = item.pic_url;
+            },
+            openDialog2() {
+                this.dialogVisible2 = true;
+            },
+            handleClick(tab, event) {
+                console.log(tab, event);
+            },
+            //
+
+            onSubmit() {
+                this.$refs.form.validate((valid) => {
+                    if (valid) {
+                        this.btnLoading = true;
+                        let para = Object.assign({}, {
+                            form: this.form
+                        });
+                        request({
+                            params: {
+                                r: 'mall/template-msg/setting'
+                            },
+                            data: para,
+                            method: 'post'
+                        }).then(e => {
+                            if (e.data.code === 0) {
+                                navigateTo({
+                                    r: 'mall/template-msg/setting'
+                                });
+                            } else {
+                                this.$message.error(e.data.msg);
+                            }
+                            this.btnLoading = false;
+                        }).catch(e => {
+                            this.btnLoading = false;
+                        });
+                    }
+                });
+            },
+
+            getList() {
+                this.listLoading = true;
+                request({
+                    params: {
+                        r: 'mall/template-msg/setting',
+                        id: getQuery('id'),
+                    },
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        if (e.data.data) {
+                            this.form = e.data.data.detail;
+                        }
+                    }
+                    this.listLoading = false;
+                }).catch(e => {
+                    this.listLoading = false;
+                });
+            },
+            getUserTemplate() {
+                request({
+                    params: {
+                        r: 'mall/index/template-one',
+                        add: true,
+                        platform: 'wechat',
+                    },
+                    method: 'get',
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        this.form.user_template = e.data.data.list[0]['list'];
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    console.log(e);
+                });
+            },
+            testQrcode() {
+                this.templateVisible = true;
+                if (this.qrcode) {
+                    return;
+                }
+                this.$request({
+                    params: {
+                        r: 'mall/template-msg/qrcode',
+                        platform: 'wechat',
+                    },
+                    method: 'get',
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        this.qrcode = e.data.data
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    console.log(e);
+                });
+            }
+        },
+
+        mounted() {
+            this.getList();
+        }
+    })
 </script>
