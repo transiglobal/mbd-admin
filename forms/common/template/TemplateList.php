@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -19,7 +20,8 @@ use app\forms\common\template\order_pay_template\OrderPayInfo;
 use app\forms\common\template\order_pay_template\OrderRefundInfo;
 use app\forms\common\template\order_pay_template\OrderSendInfo;
 use app\forms\common\template\order_pay_template\RemoveIdentityInfo;
-use app\forms\common\template\order_pay_template\ShareAudiInfo;
+//use app\forms\common\template\order_pay_template\ShareAudiInfo;
+use app\forms\common\template\order_pay_template\AccountChangeInfo;
 use app\forms\common\template\order_pay_template\TailMoneyInfo;
 use app\forms\common\template\order_pay_template\WithdrawErrorInfo;
 use app\forms\common\template\order_pay_template\WithdrawSuccessInfo;
@@ -128,7 +130,7 @@ class TemplateList extends Model
     {
         $list = [
             OrderPayInfo::TPL_NAME => OrderPayInfo::class,
-//            ShareAudiInfo::TPL_NAME => ShareAudiInfo::class,
+            //            ShareAudiInfo::TPL_NAME => ShareAudiInfo::class,
             OrderCancelInfo::TPL_NAME => OrderCancelInfo::class,
             OrderSendInfo::TPL_NAME => OrderSendInfo::class,
             OrderRefundInfo::TPL_NAME => OrderRefundInfo::class,
@@ -138,7 +140,8 @@ class TemplateList extends Model
             WithdrawErrorInfo::TPL_NAME => WithdrawErrorInfo::class,
             RemoveIdentityInfo::TPL_NAME => RemoveIdentityInfo::class,
             ChangeIdentityInfo::TPL_NAME => ChangeIdentityInfo::class,
-            TailMoneyInfo::TPL_NAME => TailMoneyInfo::class
+            TailMoneyInfo::TPL_NAME => TailMoneyInfo::class,
+            AccountRechargeInfo::TPL_NAME => AccountRechargeInfo::class,
         ];
         $pluginList = \Yii::$app->mall->role->pluginList;
         foreach ($pluginList as $plugin) {

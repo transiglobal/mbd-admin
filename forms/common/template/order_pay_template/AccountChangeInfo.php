@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
@@ -27,10 +28,27 @@ class AccountChangeInfo extends BaseInfo
     {
         $iconUrlPrefix = './statics/img/mall/tplmsg/';
         return [
+            'wxapp' => [
+                'config' => [
+                    'id' => '21068',
+                    'keyword_id_list' => [1, 2],
+                    'title' => '账户变动提醒',
+                    'categoryId' => '307',
+                    'type' => 2,
+                    'data' => [
+                        'thing1' => '',
+                        'thing2' => '',
+                    ],
+                ],
+                'local' => [
+                    'name' => '账户变动提醒(类目: 服装/鞋/箱包 )',
+                    'img_url' => $iconUrlPrefix . 'wxapp/account_change_tpl.png',
+                ]
+            ],
             'aliapp' => [
                 'local' => [
-                    'name' => '提现成功',
-                    'img_url' => $iconUrlPrefix . 'aliapp/withdraw_success_tpl.png'
+                    'name' => '账户变动提醒',
+                    'img_url' => $iconUrlPrefix . 'aliapp/account_change_tpl.png'
                 ]
             ]
         ];

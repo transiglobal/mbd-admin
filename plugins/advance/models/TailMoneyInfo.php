@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
@@ -43,7 +44,7 @@ class TailMoneyInfo extends BaseInfo
                     ]
                 ],
                 'local' => [
-                    'name' => '商品到货通知（类目: 服装/鞋/箱包 ）',
+                    'name' => '商品到货通知(类目: 服装/鞋/箱包)',
                     'img_url' => $iconUrlPrefix . 'wxapp/tailmoney_pay_tpl.png'
                 ]
             ],
