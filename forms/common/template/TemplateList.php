@@ -25,7 +25,7 @@ use app\forms\common\template\order_pay_template\AccountChangeInfo;
 use app\forms\common\template\order_pay_template\TailMoneyInfo;
 use app\forms\common\template\order_pay_template\WithdrawErrorInfo;
 use app\forms\common\template\order_pay_template\WithdrawSuccessInfo;
-use app\forms\common\template\tplmsg\AccountChange;
+use app\forms\common\template\order_pay_template\OrderSuccessInfo;
 use app\models\Mall;
 use app\models\Model;
 use app\plugins\Plugin;
@@ -143,6 +143,7 @@ class TemplateList extends Model
             ChangeIdentityInfo::TPL_NAME => ChangeIdentityInfo::class,
             TailMoneyInfo::TPL_NAME => TailMoneyInfo::class,
             AccountChangeInfo::TPL_NAME => AccountChangeInfo::class,
+            OrderSuccessInfo::TPL_NAME => OrderSuccessInfo::class,
         ];
         $pluginList = \Yii::$app->mall->role->pluginList;
         foreach ($pluginList as $plugin) {
