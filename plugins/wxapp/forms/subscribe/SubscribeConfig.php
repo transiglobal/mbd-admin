@@ -17,6 +17,8 @@ use app\forms\common\template\tplmsg\OrderCancelTemplate;
 use app\forms\common\template\tplmsg\OrderPayTemplate;
 use app\forms\common\template\tplmsg\OrderRefund;
 use app\forms\common\template\tplmsg\OrderSendTemplate;
+use app\forms\common\template\tplmsg\OrderSuccess;
+use app\forms\common\template\tplmsg\AccountChange;
 use app\forms\common\template\tplmsg\RemoveIdentityTemplate;
 use app\forms\common\template\tplmsg\WithdrawErrorTemplate;
 use app\forms\common\template\tplmsg\WithdrawSuccessTemplate;
@@ -103,6 +105,53 @@ class SubscribeConfig extends Model
             ],
             [
                 'config' => [
+                    'id' => '17109',
+                    'keyword_id_list' => [1, 8, 6],
+                    'title' => '消费成功通知',
+                    'categoryId' => '307', // 类目id
+                    'type' => 2, // 订阅类型 2--一次性订阅 1--永久订阅
+                    'data' => [
+                        'character_string1' => '',
+                        'amount8' => '',
+                        'thing6' => '',
+                    ],
+                ],
+                'tpl_name' => 'order_success_tpl',
+                'tpl_id' => '',
+                'key' => 'store',
+                'key_name' => '商城订阅消息',
+                'local' => [
+                    'name' => '消费成功通知(类目: 服装/鞋/箱包 )',
+                    'img_url' => $iconUrlPrefix . 'order_success_tpl.png',
+                ],
+                'class' => OrderSuccess::class,
+                'chinese_name' => '消费成功通知',
+            ],
+            [
+                'config' => [
+                    'id' => '17109',
+                    'keyword_id_list' => [1, 2],
+                    'title' => '账户变动通知',
+                    'categoryId' => '307', // 类目id
+                    'type' => 2, // 订阅类型 2--一次性订阅 1--永久订阅
+                    'data' => [
+                        'thing1' => '',
+                        'thing2' => '',
+                    ],
+                ],
+                'tpl_name' => 'account_change_tpl',
+                'tpl_id' => '',
+                'key' => 'store',
+                'key_name' => '商城订阅消息',
+                'local' => [
+                    'name' => '账户变动通知(类目: 服装/鞋/箱包 )',
+                    'img_url' => $iconUrlPrefix . 'account_change_tpl.png',
+                ],
+                'class' => AccountChange::class,
+                'chinese_name' => '账户变动通知',
+            ],
+            [
+                'config' => [
                     'id' => '855',
                     'keyword_id_list' => [2, 7, 4, 8],
                     'title' => '订单发货通知',
@@ -124,7 +173,7 @@ class SubscribeConfig extends Model
                     'img_url' => $iconUrlPrefix . 'order_send_tpl.png',
                 ],
                 'class' => OrderSendTemplate::class,
-                'chinese_name' => '订单取消通知',
+                'chinese_name' => '订单发货通知',
             ],
             [
                 'config' => [

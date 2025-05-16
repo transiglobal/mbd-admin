@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
@@ -60,11 +61,11 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ],
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/wxapp/template-msg/setting',
-//                'icon' => 'el-icon-setting',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/wxapp/template-msg/setting',
+            //                'icon' => 'el-icon-setting',
+            //            ],
             [
                 'name' => '小程序发布',
                 'route' => 'plugin/wxapp/app-upload',
@@ -214,11 +215,11 @@ class Plugin extends \app\plugins\Plugin
     public function templateInfoList()
     {
         return [
-//            'order_pay_tpl' => [
-//                'id' => 'AT0009',
-//                'keyword_id_list' => [5, 6, 11, 4],
-//                'title' => '订单支付成功通知'
-//            ],
+            //            'order_pay_tpl' => [
+            //                'id' => 'AT0009',
+            //                'keyword_id_list' => [5, 6, 11, 4],
+            //                'title' => '订单支付成功通知'
+            //            ],
             'order_pay_tpl' => [
                 'id' => 'AT0229',
                 'keyword_id_list' => [2, 9, 1, 34],
@@ -239,11 +240,16 @@ class Plugin extends \app\plugins\Plugin
                 'keyword_id_list' => [33, 13, 3, 4],
                 'title' => '退款通知'
             ],
-//            'enroll_success_tpl' => [
-//                'id' => 'AT0027',
-//                'keyword_id_list' => [6, 5, 18],
-//                'title' => '报名成功通知'
-//            ],
+            'order_success_tpl' => [
+                'id' => 'AT17109',
+                'keyword_id_list' => [1, 8, 6],
+                'title' => '消费成功通知'
+            ],
+            //            'enroll_success_tpl' => [
+            //                'id' => 'AT0027',
+            //                'keyword_id_list' => [6, 5, 18],
+            //                'title' => '报名成功通知'
+            //            ],
             'enroll_success_tpl' => [
                 'id' => 'AT0276',
                 'keyword_id_list' => [8, 9, 10],
@@ -255,8 +261,8 @@ class Plugin extends \app\plugins\Plugin
                 'title' => '报名失败通知'
             ],
             'account_change_tpl' => [
-                'id' => 'AT0677',
-                'keyword_id_list' => [1, 3],
+                'id' => 'AT21068',
+                'keyword_id_list' => [1, 2],
                 'title' => '账户变动提醒'
             ],
             'audit_result_tpl' => [
@@ -266,19 +272,19 @@ class Plugin extends \app\plugins\Plugin
             ],
             'withdraw_success_tpl' => [
                 'id' => 'AT0830',
-//                'keyword_id_list' => [5, 8, 4],
+                //                'keyword_id_list' => [5, 8, 4],
                 'keyword_id_list' => [1, 2, 5, 3, 6],
                 'title' => '提现到账通知'
             ],
             'withdraw_error_tpl' => [
                 'id' => 'AT1242',
-//                'keyword_id_list' => [3, 5],
+                //                'keyword_id_list' => [3, 5],
                 'keyword_id_list' => [5, 11, 3, 6],
                 'title' => '提现失败通知'
             ],
             'share_audit_tpl' => [
                 'id' => 'AT0674',
-//                'keyword_id_list' => [2, 4],
+                //                'keyword_id_list' => [2, 4],
                 'keyword_id_list' => [1, 34, 6, 4],
                 'title' => '审核状态通知'
             ],

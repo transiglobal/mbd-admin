@@ -31,7 +31,7 @@ class OrderSuccessInfo extends BaseInfo
             'wxapp' => [
                 'config' => [
                     'id' => '17109',
-                    'keyword_id_list' => [1, 2],
+                    'keyword_id_list' => [1, 8, 6],
                     'title' => '消费成功通知',
                     'categoryId' => '307',
                     'type' => 2,

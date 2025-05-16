@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -72,6 +73,18 @@ class TemplateMsgForm extends Model
                         'img_url' => $iconUrlPrefix . 'order_send_tpl.png'
                     ],
                     [
+                        'name' => '消费成功',
+                        'order_success_tpl' => '',
+                        'tpl_name' => 'order_success_tpl',
+                        'img_url' => $iconUrlPrefix . 'order_success_tpl.png'
+                    ],
+                    [
+                        'name' => '账户变动',
+                        'account_change_tpl' => '',
+                        'tpl_name' => 'account_change_tpl',
+                        'img_url' => $iconUrlPrefix . 'account_change_tpl.png'
+                    ],
+                    [
                         'name' => '订单退款(模板编号: AT0036 )',
                         'order_refund_tpl' => '',
                         'tpl_name' => 'order_refund_tpl',
@@ -90,7 +103,7 @@ class TemplateMsgForm extends Model
                         'img_url' => $iconUrlPrefix . 'enroll_error_tpl.png'
                     ],
                     [
-                        'name' => '账户变动通知(模板编号: AT0677 )',
+                        'name' => '账户变动通知(模板编号: AT17109 )',
                         'account_change_tpl' => '',
                         'tpl_name' => 'account_change_tpl',
                         'img_url' => $iconUrlPrefix . 'account_change_tpl.png'
