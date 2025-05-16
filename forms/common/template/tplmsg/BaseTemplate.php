@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -58,6 +59,7 @@ abstract class BaseTemplate extends Model
             $template->delay = $this->delay;
             return $template->sendTemplate();
         } catch (\Exception $exception) {
+            \Yii::error('订阅模板消息发送异常: ' . $exception->getMessage());
             \Yii::error($exception);
         }
     }

@@ -150,16 +150,7 @@ class OrderClerkForm extends Model
     public function sendOrderClerkTemplate($order)
     {
         try {
-            $remark = $order->cancel_status == 1 ? '商家同意取消' : '商家拒绝取消';
-
-            $goodsName = '';
-            foreach ($order->detail as $orderDetail) {
-                $goodsName .= $orderDetail->goods->name;
-            }
-            if ($order->words) {
-                $remark .= ',' . $order->words;
-            }
-
+            \Yii::error('核销成功的订阅模板消息发送: ' . $order->user->nickname);
             TemplateList::getInstance()->getTemplateClass(OrderSuccessInfo::TPL_NAME)->send([
                 'orderno' => $order->order_no,
                 'amount' => $order->total_pay_price,
@@ -168,7 +159,7 @@ class OrderClerkForm extends Model
                 'page' => 'pages/order/index/index?status=4'
             ]);
         } catch (\Exception $exception) {
-            \Yii::error('模板消息发送: ' . $exception->getMessage());
+            \Yii::error('订阅模板消息发送异常: ' . $exception->getMessage());
         }
     }
 
