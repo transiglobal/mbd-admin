@@ -12,8 +12,6 @@ use app\core\exceptions\ClassNotFoundException;
 use app\core\response\ApiCode;
 use app\forms\common\CommonQrCode;
 use app\forms\common\order\CommonOrderClerk;
-use app\forms\common\mptemplate\MpTplMsgDSend;
-use app\forms\common\mptemplate\MpTplMsgSend;
 use app\models\ClerkUser;
 use app\models\Model;
 use app\models\Order;
@@ -88,10 +86,6 @@ class OrderClerkForm extends Model
             if (empty(\Yii::$app->plugin->getInstalledPlugin('clerk')) || !in_array('clerk', $permission) || empty(ClerkUser::findOne(['user_id' => \Yii::$app->user->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]))) {
                 $is_clerk = 0;
             }
-            // 发送核销成功公众号模板消息
-            $this->sendOrderClerkTplMsg();
-            // 发送核销成功订阅模板消息
-            $this->sendOrderClerkTemplate($commonOrderClerk->order);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '核销成功',
@@ -110,36 +104,6 @@ class OrderClerkForm extends Model
         }
     }
 
-    /**
-     * 发给管理员订单核销成功公众号消息
-     */
-    private function sendOrderClerkTplMsg()
-    {
-        try {
-            $order = Order::find()->where([
-                'is_delete' => 0,
-                'send_type' => 1,
-                'id' => $this->id,
-                'mall_id' => \Yii::$app->mall->id,
-            ])->one();
-            $details = $order->getDetail()->andWhere(['is_delete' => 0])->with('goods')->all();
-            $orderNo = $order->order_no;
-            $price = $order->total_price;
-            $goods = $details[0]->goods->name;
-            $time = date('Y-m-d H:i');
-            $tplMsg = new MpTplMsgSend();
-            $tplMsg->method = 'clerkOrderTpl';
-            $tplMsg->params = [
-                'order_no' => $orderNo,
-                'price' => $price,
-                'time' => $time,
-                'goods' => $goods,
-            ];
-            $tplMsg->sendTemplate(new MpTplMsgDSend());
-        } catch (\Exception $exception) {
-            \Yii::error('公众号模板消息发送异常: ' . $exception->getMessage());
-        }
-    }
 
     public function qrClerkCode()
     {

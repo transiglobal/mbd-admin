@@ -6,6 +6,8 @@ use app\events\OrderEvent;
 use app\forms\common\template\TemplateList;
 use app\forms\common\template\order_pay_template\OrderSendInfo;
 use app\forms\common\template\order_pay_template\OrderSuccessInfo;
+use app\forms\common\mptemplate\MpTplMsgDSend;
+use app\forms\common\mptemplate\MpTplMsgSend;
 use app\models\ClerkUser;
 use app\models\ClerkUserStoreRelation;
 use app\models\Model;
@@ -230,6 +232,9 @@ class CommonOrderClerk extends Model
     public function afterClerk()
     {
         $this->triggerEvent();
+        // 发送核销成功公众号模板消息
+        $this->sendOrderClerkTplMsg();
+        // 发送核销成功订阅模板消息
         $this->sendOrderClerkTemplate();
     }
 
@@ -257,13 +262,39 @@ class CommonOrderClerk extends Model
     }
 
     /**
+     * 发给管理员订单核销成功公众号消息
+     */
+    private function sendOrderClerkTplMsg()
+    {
+        try {
+            \Yii::warning('核销成功的公众号消息发送...');
+            $details = $this->order->getDetail()->andWhere(['is_delete' => 0])->with('goods')->all();
+            $orderNo = $this->order->order_no;
+            $price = $this->order->total_price;
+            $goods = $details[0]->goods->name;
+            $time = date('Y-m-d H:i');
+            $tplMsg = new MpTplMsgSend();
+            $tplMsg->method = 'clerkOrderTpl';
+            $tplMsg->params = [
+                'order_no' => $orderNo,
+                'price' => $price,
+                'time' => $time,
+                'goods' => $goods,
+            ];
+            $tplMsg->sendTemplate(new MpTplMsgDSend());
+        } catch (\Exception $exception) {
+            \Yii::error('公众号模板消息发送异常: ' . $exception->getMessage());
+        }
+    }
+
+    /**
      * 给用户发送核销成功订阅模板消息
      * @param Order $order
      */
     public function sendOrderClerkTemplate()
     {
         try {
-            \Yii::warning('核销成功的订阅模板消息发送: ' . $this->order->user->nickname);
+            \Yii::warning('核销成功的订阅模板消息发送...');
             TemplateList::getInstance()->getTemplateClass(OrderSuccessInfo::TPL_NAME)->send([
                 'orderno' => $this->order->order_no,
                 'amount' => $this->order->total_pay_price,
