@@ -298,7 +298,7 @@ class CommonOrderClerk extends Model
             TemplateList::getInstance()->getTemplateClass(OrderSuccessInfo::TPL_NAME)->send([
                 'orderno' => $this->order->order_no,
                 'amount' => $this->order->total_pay_price,
-                'user_name' => $this->order->user->nickname,
+                'username' => $this->order->user->nickname,
                 'user' => $this->order->user,
                 'page' => 'pages/order/index/index?status=4'
             ]);

@@ -378,7 +378,8 @@ abstract class BaseOrderPayedHandler extends BaseOrderHandler
                 'page' => 'pages/order/index/index'
             ]);
         } catch (\Exception $exception) {
-            \Yii::error('模板消息发送: ' . $exception->getMessage());
+            \Yii::error('模板消息发送异常: ' . $exception->getMessage());
+            \Yii::error($exception);
         }
         return $this;
     }
