@@ -12,6 +12,7 @@ use app\core\response\ApiCode;
 use app\forms\common\CommonOption;
 use app\forms\mall\recharge\RechargePageForm;
 use app\forms\mall\recharge\RechargeSettingForm;
+use app\forms\common\template\TemplateList;
 use app\models\BalanceLog;
 use app\models\Model;
 use app\models\Option;
@@ -46,6 +47,7 @@ class BalanceForm extends Model
             'data' => [
                 'recharge_page_custom' => (new RechargePageForm())->getSetting(),
                 'setting' => $option,
+                'template_message_list' => $this->getTemplateMessage(),
                 'balance' => !\Yii::$app->user->isGuest ? \Yii::$app->user->identity->userInfo->balance : 0
             ]
         ];
@@ -90,6 +92,20 @@ class BalanceForm extends Model
                 'list' => $list
             ]
         ];
+    }
+
+    /**
+     * 获取账户变动的订阅模板消息
+     */
+    protected function getTemplateMessage()
+    {
+        try {
+            $arr = ['account_change_tpl'];
+            $list = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, $arr);
+            return $list;
+        } catch (\Exception $exception) {
+            \Yii::error($exception);
+        }
     }
 
     /**
