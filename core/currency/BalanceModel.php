@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
@@ -18,6 +19,8 @@ use app\models\Mall;
 use app\models\Model;
 use app\models\User;
 use app\models\UserInfo;
+use app\forms\common\template\TemplateList;
+use app\forms\common\template\order_pay_template\AccountChangeInfo;
 use yii\db\Exception;
 
 /**
@@ -169,6 +172,7 @@ class BalanceModel extends Model implements BaseCurrency
         $form->order_no = $orderNo;
         if ($form->save()) {
             $this->sendSmsToUser($type, $price);
+            $this->sendTemplateToUser($type, $price);
             return true;
         } else {
             throw new \Exception($this->getErrorMsg($form), $form->errors, 1);
@@ -178,7 +182,7 @@ class BalanceModel extends Model implements BaseCurrency
     public function sendSmsToUser($type, $balance)
     {
         try {
-            \Yii::warning('----余额变动消息发送提醒----');
+            \Yii::warning('----余额变动短信消息发送提醒----');
             if (!$this->user->mobile) {
                 throw new \Exception('用户未绑定手机号无法发送');
             }
@@ -195,5 +199,26 @@ class BalanceModel extends Model implements BaseCurrency
             \Yii::error('向用户发送短信消息失败');
             \Yii::error($exception);
         }
+    }
+
+    /**
+     * @return $this
+     * 通过小程序订阅消息发送账户变动通知
+     */
+    protected function sendTemplateToUser($type, $price)
+    {
+        try {
+            \Yii::warning('----账户变动订阅消息提醒----');
+            TemplateList::getInstance()->getTemplateClass(AccountChangeInfo::TPL_NAME)->send([
+                'remark' => $type == 1 ? '充值' : '消费' . '金额: ' . $price,
+                'desc' => '用户: ' . $this->user->nickname . ' 进行余额充值',
+                'user' => $this->user,
+                'page' => 'pages/balance/balance'
+            ]);
+        } catch (\Exception $exception) {
+            \Yii::error('模板消息发送异常: ' . $exception->getMessage());
+            \Yii::error($exception);
+        }
+        return $this;
     }
 }

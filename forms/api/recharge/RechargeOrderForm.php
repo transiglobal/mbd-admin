@@ -15,8 +15,6 @@ use app\models\Model;
 use app\models\Order;
 use app\models\Recharge;
 use app\models\RechargeOrders;
-use app\forms\common\template\TemplateList;
-use app\forms\common\template\order_pay_template\AccountChangeInfo;
 use yii\db\Exception;
 
 class RechargeOrderForm extends Model
@@ -90,7 +88,6 @@ class RechargeOrderForm extends Model
                 ],
             ]);
             $id = \Yii::$app->payment->createOrder($payOrder);
-            $this->sendTemplate($order);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '订单创建成功',
@@ -107,26 +104,5 @@ class RechargeOrderForm extends Model
                 ]
             ];
         }
-    }
-
-    /**
-     * @return $this
-     * 通过小程序订阅消息发送账户变动通知
-     */
-    protected function sendTemplate($order)
-    {
-        try {
-            \Yii::warning('账户变动订阅消息发送...');
-            TemplateList::getInstance()->getTemplateClass(AccountChangeInfo::TPL_NAME)->send([
-                'remark' => '充值金额: ' . $order->pay_price,
-                'desc' => '用户: ' . \Yii::$app->user->identity->nickname . ' 进行余额充值',
-                'user' => \Yii::$app->user,
-                'page' => 'pages/balance/balance'
-            ]);
-        } catch (\Exception $exception) {
-            \Yii::error('模板消息发送异常: ' . $exception->getMessage());
-            \Yii::error($exception);
-        }
-        return $this;
     }
 }
