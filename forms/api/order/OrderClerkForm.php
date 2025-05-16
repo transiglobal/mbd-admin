@@ -14,6 +14,8 @@ use app\forms\common\CommonQrCode;
 use app\forms\common\order\CommonOrderClerk;
 use app\forms\common\mptemplate\MpTplMsgDSend;
 use app\forms\common\mptemplate\MpTplMsgSend;
+use app\forms\common\template\order_pay_template\OrderSuccessInfo;
+use app\forms\common\template\TemplateList;
 use app\models\ClerkUser;
 use app\models\Model;
 use app\models\Order;
@@ -135,6 +137,35 @@ class OrderClerkForm extends Model
             $tplMsg->sendTemplate(new MpTplMsgDSend());
         } catch (\Exception $exception) {
             \Yii::error('公众号模板消息发送异常: ' . $exception->getMessage());
+        }
+    }
+
+    /**
+     * 给用户发送核销成功订阅模板消息
+     * @param Order $order
+     */
+    public function sendOrderClerkTemplate($order)
+    {
+        try {
+            $remark = $order->cancel_status == 1 ? '商家同意取消' : '商家拒绝取消';
+
+            $goodsName = '';
+            foreach ($order->detail as $orderDetail) {
+                $goodsName .= $orderDetail->goods->name;
+            }
+            if ($order->words) {
+                $remark .= ',' . $order->words;
+            }
+
+            TemplateList::getInstance()->getTemplateClass(OrderSuccessInfo::TPL_NAME)->send([
+                'orderno' => $order->order_no,
+                'amount' => $order->total_pay_price,
+                'user_name' => $order->user->nickname,
+                'user' => $order->user,
+                'page' => 'pages/order/index/index?status=4'
+            ]);
+        } catch (\Exception $exception) {
+            \Yii::error('模板消息发送: ' . $exception->getMessage());
         }
     }
 
