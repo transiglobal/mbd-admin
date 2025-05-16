@@ -5,6 +5,7 @@ namespace app\forms\common\order;
 use app\events\OrderEvent;
 use app\forms\common\template\TemplateList;
 use app\forms\common\template\order_pay_template\OrderSendInfo;
+use app\forms\common\template\order_pay_template\OrderSuccessInfo;
 use app\models\ClerkUser;
 use app\models\ClerkUserStoreRelation;
 use app\models\Model;
@@ -229,7 +230,7 @@ class CommonOrderClerk extends Model
     public function afterClerk()
     {
         $this->triggerEvent();
-        $this->sendTemplate();
+        $this->sendOrderClerkTemplate();
     }
 
     public function triggerEvent()
@@ -239,7 +240,7 @@ class CommonOrderClerk extends Model
         ]));
     }
 
-    public function sendTemplate()
+    public function sendOrderSendTemplate()
     {
         try {
             TemplateList::getInstance()->getTemplateClass(OrderSendInfo::TPL_NAME)->send([
@@ -252,6 +253,26 @@ class CommonOrderClerk extends Model
             ]);
         } catch (\Exception $exception) {
             \Yii::error('模板消息发送: ' . $exception->getMessage());
+        }
+    }
+
+    /**
+     * 给用户发送核销成功订阅模板消息
+     * @param Order $order
+     */
+    public function sendOrderClerkTemplate()
+    {
+        try {
+            \Yii::warning('核销成功的订阅模板消息发送: ' . $this->order->user->nickname);
+            TemplateList::getInstance()->getTemplateClass(OrderSuccessInfo::TPL_NAME)->send([
+                'orderno' => $this->order->order_no,
+                'amount' => $this->order->total_pay_price,
+                'user_name' => $this->order->user->nickname,
+                'user' => $this->order->user,
+                'page' => 'pages/order/index/index?status=4'
+            ]);
+        } catch (\Exception $exception) {
+            \Yii::error('订阅模板消息发送异常: ' . $exception->getMessage());
         }
     }
 }
