@@ -2666,6 +2666,7 @@ class OrderSubmitForm extends Model
         try {
             $arr = ['order_success_tpl'];
             $list = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, $arr);
+            \Yii::warning("获取模板消息id: " . json_encode($list));
             return $list;
         } catch (\Exception $exception) {
             \Yii::error($exception);
