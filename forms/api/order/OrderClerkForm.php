@@ -90,7 +90,10 @@ class OrderClerkForm extends Model
             if (empty(\Yii::$app->plugin->getInstalledPlugin('clerk')) || !in_array('clerk', $permission) || empty(ClerkUser::findOne(['user_id' => \Yii::$app->user->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]))) {
                 $is_clerk = 0;
             }
+            // 发送核销成功公众号模板消息
             $this->sendOrderClerkTplMsg();
+            // 发送核销成功订阅模板消息
+            $this->sendOrderClerkTemplate($commonOrderClerk->order);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '核销成功',
