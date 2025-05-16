@@ -211,7 +211,7 @@ class BalanceModel extends Model implements BaseCurrency
             \Yii::warning('----账户变动订阅消息提醒----');
             TemplateList::getInstance()->getTemplateClass(AccountChangeInfo::TPL_NAME)->send([
                 'desc' => ($type == 1 ? '充值' : '消费') . '金额: ' . $price,
-                'remark' => '用户「' . $this->user->nickname . '」 的当前余额：' . $this->user->userInfo->balance,
+                'remark' => '「' . $this->user->nickname . '」 的当前余额：' . $this->user->userInfo->balance,
                 'user' => $this->user,
                 'page' => 'pages/balance/balance'
             ]);
