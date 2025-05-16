@@ -1,4 +1,5 @@
 <?php
+
 /**
  * link: http://www.mgy.cn/
  * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
@@ -60,10 +61,10 @@ class IndexForm extends Model
     private function getTemplateMessage()
     {
         try {
-            $arr = ['order_pay_tpl', 'order_cancel_tpl', 'order_send_tpl'];
+            $arr = ['order_pay_tpl', 'order_cancel_tpl', 'order_success_tpl'];
             $list = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, $arr);
             return $list;
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
     }

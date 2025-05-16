@@ -160,7 +160,7 @@ class OrderForm extends Model
             $newList[] = $newItem;
         }
 
-        $tpl = ['order_pay_tpl', 'order_cancel_tpl', 'order_send_tpl'];
+        $tpl = ['order_pay_tpl', 'order_cancel_tpl', 'order_success_tpl'];
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'msg' => '请求成功',

@@ -2664,7 +2664,7 @@ class OrderSubmitForm extends Model
     protected function getTemplateMessage()
     {
         try {
-            $arr = ['order_pay_tpl', 'order_cancel_tpl', 'order_success_tpl'];
+            $arr = ['order_success_tpl'];
             $list = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, $arr);
             return $list;
         } catch (\Exception $exception) {
