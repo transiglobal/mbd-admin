@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
@@ -101,7 +102,7 @@ class UserCenterConfig extends Model
             if (!isset($array[$key])) {
                 $array[$key] = $value;
             }
-            
+
             if (is_array($value)) {
                 $array[$key] = $this->checkData($array[$key], $value);
             }
@@ -116,7 +117,8 @@ class UserCenterConfig extends Model
             $level = MallMembers::findOne([
                 'mall_id' => \Yii::$app->mall->id,
                 'level' => \Yii::$app->user->identity->identity->member_level,
-                'status' => 1, 'is_delete' => 0
+                'status' => 1,
+                'is_delete' => 0
             ]);
             if ($level) {
                 $data['member_pic_url'] = $level->pic_url;
@@ -130,7 +132,7 @@ class UserCenterConfig extends Model
     public function account($item)
     {
         $item['balance_page_url'] = '/page/balance/balance';
-        $item['integer_page_url'] = '';
+        $item['integer_page_url'] = '/pages/user-center/integral-detail/integral-detail';
         $item['integer_navigate_enabled'] = false;
         if ($this->isCheckPermissions) {
             $permissions = $this->getPermissions();
@@ -177,7 +179,7 @@ class UserCenterConfig extends Model
             }
         }
 
-        //剔除无权限入口
+            //剔除无权限入口
         ;
         $menu = [];
         foreach ($option['menus'] as $i => $v) {

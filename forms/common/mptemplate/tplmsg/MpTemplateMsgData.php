@@ -38,7 +38,7 @@ class MpTemplateMsgData extends Model
         foreach ($corePlugins as $plugin) {
             try {
                 $select[$plugin['name']] = $plugin['display_name'] . '订单';
-            } catch (ClassNotFoundException $exception) {
+            } catch (\Exception $exception) {
                 continue;
             }
         }

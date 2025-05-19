@@ -145,7 +145,8 @@ class UserInfoForm extends Model
             $result['register'] = ['coupon_list' => $couponList];
             \Yii::$app->cache->delete($cacheKey);
         }
-
+        $templateMsgList = TemplateList::getInstance()->getTemplate(\Yii::$app->appPlatform, ['account_change_tpl']);
+        $result['template_message_list'] = $templateMsgList;
         return [
             'code' => 0,
             'data' => $result,
