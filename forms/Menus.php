@@ -657,6 +657,7 @@ class Menus
                     ],
                     [
                         'name' => '商品服务',
+                        'key' => 'service',
                         'route' => 'mall/service/index',
                         'action' => [
                             [
@@ -672,6 +673,7 @@ class Menus
                     ],
                     [
                         'name' => '淘宝CSV',
+                        'key' => 'taobao_csv',
                         'route' => 'mall/goods/taobao-csv',
                     ],
                     //                    [
