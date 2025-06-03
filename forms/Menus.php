@@ -589,7 +589,7 @@ class Menus
                             ],
                         ],
                     ],
-                    [
+                    /* [
                         'name' => '批量导入',
                         'route' => 'mall/goods/import-data',
                         'action' => [
@@ -602,7 +602,7 @@ class Menus
                                 'route' => 'mall/cat/import-cat-log',
                             ],
                         ],
-                    ],
+                    ], */
                     [
                         'name' => '商品分类',
                         'route' => 'mall/cat/index',
