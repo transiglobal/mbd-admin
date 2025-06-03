@@ -737,6 +737,7 @@ class Menus
                     ],
                     [
                         'name' => '评价管理',
+                        'key' => 'comments',
                         'route' => 'mall/order-comments/index',
                         'action' => [
                             [
@@ -763,6 +764,7 @@ class Menus
                     ],
                     [
                         'name' => '批量发货',
+                        'key' => 'batch_send',
                         'route' => 'mall/order/batch-send',
                         'action' => [
                             [
@@ -1468,6 +1470,7 @@ class Menus
                     ],
                     [
                         'name' => '物流设置',
+                        'key' => 'logistics_setting',
                         'route' => '',
                         'children' => [
                             [
@@ -1564,6 +1567,7 @@ class Menus
                     ],
                     [
                         'name' => '同城配送',
+                        'key' => 'city_service',
                         'route' => '',
                         'children' => [
                             [
