@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @copyright ©2020 云南蘑菇云科技
  * @link: http://www.mgy.cn
@@ -152,7 +153,7 @@ class Unionpay
             'txnType' => $this->txnType,
             'txnSubType' => $this->txnSubType,
             'bizType' => $this->bizType,
-            'frontUrl' => 'https://bd-test.zjhejiang.cn/web/index.php',
+            'frontUrl' => 'https://test.mgy.com/web/index.php',
             'backUrl' => 'http://www.specialUrl.com',
             'signMethod' => $this->signMethod,
             'channelType' => $this->getChannelType(),
@@ -255,17 +256,17 @@ class Unionpay
      */
     private function getQeuryString($arr)
     {
-//        $string = '';
-//        foreach ($arr as $i => $arg) {
-//            if ($arr === null || $arg === '') {
-//                continue;
-//            } else {
-//                $string .= ($i . '=' . $arg . '&');
-//            }
-//        }
-//        // 去掉最后一个&字符
-//        $string = substr($string, 0, -1);
-//        return $string;
+        //        $string = '';
+        //        foreach ($arr as $i => $arg) {
+        //            if ($arr === null || $arg === '') {
+        //                continue;
+        //            } else {
+        //                $string .= ($i . '=' . $arg . '&');
+        //            }
+        //        }
+        //        // 去掉最后一个&字符
+        //        $string = substr($string, 0, -1);
+        //        return $string;
         return urldecode(http_build_query($arr));
     }
 
