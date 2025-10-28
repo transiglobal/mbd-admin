@@ -657,7 +657,7 @@ class Menus
                     ],
                     [
                         'name' => '商品服务',
-                        'key' => 'service',
+                        /* 'key' => 'service', */
                         'route' => 'mall/service/index',
                         'action' => [
                             [
@@ -739,7 +739,7 @@ class Menus
                     ],
                     [
                         'name' => '评价管理',
-                        'key' => 'comments',
+                        /* 'key' => 'comments', */
                         'route' => 'mall/order-comments/index',
                         'action' => [
                             [
@@ -1472,7 +1472,7 @@ class Menus
                     ],
                     [
                         'name' => '物流设置',
-                        'key' => 'logistics_setting',
+                        /* 'key' => 'logistics_setting', */
                         'route' => '',
                         'children' => [
                             [
@@ -1569,7 +1569,7 @@ class Menus
                     ],
                     [
                         'name' => '同城配送',
-                        'key' => 'city_service',
+                        /* 'key' => 'city_service', */
                         'route' => '',
                         'children' => [
                             [
