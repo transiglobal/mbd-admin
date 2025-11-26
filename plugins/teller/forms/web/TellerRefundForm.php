@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -15,7 +16,7 @@ use app\plugins\teller\models\TellerOrders;
 
 class TellerRefundForm extends Model
 {
-	public $refund_order_id;
+    public $refund_order_id;
 
     public function rules()
     {
@@ -32,13 +33,13 @@ class TellerRefundForm extends Model
         ];
     }
 
-	public function refundDetail()
-	{
-		if (!$this->validate()) {
+    public function refundDetail()
+    {
+        if (!$this->validate()) {
             return $this->getErrorResponse();
         }
 
-		try {
+        try {
             $orderRefund = OrderRefund::find()->andWhere([
                 'mall_id' => \Yii::$app->mall->id,
                 'id' => $this->refund_order_id
@@ -71,17 +72,17 @@ class TellerRefundForm extends Model
                 'refund_price' => $orderRefund->reality_refund_price,
             ];
 
-			return [
-				'code' => ApiCode::CODE_SUCCESS,
-				'msg' => '请求成功',
+            return [
+                'code' => ApiCode::CODE_SUCCESS,
+                'msg' => '请求成功',
                 'data' => $data
-			];
-		}catch(\Exception $exception) {
+            ];
+        } catch (\Exception $exception) {
             return [
                 'code'  => ApiCode::CODE_ERROR,
                 'msg'   => $exception->getMessage(),
                 'line' => $exception->getLine(),
             ];
-		}
-	}
+        }
+    }
 }

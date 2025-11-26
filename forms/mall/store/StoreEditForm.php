@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,13 +39,33 @@ class StoreEditForm extends Model
     public function rules()
     {
         return [
-            [['name', 'mobile', 'address', 'cover_url', 'score',
-                'latitude_longitude', 'description', 'start_time', 'end_time'], 'required'],
-            [['name', 'mobile', 'address', 'cover_url', 'score', 'business_hours',
-                'latitude_longitude', 'description', 'longitude', 'start_time', 'end_time'], 'string'],
+            [[
+                'name',
+                'mobile',
+                'address',
+                'cover_url',
+                'score',
+                'latitude_longitude',
+                'description',
+                'start_time',
+                'end_time'
+            ], 'required'],
+            [[
+                'name',
+                'mobile',
+                'address',
+                'cover_url',
+                'score',
+                'business_hours',
+                'latitude_longitude',
+                'description',
+                'longitude',
+                'start_time',
+                'end_time'
+            ], 'string'],
             [['id', 'is_default', 'is_all_day', 'status'], 'integer'],
             [['pic_url'], 'safe'],
-            ['status', 'in', 'range' => [0,1]]
+            ['status', 'in', 'range' => [0, 1]]
         ];
     }
 

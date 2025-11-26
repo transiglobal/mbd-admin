@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-rich-text');
@@ -23,11 +24,11 @@ Yii::$app->loadViewComponent('app-rich-text');
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -43,6 +44,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #bbbbbb;
         text-align: center;
     }
+
     .red {
         color: #ff4544;
     }
@@ -109,11 +111,11 @@ Yii::$app->loadViewComponent('app-rich-text');
     }
 
     .no-radius {
-        border-top-left-radius: 0!important;
+        border-top-left-radius: 0 !important;
     }
 
     .left-setting-menu .el-form-item .el-form-item__content {
-        margin-left: 0!important
+        margin-left: 0 !important
     }
 
     .item-img {
@@ -295,6 +297,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         left: 38px;
         color: #ffe5be;
     }
+
     .item-img .total_bonus_text {
         position: absolute;
         top: 235px;
@@ -302,6 +305,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #fff;
         font-size: 12px;
     }
+
     .item-img .level_rate_text {
         position: absolute;
         top: 220px;
@@ -309,6 +313,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #fff;
         font-size: 13px;
     }
+
     .item-img .level_rate__list_text {
         position: absolute;
         top: 265px;
@@ -316,13 +321,16 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #353535;
         font-size: 12px;
     }
+
     .item-img .level_rate__list_text div {
         height: 104px;
         line-height: 104px;
     }
+
     .item-img .level_rate__list_text div span {
         font-weight: 600;
     }
+
     .item-img .bonus_title_text {
         position: absolute;
         top: 115px;
@@ -330,6 +338,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #fff;
         font-size: 13px;
     }
+
     .item-img .bonus_total_text {
         position: absolute;
         top: 250px;
@@ -340,6 +349,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         height: 50px;
         line-height: 50px;
     }
+
     .item-img .bonus_cash_text {
         position: absolute;
         top: 306px;
@@ -350,6 +360,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         height: 50px;
         line-height: 50px;
     }
+
     .item-img .bonus_loading_text {
         position: absolute;
         top: 356px;
@@ -360,6 +371,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         height: 50px;
         line-height: 50px;
     }
+
     .item-img .cash_bonus {
         font-size: 12px;
         position: absolute;
@@ -367,9 +379,11 @@ Yii::$app->loadViewComponent('app-rich-text');
         top: 302px;
         color: #999999;
     }
+
     .item-img .enter.menu-list {
         top: 356px;
     }
+
     .item-img .enter.menu-list img {
         width: 60px;
         height: 60px;
@@ -394,7 +408,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>订单总分红比例</span>
                                 <el-tooltip effect="dark" content="订单总分红比例*订单实付金额=可被所有股东瓜分的分红总金额"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -406,7 +420,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>基础等级分红比例</span>
                                 <el-tooltip effect="dark" content="默认等级的分红比例"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -426,7 +440,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <el-radio-group @change="tabType" v-model="form.become_type">
                                 <el-radio :label="1">下线总人数
                                     <el-tooltip effect="dark" content="下线总人数=下线分销商数+下线非分销商数"
-                                            placement="top">
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </el-radio>
@@ -434,7 +448,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 <el-radio :label="5">分销订单总金额</el-radio>
                                 <el-radio :label="2">累计佣金总额
                                     <el-tooltip effect="dark" content="累计佣金金额=可提现佣金金额+已提现佣金金额"
-                                            placement="top">
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </el-radio>
@@ -469,7 +483,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>用户须知</span>
                                 <el-tooltip effect="dark" content="用户须知展示在股东分红页面"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -493,7 +507,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>提现门槛金额</span>
                                 <el-tooltip effect="dark" content="可提现金额到达此金额时，方可申请提现"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -505,7 +519,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>分红提现手续费</span>
                                 <el-tooltip effect="dark" content="申请提现金额-申请提现金额x手续费=实际到账金额；设置0，则不扣除手续费"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -517,7 +531,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <template slot='label'>
                                 <span>免手续费提现金额区间</span>
                                 <el-tooltip effect="dark" placement="top">
-                                    <div slot="content" style="text-align: center">单笔申请提现金额在此区间时，不扣除手续费；<br/>结束金额必须大于起始金额；<br/>均不填，则不设置免手续提现金额</div>
+                                    <div slot="content" style="text-align: center">单笔申请提现金额在此区间时，不扣除手续费；<br />结束金额必须大于起始金额；<br />均不填，则不设置免手续提现金额</div>
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -531,7 +545,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 <div style="margin: 0 25px">~</div>
                                 <div style="margin-right: 10px;min-width: 60px">结束金额</div>
                                 <div>
-                                    <el-input min="0" type="number" size="small" :disabled="form.cash_service_charge == 0"  style="width: 200px;" v-model="form.free_cash_max" autocomplete="off">
+                                    <el-input min="0" type="number" size="small" :disabled="form.cash_service_charge == 0" style="width: 200px;" v-model="form.free_cash_max" autocomplete="off">
                                         <template slot="append">元</template>
                                     </el-input>
                                 </div>
@@ -562,9 +576,9 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </app-attachment>
                                         <div style="margin-top: 10px;position: relative">
                                             <app-image width="100px"
-                                                       height="100px"
-                                                       mode="aspectFill"
-                                                       :src="bg_url">
+                                                height="100px"
+                                                mode="aspectFill"
+                                                :src="bg_url">
                                             </app-image>
                                             <el-button v-if="bg_url != ''" class="del-btn" @click="resetImg(1,'top')" size="mini" type="danger" icon="el-icon-close" circle @click="delPic(index)"></el-button>
                                         </div>
@@ -578,9 +592,9 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </app-attachment>
                                         <div style="margin-top: 10px;position: relative">
                                             <app-image width="100px"
-                                                       height="100px"
-                                                       mode="aspectFill"
-                                                       :src="bottom_bg_url">
+                                                height="100px"
+                                                mode="aspectFill"
+                                                :src="bottom_bg_url">
                                             </app-image>
                                             <el-button v-if="bottom_bg_url != ''" class="del-btn" @click="resetImg(1,'bottom')" size="mini" type="danger" icon="el-icon-close" circle @click="delPic(index)"></el-button>
                                         </div>
@@ -813,7 +827,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                         </div>
                     </div>
                 </el-tab-pane>
-            <el-button class="button-item" type="primary" size="small" :loading="submitLoading" @click="submit('form')">保存</el-button>
+                <el-button class="button-item" type="primary" size="small" :loading="submitLoading" @click="submit('form')">保存</el-button>
         </el-form>
     </el-card>
 </div>
@@ -892,36 +906,55 @@ Yii::$app->loadViewComponent('app-rich-text');
                     }
                 },
                 rules: {
-                    is_stock: [
-                        { required: true, message: '请选择是否开启股东分红', trigger: 'change' }
-                    ],
-                    stock_rate: [
-                        { required: true, validator: validateRate, trigger: 'blur' }
-                    ],
-                    base_rate: [
-                        { required: true, message: '请填写基础等级分红比例', trigger: 'blur' }
-                    ],
-                    apply_type: [
-                        { required: true, message: '请选择申请成为股东的条件', trigger: 'change' }
-                    ],
-                    become_type: [
-                        { required: true, message: '请选择申请成为股东的条件', trigger: 'change' }
-                    ],
-                    user_instructions: [
-                        { required: true, message: '请填写用户须知', trigger: 'blur' }
-                    ],
-                    condition: [
-                        { required: true, message: '请填写升级条件', trigger: 'blur' }
-                    ],
-                    bg_url: [
-                        { required: true, validator: validateRate2, trigger: 'change' }
-                    ],
-                    cash_service_charge: [
-                        { validator: validateRate4, trigger: 'blur' }
-                    ],
-                    bottom_bg_url: [
-                        { required: true, validator: validateRate3, trigger: 'change' }
-                    ]
+                    is_stock: [{
+                        required: true,
+                        message: '请选择是否开启股东分红',
+                        trigger: 'change'
+                    }],
+                    stock_rate: [{
+                        required: true,
+                        validator: validateRate,
+                        trigger: 'blur'
+                    }],
+                    base_rate: [{
+                        required: true,
+                        message: '请填写基础等级分红比例',
+                        trigger: 'blur'
+                    }],
+                    apply_type: [{
+                        required: true,
+                        message: '请选择申请成为股东的条件',
+                        trigger: 'change'
+                    }],
+                    become_type: [{
+                        required: true,
+                        message: '请选择申请成为股东的条件',
+                        trigger: 'change'
+                    }],
+                    user_instructions: [{
+                        required: true,
+                        message: '请填写用户须知',
+                        trigger: 'blur'
+                    }],
+                    condition: [{
+                        required: true,
+                        message: '请填写升级条件',
+                        trigger: 'blur'
+                    }],
+                    bg_url: [{
+                        required: true,
+                        validator: validateRate2,
+                        trigger: 'change'
+                    }],
+                    cash_service_charge: [{
+                        validator: validateRate4,
+                        trigger: 'blur'
+                    }],
+                    bottom_bg_url: [{
+                        required: true,
+                        validator: validateRate3,
+                        trigger: 'change'
+                    }]
                 },
                 active_setting: '1',
                 customize_pic: _baseUrl + '/statics/img/mall/customize_jp.png',
@@ -939,20 +972,20 @@ Yii::$app->loadViewComponent('app-rich-text');
             },
 
             changeBonus() {
-                if(this.form.stock_rate > -1 && this.form.stock_rate != '') {
+                if (this.form.stock_rate > -1 && this.form.stock_rate != '') {
                     this.form.stock_rate = parseFloat(this.form.stock_rate).toFixed(2);
                 }
             },
 
             changeBase() {
-                if(this.form.base_rate > -1 && this.form.base_rate != '') {
+                if (this.form.base_rate > -1 && this.form.base_rate != '') {
                     this.form.base_rate = parseFloat(this.form.base_rate).toFixed(2);
                 }
             },
 
             tabType() {
                 this.form.form.become_name = '';
-                if(this.form.become_type == 0) {
+                if (this.form.become_type == 0) {
                     this.active_setting = 1;
                 }
             },
@@ -976,15 +1009,15 @@ Yii::$app->loadViewComponent('app-rich-text');
                 }).then(e => {
                     this.loading = false;
                     if (e.data.code == 0) {
-                        if(e.data.data) {
-                            if(e.data.data.is_stock == 1) {
+                        if (e.data.data) {
+                            if (e.data.data.is_stock == 1) {
                                 this.form = e.data.data;
                                 this.is_stock = this.form.is_stock;
                                 this.showTreaty = this.form.is_agreement;
                                 this.pay_type = this.form.pay_type;
                                 this.bg_url = this.form.form.bg_url;
                                 this.bottom_bg_url = this.form.form.bottom_bg_url;
-                                if(this.form.pay_type.length == 0) {
+                                if (this.form.pay_type.length == 0) {
                                     this.pay_type = ['auto']
                                 }
                             }
@@ -997,20 +1030,20 @@ Yii::$app->loadViewComponent('app-rich-text');
                 });
             },
 
-            resetImg(res,position) {
-                if(position == 'top') {
-                    if(res == 2) {
+            resetImg(res, position) {
+                if (position == 'top') {
+                    if (res == 2) {
                         this.bg_url = 'statics/img/app/stock/banner.png';
                         this.form.form.bg_url = 'statics/img/app/stock/banner.png';
-                    }else {
+                    } else {
                         this.bg_url = '';
                         this.form.form.bg_url = '';
                     }
-                }else if(position == 'bottom') {
-                    if(res == 2) {
+                } else if (position == 'bottom') {
+                    if (res == 2) {
                         this.bottom_bg_url = 'statics/img/app/stock/foot.png';
                         this.form.form.bottom_bg_url = 'statics/img/app/stock/foot.png';
-                    }else {
+                    } else {
                         this.bottom_bg_url = '';
                         this.form.form.bottom_bg_url = '';
                     }
@@ -1026,22 +1059,22 @@ Yii::$app->loadViewComponent('app-rich-text');
                         para.is_stock = that.is_stock;
                         para.is_agreement = that.showTreaty;
                         para.pay_type = [];
-                        if(that.pay_type.indexOf('balance') > -1) {
+                        if (that.pay_type.indexOf('balance') > -1) {
                             para.pay_type.push('balance')
                         }
-                        if(that.pay_type.indexOf('bank') > -1) {
+                        if (that.pay_type.indexOf('bank') > -1) {
                             para.pay_type.push('bank')
                         }
-                        if(that.pay_type.indexOf('alipay') > -1) {
+                        if (that.pay_type.indexOf('alipay') > -1) {
                             para.pay_type.push('alipay')
                         }
-                        if(that.pay_type.indexOf('wechat') > -1) {
+                        if (that.pay_type.indexOf('wechat') > -1) {
                             para.pay_type.push('wechat')
                         }
-                        if(that.pay_type.indexOf('auto') > -1 || that.pay_type.length == 0) {
+                        if (that.pay_type.indexOf('auto') > -1 || that.pay_type.length == 0) {
                             para.pay_type.push('auto')
                         }
-                        if(para.cash_service_charge == 0) {
+                        if (para.cash_service_charge == 0) {
                             para.free_cash_min = '';
                             para.free_cash_max = '';
                         }
@@ -1058,9 +1091,9 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     message: e.data.msg,
                                     type: 'success'
                                 });
-                                setTimeout(function(){
+                                setTimeout(function() {
                                     that.getList();
-                                },500);
+                                }, 500);
                             } else {
                                 that.$message.error(e.data.msg);
                             }

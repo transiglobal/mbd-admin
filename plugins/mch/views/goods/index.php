@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-goods-list');
@@ -11,23 +12,23 @@ Yii::$app->loadViewComponent('app-goods-list');
 </style>
 <div id="app" v-cloak>
     <app-goods-list
-            ref="goodsList"
-            :is_action="false"
-            :is_add_goods="false"
-            goods_url="plugin/mch/mall/goods/index"
-            edit_goods_url='plugin/mch/mall/goods/edit'
-            :is-show-batch-button="false"
-            batch_update_status_url="plugin/mch/mall/goods/batch-switch-status"
-            edit_goods_status_url="plugin/mch/mall/goods/switch-status">
+        ref="goodsList"
+        :is_action="false"
+        :is_add_goods="false"
+        goods_url="plugin/mch/mall/goods/index"
+        edit_goods_url='plugin/mch/mall/goods/edit'
+        :is-show-batch-button="false"
+        batch_update_status_url="plugin/mch/mall/goods/batch-switch-status"
+        edit_goods_status_url="plugin/mch/mall/goods/switch-status">
 
         <template slot="column-col-first">
             <el-table-column prop="store.name" label="店铺信息" width="200">
                 <template slot-scope="scope">
                     <div flex="box:first">
                         <app-image style="margin-right: 5px" width="25" height="25" mode="aspectFill"
-                                   :src="scope.row.store.cover_url"></app-image>
+                            :src="scope.row.store.cover_url"></app-image>
                         <div style="display: -webkit-box;height:25px;line-height: 25px;-webkit-box-orient: vertical;-webkit-line-clamp: 1;">{{scope.row.store.name}}</div>
-<!--                        <app-ellipsis :line="1">{{scope.row.store.name}}</app-ellipsis>-->
+                        <!--                        <app-ellipsis :line="1">{{scope.row.store.name}}</app-ellipsis>-->
                     </div>
                 </template>
             </el-table-column>
@@ -59,7 +60,7 @@ Yii::$app->loadViewComponent('app-goods-list');
             <el-button @click="edit(item.item)" type="text" circle size="mini">
                 <el-tooltip class="item" effect="dark" content="详情" placement="top">
                     <img class="app-order-icon" src="statics/img/mall/order/detail.png"
-                         alt="">
+                        alt="">
                 </el-tooltip>
             </el-button>
             <el-button @click="destroy(item.item)" type="text" circle size="mini">

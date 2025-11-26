@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @link:http://www.mgy.cn/
- * @copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * @link:https://www.transiglobal.com
+ * @copyright: Copyright (c) 2018 云南传米科技有限公司
  *
  * Created by PhpStorm.
  * User: 风哀伤
@@ -20,10 +21,10 @@
                         <slot name="other"></slot>
                         <template v-for="(item, index) in list">
                             <div :id="'#' + item.id" class="el-checkbox" style="margin: 0 0 20px;display: block"
-                                 @click="selectProvince(index)">
+                                @click="selectProvince(index)">
                                 <el-checkbox v-if="!radio" @change="pickerChange(item)"
-                                             v-model="item.checked" :indeterminate="item.isIndeterminate"
-                                             :disabled="item.unchecked || all">
+                                    v-model="item.checked" :indeterminate="item.isIndeterminate"
+                                    :disabled="item.unchecked || all">
                                     <span style="display: none" class="el-checkbox__label">{{item.name}}</span>
                                 </el-checkbox>
                                 <el-radio style="margin-right: 0" v-else @change="pickerChange(item)" v-model="item.isIndeterminate" :label="true">
@@ -34,12 +35,12 @@
                         </template>
                     </el-card>
                     <el-card style="max-height: 400px;overflow-y: auto;margin-right: 20px;" shadow="never"
-                         v-if="list[p_index].list && list[p_index].list.length > 0">
+                        v-if="list[p_index].list && list[p_index].list.length > 0">
                         <template v-for="(item, index) in list[p_index].list">
                             <div :id="'#' + item.id" class="el-checkbox" @click="c_index = index" style="margin: 0 0 20px;display: block">
                                 <el-checkbox v-if="!radio" @change="pickerChange(item)"
-                                             v-model="item.checked" :indeterminate="item.isIndeterminate"
-                                             :disabled="item.unchecked || all">
+                                    v-model="item.checked" :indeterminate="item.isIndeterminate"
+                                    :disabled="item.unchecked || all">
                                     <span style="display: none" class="el-checkbox__label">{{item.name}}</span>
                                 </el-checkbox>
                                 <el-radio style="margin-right: 0" v-else @change="pickerChange(item)" v-model="item.isIndeterminate" :label="true">
@@ -50,12 +51,12 @@
                         </template>
                     </el-card>
                     <el-card style="max-height: 400px;overflow-y: auto;margin-right: 20px;" shadow="never"
-                         v-if="list[p_index].list[c_index].list && list[p_index].list[c_index].list.length > 0">
+                        v-if="list[p_index].list[c_index].list && list[p_index].list[c_index].list.length > 0">
                         <template v-for="(item, index) in list[p_index].list[c_index].list">
                             <div :id="'#' + item.id" class="el-checkbox" @click="d_index = index" style="margin: 0 0 20px;display: block">
                                 <el-checkbox v-if="!radio" @change="pickerChange(item)"
-                                             v-model="item.checked"
-                                             :disabled="item.unchecked || all">
+                                    v-model="item.checked"
+                                    :disabled="item.unchecked || all">
                                     <span style="display: none" class="el-checkbox__label">{{item.name}}</span>
                                 </el-checkbox>
                                 <el-radio style="margin-right: 0" v-else @change="pickerChange(item)" v-model="item.checked" :label="true">
@@ -73,7 +74,7 @@
 <script>
     Vue.component('app-district', {
         template: '#app-district',
-        data: function () {
+        data: function() {
             return {
                 p_index: 0,
                 c_index: 0,
@@ -81,7 +82,7 @@
                 districtLoading: false,
                 first: true,
                 defaultList: [], // 所有省市区
-                tempList: [],// 已选择待返回的省市区
+                tempList: [], // 已选择待返回的省市区
                 list: [] // 渲染页面使用省市区列表
             }
         },
@@ -97,7 +98,7 @@
             all: Boolean,
             radio: Boolean
         },
-        mounted: function () {
+        mounted: function() {
             let self = this;
             self.districtLoading = true;
             request({
@@ -106,7 +107,7 @@
                     level: this.level
                 },
                 method: 'get'
-            }).then(function (e) {
+            }).then(function(e) {
                 self.districtLoading = false;
                 if (e.data.code == 0) {
                     self.defaultList = e.data.data.district;
@@ -114,7 +115,7 @@
                 } else {
                     self.$message.error(e.data.msg);
                 }
-            }).catch(function (e) {
+            }).catch(function(e) {
                 self.districtLoading = false;
             });
         },
@@ -134,20 +135,20 @@
                 let listP = this.setListUnchecked(defaultList, 1);
                 let list = this.setListUnchecked(listP, 0);
                 this.list = JSON.parse(JSON.stringify(list));
-                if(this.radio) {
-                    for(let p_index in this.list) {
-                        if(this.list[p_index].isIndeterminate) {
+                if (this.radio) {
+                    for (let p_index in this.list) {
+                        if (this.list[p_index].isIndeterminate) {
                             this.p_index = p_index
-                            if(this.first) {
+                            if (this.first) {
                                 let id = '#' + this.list[p_index].id;
-                                setTimeout(()=>{
+                                setTimeout(() => {
                                     this.first = false;
                                     let element = document.getElementById(id);
                                     element.scrollIntoView();
                                 })
                             }
-                            for(let c_index in this.list[p_index].list) {
-                                if(this.list[p_index].list[c_index].isIndeterminate) {
+                            for (let c_index in this.list[p_index].list) {
+                                if (this.list[p_index].list[c_index].isIndeterminate) {
                                     this.c_index = c_index
                                 }
                             }
@@ -214,7 +215,7 @@
                 }
                 for (let i in list) {
                     if (typeof list[i].list != 'undefined') {
-                        if(level == 0) {
+                        if (level == 0) {
                             list[i].list = this.setListUnchecked(list[i].list, 0);
                         }
                         let unchecked = false;
@@ -230,30 +231,30 @@
                             if (list[i].checked) {
                                 list[i].list[j].checked = true;
                             }
-                            if(list[i].list[j].checked) {
+                            if (list[i].list[j].checked) {
                                 checkCount++;
                             }
-                            if(list[i].list[j].isIndeterminate) {
+                            if (list[i].list[j].isIndeterminate) {
                                 isIndeterminateCount++;
                             }
                         }
                         if (unchecked && level == 0) {
                             list[i].unchecked = true;
                         }
-                        if(list[i].list.length == checkCount) {
+                        if (list[i].list.length == checkCount) {
                             list[i].checked = true;
                         } else if (checkCount > 0) {
                             list[i].checked = false;
                             list[i].isIndeterminate = true;
                         } else {
                             list[i].checked = false;
-                            if(isIndeterminateCount > 0) {
+                            if (isIndeterminateCount > 0) {
                                 list[i].isIndeterminate = true;
                             } else {
                                 list[i].isIndeterminate = false;
                             }
                         }
-                        if(level == 1) {
+                        if (level == 1) {
                             list[i].list = this.setListUnchecked(list[i].list, 1);
                         }
                     }
@@ -312,7 +313,7 @@
                 };
             },
             //全选
-            allChange(item){
+            allChange(item) {
                 this.list.forEach(province => {
                     province.isIndeterminate = true;
                     province.checked = true;
@@ -335,7 +336,7 @@
             // 向父组件发送消息
             pickerChange(item) {
                 console.log(item)
-                if(this.radio) {
+                if (this.radio) {
                     let provinceItem = {
                         id: '',
                         name: ''
@@ -348,32 +349,32 @@
                         id: '',
                         name: ''
                     };
-                    for(let province of this.list) {
+                    for (let province of this.list) {
                         province.isIndeterminate = false;
-                        if(item.parent_id == 1) {
-                            if(item.id == province.id) {
+                        if (item.parent_id == 1) {
+                            if (item.id == province.id) {
                                 province.isIndeterminate = true;
                                 provinceItem.id = province.id;
                                 provinceItem.name = province.name;
                             }
-                        }else {
-                            if(item.level == 'city' && item.parent_id == province.id) {
+                        } else {
+                            if (item.level == 'city' && item.parent_id == province.id) {
                                 province.isIndeterminate = true;
                                 provinceItem.id = province.id;
                                 provinceItem.name = province.name;
                             }
                         }
-                        for(let city of province.list) {
+                        for (let city of province.list) {
                             city.isIndeterminate = false;
-                            if(item.level == 'city') {
-                                if(item.id == city.id) {
+                            if (item.level == 'city') {
+                                if (item.id == city.id) {
                                     city.isIndeterminate = true;
                                     cityItem.id = city.id;
                                     cityItem.name = city.name;
                                 }
                             }
-                            if(item.level == 'district') {
-                                if(item.parent_id == city.id) {
+                            if (item.level == 'district') {
+                                if (item.parent_id == city.id) {
                                     city.isIndeterminate = true;
                                     cityItem.id = city.id;
                                     cityItem.name = city.name;
@@ -382,20 +383,20 @@
                                     provinceItem.name = province.name;
                                 }
                             }
-                            for(let district of city.list) {
+                            for (let district of city.list) {
                                 district.checked = false;
-                                if(item.level == 'district') {
-                                    if(item.id == district.id) {
+                                if (item.level == 'district') {
+                                    if (item.id == district.id) {
                                         district.checked = true;
                                         districtItem.id = district.id;
                                         districtItem.name = district.name;
-                                        this.$emit('selected', [provinceItem,cityItem,districtItem]);
+                                        this.$emit('selected', [provinceItem, cityItem, districtItem]);
                                     }
                                 }
                             }
                         }
                     }
-                }else {
+                } else {
                     this.changeAllList(item.list, item.checked);
                     let tempList = this.setTempList(this.list);
                     this.tempList = tempList.newList;

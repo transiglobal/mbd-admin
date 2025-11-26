@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-setting');
@@ -19,7 +20,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
         padding: 10px 20px;
         background-color: #fff;
         margin-bottom: 20px;
-        box-shadow:0 2px 12px 0 rgba(0,0,0,.1);
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, .1);
     }
 
     .form-button {
@@ -130,7 +131,8 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
         left: 0;
     }
 
-    .el-card, .el-tabs__content {
+    .el-card,
+    .el-tabs__content {
         overflow: visible;
     }
 
@@ -149,7 +151,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                     <div class="form-body">
                         <el-form-item label="是否开启当面付" prop="is_scan_code_pay">
                             <el-switch v-model="form.is_scan_code_pay" :active-value="1"
-                                       :inactive-value="0"></el-switch>
+                                :inactive-value="0"></el-switch>
                         </el-form-item>
                         <el-form-item label="付款按钮文字自定义" prop="btn_text">
                             <el-input style="width: 50%;" size="small" placeholder="请输入按钮文案，例：已与店员确认，立即买单" maxlength="15" show-word-limit v-model="form.btn_text"></el-input>
@@ -159,13 +161,13 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                         </el-form-item>
                         <el-form-item label="是否支持核销员" prop="is_clerk">
                             <el-switch v-model="form.is_clerk" :active-value="1"
-                                       :inactive-value="0"></el-switch>
+                                :inactive-value="0"></el-switch>
                         </el-form-item>
 
                     </div>
                     <app-setting v-model="form" :is_territorial_limitation="false"
-                                 :is_discount="false"
-                                 :is_print="false" :is_send_type="false" :is_surpport_huodao="false"></app-setting>
+                        :is_discount="false"
+                        :is_print="false" :is_send_type="false" :is_surpport_huodao="false"></app-setting>
                 </el-tab-pane>
                 <el-tab-pane v-if="is_show_share && form.is_share" label="分销设置" name="second">
                     <div class="form-body">
@@ -177,11 +179,11 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                         <el-radio v-model="goods.share_type" :label="1">百分比</el-radio>
                                     </el-form-item>
                                     <app-goods-share v-model="goods"
-                                                     :is_mch="1"
-                                                     :attr-groups="goods.attr_groups"
-                                                     :attr_setting_type="goods.attr_setting_type"
-                                                     :share_type="goods.share_type"
-                                                     :use_attr="goods.use_attr">
+                                        :is_mch="1"
+                                        :attr-groups="goods.attr_groups"
+                                        :attr_setting_type="goods.attr_setting_type"
+                                        :share_type="goods.share_type"
+                                        :use_attr="goods.use_attr">
                                     </app-goods-share>
                                 </template>
                             </el-col>
@@ -193,53 +195,53 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                         <div class="poster-mobile-box" flex="dir:top">
                             <div class="poster-bg-box">
                                 <div class="poster-bg-pic"
-                                     :style="{'background-image':'url('+form.poster.bg_pic.url+')'}">
+                                    :style="{'background-image':'url('+form.poster.bg_pic.url+')'}">
                                 </div>
 
                                 <app-image v-if="form.poster.qr_code && form.poster.qr_code.is_show == 1"
-                                           :radius="form.poster.qr_code.type == 1 ? '50%' : '0%'"
-                                           :style="{
+                                    :radius="form.poster.qr_code.type == 1 ? '50%' : '0%'"
+                                    :style="{
                                          position: 'absolute',
                                          width: form.poster.qr_code.size + 'px',
                                          height: form.poster.qr_code.size + 'px',
                                          top: form.poster.qr_code.top + 'px',
                                          left: form.poster.qr_code.left + 'px'}"
-                                           src="statics/img/mall/poster/default_qr_code.png">
+                                    src="statics/img/mall/poster/default_qr_code.png">
                                 </app-image>
                             </div>
                         </div>
                         <div class="poster-form-body">
                             <div flex="dir:left" style="margin-bottom: 15px">
                                 <app-attachment :multiple="false" :max="1"
-                                                v-model="form.poster.bg_pic.url">
+                                    v-model="form.poster.bg_pic.url">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:750 * 1334"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:750 * 1334"
+                                        placement="top">
                                         <el-button size="mini">
                                             {{form.poster.bg_pic.url ? '更换背景图' : '添加背景图'}}
                                         </el-button>
                                     </el-tooltip>
                                 </app-attachment>
                                 <el-button v-if="form.poster.bg_pic.url" @click="removeBgPic()"
-                                           style="margin-left: 10px;"
-                                           type="danger"
-                                           size="mini">
+                                    style="margin-left: 10px;"
+                                    type="danger"
+                                    size="mini">
                                     删除背景
                                 </el-button>
                             </div>
                             <div flex="wrap:wrap">
                                 <div v-for="(item,index) in components"
-                                     @click="componentItemClick(index)"
-                                     class="component-item"
-                                     :class="components_key == item.key ? 'active' : ''"
-                                     flex="dir:top cross:center main:center">
+                                    @click="componentItemClick(index)"
+                                    class="component-item"
+                                    :class="components_key == item.key ? 'active' : ''"
+                                    flex="dir:top cross:center main:center">
                                     <img :src="item.icon_url">
                                     <div>{{item.title}}</div>
                                     <img v-if="test2(index)"
-                                         @click.stop="componentItemRemove(index)"
-                                         class="component-item-remove"
-                                         src="statics/img/mall/poster/icon_delete.png">
+                                        @click.stop="componentItemRemove(index)"
+                                        class="component-item-remove"
+                                        src="statics/img/mall/poster/icon_delete.png">
                                 </div>
                             </div>
                             <el-card shadow="never" class="box-card" style="width: 100%;">
@@ -254,26 +256,26 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=35
-                                                    :max=300
-                                                    v-model="form.poster.qr_code.size"
-                                                    show-input>
+                                                :min=35
+                                                :max=300
+                                                v-model="form.poster.qr_code.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.qr_code.size)
-                                                    v-model="form.poster.qr_code.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.qr_code.size)
+                                                v-model="form.poster.qr_code.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.qr_code.size)
-                                                    v-model="form.poster.qr_code.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.qr_code.size)
+                                                v-model="form.poster.qr_code.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
@@ -284,11 +286,11 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                     <span>选择生成海报平台</span>
                                 </div>
                                 <el-radio-group v-model="platform.name">
-                                <el-radio style="margin-bottom: 30px;" v-for="(item, index) in platform.list" :key="index" :label="item.value">{{item.label}}</el-radio>
-                            </el-radio-group>
+                                    <el-radio style="margin-bottom: 30px;" v-for="(item, index) in platform.list" :key="index" :label="item.value">{{item.label}}</el-radio>
+                                </el-radio-group>
                             </el-card>
                             <el-button :loading="downloading" style="margin-top: 20px;" size="small"
-                                       @click="downloadPoster">下载海报
+                                @click="downloadPoster">下载海报
                             </el-button>
                             <span style='color: #ff4544;'>请先保存设置，再下载最新海报</span>
                         </div>
@@ -308,13 +310,13 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             </span>
         </el-dialog>
         <el-dialog title="付款按钮文案自定义图例" :visible.sync="imageDialog" width="30%">
-        <div style="padding-top: 10px;" flex="main:center">
-            <img style="width: 375px;" :src="form.cover_pic" alt="">
-        </div>
-        <span slot="footer" class="dialog-footer">
-            <el-button size="small" type="primary" @click="imageDialog = false">我知道了</el-button>
-        </span>
-    </el-dialog>
+            <div style="padding-top: 10px;" flex="main:center">
+                <img style="width: 375px;" :src="form.cover_pic" alt="">
+            </div>
+            <span slot="footer" class="dialog-footer">
+                <el-button size="small" type="primary" @click="imageDialog = false">我知道了</el-button>
+            </span>
+        </el-dialog>
     </el-card>
 </div>
 
@@ -337,18 +339,18 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                 imageDialog: false,
                 activeName: 'first',
                 rule: {
-                    btn_text: [
-                        {required: true, message: '请输入按钮提示文字', trigger: 'change'},
-                    ],
+                    btn_text: [{
+                        required: true,
+                        message: '请输入按钮提示文字',
+                        trigger: 'change'
+                    }, ],
                 },
-                components: [
-                    {
-                        key: 'qr_code',
-                        icon_url: 'statics/img/mall/poster/icon_qr_code.png',
-                        title: '二维码',
-                        is_active: true
-                    },
-                ],
+                components: [{
+                    key: 'qr_code',
+                    icon_url: 'statics/img/mall/poster/icon_qr_code.png',
+                    title: '二维码',
+                    is_active: true
+                }, ],
                 components_key: null,
                 title_desc: '',
                 is_show_share: 1,
@@ -365,7 +367,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
         computed: {
             // 控制显示的内容
             test2() {
-                return function (index) {
+                return function(index) {
                     var info = this.form.poster[this.components[index].key];
                     if (info && info.is_show == 1) {
                         return true;
@@ -415,7 +417,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                         this.form = e.data.data.setting;
                         let permissions = e.data.data.permissions;
                         let sign = false;
-                        permissions.forEach(function (item, index) {
+                        permissions.forEach(function(item, index) {
                             if (item == 'share') {
                                 sign = true;
                             }
@@ -461,8 +463,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             down() {
                 var alink = document.createElement("a");

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -79,11 +80,13 @@
         display: none;
     }
 
-    .block-box.active:hover .opacity,.block-box.active:hover .choose-button {
+    .block-box.active:hover .opacity,
+    .block-box.active:hover .choose-button {
         display: none;
     }
 
-    .block-box:hover .opacity,.block-box:hover .choose-button {
+    .block-box:hover .opacity,
+    .block-box:hover .choose-button {
         display: block;
     }
 
@@ -134,8 +137,8 @@
                 <el-form-item label="板块设置">
                     <template v-if="ruleForm.value.length > 0">
                         <el-row v-for="(item,index) in ruleForm.value"
-                                :key="index"
-                                style="margin-bottom: 15px;">
+                            :key="index"
+                            style="margin-bottom: 15px;">
                             <el-col :span="4">
                                 <app-attachment :multiple="false" :max="1" :params="{'index':index}" @selected="picUrl">
                                     <el-tooltip class="item" v-if="index == 0 && currentStyleId == 1" effect="dark" content="建议尺寸：750*360" placement="top">
@@ -172,20 +175,20 @@
                                 <app-image width="80px" height="80px" mode="aspectFill" :src="item.pic_url"></app-image>
                             </el-col>
                             <el-col :span="10">
-<!--                                <div flex="box:last">-->
-<!--                                    <el-input disabled v-model="item.link.new_link_url" v-if="item.link"></el-input>-->
-                                    <app-pick-link :params="{'index': index}" @selected="selectLinkUrl"
-                                                   :show-customer="false" :link="item.link ? item.link : {}">
-<!--                                        <el-button size="mini">选择链接</el-button>-->
-                                    </app-pick-link>
-<!--                                </div>-->
+                                <!--                                <div flex="box:last">-->
+                                <!--                                    <el-input disabled v-model="item.link.new_link_url" v-if="item.link"></el-input>-->
+                                <app-pick-link :params="{'index': index}" @selected="selectLinkUrl"
+                                    :show-customer="false" :link="item.link ? item.link : {}">
+                                    <!--                                        <el-button size="mini">选择链接</el-button>-->
+                                </app-pick-link>
+                                <!--                                </div>-->
                             </el-col>
                         </el-row>
                     </template>
                     <template v-else>
                         <el-tag type="danger">请先选择样式</el-tag>
                     </template>
-                </el-form-item>                
+                </el-form-item>
             </div>
             <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small">保存
             </el-button>
@@ -207,8 +210,7 @@
                 value: [],
                 classname: 'block-box',
                 currentStyleId: 0,
-                style_1: [
-                    {
+                style_1: [{
                         id: 1,
                         bg_url: 'statics/img/mall/home_block/1-1.png',
                         type: 1,
@@ -233,8 +235,7 @@
                         num: 4
                     },
                 ],
-                style_2: [
-                    {
+                style_2: [{
                         id: 5,
                         bg_url: 'statics/img/mall/home_block/2-1.png',
                         type: 2,
@@ -253,21 +254,23 @@
                         num: 4
                     },
                 ],
-                style_3: [
-                    {
-                        id: 8,
-                        bg_url: 'statics/img/mall/home_block/3-1.png',
-                        type: 3,
-                        num: 4
-                    }
-                ],
+                style_3: [{
+                    id: 8,
+                    bg_url: 'statics/img/mall/home_block/3-1.png',
+                    type: 3,
+                    num: 4
+                }],
                 rules: {
-                    name: [
-                        {required: true, message: '请输入魔方名称', trigger: 'change'},
-                    ],
-                    type: [
-                        {required: true, message: '请选择样式', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入魔方名称',
+                        trigger: 'change'
+                    }, ],
+                    type: [{
+                        required: true,
+                        message: '请选择样式',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -275,7 +278,7 @@
         },
         methods: {
             // 返回上一页
-            cancel(){
+            cancel() {
                 window.history.go(-1)
             },
             store(formName) {
@@ -336,7 +339,7 @@
             setCurrentStyleId() {
                 let self = this;
                 let arr = ['style_1', 'style_2', 'style_3'];
-                self[arr[self.ruleForm.type - 1]].forEach(function (item, index) {
+                self[arr[self.ruleForm.type - 1]].forEach(function(item, index) {
                     if (self.ruleForm.value.length == item.num) {
                         self.currentStyleId = item.id;
                     }
@@ -351,7 +354,7 @@
             // 选择链接
             selectLinkUrl(e, params) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     Vue.set(self.value[params.index], 'link', JSON.parse(JSON.stringify(item)));
                 });
             },
@@ -369,10 +372,10 @@
                         link: {}
                     })
                 }
-                this.ruleForm.value = this.value.slice(0,e.num)
+                this.ruleForm.value = this.value.slice(0, e.num)
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

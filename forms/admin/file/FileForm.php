@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -34,7 +35,7 @@ class FileForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-        
+
         try {
             $query = CoreFile::find()->andWhere([
                 'mall_id' => 0,
@@ -80,7 +81,7 @@ class FileForm extends Model
                     'pagination' => $pagination
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage()
@@ -113,7 +114,7 @@ class FileForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             return [
                 'code' => ApiCode::CODE_SUCCESS,
@@ -157,7 +158,7 @@ class FileForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             return [
                 'code' => ApiCode::CODE_SUCCESS,

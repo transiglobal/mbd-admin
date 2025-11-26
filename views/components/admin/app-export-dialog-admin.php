@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
 ?>
 <style>
-    .app-export-dialog-admin .el-dialog__body .el-checkbox + .el-checkbox {
+    .app-export-dialog-admin .el-dialog__body .el-checkbox+.el-checkbox {
         margin-left: 0;
     }
 
@@ -36,6 +37,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
         height: 30px;
         line-height: 30px;
     }
+
     .app-export-dialog-admin .dialog-box .el-dialog {
         min-width: 300px;
     }
@@ -54,9 +56,9 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
 
     .app-export-dialog-admin .start-animation {
         visibility: visible;
-        animation:myfirst 1.5s ease;
-        animation-delay:1.5s;
-        animation-fill-mode:forwards;
+        animation: myfirst 1.5s ease;
+        animation-delay: 1.5s;
+        animation-fill-mode: forwards;
     }
 
     /*@keyframes myfirst
@@ -88,17 +90,17 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
     <div class="app-export-dialog-admin" style="display: inline-block">
         <el-button :loading="loading" @click="confirm" type="primary" size="small">{{text}}</el-button>
         <el-dialog
-                title="选择导出信息"
-                :visible.sync="dialogVisible"
-                width="50%">
+            title="选择导出信息"
+            :visible.sync="dialogVisible"
+            width="50%">
             <el-form>
                 <div class="modal-body">
                     <el-checkbox class="all-choose" :indeterminate="isIndeterminate" v-model="checkAll"
-                                 @change="exportCheckAll">全选
+                        @change="exportCheckAll">全选
                     </el-checkbox>
                     <el-checkbox-group class="choose-list" v-model="checkedFields" @change="exportCheck">
                         <el-checkbox class="export-checkbox" v-for="item in field_list" :key="item.key"
-                                     :label="item.key">{{item.value}}
+                            :label="item.key">{{item.value}}
                         </el-checkbox>
                     </el-checkbox-group>
                 </div>
@@ -127,8 +129,8 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
             params: Object,
             action_url: {
                 type: String,
-                default: '<?=$url?>'
-            },//跳转路由
+                default: '<?= $url ?>'
+            }, //跳转路由
             is_next: {
                 type: Boolean,
                 default: true
@@ -174,12 +176,12 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                     return false
                 }
 
-                if(this.directly) {
+                if (this.directly) {
                     this.submitRequest();
-                }else {
+                } else {
                     this.dialogVisible = true;
                 }
-                
+
             },
             submitRequest() {
                 let self = this;
@@ -192,7 +194,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                 }
                 data.fields = self.checkedFields;
                 data.flag = 'EXPORT';
-                
+
                 request({
                     params: {
                         r: self.action_url
@@ -212,14 +214,12 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                             self.isStart = false
                         }, 3000);
                     } else {
-                     self.$message.error(e.data.msg)
+                        self.$message.error(e.data.msg)
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             }
         },
-        created() {
-        },
+        created() {},
         mounted() {
             setTimeout(function() {
                 let dwonload_params = localStorage.getItem('_APP_ORDER_DOWNLOAD_PARAMS');
@@ -237,7 +237,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                 }
 
                 var style = document.styleSheets[17];
-                style.insertRule("@keyframes myfirst{25% { border-radius: 100%; width: 17px; height: 17px; top: calc(50% - 8.5px / 2); left: calc(50% - 8.5px / 2); background-image: url('statics/img/mall/download-2.png'); } 100% { width: 17px; height: 17px; top: "+top+"px; left: "+left+"px; background-image: url('statics/img/mall/download-2.png'); visibility: hidden;}");//写入样式
+                style.insertRule("@keyframes myfirst{25% { border-radius: 100%; width: 17px; height: 17px; top: calc(50% - 8.5px / 2); left: calc(50% - 8.5px / 2); background-image: url('statics/img/mall/download-2.png'); } 100% { width: 17px; height: 17px; top: " + top + "px; left: " + left + "px; background-image: url('statics/img/mall/download-2.png'); visibility: hidden;}"); //写入样式
             }, 500);
         }
     });

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/8 18:12
  */
@@ -79,10 +80,10 @@ $mchId = Yii::$app->user->identity->mch_id;
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 0 0;">
+        body-style="background-color: #f3f3f3;padding: 0 0;">
         <el-form :model="form" :rules="rules" ref="form" label-width="200px" size="small">
             <el-card shadow="never" style="border:0;margin-bottom: 20px"
-                     body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+                body-style="background-color: #f3f3f3;padding: 10px 0 0;">
                 <div slot="header">
                     <span>分类页面样式</span>
                 </div>
@@ -90,63 +91,60 @@ $mchId = Yii::$app->user->identity->mch_id;
                     <el-tabs v-model="activeName" @tab-click="handleClick">
                         <el-tab-pane label="一级分类样式" name="first">
                             <div class="cat-style"
-                                 :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
-                                 v-for="item in catList[0]">
+                                :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
+                                v-for="item in catList[0]">
                                 <div @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)"
-                                     class="cat-model"
-                                     :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"
-                                >
+                                    @mouseleave="leave(item.value)"
+                                    class="cat-model"
+                                    :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'">
                                 </div>
                                 <div class="cat-bg">
                                     <app-image :src="item.pic_url"
-                                               style="height:500px;line-height:500px;width:280px;"></app-image>
+                                        style="height:500px;line-height:500px;width:280px;"></app-image>
                                 </div>
                                 <app-image v-if="item.value == form.cat_style"
-                                           style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
-                                           height="80px" :src="cat_select"></app-image>
+                                    style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
+                                    height="80px" :src="cat_select"></app-image>
                                 <div v-if="item.value == selectModel" @click="setStyle(item.value)" class="text">启用该样式
                                 </div>
                             </div>
                         </el-tab-pane>
                         <el-tab-pane label="二级分类样式" name="two">
                             <div class="cat-style"
-                                 :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
-                                 v-for="item in catList[1]">
+                                :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
+                                v-for="item in catList[1]">
                                 <div @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)"
-                                     class="cat-model"
-                                     :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"
-                                >
+                                    @mouseleave="leave(item.value)"
+                                    class="cat-model"
+                                    :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'">
                                 </div>
                                 <div class="cat-bg">
                                     <app-image :src="item.pic_url"
-                                               style="height:500px;line-height:500px;width:280px;"></app-image>
+                                        style="height:500px;line-height:500px;width:280px;"></app-image>
                                 </div>
                                 <app-image v-if="item.value == form.cat_style"
-                                           style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
-                                           height="80px" :src="cat_select"></app-image>
+                                    style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
+                                    height="80px" :src="cat_select"></app-image>
                                 <div v-if="item.value == selectModel" @click="setStyle(item.value)" class="text">启用该样式
                                 </div>
                             </div>
                         </el-tab-pane>
                         <el-tab-pane label="三级分类样式" name="three">
                             <div class="cat-style"
-                                 :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
-                                 v-for="item in catList[2]">
+                                :class="item.value == form.cat_style ? 'cat-style-xz':'cat-style-nxz'"
+                                v-for="item in catList[2]">
                                 <div @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)"
-                                     class="cat-model"
-                                     :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"
-                                >
+                                    @mouseleave="leave(item.value)"
+                                    class="cat-model"
+                                    :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'">
                                 </div>
                                 <div class="cat-bg">
                                     <app-image :src="item.pic_url"
-                                               style="height:500px;line-height:500px;width:280px;"></app-image>
+                                        style="height:500px;line-height:500px;width:280px;"></app-image>
                                 </div>
                                 <app-image v-if="item.value == form.cat_style"
-                                           style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
-                                           height="80px" :src="cat_select"></app-image>
+                                    style="position: absolute;top: 0px;left: 0px;z-index:99" width="80px"
+                                    height="80px" :src="cat_select"></app-image>
                                 <div v-if="item.value == selectModel" @click="setStyle(item.value)" class="text">启用该样式
                                 </div>
                             </div>
@@ -163,7 +161,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <template slot='label'>
                             <span>每个分类商品显示总数</span>
                             <el-tooltip effect="dark" content="每个分类板块显示的商品最大数(0~100)"
-                                    placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </template>
@@ -175,13 +173,13 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <template slot='label'>
                             <span>商品每行显示数量</span>
                             <el-tooltip effect="dark" content="默认首页显示"
-                                    placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </template>
                         <el-select v-model="form.cat_goods_cols" placeholder="请选择">
                             <el-option v-for="item in catGoodsCols" :key="item.value" :label="item.label"
-                                       :value="item.value">
+                                :value="item.value">
                             </el-option>
                         </el-select>
                     </el-form-item>
@@ -198,8 +196,7 @@ $mchId = Yii::$app->user->identity->mch_id;
         data() {
             return {
                 catList: [
-                    [
-                        {
+                    [{
                             value: 3,
                             pic_url: _baseUrl + '/statics/img/mall/cat/one-a.png',
                         },
@@ -212,8 +209,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/one-c.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 2,
                             pic_url: _baseUrl + '/statics/img/mall/cat/two-a.png',
                         },
@@ -226,8 +222,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/two-c.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 6,
                             pic_url: _baseUrl + '/statics/img/mall/cat/three-a.png',
                         },
@@ -238,8 +233,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                     ],
                 ],
                 mchCatList: [
-                    [
-                        {
+                    [{
                             value: 3,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-one-a.png',
                         },
@@ -248,8 +242,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-one-b.png',
                         },
                     ],
-                    [
-                        {
+                    [{
                             value: 2,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-two-a.png',
                         },
@@ -258,8 +251,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-two-c.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 6,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-three-a.png',
                         },
@@ -272,9 +264,9 @@ $mchId = Yii::$app->user->identity->mch_id;
                 cat_select: _baseUrl + '/statics/img/mall/cat/select.png',
                 selectModel: 0,
                 catGoodsCols: [{
-                    label: '1',
-                    value: 1
-                },
+                        label: '1',
+                        value: 1
+                    },
                     {
                         label: '2',
                         value: 2
@@ -292,15 +284,19 @@ $mchId = Yii::$app->user->identity->mch_id;
                 selectSet: 0,
 
                 rules: {
-//                    recommend_count: [
-//                        {required: true, message: '推荐商品显示数量不能为空', trigger: 'change'},
-//                    ],
-                    cat_goods_count: [
-                        {required: true, message: '每个分类商品显示总数不能为空', trigger: 'change'},
-                    ],
-                    cat_goods_cols: [
-                        {required: true, message: '商品每行显示数量不能为空', trigger: 'change'},
-                    ]
+                    //                    recommend_count: [
+                    //                        {required: true, message: '推荐商品显示数量不能为空', trigger: 'change'},
+                    //                    ],
+                    cat_goods_count: [{
+                        required: true,
+                        message: '每个分类商品显示总数不能为空',
+                        trigger: 'change'
+                    }, ],
+                    cat_goods_cols: [{
+                        required: true,
+                        message: '商品每行显示数量不能为空',
+                        trigger: 'change'
+                    }, ]
                 },
                 is_mch: <?= $mchId > 0 ? 1 : 0 ?>,
             };
@@ -345,7 +341,9 @@ $mchId = Yii::$app->user->identity->mch_id;
                             method: 'post'
                         }).then(e => {
                             if (e.data.code === 0) {
-                                navigateTo({r: 'mall/cat/style'});
+                                navigateTo({
+                                    r: 'mall/cat/style'
+                                });
                             } else {
                                 this.$message.error(e.data.msg);
                             }

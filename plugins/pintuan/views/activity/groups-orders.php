@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 ?>
@@ -11,6 +12,7 @@
         padding: 20px;
         background-color: #fff;
     }
+
     .border-table {
         height: 42px;
         line-height: 42px;
@@ -19,10 +21,10 @@
         border-right: 1px solid #EBEEF5;
         padding-left: 10px;
     }
+
     .el-input-group__prepend {
         width: 130px;
     }
-
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;" v-loading="listLoading">
@@ -36,18 +38,18 @@
             </div>
         </div>
         <div class="table-body">
-            <div >
+            <div>
                 <el-form size="small" :inline="true" @submit.native.prevent>
-                    <el-tag  :type="group.status === 2 ? 'success' : group.status === 1 ? '' : 'danger'" style="margin-right: 10px">{{group.status_cn}}</el-tag>
+                    <el-tag :type="group.status === 2 ? 'success' : group.status === 1 ? '' : 'danger'" style="margin-right: 10px">{{group.status_cn}}</el-tag>
                     <el-tag type="info" style="margin-right: 10px">{{group.people_num}}人团</el-tag>
-                    <el-form-item >
+                    <el-form-item>
                         <div class="input-item">
                             <el-input @keyup.enter.native="requestList" size="small" placeholder="请输入搜索内容"
-                                      v-model="search.keyword" clearable @clear='requestList'>
+                                v-model="search.keyword" clearable @clear='requestList'>
                                 <el-select v-model="search.keyword_name" slot="prepend" placeholder="请选择">
-                                    <el-option :label="item.label"  v-for="item in search_list" :value="item.value"></el-option>
+                                    <el-option :label="item.label" v-for="item in search_list" :value="item.value"></el-option>
                                 </el-select>
-                                <el-button  slot="append" icon="el-icon-search" @click="requestList"></el-button>
+                                <el-button slot="append" icon="el-icon-search" @click="requestList"></el-button>
                             </el-input>
                         </div>
                     </el-form-item>
@@ -81,14 +83,12 @@
 
                 <el-table-column
                     label="订单号"
-                    prop="order_no"
-                    >
+                    prop="order_no">
                 </el-table-column>
                 <el-table-column
                     label="操作"
                     fixed="right"
-                    prop="order_no"
-                    >
+                    prop="order_no">
                     <template slot-scope="scope">
                         <el-button type="text" circle size="mini" @click="refund(scope.row)" v-if="group.status == 4 && scope.row.is_refund != 1">
                             <el-tooltip class="item" effect="dark" content="退款" placement="top">
@@ -102,9 +102,8 @@
                 机器人数：{{group.robot_num}}
             </div>
             <div style="text-align: right;margin: 20px 0;" v-if="pageCount > 1">
-                                <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                                               :page-count="pageCount"
-                                ></el-pagination>
+                <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -202,10 +201,8 @@
                                 type: 'warning'
                             });
                         }
-                    }).catch(e => {
-                    });
-                }).catch(() => {
-                });
+                    }).catch(e => {});
+                }).catch(() => {});
             }
         }
     });

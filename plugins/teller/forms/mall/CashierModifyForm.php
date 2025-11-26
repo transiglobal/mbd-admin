@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -89,8 +90,7 @@ class CashierModifyForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功',
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -118,7 +118,7 @@ class CashierModifyForm extends Model
             throw new \Exception('请输入正确的手机号');
         }
 
-        if (!in_array($this->status, [0,1])) {
+        if (!in_array($this->status, [0, 1])) {
             throw new \Exception('status参数合法值[0,1]');
         }
 

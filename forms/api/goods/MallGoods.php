@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -51,7 +52,6 @@ class MallGoods extends Model
                 } else {
                     $goodsInfo['page_url'] = '';
                 }
-
             } catch (\Exception $exception) {
                 $goodsInfo['page_url'] = '';
             }
@@ -66,7 +66,6 @@ class MallGoods extends Model
                 $goodsInfo['goods_type'] = $goodsAttrInfo['goods_attr']['goods_type'];
             }
             $goodsInfo['btn_name'] = $goodsAttrInfo['goods_attr']['form_goods']['btn_name'] ?? '';
-
         } catch (\Exception $exception) {
             // dd($exception);
         }

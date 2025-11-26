@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 Yii::$app->loadViewComponent('app-activity-list');
@@ -22,13 +23,12 @@ Yii::$app->loadViewComponent('app-activity-list');
         activity_detail_url="plugin/weekly_buy/mall/activity/detail"
         edit_activity_status_url="plugin/weekly_buy/mall/activity/operate"
         edit_activity_destroy_url="plugin/weekly_buy/mall/activity/operate"
-        edit_activity_url="plugin/weekly_buy/mall/activity/edit"
-    >
+        edit_activity_url="plugin/weekly_buy/mall/activity/edit">
         <el-table-column
-             slot="before_status"
-             prop="weekly"
-             label="配送周期"
-             width="130">
+            slot="before_status"
+            prop="weekly"
+            label="配送周期"
+            width="130">
             <template slot-scope="scope">
                 <span v-if="scope.row.week_type == 1">1日/期</span>
                 <span v-if="scope.row.week_type == 2">1周/期</span>
@@ -39,9 +39,9 @@ Yii::$app->loadViewComponent('app-activity-list');
             </template>
         </el-table-column>
         <el-table-column
-             slot="after_status"
-             prop="weekly"
-             label="活动状态">
+            slot="after_status"
+            prop="weekly"
+            label="活动状态">
             <template slot-scope="scope">
                 <el-tag v-for="item in tabs" v-if="item.value == scope.row.status" size="small" :type="item.type">{{item.name}}</el-tag>
             </template>
@@ -55,8 +55,7 @@ Yii::$app->loadViewComponent('app-activity-list');
         data() {
             return {
                 hidden_stock: false,
-                tabs: [
-                    {
+                tabs: [{
                         name: '全部',
                         value: '1'
                     },
@@ -83,9 +82,7 @@ Yii::$app->loadViewComponent('app-activity-list');
                 ]
             };
         },
-        created() {
-        },
-        methods: {
-        }
+        created() {},
+        methods: {}
     });
 </script>

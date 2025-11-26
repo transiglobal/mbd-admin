@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -17,11 +18,11 @@
             <el-form label-width="80px">
                 <el-form-item label="商品总价">
                     <el-input size="small" type="number" v-model="order_price.total_goods_price"
-                              autocomplete="off"></el-input>
+                        autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item label="运费">
                     <el-input size="small" type="number" v-model="order_price.express_price"
-                              autocomplete="off"></el-input>
+                        autocomplete="off"></el-input>
                 </el-form-item>
                 <el-form-item style="text-align: right;margin-bottom: 0">
                     <el-button size="mini" type="primary" @click="dialogVisible = false">取消
@@ -44,13 +45,13 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
@@ -59,7 +60,7 @@
         data() {
             return {
                 dialogVisible: false,
-                submitLoading:false,
+                submitLoading: false,
                 order_price: {
                     total_goods_price: 0,
                     express_price: 0,
@@ -105,8 +106,7 @@
                             type: 'warning'
                         });
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
         }
     })

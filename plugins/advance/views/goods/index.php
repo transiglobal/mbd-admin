@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -13,11 +14,11 @@ Yii::$app->loadViewComponent('app-goods-list');
 <div id="app" v-cloak>
 
     <app-goods-list
-            ref="goodsList"
-            goods_url="plugin/advance/mall/goods/index"
-            edit_goods_url='plugin/advance/mall/goods/edit'
-            edit_goods_status_url='plugin/advance/mall/goods/switch-status'
-            @new-handle-command="newHandleCommand">
+        ref="goodsList"
+        goods_url="plugin/advance/mall/goods/index"
+        edit_goods_url='plugin/advance/mall/goods/edit'
+        edit_goods_status_url='plugin/advance/mall/goods/switch-status'
+        @new-handle-command="newHandleCommand">
         <template slot="select-option">
             <el-option label="预售中" value="3"></el-option>
             <el-option label="付尾款中" value="4"></el-option>
@@ -34,8 +35,7 @@ Yii::$app->loadViewComponent('app-goods-list');
         el: '#app',
         data() {
             return {
-                tabs: [
-                    {
+                tabs: [{
                         name: '全部',
                         value: '-1'
                     },

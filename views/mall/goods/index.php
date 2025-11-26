@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -15,36 +16,36 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
 </style>
 <div id="app" v-cloak>
     <app-goods-list
-            :is-show-export-goods="isShowExportGoods"
-            @get-all-checked="getAllChecked"
-            :is_edit_goods_name='true'
-            :is-goods-type="is_goods_type"
-            ref="goodsList"
-            :is-show-svip="isShowSvip"
-            :is-show-integral="isShowIntegral"
-            :is-show-update="isShowUpdate"
-            :batch-list="is_mch ? mchBatchList : batchList">
+        :is-show-export-goods="isShowExportGoods"
+        @get-all-checked="getAllChecked"
+        :is_edit_goods_name='true'
+        :is-goods-type="is_goods_type"
+        ref="goodsList"
+        :is-show-svip="isShowSvip"
+        :is-show-integral="isShowIntegral"
+        :is-show-update="isShowUpdate"
+        :batch-list="is_mch ? mchBatchList : batchList">
         <template slot="column-col">
             <el-table-column v-if="!is_mch" label="是否加入快速购买">
                 <template slot-scope="scope">
                     <el-tooltip class="item" effect="dark"
-                                content="虚拟/定制商品不能加入快速购买"
-                                v-if="scope.row.goodsWarehouse.type === 'ecard' || scope.row.goodsWarehouse.type === 'form-goods'"
-                                placement="top">
+                        content="虚拟/定制商品不能加入快速购买"
+                        v-if="scope.row.goodsWarehouse.type === 'ecard' || scope.row.goodsWarehouse.type === 'form-goods'"
+                        placement="top">
                         <el-switch
-                                :active-value="1"
-                                :inactive-value="0"
-                                :disabled="scope.row.goodsWarehouse.type === 'ecard' || scope.row.goodsWarehouse.type === 'form-goods'"
-                                @change="switchQuickShop(scope.row)"
-                                v-model="scope.row.mallGoods.is_quick_shop">
+                            :active-value="1"
+                            :inactive-value="0"
+                            :disabled="scope.row.goodsWarehouse.type === 'ecard' || scope.row.goodsWarehouse.type === 'form-goods'"
+                            @change="switchQuickShop(scope.row)"
+                            v-model="scope.row.mallGoods.is_quick_shop">
                         </el-switch>
                     </el-tooltip>
                     <el-switch
-                            v-else
-                            :active-value="1"
-                            :inactive-value="0"
-                            @change="switchQuickShop(scope.row)"
-                            v-model="scope.row.mallGoods.is_quick_shop">
+                        v-else
+                        :active-value="1"
+                        :inactive-value="0"
+                        @change="switchQuickShop(scope.row)"
+                        v-model="scope.row.mallGoods.is_quick_shop">
                     </el-switch>
                 </template>
             </el-table-column>
@@ -53,10 +54,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             <div v-if="item.item === 'quick'">
                 <el-form-item label="是否加入快速购买">
                     <el-switch
-                            @change="batch('quick')"
-                            v-model="batchList[0].params.status"
-                            :active-value="1"
-                            :inactive-value="0">
+                        @change="batch('quick')"
+                        v-model="batchList[0].params.status"
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
             </div>
@@ -66,22 +67,21 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <i class="el-icon-info"></i>
                     </el-tooltip>
                     <el-switch @change="batch('negotiable')"
-                               v-model="batchList[1].params.status"
-                               :active-value="1"
-                               :inactive-value="0">
+                        v-model="batchList[1].params.status"
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
             </div>
             <div v-if="item.item === catLabel">
                 <el-form-item label="修改分类">
                     <el-tag style="margin-right: 5px;margin-bottom:5px" v-for="(item,index) in catsForm"
-                            :key="index" type="warning" closable disable-transitions
-                            @close="destroyCat(index)"
-                    >{{item.label}}
+                        :key="index" type="warning" closable disable-transitions
+                        @close="destroyCat(index)">{{item.label}}
                     </el-tag>
                     <app-add-cat ref="cats" :append-to-body="true" :new-cats="batchList[2].params.cat_ids"
-                                 @select="selectCat"
-                                 style="display: inline-block">
+                        @select="selectCat"
+                        style="display: inline-block">
                         <template slot="open">
                             <el-button type="primary" size="small" style="margin: 0 5px">选择分类</el-button>
                         </template>
@@ -92,14 +92,13 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             <div v-if="item.item === mchCatLabel">
                 <el-form-item label="修改分类">
                     <el-tag style="margin-right: 5px;margin-bottom:5px" v-for="(item,index) in mchCatsForm"
-                            :key="index" type="warning" closable disable-transitions
-                            @close="destroyMchCat(index)"
-                    >{{item.label}}
+                        :key="index" type="warning" closable disable-transitions
+                        @close="destroyMchCat(index)">{{item.label}}
                     </el-tag>
                     <app-add-cat ref="cats" :append-to-body="true" :new-cats="mchBatchList[0].params.cat_ids"
-                                 @select="selectMchCat"
-                                 :mch_id="<?= intval($mchId) ?>"
-                                 style="display: inline-block">
+                        @select="selectMchCat"
+                        :mch_id="<?= intval($mchId) ?>"
+                        style="display: inline-block">
                         <template slot="open">
                             <el-button type="primary" size="small" style="margin: 0 5px">选择分类</el-button>
                         </template>
@@ -119,20 +118,17 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             return {
                 catLabel,
                 mchCatLabel,
-                is_mch: <?= $mchId?>,
-                mchBatchList: [
-                    {
-                        name: '多商户分类',
-                        key: mchCatLabel,
-                        url: 'mall/goods/batch-update-cats',
-                        content: '批量设置商品分类,是否继续',
-                        params: {
-                            cat_ids: []
-                        }
+                is_mch: <?= $mchId ?>,
+                mchBatchList: [{
+                    name: '多商户分类',
+                    key: mchCatLabel,
+                    url: 'mall/goods/batch-update-cats',
+                    content: '批量设置商品分类,是否继续',
+                    params: {
+                        cat_ids: []
                     }
-                ],
-                batchList: [
-                    {
+                }],
+                batchList: [{
                         name: '快速购买',
                         key: 'quick',
                         url: 'mall/goods/batch-update-quick',
@@ -175,13 +171,17 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 let cat_ids = newData.map(item => {
                     return item.value;
                 })
-                Object.assign(this.batchList[2].params, {cat_ids})
+                Object.assign(this.batchList[2].params, {
+                    cat_ids
+                })
             },
             'mchCatsForm'(newData) {
                 let cat_ids = newData.map(item => {
                     return item.value;
                 })
-                Object.assign(this.mchBatchList[0].params, {cat_ids})
+                Object.assign(this.mchBatchList[0].params, {
+                    cat_ids
+                })
             },
         },
         methods: {

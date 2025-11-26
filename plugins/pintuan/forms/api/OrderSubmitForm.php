@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -173,7 +174,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                 $pintuanOrderRelation = new PintuanOrderRelation();
                 $pintuanOrderRelation->order_id = $order->id;
                 $pintuanOrderRelation->user_id = $order->user_id;
-                $pintuanOrderRelation->is_parent = $orderGoodsAttr->pintuan_order_id ? 0 : 1;// 是否为团长
+                $pintuanOrderRelation->is_parent = $orderGoodsAttr->pintuan_order_id ? 0 : 1; // 是否为团长
                 $pintuanOrderRelation->is_groups = $pintuanOrderId > 0 ? 1 : 0;
                 $pintuanOrderRelation->pintuan_order_id = $pintuanOrderId;
                 $res = $pintuanOrderRelation->save();

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -55,7 +56,7 @@ class OrderRefundForm extends Model
             $detail['goods']['goodsWarehouse']['cover_pic'];
             $detail['goods_info'] = $goodsInfo;
             $detail['refund_price'] = $detail['total_price'] < $detail['order']['total_pay_price'] ?
-            $detail['total_price'] : $detail['order']['total_pay_price'];
+                $detail['total_price'] : $detail['order']['total_pay_price'];
             $detail['refund_price_text'] = '￥' . $detail['refund_price'];
             $detail['is_confirm'] = $detail['order']['is_confirm'];
             $detail['page_url'] = $goods->getPageUrl();
@@ -251,7 +252,6 @@ class OrderRefundForm extends Model
                 $address .= $item;
             }
             $refundAddress = $address . $orderRefund->refundAddress->address_detail;
-
         }
 
         $array = [

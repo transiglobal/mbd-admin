@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -15,11 +16,11 @@
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -53,18 +54,18 @@
                         <app-image width="80px" height="80px" mode="aspectFill" :src="ruleForm.icon_url"></app-image>
                     </el-form-item>
                     <el-form-item label="导航链接" prop="url">
-<!--                        <div flex="box:last">-->
-                            <el-input disabled v-model="ruleForm.url" style="display: none"></el-input>
-                            <app-pick-link @selected="linkUrl" :show-customer="false" :link="ruleForm.link ? ruleForm.link : {url: ruleForm.url}">
-<!--                                <el-button>选择链接</el-button>-->
-                            </app-pick-link>
-<!--                        </div>-->
+                        <!--                        <div flex="box:last">-->
+                        <el-input disabled v-model="ruleForm.url" style="display: none"></el-input>
+                        <app-pick-link @selected="linkUrl" :show-customer="false" :link="ruleForm.link ? ruleForm.link : {url: ruleForm.url}">
+                            <!--                                <el-button>选择链接</el-button>-->
+                        </app-pick-link>
+                        <!--                        </div>-->
                     </el-form-item>
                     <el-form-item label="是否显示" prop="status">
                         <el-switch
-                                v-model="ruleForm.status"
-                                :active-value="1"
-                                :inactive-value="0">
+                            v-model="ruleForm.status"
+                            :active-value="1"
+                            :inactive-value="0">
                         </el-switch>
                     </el-form-item>
                 </div>
@@ -93,21 +94,31 @@
                     link: null
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入导航名称', trigger: 'change'},
-                    ],
-                    sort: [
-                        {required: true, message: '请输入导航排序', trigger: 'change'},
-                    ],
-                    icon_url: [
-                        {required: true, message: '请选择导航图标', trigger: 'change'},
-                    ],
-                    url: [
-                        {required: true, message: '请选择导航链接', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '请选择是否显示', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入导航名称',
+                        trigger: 'change'
+                    }, ],
+                    sort: [{
+                        required: true,
+                        message: '请输入导航排序',
+                        trigger: 'change'
+                    }, ],
+                    icon_url: [{
+                        required: true,
+                        message: '请选择导航图标',
+                        trigger: 'change'
+                    }, ],
+                    url: [{
+                        required: true,
+                        message: '请选择导航链接',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '请选择是否显示',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -115,7 +126,7 @@
         },
         methods: {
             // 返回上一页
-            cancel(){
+            cancel() {
                 window.history.go(-1)
             },
             store(formName) {
@@ -179,7 +190,7 @@
             },
             linkUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.ruleForm.url = item.new_link_url
                     self.ruleForm.open_type = item.open_type
                     self.ruleForm.params = item.params
@@ -188,7 +199,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

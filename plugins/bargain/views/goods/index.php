@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -12,16 +13,16 @@ Yii::$app->loadViewComponent('app-goods-list', __DIR__);
 </style>
 <div id="app" v-cloak>
     <app-goods-list
-            ref="goodsList"
-            :is-show-svip="false"
-            :is-show-batch-button="false"
-            :is-show-cat="false"
-            add_goods_title="新建活动"
-            header_title="砍价活动"
-            date_label="活动时间"
-            goods_url="plugin/bargain/mall/goods/index"
-            info_goods_url="plugin/bargain/mall/info/single"
-            edit_goods_url='plugin/bargain/mall/goods/edit'>
+        ref="goodsList"
+        :is-show-svip="false"
+        :is-show-batch-button="false"
+        :is-show-cat="false"
+        add_goods_title="新建活动"
+        header_title="砍价活动"
+        date_label="活动时间"
+        goods_url="plugin/bargain/mall/goods/index"
+        info_goods_url="plugin/bargain/mall/info/single"
+        edit_goods_url='plugin/bargain/mall/goods/edit'>
     </app-goods-list>
 </div>
 <script>

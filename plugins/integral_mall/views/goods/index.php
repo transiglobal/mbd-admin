@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -13,14 +14,14 @@ Yii::$app->loadViewComponent('app-goods-list');
 <div id="app" v-cloak>
 
     <app-goods-list
-            @get-all-checked="getAllChecked"
-            ref="goodsList"
-            goods_url="plugin/integral_mall/mall/goods/index"
-            edit_goods_url='plugin/integral_mall/mall/goods/edit'
-            :is-show-svip="false"
-            :is-show-goods-member="false"
-            sign="integral_mall"
-            :batch-list="batchList">
+        @get-all-checked="getAllChecked"
+        ref="goodsList"
+        goods_url="plugin/integral_mall/mall/goods/index"
+        edit_goods_url='plugin/integral_mall/mall/goods/edit'
+        :is-show-svip="false"
+        :is-show-goods-member="false"
+        sign="integral_mall"
+        :batch-list="batchList">
 
         <template slot="column-col-sec">
             <el-table-column prop="price" width="105" label="兑换价格">
@@ -43,10 +44,10 @@ Yii::$app->loadViewComponent('app-goods-list');
             <el-table-column prop="is_sell_well" width="80" label="放置首页">
                 <template slot-scope="scope">
                     <el-switch
-                            :active-value="1"
-                            :inactive-value="0"
-                            @change="switchQuickShop(scope.row)"
-                            v-model="scope.row.integralMallGoods.is_home">
+                        :active-value="1"
+                        :inactive-value="0"
+                        @change="switchQuickShop(scope.row)"
+                        v-model="scope.row.integralMallGoods.is_home">
                     </el-switch>
                 </template>
             </el-table-column>
@@ -56,10 +57,10 @@ Yii::$app->loadViewComponent('app-goods-list');
             <div v-if="item.item === 'index'">
                 <el-form-item label="是否放置首页">
                     <el-switch
-                            @change="batch"
-                            v-model="batchList[0].params.status"
-                            :active-value="1"
-                            :inactive-value="0">
+                        @change="batch"
+                        v-model="batchList[0].params.status"
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
             </div>
@@ -74,11 +75,11 @@ Yii::$app->loadViewComponent('app-goods-list');
                         </div>
                         <div style="margin-left: 5px;width: 100%;">
                             <el-input type="number"
-                                      size="small"
-                                      oninput="this.value = this.value.replace(/[^0-9]/, '');"
-                                      min="0"
-                                      placeholder="请输入积分数量"
-                                      v-model="batchList[1].params.goods_integral">
+                                size="small"
+                                oninput="this.value = this.value.replace(/[^0-9]/, '');"
+                                min="0"
+                                placeholder="请输入积分数量"
+                                v-model="batchList[1].params.goods_integral">
                             </el-input>
                         </div>
                     </div>
@@ -92,8 +93,7 @@ Yii::$app->loadViewComponent('app-goods-list');
         el: '#app',
         data() {
             return {
-                batchList: [
-                    {
+                batchList: [{
                         name: '放置首页',
                         key: 'index',
                         url: 'plugin/integral_mall/mall/goods/batch-update-index',

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -87,7 +88,7 @@ class ActivityEditForm extends BaseGoodsEdit
                             'user' => \Yii::$app->user->identity
                         ]));
                         // 测试
-                       // $this->executeSave();
+                        // $this->executeSave();
                     }
                 }
             }
@@ -196,7 +197,7 @@ class ActivityEditForm extends BaseGoodsEdit
             }
 
             $this->setGoodsShare();
-            $this->setGoodsMemberPrice();         
+            $this->setGoodsMemberPrice();
             $this->setGoodsService();
             $this->setCard();
             $this->setCoupon();

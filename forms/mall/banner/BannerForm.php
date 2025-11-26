@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\mall\banner;
 
 use app\core\response\ApiCode;
@@ -34,7 +36,7 @@ class BannerForm extends Model
             [['mall_id', 'sort', 'id', 'is_delete'], 'integer'],
             [['title'], 'string', 'max' => 255],
             [['page_url', 'pic_url'], 'string', 'max' => 2048],
-            [['title'],'default','value' => '暂无标题'],
+            [['title'], 'default', 'value' => '暂无标题'],
             [['is_delete', 'sort'], 'default', 'value' => 0],
             [['sort'], 'integer', 'min' => 0, 'max' => 999999999],
             [['page'], 'default', 'value' => 1],
@@ -105,7 +107,7 @@ class BannerForm extends Model
             ];
         }
 
-        Banner::updateAll(['is_delete' => 1,'deleted_at' => date('Y-m-d H:i:s')], [
+        Banner::updateAll(['is_delete' => 1, 'deleted_at' => date('Y-m-d H:i:s')], [
             'id' => $ids,
         ]);
         return [
@@ -120,11 +122,11 @@ class BannerForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-        
+
         $banners = Banner::find()->where([
-                'mall_id' => \Yii::$app->mall->id,
-                'id' => $this->id
-            ])->asArray()->one();
+            'mall_id' => \Yii::$app->mall->id,
+            'id' => $this->id
+        ])->asArray()->one();
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => (object)$banners

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -109,7 +110,7 @@
         <div class="form">
             <el-form @submit.native.prevent ref="form" label-position="left" :model="form" :rules="rules" label-width="120px" size="small">
                 <el-form-item label="用户组名称" prop="name">
-                    <el-input  class="common-width" v-model="form.name" maxlength="15" show-word-limit></el-input>
+                    <el-input class="common-width" v-model="form.name" maxlength="15" show-word-limit></el-input>
                 </el-form-item>
                 <el-form-item label="权限套餐" prop="group_id">
                     <el-tag v-if="form.group_id" @close="deleteGroup" closable>{{form.group_name}}</el-tag>
@@ -164,13 +165,23 @@
                     group_id: null,
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入用户组名称', trigger: 'change'},
-                        {min: 1, max: 15, message: '长度在 1 到 15 个字符', trigger: 'change'}
+                    name: [{
+                            required: true,
+                            message: '请输入用户组名称',
+                            trigger: 'change'
+                        },
+                        {
+                            min: 1,
+                            max: 15,
+                            message: '长度在 1 到 15 个字符',
+                            trigger: 'change'
+                        }
                     ],
-                    group_id: [
-                        {required: true, message: '请选择权限套餐组', trigger: 'change'},
-                    ]
+                    group_id: [{
+                        required: true,
+                        message: '请选择权限套餐组',
+                        trigger: 'change'
+                    }, ]
                 },
                 permissionsDialog: {
                     visible: false,

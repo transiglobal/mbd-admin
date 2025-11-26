@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -35,8 +36,8 @@ class PageController extends MallController
                 foreach ($list as $key => $item) {
                     $id++;
                     $list[$key]['id'] = $id;
-//                    $list[$key]['title'] = '';
-//                    $list[$key]['pic_url'] = '';
+                    //                    $list[$key]['title'] = '';
+                    //                    $list[$key]['pic_url'] = '';
 
                     foreach ($selectList as $sItem) {
                         if ($item['page_url'] == $sItem['page_url']) {

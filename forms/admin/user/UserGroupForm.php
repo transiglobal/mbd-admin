@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -110,11 +111,11 @@ class UserGroupForm extends Model
                 throw new \Exception('用户组不存在');
             }
 
-            $newGroup['id'] = $group->id; 
-            $newGroup['name'] = $group->name; 
-            $newGroup['group_id'] = $group->permissionsGroup->id; 
-            $newGroup['group_name'] = $group->permissionsGroup->name; 
-            
+            $newGroup['id'] = $group->id;
+            $newGroup['name'] = $group->name;
+            $newGroup['group_id'] = $group->permissionsGroup->id;
+            $newGroup['group_name'] = $group->permissionsGroup->name;
+
 
             return [
                 'code' => ApiCode::CODE_SUCCESS,

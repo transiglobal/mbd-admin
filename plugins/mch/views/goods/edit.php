@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -9,27 +10,36 @@ Yii::$app->loadViewComponent('app-goods');
 ?>
 <style>
     /* STOP */
-    #pane-first,#pane-second {
+    #pane-first,
+    #pane-second {
         pointer-events: none !important;
     }
+
     .el-switch {
         opacity: .6;
     }
+
     /* input hidden */
-    .el-input__inner, .el-textarea__inner {
+    .el-input__inner,
+    .el-textarea__inner {
         background-color: #F5F7FA;
         border-color: #E4E7ED;
         color: #C0C4CC;
         cursor: not-allowed
     }
 
-    .el-input .el-input__count .el-input__count-inner,.el-textarea .el-input__count {
+    .el-input .el-input__count .el-input__count-inner,
+    .el-textarea .el-input__count {
         background-color: #F5F7FA;
     }
 
-    .el-form-item.is-success .el-input__inner, .el-form-item.is-success .el-input__inner:focus, .el-form-item.is-success .el-textarea__inner, .el-form-item.is-success .el-textarea__inner:focus {
+    .el-form-item.is-success .el-input__inner,
+    .el-form-item.is-success .el-input__inner:focus,
+    .el-form-item.is-success .el-textarea__inner,
+    .el-form-item.is-success .el-textarea__inner:focus {
         border-color: #E4E7ED
     }
+
     /* preview */
     .el-dialog__footer {
         opacity: 0;
@@ -41,7 +51,7 @@ Yii::$app->loadViewComponent('app-goods');
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/mch/mall/goods/index'})">
+                        @click="$navigate({r:'plugin/mch/mall/goods/index'})">
                         商品管理
                     </span>
                 </el-breadcrumb-item>
@@ -49,19 +59,19 @@ Yii::$app->loadViewComponent('app-goods');
             </el-breadcrumb>
         </div>
         <app-goods :is_member="0"
-                   :is_cats="1"
-                   :is_show="1"
-                   :is_info="1"
-                   :form="form"
-                   :is_detail="1"
-                   :is_display_setting="0"
-                   sign="mch"
-                   :is_marketing="0"
-                   :is_mch="is_mch"
-                   :mch_id="mch_id"
-                   :get_goods_url="'plugin/mch/mall/goods/edit/&mch_id=' + mch_id"
-                   url="plugin/mch/mall/goods/edit"
-                   ref="appGoods">
+            :is_cats="1"
+            :is_show="1"
+            :is_info="1"
+            :form="form"
+            :is_detail="1"
+            :is_display_setting="0"
+            sign="mch"
+            :is_marketing="0"
+            :is_mch="is_mch"
+            :mch_id="mch_id"
+            :get_goods_url="'plugin/mch/mall/goods/edit/&mch_id=' + mch_id"
+            url="plugin/mch/mall/goods/edit"
+            ref="appGoods">
         </app-goods>
     </el-card>
 </div>
@@ -84,8 +94,8 @@ Yii::$app->loadViewComponent('app-goods');
                 }
             }
         },
-        mounted(){
-            let bottom_div= document.getElementsByClassName("bottom-div")[0];
+        mounted() {
+            let bottom_div = document.getElementsByClassName("bottom-div")[0];
             bottom_div.removeChild(bottom_div.children[0]);
         },
     });

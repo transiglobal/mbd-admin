@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -74,37 +75,37 @@
 <template id="app-select-card">
     <div class="app-select-card">
         <el-dialog
-                @close="dialogClose"
-                title="选择卡券"
-                :visible.sync="card.dialog"
-                width="30%">
+            @close="dialogClose"
+            title="选择卡券"
+            :visible.sync="card.dialog"
+            width="30%">
             <div class="input-item">
                 <el-input @keyup.enter.native="searchCards" size="small" placeholder="请输入卡券名称"
-                          v-model="keyword" clearable
-                          @clear="searchCards">
+                    v-model="keyword" clearable
+                    @clear="searchCards">
                     <el-button slot="append" icon="el-icon-search" @click="searchCards"></el-button>
                 </el-input>
             </div>
             <div class="card-list" v-loading="card.loading" flex="dir:top">
                 <div class="card-list-item"
-                     flex="dir:left box:last cross:center"
-                     v-for="(item, index) in card.list">
-                        <el-checkbox style="width: 360px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;vertical-align: top" v-model="item.checked" :key="item.id">
-                            {{item.name}}
-                        </el-checkbox>
+                    flex="dir:left box:last cross:center"
+                    v-for="(item, index) in card.list">
+                    <el-checkbox style="width: 360px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;vertical-align: top" v-model="item.checked" :key="item.id">
+                        {{item.name}}
+                    </el-checkbox>
                     <div>
                         <el-input-number type="number" size="small" v-model="item.num" :min="1" :max="100"
-                                         label="输入数量"></el-input-number>
+                            label="输入数量"></el-input-number>
                     </div>
                 </div>
             </div>
             <div class="pagination-box" flex="dir:right">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        :current-page="currentPage"
-                        layout="prev, pager, next"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    :current-page="currentPage"
+                    layout="prev, pager, next"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
             <div slot="footer" class="dialog-footer">
@@ -129,13 +130,13 @@
             },
             ruleForm: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {};
                 }
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openCardDialog();
                 }
@@ -185,8 +186,8 @@
                         for (let i in cards) {
                             cards[i].checked = false;
                             cards[i].num = 1;
-                            for(let item of self.ruleForm.cards) {
-                                if(cards[i].id == item.card_id || cards[i].id == item.id) {
+                            for (let item of self.ruleForm.cards) {
+                                if (cards[i].id == item.card_id || cards[i].id == item.id) {
                                     cards[i].checked = true;
                                     cards[i].num = item.send_num ? item.send_num : item.num;
                                 }
@@ -207,12 +208,12 @@
             cardConfirm() {
                 let self = this;
                 self.card.selected = self.ruleForm.cards || [];
-                self.card.list.forEach(function (item, index) {
+                self.card.list.forEach(function(item, index) {
                     let newNum = parseInt(item.num)
                     if (item.checked && newNum >= 1) {
                         if (self.card.selected.length > 0) {
                             let sign = true;
-                            self.card.selected.forEach(function (item2, index2) {
+                            self.card.selected.forEach(function(item2, index2) {
                                 if (item.id == item2.id) {
                                     //https://tower.im/teams/543032/todos/39277
                                     //self.card.selected[index2].num = item2.num + newNum
@@ -234,10 +235,10 @@
                                 num: newNum
                             })
                         }
-                    }else {
-                        for(let i in self.card.selected) {
-                            if(self.card.selected[i].card_id == item.id) {
-                                self.card.selected.splice(i,1)
+                    } else {
+                        for (let i in self.card.selected) {
+                            if (self.card.selected[i].card_id == item.id) {
+                                self.card.selected.splice(i, 1)
                             }
                         }
                     }
@@ -247,9 +248,9 @@
                 this.$emit('select', this.card.selected);
             },
             dialogClose() {
-                if(this.$parent.cardDialogVisible) {
+                if (this.$parent.cardDialogVisible) {
                     this.$parent.cardDialogVisible = false;
-                }else if(this.$parent.$parent.cardDialogVisible) {
+                } else if (this.$parent.$parent.cardDialogVisible) {
                     this.$parent.$parent.cardDialogVisible = false;
                 }
             },

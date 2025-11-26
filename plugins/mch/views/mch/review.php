@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -81,7 +82,7 @@
         </div>
         <div class="table-body">
             <div class="input-item">
-                <el-input  @keyup.enter.native="searchList" size="small" placeholder="请输入店铺名称" v-model="keyword" clearable @clear='searchList'>
+                <el-input @keyup.enter.native="searchList" size="small" placeholder="请输入店铺名称" v-model="keyword" clearable @clear='searchList'>
                     <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                 </el-input>
             </div>
@@ -91,17 +92,17 @@
                 <el-tab-pane label="未通过" name="third"></el-tab-pane>
             </el-tabs>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="60">
+                    prop="id"
+                    label="ID"
+                    width="60">
                 </el-table-column>
                 <el-table-column
-                        label="店铺信息" width="200">
+                    label="店铺信息" width="200">
                     <template slot-scope="scope">
                         <div flex="cross:center">
                             <app-image width="25" height="25" :src="scope.row.store.cover_url"></app-image>
@@ -110,12 +111,12 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="用户" width="200">
+                    label="用户" width="200">
                     <template slot-scope="scope">
                         <div flex="dir:left cross:center" v-if="scope.row.user">
                             <el-tooltip class="item" effect="dark" :content="scope.row.platform_text" placement="top">
                                 <img height="24px" width="24px" style="margin-right: 10px"
-                                     :src="scope.row.platform_icon" alt="">
+                                    :src="scope.row.platform_icon" alt="">
                             </el-tooltip>
                             <app-image width="25" height="25" :src="scope.row.user.userInfo.avatar"></app-image>
                             <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.user.nickname}}
@@ -124,7 +125,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="联系人" width='200'>
+                    label="联系人" width='200'>
                     <template slot-scope="scope">
                         <div>
                             <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.realname}}
@@ -135,30 +136,30 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        v-if="activeName == 'second'"
-                        label="入驻时间"
-                        prop="review_time"
-                        width="250">
+                    v-if="activeName == 'second'"
+                    label="入驻时间"
+                    prop="review_time"
+                    width="250">
                 </el-table-column>
                 <el-table-column
-                        v-if="activeName == 'third'"
-                        label="审核时间"
-                        prop="review_time"
-                        width="250">
+                    v-if="activeName == 'third'"
+                    label="审核时间"
+                    prop="review_time"
+                    width="250">
                 </el-table-column>
                 <el-table-column
-                        v-else
-                        label="申请时间"
-                        prop="created_at"
-                        width="250">
+                    v-else
+                    label="申请时间"
+                    prop="created_at"
+                    width="250">
                 </el-table-column>
                 <el-table-column
-                        fixed="right"
-                        label="操作">
+                    fixed="right"
+                    label="操作">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" :content="scope.row.review_status == 0 ?'审核' : '详情'"
-                                        placement="top">
+                                placement="top">
                                 <img src="statics/img/mall/order/detail.png" alt="">
                             </el-tooltip>
                         </el-button>
@@ -289,7 +290,7 @@
                 this.getList();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

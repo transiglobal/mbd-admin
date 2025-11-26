@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -38,11 +39,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/mch/mall/setting/index',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/mch/mall/setting/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/mch/mall/setting/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             [
                 'name' => '商户列表',
                 'route' => 'plugin/mch/mall/mch/index',
@@ -100,10 +101,7 @@ class Plugin extends \app\plugins\Plugin
         ];
     }
 
-    public function handler()
-    {
-
-    }
+    public function handler() {}
 
     /**
      * 插件唯一id，小写英文开头，仅限小写英文、数字、下划线
@@ -181,7 +179,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/mch/mall/mch/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                         'page_url_text' => '商户列表'
                     ]
                 ],
@@ -208,7 +206,7 @@ class Plugin extends \app\plugins\Plugin
                         'desc' => "填写商品ID",
                         'is_required' => false,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                     ],
                     [
                         'key' => 'mch_id',
@@ -216,7 +214,7 @@ class Plugin extends \app\plugins\Plugin
                         'desc' => "请选择一个商品",
                         'is_required' => true,
                         'data_type' => 'number',
-//                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/mch-id.png',
                     ],
                 ],
                 'ignore' => [PickLinkForm::IGNORE_TITLE, PickLinkForm::IGNORE_NAVIGATE],

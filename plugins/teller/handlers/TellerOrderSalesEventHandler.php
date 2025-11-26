@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -82,7 +83,6 @@ class TellerOrderSalesEventHandler extends BaseOrderSalesHandler
                     if (!$res) {
                         throw new \Exception((new Model())->getErrorMsg($cashier));
                     }
-
                 } else {
                     $sales = TellerSales::findOne($pushOrder->sales_id);
 
@@ -101,7 +101,7 @@ class TellerOrderSalesEventHandler extends BaseOrderSalesHandler
             }
 
             $transaction->commit();
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             \Yii::warning(sprintf('收银台提成结算出错,订单ID%s', $this->event->order->id));
             \Yii::warning($exception);

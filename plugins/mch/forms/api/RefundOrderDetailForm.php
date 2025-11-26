@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -67,7 +68,7 @@ class RefundOrderDetailForm extends Model
                 $newOrderRefund['refundAddress'] = ArrayHelper::toArray($orderRefund->refundAddress);
                 try {
                     $orderRefund->refundAddress->address = \Yii::$app->serializer->decode($orderRefund->refundAddress->address);
-                }catch (\Exception $exception) {
+                } catch (\Exception $exception) {
                     $orderRefund->refundAddress->address = [];
                 }
                 $refundAddress = '';

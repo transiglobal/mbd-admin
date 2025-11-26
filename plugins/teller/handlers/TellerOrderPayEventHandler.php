@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,7 +39,7 @@ class TellerOrderPayEventHandler extends OrderPayedHandlerClass
 
     protected function notice()
     {
-       \Yii::error('--mall notice--');
+        \Yii::error('--mall notice--');
         $this->sendSms()->sendMail()->receiptPrint('pay')->sendBuyPrompt()->setGoods()->sendSmsToUser()->addShareOrder();
         return $this;
     }
@@ -110,7 +111,7 @@ class TellerOrderPayEventHandler extends OrderPayedHandlerClass
 
             $transaction->commit();
             \Yii::warning('收银台订单统计结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             \Yii::error('收银台订单统计异常');
             \Yii::error($exception);
@@ -171,7 +172,7 @@ class TellerOrderPayEventHandler extends OrderPayedHandlerClass
                 $pushOrder->status = TellerPushOrder::ORDER_STATUS_PENDING;
                 $pushOrder->teller_order_id = $tellerOrder->id;
                 $res = $pushOrder->save();
-                
+
                 if (!$res) {
                     throw new OrderException((new Model())->getErrorMsg($pushOrder));
                 }
@@ -198,7 +199,7 @@ class TellerOrderPayEventHandler extends OrderPayedHandlerClass
             }
             $transaction->commit();
             \Yii::warning('收银台提成订单生成结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             \Yii::error('收银台提成订单生成异常');
             \Yii::error($exception);

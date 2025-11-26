@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -365,7 +366,6 @@ class CatForm extends Model
                 ];
             }
             throw new \Exception('无效的分类，无法删除');
-
         } catch (\Exception $e) {
             $transaction->rollBack();
             return [
@@ -518,7 +518,9 @@ class CatForm extends Model
         }
         /* @var GoodsCats $cat */
         $cat = GoodsCats::find()->where([
-            'id' => $this->id, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id,
+            'id' => $this->id,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id,
             'mch_id' => \Yii::$app->user->identity->mch_id
         ])->one();
         $cat->sort = $this->sort;

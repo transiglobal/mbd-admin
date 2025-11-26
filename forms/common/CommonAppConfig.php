@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -236,14 +236,18 @@ class CommonAppConfig
 
             if (\Yii::$app->user->identity->identity->is_super_admin != 1) {
                 if (\Yii::$app->user->identity->identity->is_operator == 1) {
-                    if (empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
-                        || !in_array('app_admin', $permissions)) {
+                    if (
+                        empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
+                        || !in_array('app_admin', $permissions)
+                    ) {
                         $app_admin = false;
                     }
                 } else {
-                    if (empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
+                    if (
+                        empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
                         || !in_array('app_admin', $permissions)
-                        || \Yii::$app->user->identity->identity->is_admin != 1) {
+                        || \Yii::$app->user->identity->identity->is_admin != 1
+                    ) {
                         $app_admin = false;
                     }
                 }
@@ -251,11 +255,15 @@ class CommonAppConfig
             //小程序核销入口权限
             $clerk = true;
             $clerkUser = ClerkUser::findOne([
-                'user_id' => \Yii::$app->user->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                'user_id' => \Yii::$app->user->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0
             ]);
             if (\Yii::$app->user->identity->identity->is_super_admin != 1 && \Yii::$app->user->identity->identity->is_admin != 1) {
-                if (empty(\Yii::$app->plugin->getInstalledPlugin('clerk'))
-                    || !in_array('clerk', $permissions) || empty($clerkUser)) {
+                if (
+                    empty(\Yii::$app->plugin->getInstalledPlugin('clerk'))
+                    || !in_array('clerk', $permissions) || empty($clerkUser)
+                ) {
                     $clerk = false;
                 }
             }
@@ -265,7 +273,8 @@ class CommonAppConfig
                 $level = MallMembers::findOne([
                     'mall_id' => \Yii::$app->mall->id,
                     'level' => \Yii::$app->user->identity->identity->member_level,
-                    'status' => 1, 'is_delete' => 0
+                    'status' => 1,
+                    'is_delete' => 0
                 ]);
                 if ($level) {
                     $option['member_pic_url'] = $level->pic_url;
@@ -465,7 +474,8 @@ class CommonAppConfig
         // 排除分类 魔方已被删除的数据
         foreach ($option as $key => $item) {
             // 小程序端插件权限统一处理
-            if (isset($item['permission_key'])
+            if (
+                isset($item['permission_key'])
                 && $item['permission_key']
                 && !isset($permissionFlip[$item['permission_key']])
             ) {

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -74,16 +75,15 @@ Yii::$app->loadViewComponent('app-dialog-template');
         background-color: #F5FAFF;
         color: #57ADFF;
     }
-
 </style>
 
 <template id="app-batch-permission">
     <div class="app-batch-permission">
         <el-button size="small" type="primary" @click="batchSetting">批量权限设置</el-button>
-<!--        <el-button size="small" type="primary" @click="openGlobalPermission">全局权限设置</el-button>-->
+        <!--        <el-button size="small" type="primary" @click="openGlobalPermission">全局权限设置</el-button>-->
         <el-dialog
-                :visible.sync="dialogVisible"
-                width="50%">
+            :visible.sync="dialogVisible"
+            width="50%">
             <div slot="title">
                 <div flex="dir:left">
                     <div class="batch-title">批量权限设置</div>
@@ -93,33 +93,33 @@ Yii::$app->loadViewComponent('app-dialog-template');
             <div flex="dir:left box:first">
                 <div class="batch-box-left" flex="dir:top">
                     <div v-for="(item, index) in baseBatchList"
-                         :key='item.key'
-                         :class="{'batch-div-active': currentBatch === item.key ? true : false}"
-                         @click="currentBatch = item.key"
-                         flex="main:center">
+                        :key='item.key'
+                        :class="{'batch-div-active': currentBatch === item.key ? true : false}"
+                        @click="currentBatch = item.key"
+                        flex="main:center">
                         {{item.name}}
                     </div>
                 </div>
                 <div class="batch-box-right" v-loading="baseLoading">
                     <div v-if="currentBatch === 'base-permission'">
                         <el-checkbox :indeterminate="isBaseIndeterminate" v-model="baseCheckAll"
-                                     @change="handleBaseCheckAllChange">全选
+                            @change="handleBaseCheckAllChange">全选
                         </el-checkbox>
                         <div class="permissions-list">
                             <div v-for="item in permissions" @click="handleBaseCheckedCitiesChange(item)"
-                                 :key="item.name"
-                                 class="permissions-item" :class="{active:item.isCheck}">
+                                :key="item.name"
+                                class="permissions-item" :class="{active:item.isCheck}">
                                 {{item.display_name}}
                             </div>
                         </div>
                     </div>
                     <div v-if="currentBatch === 'upload-permission'">
                         <el-checkbox :indeterminate="isUploadIndeterminate" v-model="uploadCheckAll"
-                                     @change="handleUploadCheckAllChange">全选
+                            @change="handleUploadCheckAllChange">全选
                         </el-checkbox>
                         <div class="permissions-list">
                             <div v-for="item in storage" @click="handleUploadCheckedCitiesChange(item)" :key="item.name"
-                                 class="permissions-item" :class="{active:item.isCheck}">
+                                class="permissions-item" :class="{active:item.isCheck}">
                                 {{item.display_name}}
                             </div>
                         </div>
@@ -130,21 +130,21 @@ Yii::$app->loadViewComponent('app-dialog-template');
                                 <el-form-item label="显示权限">
                                     <div flex>
                                         <el-button size="mini" type="text" style="margin-right: 10px;"
-                                                   @click="templatePermission.show = true"
-                                                   v-if="templatePermission.is_all == 0">添加模板
+                                            @click="templatePermission.show = true"
+                                            v-if="templatePermission.is_all == 0">添加模板
                                         </el-button>
                                         <el-checkbox v-model="templatePermission.is_all"
-                                                     true-label="1" false-label="0">全部选择
+                                            true-label="1" false-label="0">全部选择
                                         </el-checkbox>
                                     </div>
                                     <div v-if="templatePermission.is_all == 0">
                                         <el-tag v-for="(item, key) in templatePermission.list"
-                                                :key="key"
-                                                closable
-                                                :disable-transitions="true"
-                                                style="margin-right: 5px;margin-bottom: 5px"
-                                                size="small"
-                                                @close="templateDel(key)">
+                                            :key="key"
+                                            closable
+                                            :disable-transitions="true"
+                                            style="margin-right: 5px;margin-bottom: 5px"
+                                            size="small"
+                                            @close="templateDel(key)">
                                             {{item.name}}
                                         </el-tag>
                                     </div>
@@ -152,21 +152,21 @@ Yii::$app->loadViewComponent('app-dialog-template');
                                 <el-form-item label="使用权限">
                                     <div flex>
                                         <el-button size="mini" type="text" style="margin-right: 10px;"
-                                                   @click="templatePermission.show_use = true"
-                                                   v-if="templatePermission.use_all == 0">添加模板
+                                            @click="templatePermission.show_use = true"
+                                            v-if="templatePermission.use_all == 0">添加模板
                                         </el-button>
                                         <el-checkbox v-model="templatePermission.use_all"
-                                                     true-label="1" false-label="0">全部选择
+                                            true-label="1" false-label="0">全部选择
                                         </el-checkbox>
                                     </div>
                                     <div v-if="templatePermission.use_all == 0">
                                         <el-tag v-for="(item, key) in templatePermission.use_list"
-                                                :key="key"
-                                                size="small"
-                                                closable
-                                                :disable-transitions="true"
-                                                style="margin-right: 5px;margin-bottom: 5px"
-                                                @close="useTemplateDel(key)">
+                                            :key="key"
+                                            size="small"
+                                            closable
+                                            :disable-transitions="true"
+                                            style="margin-right: 5px;margin-bottom: 5px"
+                                            @close="useTemplateDel(key)">
                                             {{item.name}}
                                         </el-tag>
                                     </div>
@@ -186,17 +186,17 @@ Yii::$app->loadViewComponent('app-dialog-template');
             </div>
         </el-dialog>
         <app-dialog-template :show="templatePermission.show" @selected="templateSelected" :status="1"
-                             :selected="templateList"></app-dialog-template>
+            :selected="templateList"></app-dialog-template>
         <app-dialog-template :show="templatePermission.show_use" @selected="useTemplateSelected" :status="0"
-                             :selected="useTemplateList"></app-dialog-template>
+            :selected="useTemplateList"></app-dialog-template>
 
         <el-dialog title="全局权限设置" :visible.sync="globalDialogVisible">
             <el-form v-loading="globalLoading" label-position="left" label-width="180px" size="small">
                 <el-form-item label="是否开启默认全局权限">
                     <el-switch
-                            v-model="globalPermission.is_open"
-                            :active-value="1"
-                            :inactive-value="0">
+                        v-model="globalPermission.is_open"
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
                 <el-form-item v-if="globalPermission.is_open" label="默认全局权限设定">
@@ -220,7 +220,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             // 列表选中的数据
             chooseList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -228,10 +228,9 @@ Yii::$app->loadViewComponent('app-dialog-template');
         data() {
             return {
                 btnLoading: false,
-                baseBatchList: [
-                    {
+                baseBatchList: [{
                         name: '基础权限',
-                        key: 'base-permission',// 唯一
+                        key: 'base-permission', // 唯一
                     },
                     {
                         name: '上传权限',
@@ -350,14 +349,14 @@ Yii::$app->loadViewComponent('app-dialog-template');
                         use_list: [],
                     }
                 };
-                self.storage.forEach(function (item, index) {
+                self.storage.forEach(function(item, index) {
                     if (item.isCheck) {
                         secondaryPermissions.attachment.push(index + 1);
                     }
                 });
 
                 let basePermission = [];
-                self.permissions.forEach(function (item) {
+                self.permissions.forEach(function(item) {
                     if (item.isCheck) {
                         basePermission.push(item.name)
                     }
@@ -371,7 +370,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                 });
 
                 let chooseIdList = [];
-                self.chooseList.forEach(function (item) {
+                self.chooseList.forEach(function(item) {
                     chooseIdList.push(item.id)
                 });
 
@@ -384,14 +383,14 @@ Yii::$app->loadViewComponent('app-dialog-template');
             // 基础权限全选
             handleBaseCheckAllChange(val) {
                 let self = this;
-                self.permissions.forEach(function (item) {
+                self.permissions.forEach(function(item) {
                     item.isCheck = self.baseCheckAll;
                 });
                 self.isBaseIndeterminate = false;
             },
             handleBaseCheckedCitiesChange(permissionItem) {
                 let checkedCount = 0;
-                this.permissions.forEach(function (item) {
+                this.permissions.forEach(function(item) {
                     if (item.name === permissionItem.name) {
                         item.isCheck = !item.isCheck;
                     }
@@ -405,14 +404,14 @@ Yii::$app->loadViewComponent('app-dialog-template');
             // 上传权限全选
             handleUploadCheckAllChange(val) {
                 let self = this;
-                self.storage.forEach(function (item) {
+                self.storage.forEach(function(item) {
                     item.isCheck = self.uploadCheckAll;
                 });
                 self.isUploadIndeterminate = false;
             },
             handleUploadCheckedCitiesChange(storageItem) {
                 let checkedCount = 0;
-                this.storage.forEach(function (item) {
+                this.storage.forEach(function(item) {
                     if (item.name === storageItem.name) {
                         item.isCheck = !item.isCheck;
                     }
@@ -437,7 +436,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                     if (e.data.code === 0) {
                         let mall = e.data.data.permissions.mall;
                         self.permissions = [];
-                        mall.forEach(function (item) {
+                        mall.forEach(function(item) {
                             self.permissions.push({
                                 display_name: item.display_name,
                                 name: item.name,
@@ -445,7 +444,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                             })
                         });
                         let plugins = e.data.data.permissions.plugins;
-                        plugins.forEach(function (item) {
+                        plugins.forEach(function(item) {
                             self.permissions.push({
                                 display_name: item.display_name,
                                 name: item.name,
@@ -533,7 +532,6 @@ Yii::$app->loadViewComponent('app-dialog-template');
                 });
             }
         },
-        created() {
-        }
+        created() {}
     })
 </script>

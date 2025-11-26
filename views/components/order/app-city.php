@@ -1,13 +1,15 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
 
 <style>
-    .app-city .sendForm input::-webkit-outer-spin-button, .app-city .sendForm input::-webkit-inner-spin-button {
+    .app-city .sendForm input::-webkit-outer-spin-button,
+    .app-city .sendForm input::-webkit-inner-spin-button {
         -webkit-appearance: none;
     }
 
@@ -26,11 +28,10 @@
                 </el-form-item>
                 <el-form-item label="配送员" prop="city_name">
                     <el-autocomplete @keyup.enter.native="prevD" v-if="city.list.length > 0"
-                                     size="small"
-                                     v-model="city.man"
-                                     :fetch-suggestions="searchCity"
-                                     placeholder="请选择配送员"
-                    ></el-autocomplete>
+                        size="small"
+                        v-model="city.man"
+                        :fetch-suggestions="searchCity"
+                        placeholder="请选择配送员"></el-autocomplete>
                     <template v-else>
                         <div>未设置配送员，
                             <el-button type="text" @click="$navigate({r:'mall/delivery/index'}, true)">请前往同城配送设置
@@ -41,7 +42,7 @@
                 <el-form-item style="text-align: right">
                     <el-button size="small" @click="city.dialog = false">取 消</el-button>
                     <el-button size="small" type="primary" :loading="submitLoading"
-                               @click="citySend">确 定
+                        @click="citySend">确 定
                     </el-button>
                 </el-form-item>
             </el-form>
@@ -59,7 +60,7 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -69,7 +70,7 @@
             },
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }

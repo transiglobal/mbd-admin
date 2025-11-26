@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -65,10 +66,25 @@ class GoodsBase extends Model
     public function rules()
     {
         return [
-            [['id', 'status', 'goods_id', 'sort', 'freight_id', 'cat_id',
-                'give_integral_type', 'forehead_integral_type',
-                'accumulative', 'is_all', 'is_goods_confine', 'is_order_confine', 'continue_goods_count',
-                'continue_order_count', 'goods_price_type', 'goods_price_update_type', 'shipping_id'], 'integer'],
+            [[
+                'id',
+                'status',
+                'goods_id',
+                'sort',
+                'freight_id',
+                'cat_id',
+                'give_integral_type',
+                'forehead_integral_type',
+                'accumulative',
+                'is_all',
+                'is_goods_confine',
+                'is_order_confine',
+                'continue_goods_count',
+                'continue_order_count',
+                'goods_price_type',
+                'goods_price_update_type',
+                'shipping_id'
+            ], 'integer'],
             [['page'], 'default', 'value' => 1],
             [['freight_id'], 'default', 'value' => 0],
             [['search', 'goods_name', 'plugin_sign', 'goods_price'], 'string'],
@@ -368,7 +384,7 @@ class GoodsBase extends Model
 
                 $res = Goods::updateAll(['status' => $this->status], $where);
 
-                \Yii::$app->trigger(Goods::EVENT_STATUS, new GoodsStatusEvent(['id' => $this->batch_ids,'status_after' => $this->status]));
+                \Yii::$app->trigger(Goods::EVENT_STATUS, new GoodsStatusEvent(['id' => $this->batch_ids, 'status_after' => $this->status]));
                 // 如果是多商户 则需更新商户商品状态
                 $this->updateMchGoodsStatus();
             }
@@ -696,7 +712,6 @@ class GoodsBase extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功',
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,

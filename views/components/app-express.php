@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -23,7 +24,7 @@
 <template id="app-express">
     <div style="margin-top: 10px">
         <el-form ref="ruleForm" label-width="150px" :model="ruleForm" :rules="rules"
-                 class="demo-ruleForm" position-label="right">
+            class="demo-ruleForm" position-label="right">
             <el-card shadow="never">
                 <el-form-item label="查询类型选择" prop="express_select_type">
                     <div>
@@ -34,23 +35,21 @@
                         </el-radio-group>
                     </div>
                     <el-link href="https://api.kuaidi100.com/extend/register?code=0164887300404db5abc0b1a4bb743699"
-                             type="primary"
-                             v-if="ruleForm.express_select_type === 'kd100'"
-                             style="line-height:1;float:left"
-                             target="_blank"
-                             :underline="false"
-                    >快递100接口申请</el-link>
+                        type="primary"
+                        v-if="ruleForm.express_select_type === 'kd100'"
+                        style="line-height:1;float:left"
+                        target="_blank"
+                        :underline="false">快递100接口申请</el-link>
                 </el-form-item>
                 <el-form-item class="switch" label="阿里云APPCODE" prop="express_aliapy_code"
-                              v-if="ruleForm.express_select_type == `wd`">
+                    v-if="ruleForm.express_select_type == `wd`">
                     <el-input v-model="ruleForm.express_aliapy_code"></el-input>
                     <span>
                         <span style="color:#666666">用户获取物流信息,</span>
                         <el-link href="https://market.aliyun.com/products/56928004/cmapi023201.html"
-                                 type="primary"
-                                 target="_blank"
-                                 :underline="false"
-                        >阿里云接口申请</el-link>
+                            type="primary"
+                            target="_blank"
+                            :underline="false">阿里云接口申请</el-link>
                     </span>
                 </el-form-item>
 
@@ -164,7 +163,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.loadData();
         },
     });

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -141,7 +142,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/miaosha/mall/activity/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                         'page_url_text' => '商品列表',
                     ],
                     [
@@ -259,7 +260,10 @@ class Plugin extends \app\plugins\Plugin
         $nowDate = date('Y-m-d');
         $H = date('H');
         $list = Goods::find()->alias('g')->with(['goodsWarehouse', 'attr'])->where([
-            'g.sign' => $goods->sign, 'g.is_delete' => 0, 'g.status' => 1, 'g.mall_id' => \Yii::$app->mall->id,
+            'g.sign' => $goods->sign,
+            'g.is_delete' => 0,
+            'g.status' => 1,
+            'g.mall_id' => \Yii::$app->mall->id,
         ])->andWhere(['!=', 'g.id', $goods->id])
             ->leftJoin(['gw' => GoodsWarehouse::tableName()], 'gw.id=g.goods_warehouse_id')
             ->andWhere(['!=', 'gw.video_url', ''])

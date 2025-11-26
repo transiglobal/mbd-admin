@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -161,7 +162,7 @@ class CashEditForm extends Model
                         $templateId = $item['share_withdraw_tpl'];
                     }
                 }
-                
+
                 $customize = new MpTplMsgCSend();
                 $customize->admin_open_list = $adminOpenList;
                 $customize->template_id = $templateId;

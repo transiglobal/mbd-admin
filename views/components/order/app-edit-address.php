@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -22,29 +23,29 @@
                 </el-form-item>
                 <el-form-item prop="provinceName" label="所在区域">
                     <el-select v-model="ruleForm.provinceName" size="small" placeholder="请选择" @change="getCity"
-                               style="width:30%;">
+                        style="width:30%;">
                         <el-option
-                                v-for="item in address"
-                                :key="item.id"
-                                :label="item.name"
-                                :value="item.name">
+                            v-for="item in address"
+                            :key="item.id"
+                            :label="item.name"
+                            :value="item.name">
                         </el-option>
                     </el-select>
                     <el-select v-model="cityName" size="small" placeholder="请选择" @change="getDistrict"
-                               style="width:30%;">
+                        style="width:30%;">
                         <el-option
-                                v-for="item in city"
-                                :key="item.id"
-                                :label="item.name"
-                                :value="item.name">
+                            v-for="item in city"
+                            :key="item.id"
+                            :label="item.name"
+                            :value="item.name">
                         </el-option>
                     </el-select>
                     <el-select v-model="districtName" size="small" placeholder="请选择" style="width:30%;">
                         <el-option
-                                v-for="item in district"
-                                :key="item.id"
-                                :label="item.name"
-                                :value="item.name">
+                            v-for="item in district"
+                            :key="item.id"
+                            :label="item.name"
+                            :value="item.name">
                         </el-option>
                     </el-select>
                 </el-form-item>
@@ -67,7 +68,7 @@
         props: {
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {};
                 }
             },
@@ -77,7 +78,7 @@
             },
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     if (this.order.send_type == 1 && this.order.is_send == 0) {
                         this.title = '添加收货地址'
@@ -101,18 +102,26 @@
                 btnLoading: false,
                 title: '修改收货信息',
                 rules: {
-                    name: [
-                        { required: true, message: '请填写收件人', trigger: 'change' }
-                    ],
-                    mobile: [
-                        { required: true, message: '请填写电话', trigger: 'change' }
-                    ],
-                    provinceName: [
-                        { required: true, message: '请填写所在区域', trigger: 'change' }
-                    ],
-                    address_detail: [
-                        { required: true, message: '请填写详细地址', trigger: 'change' }
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请填写收件人',
+                        trigger: 'change'
+                    }],
+                    mobile: [{
+                        required: true,
+                        message: '请填写电话',
+                        trigger: 'change'
+                    }],
+                    provinceName: [{
+                        required: true,
+                        message: '请填写所在区域',
+                        trigger: 'change'
+                    }],
+                    address_detail: [{
+                        required: true,
+                        message: '请填写详细地址',
+                        trigger: 'change'
+                    }],
                 },
                 ruleForm: {
                     name: '',
@@ -158,8 +167,7 @@
                         this.cityName = address.substring(first + 1, second)
                         this.districtName = address.substring(second + 1, third)
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             // 获取城市列表
             getCity() {
@@ -209,11 +217,10 @@
                                     message: e.data.msg,
                                     type: 'success'
                                 });
-                            } else  {
+                            } else {
                                 this.$message.error(e.data.msg)
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         console.log('error submit!!');
                         return false;

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('goods/app-search');
@@ -17,34 +18,34 @@ Yii::$app->loadViewComponent('goods/app-batch');
 
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" class="box-card" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/miaosha/mall/goods'})">秒杀商品</span>
+                        @click="$navigate({r:'plugin/miaosha/mall/goods'})">秒杀商品</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>秒杀场次</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <div class="table-body">
             <app-search :is-show-cat="false"
-                        :tabs="[]"
-                        :is-show-search="false"
-                        :new-search="search"
-                        @to-search="toSearch">
+                :tabs="[]"
+                :is-show-search="false"
+                :new-search="search"
+                @to-search="toSearch">
             </app-search>
             <app-batch :choose-list="choose_list"
-                       @to-search="getList"
-                       batch-update-status-url="plugin/miaosha/mall/goods/batch-update-status"
-                       batch-destroy-url="plugin/miaosha/mall/goods/batch-miaosha-destroy"
-                       batch-confine-url="plugin/miaosha/mall/goods/batch-update-confine-count"
-                       batch-freight-url="plugin/miaosha/mall/goods/batch-update-freight"
-                       :is-show-svip="false"
-                       :batch-extra-params="batchExtraParams"
-                       :is-show-integral="false">
+                @to-search="getList"
+                batch-update-status-url="plugin/miaosha/mall/goods/batch-update-status"
+                batch-destroy-url="plugin/miaosha/mall/goods/batch-miaosha-destroy"
+                batch-confine-url="plugin/miaosha/mall/goods/batch-update-confine-count"
+                batch-freight-url="plugin/miaosha/mall/goods/batch-update-freight"
+                :is-show-svip="false"
+                :batch-extra-params="batchExtraParams"
+                :is-show-integral="false">
             </app-batch>
             <el-table @selection-change="handleSelectionChange" :data="list" border
-                      style="width: 100%;margin-bottom: 15px">
+                style="width: 100%;margin-bottom: 15px">
                 <el-table-column align="center" type="selection" width="60"></el-table-column>
                 <el-table-column prop="goods_id" width="80" label="商品ID"></el-table-column>
                 <el-table-column prop="open_date" width="120" label="秒杀日期"></el-table-column>
@@ -62,19 +63,19 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 <el-table-column prop="status" width="100" label="上架状态">
                     <template slot-scope="scope">
                         <el-switch
-                                active-value="1"
-                                inactive-value="0"
-                                @change="switchStatus(scope.row)"
-                                v-model="scope.row.goods.status">
+                            active-value="1"
+                            inactive-value="0"
+                            @change="switchStatus(scope.row)"
+                            v-model="scope.row.goods.status">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        width="140">
+                    label="操作"
+                    width="140">
                     <template slot-scope="scope">
                         <el-button v-if="scope.row.is_show_status" @click="edit(scope.row.goods_id)" type="text" circle
-                                   size="mini">
+                            size="mini">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -94,11 +95,11 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 </div>
                 <div>
                     <el-pagination
-                            v-if="pageCount > 0"
-                            @current-change="pagination"
-                            background
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
+                        v-if="pageCount > 0"
+                        @current-change="pagination"
+                        background
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
                     </el-pagination>
                 </div>
             </div>
@@ -151,7 +152,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
             handleSelectionChange(val) {
                 let self = this;
                 self.choose_list = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.choose_list.push(item.goods_id);
                 })
             },

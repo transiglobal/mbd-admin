@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,7 +15,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/exchange/mall/card-goods/index'})">
+                        @click="$navigate({r:'plugin/exchange/mall/card-goods/index'})">
                         礼品卡
                     </span>
                 </el-breadcrumb-item>
@@ -23,38 +24,38 @@ $mchId = Yii::$app->user->identity->mch_id;
             </el-breadcrumb>
         </div>
         <app-goods :is_cats="0"
-                   :is_show="0"
-                   :is_shipping="0"
-                   :is_area_limit="0"
-                   :is_e_card="0"
-                   :is_attr="0"
-                   :is_copy_id="0"
-                   :is_form="0"
-                   :is_info="0"
-                   :form="form"
-                   :is_edit="is_edit"
-                   :is_detail="1"
-                   :is_mch="0"
-                   :mch_id="0"
-                   :is_shipping_rules="0"
-                   :library_id="library_id"
-                   referrer="plugin/exchange/mall/card-goods/index"
-                   :url="url"
-                   :rule="rule"
-                   :get_goods_url="url"
-                   :is_display_setting="0"
-                   sign="exchange"
-                   @goods-success="childrenGoods"
-                   :is_min_number="0"
-                   ref="appGoods">
+            :is_show="0"
+            :is_shipping="0"
+            :is_area_limit="0"
+            :is_e_card="0"
+            :is_attr="0"
+            :is_copy_id="0"
+            :is_form="0"
+            :is_info="0"
+            :form="form"
+            :is_edit="is_edit"
+            :is_detail="1"
+            :is_mch="0"
+            :mch_id="0"
+            :is_shipping_rules="0"
+            :library_id="library_id"
+            referrer="plugin/exchange/mall/card-goods/index"
+            :url="url"
+            :rule="rule"
+            :get_goods_url="url"
+            :is_display_setting="0"
+            sign="exchange"
+            @goods-success="childrenGoods"
+            :is_min_number="0"
+            ref="appGoods">
             <template slot="before_price" slot-scope="item">
                 <el-form-item v-loading="library_loading" label="兑换码库" required>
                     <el-select style="width: 100%" v-model="library_id" @change="selectLibrary" placeholder="请选择兑换码库">
                         <el-option
-                                v-for="(item, index) in library"
-                                :key="item.id"
-                                :label="item.name"
-                                :value="item.id">
+                            v-for="(item, index) in library"
+                            :key="item.id"
+                            :label="item.name"
+                            :value="item.id">
                         </el-option>
                     </el-select>
                 </el-form-item>
@@ -74,9 +75,11 @@ $mchId = Yii::$app->user->identity->mch_id;
                 is_edit: 0,
                 library_loading: false,
                 rule: {
-                  goods_num: [
-                      {required: true, message: '请输入库存', trigger: 'change'},
-                  ],
+                    goods_num: [{
+                        required: true,
+                        message: '请输入库存',
+                        trigger: 'change'
+                    }, ],
                 }
             }
         },
@@ -103,23 +106,22 @@ $mchId = Yii::$app->user->identity->mch_id;
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             // 监听子组件事件
             childrenGoods(e) {
                 let that = this;
-                if(e.plugin_data.library.library_id > 0) {
-                    let check = setInterval(()=>{
-                        if(that.library.length > 0) {
+                if (e.plugin_data.library.library_id > 0) {
+                    let check = setInterval(() => {
+                        if (that.library.length > 0) {
                             clearInterval(check);
-                            for(let item of that.library) {
-                                if(e.plugin_data.library.library_id == item.id) {
+                            for (let item of that.library) {
+                                if (e.plugin_data.library.library_id == item.id) {
                                     that.library_id = item.id
                                 }
                             }
                         }
-                    },500)
+                    }, 500)
                 }
             },
         }

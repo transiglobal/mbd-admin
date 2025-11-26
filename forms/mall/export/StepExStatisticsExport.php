@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -41,7 +42,7 @@ class StepExStatisticsExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        
+
         $fieldsKeyList = [];
         foreach ($this->fieldsList() as $item) {
             $fieldsKeyList[] = $item['key'];
@@ -68,7 +69,7 @@ class StepExStatisticsExport extends BaseExport
             $item['user_num'] = intval($item['user_num']);
             $item['goods_num'] = intval($item['goods_num']);
 
-            $arr=array_merge($arr,$item);
+            $arr = array_merge($arr, $item);
 
             $newList[] = $arr;
         }

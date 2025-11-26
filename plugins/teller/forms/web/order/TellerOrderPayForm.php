@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/16 10:46
  */
@@ -22,7 +23,7 @@ class TellerOrderPayForm extends OrderPayForm
 
     public function rules()
     {
-    	return array_merge(parent::rules(), [
+        return array_merge(parent::rules(), [
             [['user_id'], 'required'],
             [['user_id'], 'integer'],
         ]);
@@ -44,7 +45,7 @@ class TellerOrderPayForm extends OrderPayForm
         /** @var Order[] $orders */
         $orders = Order::find()->where([
             'token' => $this->token,
-            // 'is_delete' => 0, // 此处不加判断是 收银台订单创建时is_delete为0 
+            // 'is_delete' => 0, // 此处不加判断是 收银台订单创建时is_delete为0
             'user_id' => $this->getUser()->id,
         ])->all();
         if (!$orders || !count($orders)) {
@@ -76,7 +77,7 @@ class TellerOrderPayForm extends OrderPayForm
         if (!$user) {
             throw new OrderException('用户不存在');
         }
-        
+
         return $user;
     }
 

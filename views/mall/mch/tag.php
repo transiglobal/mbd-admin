@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -53,7 +54,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <div flex="dir:left">
                 <div flex="cross:center" flex-box="1">标签管理</div>
@@ -79,19 +80,19 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                      v-model="sort"
-                                      autocomplete="off"></el-input>
-                            <el-button 
-                                type="text" 
+                                v-model="sort"
+                                autocomplete="off"></el-input>
+                            <el-button
+                                type="text"
                                 style="color: #F56C6C;padding: 0 5px"
                                 icon="el-icon-error"
                                 circle @click="quit()">
                             </el-button>
-                            <el-button 
+                            <el-button
                                 type="text"
                                 style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                icon="el-icon-success" 
-                                circle 
+                                icon="el-icon-success"
+                                circle
                                 @click="changeSortSubmit(scope.row)">
                             </el-button>
                         </div>
@@ -111,7 +112,7 @@
                     <template slot-scope="scope">
                         <el-switch
                             @change="changeStatus(scope.row)"
-                            :active-value="1" 
+                            :active-value="1"
                             :inactive-value="0"
                             v-model="scope.row.status">
                         </el-switch>
@@ -136,20 +137,19 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
 
     <el-dialog :title="tagDialog.title" :visible.sync="tagDialog.visible">
-        <el-form 
-            :model="tagDialog.form" 
+        <el-form
+            :model="tagDialog.form"
             :rules="tagDialog.rules"
-            ref="tagDialogForm" 
-            label-width="165px" 
+            ref="tagDialogForm"
+            label-width="165px"
             size="small"
-            @submit.native.prevent
-        >
+            @submit.native.prevent>
             <el-form-item label="标签名" prop="name">
                 <el-input v-model="tagDialog.form.name" autocomplete="off" maxlength="5" show-word-limit></el-input>
             </el-form-item>
@@ -189,18 +189,26 @@
                     title: '',
                     btnLoading: false,
                     rules: {
-                        name: [
-                            {required: true, message: '请填写标签名', trigger: 'change'},
-                        ],
-                        status: [
-                            {required: true, message: '请添加状态', trigger: 'change'},
-                        ],
-                        sort: [
-                            {required: true, message: '请填写排序', trigger: 'change'},
-                        ],
-                        'extra_attributes.color': [
-                            {required: true, message: '请选择标签基础色', trigger: 'change'},
-                        ],
+                        name: [{
+                            required: true,
+                            message: '请填写标签名',
+                            trigger: 'change'
+                        }, ],
+                        status: [{
+                            required: true,
+                            message: '请添加状态',
+                            trigger: 'change'
+                        }, ],
+                        sort: [{
+                            required: true,
+                            message: '请填写排序',
+                            trigger: 'change'
+                        }, ],
+                        'extra_attributes.color': [{
+                            required: true,
+                            message: '请选择标签基础色',
+                            trigger: 'change'
+                        }, ],
                     },
                     form: {
                         id: null,
@@ -223,7 +231,7 @@
                     this.tagDialog.title = '编辑标签'
                     let newRow = JSON.parse(JSON.stringify(row));
                     this.tagDialog.form = newRow
-                }else {
+                } else {
                     this.tagDialog.title = '新增标签'
                     this.resetForm()
                 }
@@ -408,7 +416,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

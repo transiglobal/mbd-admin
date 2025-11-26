@@ -1,12 +1,12 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
 <style>
-
     .bottom-div {
         border-top: 1px solid #E3E3E3;
         position: fixed;
@@ -34,9 +34,11 @@
         font-size: 13px;
         margin-bottom: 4px;
     }
+
     .rules div {
         margin: 2px 0;
     }
+
     .save {
         margin: 12px 0;
     }
@@ -48,6 +50,7 @@
         cursor: pointer;
         position: relative;
     }
+
     .choose-item .dialog {
         position: absolute;
         top: 0;
@@ -58,6 +61,7 @@
         background-color: rgba(0, 0, 0, 0.3);
         border-radius: 6px;
     }
+
     .choose-item .dialog img {
         position: absolute;
         top: 50%;
@@ -68,10 +72,12 @@
         margin-left: -20px;
         z-index: 311;
     }
+
     .choose-item img {
         height: 160px;
         width: 130px;
     }
+
     .choose-tip {
         margin-left: 44px;
         margin-top: 24px;
@@ -92,13 +98,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -157,6 +163,7 @@
     .height-button {
         height: 32px;
     }
+
     .table-body {
         padding: 20px;
         background-color: #fff;
@@ -167,7 +174,7 @@
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -184,7 +191,8 @@
     .time-box {
         margin: 0 15px;
     }
-    .el-textarea .el-textarea__inner{
+
+    .el-textarea .el-textarea__inner {
         resize: none;
     }
 
@@ -199,6 +207,7 @@
         height: 50px;
         padding-left: 20px;
     }
+
     .table-page {
         width: 900px;
         padding: 10px 0;
@@ -213,6 +222,7 @@
         left: 100%;
         visibility: hidden;
     }
+
     .qr-code.el-tag {
         height: 44px;
         line-height: 44px;
@@ -225,7 +235,7 @@
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/exchange/mall/library/list'})">兑换码管理</span>
+                        @click="$navigate({r:'plugin/exchange/mall/library/list'})">兑换码管理</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item v-if="id > 0 && !log">编辑兑换码库</el-breadcrumb-item>
                 <el-breadcrumb-item v-else-if="id > 0 && log">查看兑换详情</el-breadcrumb-item>
@@ -265,14 +275,14 @@
                     <el-radio v-model="form.expire_type" label="relatively">相对时间</el-radio>
                     <div style="margin-top: 10px;" v-if="form.expire_type == 'fixed'">
                         <el-date-picker
-                                class="time-box"
-                                size="small"
-                                v-model="expire_time"
-                                type="datetimerange"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
+                            class="time-box"
+                            size="small"
+                            v-model="expire_time"
+                            type="datetimerange"
+                            value-format="yyyy-MM-dd HH:mm:ss"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期">
                         </el-date-picker>
                     </div>
                     <div style="margin-top: 10px;" v-if="form.expire_type == 'relatively'" flex="dir:left cross:center">
@@ -302,19 +312,19 @@
                     <template slot='label'>
                         <span>限制兑换次数</span>
                         <el-tooltip effect="dark" content="每个用户每天能成功兑换的次数"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-switch v-model="form.is_limit" :active-value="1"
-                               :inactive-value="0"></el-switch>
+                        :inactive-value="0"></el-switch>
                     <div flex="dir:left cross:center" v-if="form.is_limit == 1" style="padding-top: 10px;">
                         <el-radio v-model="form.limit_user_type" label="day">每位用户每天限制兑换成功</el-radio>
                         <div>
                             <el-input type="number"
-                                    oninput="this.value = this.value.match(/[1-9]{1}\d{0,5}|[0-9]/)"
-                                    min="0"
-                                    v-model="form.limit_user_num">
+                                oninput="this.value = this.value.match(/[1-9]{1}\d{0,5}|[0-9]/)"
+                                min="0"
+                                v-model="form.limit_user_num">
                                 <template slot="append">次</template>
                             </el-input>
                         </div>
@@ -324,9 +334,9 @@
                         <el-radio v-model="form.limit_user_type" label="all">每位用户永久兑换成功</el-radio>
                         <div>
                             <el-input type="number"
-                                      oninput="this.value = this.value.match(/[1-9]{1}\d{0,5}|[0-9]/)"
-                                      min="0"
-                                      v-model="form.limit_user_success_num">
+                                oninput="this.value = this.value.match(/[1-9]{1}\d{0,5}|[0-9]/)"
+                                min="0"
+                                v-model="form.limit_user_success_num">
                                 <template slot="append">次</template>
                             </el-input>
                         </div>
@@ -335,12 +345,12 @@
                 <el-form-item label="奖励品">
                     <div flex="dir:left">
                         <el-button v-if="form.rewards.length < 20" class="height-button"
-                                   @click="chooseDialog=true;chooseType='goods'">添加奖励品
+                            @click="chooseDialog=true;chooseType='goods'">添加奖励品
                         </el-button>
                         <div style="margin-left: 20px">({{form.rewards.length}}/20)</div>
                     </div>
                     <el-table v-if="form.rewards.length > 0" :data="rewards" border
-                              style="width: 900px;margin-top: 20px">
+                        style="width: 900px;margin-top: 20px">
                         <el-table-column width="120px" label="类型" props="type">
                             <template slot-scope="props">
                                 <div v-if="props.row.type == 'goods'">商品</div>
@@ -385,10 +395,10 @@
                                     </div>
                                     <div>有效时间：
                                         <span style="color: #ff4544" v-if="props.row.coupon_info.expire_type == 1">
-                                        领取{{props.row.coupon_info.expire_day}}天后过期
+                                            领取{{props.row.coupon_info.expire_day}}天后过期
                                         </span>
                                         <span style="color: #ff4544" v-else-if="props.row.coupon_info.expire_type == 2">
-                                        {{props.row.coupon_info.begin_time}} - {{props.row.coupon_info.end_time}}
+                                            {{props.row.coupon_info.begin_time}} - {{props.row.coupon_info.end_time}}
                                         </span>
                                     </div>
                                     <div>数量：
@@ -406,10 +416,10 @@
                                     <div>核销总次数：<span style="color: #ff4544">{{props.row.card_info.number}}</span></div>
                                     <div>有效时间：
                                         <span style="color: #ff4544" v-if="props.row.card_info.expire_type == 1">
-                                        领取{{props.row.card_info.expire_day}}天后过期
+                                            领取{{props.row.card_info.expire_day}}天后过期
                                         </span>
                                         <span style="color: #ff4544" v-else-if="props.row.card_info.expire_type == 2">
-                                        {{props.row.card_info.begin_time}} - {{props.row.card_info.end_time}}
+                                            {{props.row.card_info.begin_time}} - {{props.row.card_info.end_time}}
                                         </span>
                                     </div>
                                     <div>数量：
@@ -486,9 +496,9 @@
                             </el-select>
                         </div>
                         <div style="margin-left: 20px;width: auto;" class="input-item">
-                            <el-input style="width: 360px" size="small" v-model="logSearch.keyword" placeholder="请输入搜索内容"  clearable
-                                      @clear="search"
-                                      @keyup.enter.native="search">
+                            <el-input style="width: 360px" size="small" v-model="logSearch.keyword" placeholder="请输入搜索内容" clearable
+                                @clear="search"
+                                @keyup.enter.native="search">
                                 <el-select style="width: 100px" slot="prepend" v-model="logSearch.keyword_1">
                                     <el-option label="用户ID" :value="4"></el-option>
                                     <el-option label="昵称" :value="2"></el-option>
@@ -499,15 +509,15 @@
                         </div>
                         <div style="margin-left: 30px;">兑换时间</div>
                         <el-date-picker
-                                class="time-box"
-                                size="small"
-                                @change="search"
-                                v-model="logSearch.r_raffled_at"
-                                type="datetimerange"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
+                            class="time-box"
+                            size="small"
+                            @change="search"
+                            v-model="logSearch.r_raffled_at"
+                            type="datetimerange"
+                            value-format="yyyy-MM-dd HH:mm:ss"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期">
                         </el-date-picker>
                         <app-new-export-dialog-2
                             text='导出表格'
@@ -521,7 +531,7 @@
                         <el-table-column prop="code" label="兑换码" width="220"></el-table-column>
                         <el-table-column prop="origin" label="兑换渠道">
                             <template slot-scope="scope">
-                                <img style="margin-right: 10px;" height="24" width="24" :src="scope.row.platform_icon" alt=""/>
+                                <img style="margin-right: 10px;" height="24" width="24" :src="scope.row.platform_icon" alt="" />
                                 <div>{{scope.row.platform_text}}</div>
                             </template>
                         </el-table-column>
@@ -551,11 +561,11 @@
                     <div flex="main:right cross:center" style="margin-top: 20px;">
                         <div v-if="pagination.page_count > 0">
                             <el-pagination
-                                    @current-change="changePage"
-                                    background
-                                    :current-page="pagination.current_page"
-                                    layout="prev, pager, next"
-                                    :page-count="pagination.page_count">
+                                @current-change="changePage"
+                                background
+                                :current-page="pagination.current_page"
+                                layout="prev, pager, next"
+                                :page-count="pagination.page_count">
                             </el-pagination>
                         </div>
                     </div>
@@ -603,15 +613,15 @@
                         </div>
                         <div style="margin-left: 30px;">生成日期</div>
                         <el-date-picker
-                                class="time-box"
-                                size="small"
-                                @change="search"
-                                v-model="codeSearch.created_at"
-                                type="datetimerange"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
+                            class="time-box"
+                            size="small"
+                            @change="search"
+                            v-model="codeSearch.created_at"
+                            type="datetimerange"
+                            value-format="yyyy-MM-dd HH:mm:ss"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期">
                         </el-date-picker>
                         <app-new-export-dialog-2
                             text='导出表格'
@@ -686,11 +696,11 @@
                     <div flex="main:right cross:center" style="margin-top: 20px;">
                         <div v-if="pagination.page_count > 0">
                             <el-pagination
-                                    @current-change="changePage"
-                                    background
-                                    :current-page="pagination.current_page"
-                                    layout="prev, pager, next"
-                                    :page-count="pagination.page_count">
+                                @current-change="changePage"
+                                background
+                                :current-page="pagination.current_page"
+                                layout="prev, pager, next"
+                                :page-count="pagination.page_count">
                             </el-pagination>
                         </div>
                     </div>
@@ -700,7 +710,7 @@
     </el-card>
     <!-- 保存按钮 -->
     <div class="bottom-div" flex="cross:center" v-if="id == 0">
-        <el-button :loading="saveLoading" type="primary" size="small" class="save"  @click="saveEdit('form')">保存</el-button>
+        <el-button :loading="saveLoading" type="primary" size="small" class="save" @click="saveEdit('form')">保存</el-button>
     </div>
     <!-- 选择奖励品 -->
     <el-dialog title="选择奖励品类型" :visible.sync="chooseDialog" width="590px">
@@ -723,7 +733,7 @@
         <!-- 商品列表 -->
         <div v-if="chooseType === 'goods' && !setGoods" class="dialog-goods-list">
             <div style="margin-bottom: 27px;">
-                <el-input size="small" v-model="keyword"  @change="search" @clear="search" placeholder="根据名称和ID搜索" clearable autocomplete="off">
+                <el-input size="small" v-model="keyword" @change="search" @clear="search" placeholder="根据名称和ID搜索" clearable autocomplete="off">
                     <template slot="append">
                         <el-button @click="search">搜索</el-button>
                     </template>
@@ -747,13 +757,13 @@
                 </el-table-column>
             </el-table>
             <el-pagination
-                    v-if="pagination.page_count > 0"
-                    style="display: flex;justify-content: center;"
-                    @current-change="changePage"
-                    background
-                    :current-page="pagination.current_page"
-                    layout="prev, pager, next"
-                    :page-count="pagination.page_count">
+                v-if="pagination.page_count > 0"
+                style="display: flex;justify-content: center;"
+                @current-change="changePage"
+                background
+                :current-page="pagination.current_page"
+                layout="prev, pager, next"
+                :page-count="pagination.page_count">
             </el-pagination>
         </div>
         <!-- 商品规格 -->
@@ -775,10 +785,10 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        v-for="(item, index) in chooseGoods[0].attr_groups"
-                        :key="item.id"
-                        :prop="'attr_list['+index+'].attr_name'"
-                        :label="item.attr_group_name">
+                    v-for="(item, index) in chooseGoods[0].attr_groups"
+                    :key="item.id"
+                    :prop="'attr_list['+index+'].attr_name'"
+                    :label="item.attr_group_name">
                 </el-table-column>
                 <el-table-column label="原价">
                     <template slot-scope="scope">
@@ -830,11 +840,11 @@
                 <el-table-column width='170' prop="expire_type" label="有效时间">
                     <template slot-scope="scope">
                         <span v-if="scope.row.expire_type == 1">
-                        领取{{scope.row.expire_day}}天后过期
-                    </span>
+                            领取{{scope.row.expire_day}}天后过期
+                        </span>
                         <span v-else-if="scope.row.expire_type == 2">
-                        {{scope.row.begin_time}} - {{scope.row.end_time}}
-                    </span>
+                            {{scope.row.begin_time}} - {{scope.row.end_time}}
+                        </span>
                     </template>
                 </el-table-column>
                 <el-table-column width='150' prop="total_count" label="数量">
@@ -851,13 +861,13 @@
                 </el-table-column>
             </el-table>
             <el-pagination
-                    v-if="pagination.page_count > 0"
-                    style="display: flex;justify-content: center;"
-                    @current-change="changePage"
-                    background
-                    :current-page="pagination.current_page"
-                    layout="prev, pager, next"
-                    :page-count="pagination.page_count">
+                v-if="pagination.page_count > 0"
+                style="display: flex;justify-content: center;"
+                @current-change="changePage"
+                background
+                :current-page="pagination.current_page"
+                layout="prev, pager, next"
+                :page-count="pagination.page_count">
             </el-pagination>
         </div>
         <!-- 卡券 -->
@@ -884,7 +894,7 @@
                 <el-table-column label="有效期" width="320">
                     <template slot-scope="scope">
                         <div v-if="scope.row.expire_type == 1">发放之日起<span
-                                    class="text-color">{{scope.row.expire_day}}</span>天内
+                                class="text-color">{{scope.row.expire_day}}</span>天内
                         </div>
                         <div v-else>
                             <span class="text-color">{{scope.row.begin_time}}</span>
@@ -894,13 +904,13 @@
                 </el-table-column>
             </el-table>
             <el-pagination
-                    v-if="pagination.page_count > 0"
-                    style="display: flex;justify-content: center;"
-                    @current-change="changePage"
-                    background
-                    :current-page="pagination.current_page"
-                    layout="prev, pager, next"
-                    :page-count="pagination.page_count">
+                v-if="pagination.page_count > 0"
+                style="display: flex;justify-content: center;"
+                @current-change="changePage"
+                background
+                :current-page="pagination.current_page"
+                layout="prev, pager, next"
+                :page-count="pagination.page_count">
             </el-pagination>
         </div>
         <!-- 超级会员卡 -->
@@ -943,13 +953,13 @@
                 </el-table-column>
             </el-table>
             <el-pagination
-                    v-if="pagination.page_count > 0"
-                    style="display: flex;justify-content: center;"
-                    @current-change="changePage"
-                    background
-                    :current-page="pagination.current_page"
-                    layout="prev, pager, next"
-                    :page-count="pagination.page_count">
+                v-if="pagination.page_count > 0"
+                style="display: flex;justify-content: center;"
+                @current-change="changePage"
+                background
+                :current-page="pagination.current_page"
+                layout="prev, pager, next"
+                :page-count="pagination.page_count">
             </el-pagination>
         </div>
         <span slot="footer" class="dialog-footer">
@@ -1088,7 +1098,7 @@
                 <img width="200" height="200" :src="qrDetail.qrcode_url" alt="">
             </div>
             <div v-if="!getActivityCode">
-                <img id="code" style="height: 34px;margin-top: 20px"/>
+                <img id="code" style="height: 34px;margin-top: 20px" />
             </div>
         </div>
         <span slot="footer" class="dialog-footer">
@@ -1098,35 +1108,48 @@
     </el-dialog>
 </div>
 <script src="<?= Yii::$app->request->baseUrl ?>/statics/js/clipboard.min.js"></script>
-<script src="<?=Yii::$app->request->baseUrl?>/statics/js/JsBarcode.all.min.js"></script>
-<script src="<?=Yii::$app->request->baseUrl?>/statics/js/jszip.min.js"></script>
-<script src="<?=Yii::$app->request->baseUrl?>/statics/js/FileSaver.min.js"></script>
+<script src="<?= Yii::$app->request->baseUrl ?>/statics/js/JsBarcode.all.min.js"></script>
+<script src="<?= Yii::$app->request->baseUrl ?>/statics/js/jszip.min.js"></script>
+<script src="<?= Yii::$app->request->baseUrl ?>/statics/js/FileSaver.min.js"></script>
 <script>
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({
         el: '#app',
         data() {
             return {
-                logField: ['code','origin', 'user_id','nickname','order_name','order_mobile','rewards_text','r_raffled_at'],
-                codeField: ['code','type','created_at','validity_type','status'],
+                logField: ['code', 'origin', 'user_id', 'nickname', 'order_name', 'order_mobile', 'rewards_text', 'r_raffled_at'],
+                codeField: ['code', 'type', 'created_at', 'validity_type', 'status'],
                 reward_type: [
-                    [
-                        {id: 'goods', img: './../plugins/exchange/assets/img/goods.png'},
-                        {id: 'coupon', img: './../plugins/exchange/assets/img/coupon.png'},
-                        {id: 'card', img: './../plugins/exchange/assets/img/card.png'},
+                    [{
+                            id: 'goods',
+                            img: './../plugins/exchange/assets/img/goods.png'
+                        },
+                        {
+                            id: 'coupon',
+                            img: './../plugins/exchange/assets/img/coupon.png'
+                        },
+                        {
+                            id: 'card',
+                            img: './../plugins/exchange/assets/img/card.png'
+                        },
                     ],
-                    [
-                        {id: 'integral', img: './../plugins/exchange/assets/img/point.png'},
-                        {id: 'balance', img: './../plugins/exchange/assets/img/balance.png'},
+                    [{
+                            id: 'integral',
+                            img: './../plugins/exchange/assets/img/point.png'
+                        },
+                        {
+                            id: 'balance',
+                            img: './../plugins/exchange/assets/img/balance.png'
+                        },
                     ]
                 ],
                 getActivityCode: false,
@@ -1203,26 +1226,28 @@
                 },
                 rewards: [],
                 rules: {
-                    name: [
-                        { required: true, message: '请输入兑换码库名称', trigger: 'blur' }
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入兑换码库名称',
+                        trigger: 'blur'
+                    }],
                 },
             };
         },
         watch: {
             list: {
                 handler: function(data) {
-                    if(this.id > 0 && !this.log) {
-                        data.forEach((item)=>{
-                            if(item.status == '1') {
-                                setTimeout(()=>{
-                                    JsBarcode('#id'+item.id,item.code, {
-                                        format: "CODE128",//选择要使用的条形码类型
-                                        width:3.5,//设置条之间的宽度
-                                        height:157,//高度
-                                        displayValue:false,//是否在条形码下方显示文字
-                                        background:"#ffffff",//设置条形码的背景
-                                        lineColor:"#000000",//设置条和文本的颜色
+                    if (this.id > 0 && !this.log) {
+                        data.forEach((item) => {
+                            if (item.status == '1') {
+                                setTimeout(() => {
+                                    JsBarcode('#id' + item.id, item.code, {
+                                        format: "CODE128", //选择要使用的条形码类型
+                                        width: 3.5, //设置条之间的宽度
+                                        height: 157, //高度
+                                        displayValue: false, //是否在条形码下方显示文字
+                                        background: "#ffffff", //设置条形码的背景
+                                        lineColor: "#000000", //设置条和文本的颜色
                                     })
                                 })
                             }
@@ -1235,14 +1260,14 @@
         },
         methods: {
             handleClose() {
-                if(this.chooseType == 'goods' && this.setGoods) {
-                    this.setGoods=false;
-                    this.title='选择商品';
-                }else {
+                if (this.chooseType == 'goods' && this.setGoods) {
+                    this.setGoods = false;
+                    this.title = '选择商品';
+                } else {
                     this.cancel();
                 }
             },
-            getBase64Image(img,width = 0,height = 0) {
+            getBase64Image(img, width = 0, height = 0) {
                 const canvas = document.createElement('canvas');
                 canvas.width = width ? width : img.width;
                 canvas.height = height ? height : img.height;
@@ -1253,21 +1278,27 @@
                 return dataURL;
             },
             allDownload() {
-                if(this.qrList.length == 0) {
+                if (this.qrList.length == 0) {
                     this.$message.error('请选择要下载的兑换码');
                     return false
                 }
                 var zip = new JSZip();
-                this.qrList.forEach((item,index)=>{
+                this.qrList.forEach((item, index) => {
                     let img = document.getElementById('id' + item.id);
                     let imgData = this.getBase64Image(img)
                     let qr = document.getElementById('qr' + item.id);
                     let qrData = this.getBase64Image(qr)
-                    zip.file('条形码-' + item.code + '.png',imgData, {base64: true});
-                    zip.file('二维码-' + item.code + '.png',qrData, {base64: true});
-                    if(index == this.qrList.length -1 ) {
-                        setTimeout(()=>{
-                            zip.generateAsync({type:"blob"})
+                    zip.file('条形码-' + item.code + '.png', imgData, {
+                        base64: true
+                    });
+                    zip.file('二维码-' + item.code + '.png', qrData, {
+                        base64: true
+                    });
+                    if (index == this.qrList.length - 1) {
+                        setTimeout(() => {
+                            zip.generateAsync({
+                                    type: "blob"
+                                })
                                 .then(function(content) {
                                     saveAs(content, "二维码.zip");
                                 });
@@ -1278,17 +1309,17 @@
             codeChange(val) {
                 this.chooseQrList = val;
                 this.qrList = [];
-                for(let item of this.chooseQrList) {
-                    if(item.status == '1') {
+                for (let item of this.chooseQrList) {
+                    if (item.status == '1') {
                         this.qrList.push(item)
                     }
                 }
             },
             lookRule() {
-                this.dialogVisible=true;
-                this.exchangeVisible=false;
-                this.currentPage=1
-                this.rewards = this.form.rewards.slice(0,6);
+                this.dialogVisible = true;
+                this.exchangeVisible = false;
+                this.currentPage = 1
+                this.rewards = this.form.rewards.slice(0, 6);
             },
             lookDetail(row) {
                 this.dialogVisible = true;
@@ -1298,22 +1329,22 @@
                 this.detail.origin = row.platform;
                 this.detail.raffled_at = row.r_raffled_at;
                 this.detail.rewards = row.r_rewards;
-                this.rewards = this.detail.rewards.slice(0,6);
+                this.rewards = this.detail.rewards.slice(0, 6);
             },
             exchangeLog(row) {
                 this.dialogVisible = true;
                 this.exchangeVisible = true;
                 this.currentPage = 1;
                 this.detail = row;
-                this.rewards = this.detail.rewards.slice(0,6);
+                this.rewards = this.detail.rewards.slice(0, 6);
             },
             download() {
                 var alink = document.createElement("a");
                 alink.href = this.qrDetail.qrcode_url;
                 alink.download = !this.getActivityCode ? '二维码-' + this.qrDetail.code : '动态活码';
                 alink.click();
-                if(!this.getActivityCode) {
-                    setTimeout(()=>{
+                if (!this.getActivityCode) {
+                    setTimeout(() => {
                         var img = document.getElementById('code')
                         var code = document.createElement("a");
                         code.href = img.src;
@@ -1329,7 +1360,7 @@
                 alink.href = item.qrcode_url;
                 alink.download = '二维码-' + item.code;
                 alink.click();
-                setTimeout(()=>{
+                setTimeout(() => {
                     var img = document.getElementById('id' + item.id)
                     var code = document.createElement("a");
                     code.href = img.src;
@@ -1358,37 +1389,37 @@
                 this.qrVisible = true;
                 this.getActivityCode = false;
                 this.qrDetail = item;
-                setTimeout(()=>{
-                    JsBarcode('#code',item.code, {
-                        format: "CODE128",//选择要使用的条形码类型
-                        width:3.5,//设置条之间的宽度
-                        height:157,//高度
-                        displayValue:false,//是否在条形码下方显示文字
-                        background:"#ffffff",//设置条形码的背景
-                        lineColor:"#000000",//设置条和文本的颜色
+                setTimeout(() => {
+                    JsBarcode('#code', item.code, {
+                        format: "CODE128", //选择要使用的条形码类型
+                        width: 3.5, //设置条之间的宽度
+                        height: 157, //高度
+                        displayValue: false, //是否在条形码下方显示文字
+                        background: "#ffffff", //设置条形码的背景
+                        lineColor: "#000000", //设置条和文本的颜色
                     })
                 })
             },
-            checkInputNumber(type,index) {
-                if(type == 'goods') {
-                    if(this.rewards[index].goods_num) {
-                        if(+this.rewards[index].goods_num > +this.rewards[index].goods_info.attr[0].stock) {
+            checkInputNumber(type, index) {
+                if (type == 'goods') {
+                    if (this.rewards[index].goods_num) {
+                        if (+this.rewards[index].goods_num > +this.rewards[index].goods_info.attr[0].stock) {
                             this.$message.error('数量不得大于商品库存');
                             this.rewards[index].goods_num = this.rewards[index].goods_info.attr[0].stock
                         }
                     }
                 }
-                if(type == 'coupon') {
-                    if(this.rewards[index].coupon_num) {
-                        if(+this.rewards[index].coupon_info.total_count > -1 && +this.rewards[index].coupon_num > +this.rewards[index].coupon_info.total_count) {
+                if (type == 'coupon') {
+                    if (this.rewards[index].coupon_num) {
+                        if (+this.rewards[index].coupon_info.total_count > -1 && +this.rewards[index].coupon_num > +this.rewards[index].coupon_info.total_count) {
                             this.$message.error('数量不得大于优惠券剩余库存');
                             this.rewards[index].coupon_num = this.rewards[index].coupon_info.total_count
                         }
                     }
                 }
-                if(type == 'card') {
-                    if(this.rewards[index].card_num) {
-                        if(+this.rewards[index].card_info.total_count > -1 && +this.rewards[index].card_num > +this.rewards[index].card_info.total_count) {
+                if (type == 'card') {
+                    if (this.rewards[index].card_num) {
+                        if (+this.rewards[index].card_info.total_count > -1 && +this.rewards[index].card_num > +this.rewards[index].card_info.total_count) {
                             this.$message.error('数量不得大于卡券剩余库存');
                             this.rewards[index].card_num = this.rewards[index].card_info.total_count
                         }
@@ -1396,20 +1427,20 @@
                 }
             },
             destroy(index) {
-                let idx = index + (this.currentPage-1)*6
-                this.rewards.splice(index,1);
-                this.form.rewards.splice(idx ,1);
-                if(this.currentPage > 1 && this.form.rewards.length%6 == 0 && this.currentPage > this.form.rewards.length/6) {
+                let idx = index + (this.currentPage - 1) * 6
+                this.rewards.splice(index, 1);
+                this.form.rewards.splice(idx, 1);
+                if (this.currentPage > 1 && this.form.rewards.length % 6 == 0 && this.currentPage > this.form.rewards.length / 6) {
                     this.currentPage--;
-                    this.rewards = this.form.rewards.slice((this.currentPage-1)*6,(this.currentPage-1)*6+6);
+                    this.rewards = this.form.rewards.slice((this.currentPage - 1) * 6, (this.currentPage - 1) * 6 + 6);
                 }
             },
             tablePage(page) {
                 this.currentPage = page;
-                if(this.exchangeVisible) {
-                    this.rewards = this.detail.rewards.slice((page-1)*6,(page-1)*6+6);
-                }else {
-                    this.rewards = this.form.rewards.slice((page-1)*6,(page-1)*6+6);
+                if (this.exchangeVisible) {
+                    this.rewards = this.detail.rewards.slice((page - 1) * 6, (page - 1) * 6 + 6);
+                } else {
+                    this.rewards = this.form.rewards.slice((page - 1) * 6, (page - 1) * 6 + 6);
                 }
             },
             // 禁用兑换码
@@ -1443,7 +1474,7 @@
             },
             // 生成兑换码
             append() {
-                if(this.num > 0) {
+                if (this.num > 0) {
                     this.appendLoading = true;
                     this.num = this.num > 10000 ? 10000 : this.num
                     request({
@@ -1469,7 +1500,7 @@
                             this.$message.error(e.data.msg);
                         }
                     })
-                }else {
+                } else {
                     this.$message({
                         message: '请输入生成数量',
                         type: 'warning'
@@ -1494,20 +1525,20 @@
             // 添加奖励品
             addRewards() {
                 let para;
-                if(this.chooseType == 'goods') {
-                    if(this.attr_id > 0) {
+                if (this.chooseType == 'goods') {
+                    if (this.attr_id > 0) {
                         let goods = this.chooseGoods[0];
                         let num = 0;
-                        for(let item of goods.attr) {
-                            if(item.id == this.attr_id) {
-                                if(!item.number) {
+                        for (let item of goods.attr) {
+                            if (item.id == this.attr_id) {
+                                if (!item.number) {
                                     this.$message({
                                         message: '请填写数量',
                                         type: 'warning'
                                     });
                                     return false;
                                 }
-                                if(item.number == 0) {
+                                if (item.number == 0) {
                                     this.$message({
                                         message: '数量不能为零',
                                         type: 'warning'
@@ -1527,17 +1558,17 @@
                             attr_id: this.attr_id,
                             goods_info: goods
                         }
-                    }else {
+                    } else {
                         this.$message({
                             message: '请选择一个规格',
                             type: 'warning'
                         });
                         return false;
                     }
-                }else if(this.chooseType == 'coupon') {
+                } else if (this.chooseType == 'coupon') {
                     let coupon;
-                    for(let item of this.list) {
-                        if(item.id == this.coupon_id) {
+                    for (let item of this.list) {
+                        if (item.id == this.coupon_id) {
                             coupon = item;
                             break;
                         }
@@ -1546,13 +1577,13 @@
                         name: '优惠券',
                         type: 'coupon',
                         coupon_id: coupon.id,
-                        coupon_num: coupon.total_count == 0? 0 : 1,
+                        coupon_num: coupon.total_count == 0 ? 0 : 1,
                         coupon_info: coupon
                     }
-                }else if(this.chooseType == 'card') {
+                } else if (this.chooseType == 'card') {
                     let card;
-                    for(let item of this.list) {
-                        if(item.id == this.card_id) {
+                    for (let item of this.list) {
+                        if (item.id == this.card_id) {
                             card = item;
                             break;
                         }
@@ -1561,25 +1592,25 @@
                         name: '卡券',
                         type: 'card',
                         card_id: this.card_id,
-                        card_num: card.total_count == 0? 0 : 1,
+                        card_num: card.total_count == 0 ? 0 : 1,
                         card_info: card
                     }
-                }else if(this.chooseType == 'integral') {
+                } else if (this.chooseType == 'integral') {
                     para = {
                         name: '积分',
                         type: 'integral',
                         integral_num: ''
                     }
-                }else if(this.chooseType == 'balance') {
+                } else if (this.chooseType == 'balance') {
                     para = {
                         name: '余额',
                         type: 'balance',
                         balance: ''
                     }
-                }else if(this.chooseType == 'svip') {
+                } else if (this.chooseType == 'svip') {
                     let svip;
-                    for(let item of this.list) {
-                        if(item.id == this.svip_id) {
+                    for (let item of this.list) {
+                        if (item.id == this.svip_id) {
                             svip = item;
                             break;
                         }
@@ -1593,15 +1624,15 @@
                 }
                 this.form.rewards.unshift(para);
                 this.currentPage = 1;
-                this.rewards = this.form.rewards.slice((this.currentPage-1)*6,(this.currentPage-1)*6+6);
+                this.rewards = this.form.rewards.slice((this.currentPage - 1) * 6, (this.currentPage - 1) * 6 + 6);
                 this.cancel();
             },
             settingGoods() {
-                if(this.chooseGoods.length > 0) {
+                if (this.chooseGoods.length > 0) {
                     this.setGoods = true;
                     this.title = '选择规格';
                     this.attr_id = this.chooseGoods[0].attr[0].id;
-                }else {
+                } else {
                     this.$message({
                         message: '请选择一个商品',
                         type: 'warning'
@@ -1610,8 +1641,8 @@
             },
             checkNumber(index) {
                 console.log(this.chooseGoods[0].attr[index].number)
-                if(this.chooseGoods[0].attr[index].number) {
-                    if(+this.chooseGoods[0].attr[index].number > +this.chooseGoods[0].attr[index].stock) {
+                if (this.chooseGoods[0].attr[index].number) {
+                    if (+this.chooseGoods[0].attr[index].number > +this.chooseGoods[0].attr[index].stock) {
                         this.$message.error('数量不得大于规格库存');
                         this.chooseGoods[0].attr[index].number = +this.chooseGoods[0].attr[index].stock
                     }
@@ -1626,26 +1657,28 @@
                     keyword: this.keyword,
                     page: currentPage
                 };
-                if(this.id == 0) {
+                if (this.id == 0) {
                     para.keyword = this.keyword
-                    if(this.chooseType == 'goods') {
+                    if (this.chooseType == 'goods') {
                         para.is_show_attr = 1;
                         para.plugin = 'exchange'
-                        para.search = {keyword: this.keyword};
+                        para.search = {
+                            keyword: this.keyword
+                        };
                     }
                 }
-                if(this.id > 0) {
-                    if(!this.log) {
+                if (this.id > 0) {
+                    if (!this.log) {
                         para.library_id = this.id;
                         para.code = this.codeSearch.keyword;
                         para.created_at = this.codeSearch.created_at;
-                        if(this.codeSearch.type > -1) {
+                        if (this.codeSearch.type > -1) {
                             para.type = this.codeSearch.type
                         }
-                        if(this.codeSearch.status > -2) {
+                        if (this.codeSearch.status > -2) {
                             para.status = this.codeSearch.status
                         }
-                    }else {
+                    } else {
                         para.library_id = this.id;
                         para.keyword = this.logSearch.keyword;
                         para.r_raffled_at = this.logSearch.r_raffled_at;
@@ -1657,14 +1690,14 @@
                     params: para
                 }).then(e => {
                     if (e.data.code === 0) {
-                        if(this.chooseType == 'svip') {
-                            for(let item of e.data.data.list.detail) {
-                                if(item.num > 0) {
+                        if (this.chooseType == 'svip') {
+                            for (let item of e.data.data.list.detail) {
+                                if (item.num > 0) {
                                     this.list.push(item)
                                 }
                             }
                             this.pagination = e.data.data.pagination;
-                        }else {
+                        } else {
                             this.list = e.data.data.list;
                             this.pagination = e.data.data.pagination;
                         }
@@ -1680,17 +1713,17 @@
             },
             // 选择商品/优惠券/超级会员卡
             handleSelectionChange(val) {
-                if(this.chooseType == 'goods') {
-                    if(!this.setGoods) {
+                if (this.chooseType == 'goods') {
+                    if (!this.setGoods) {
                         this.chooseGoods = [val];
-                    }else {
+                    } else {
                         this.attr_id = val.id
                     }
-                }else if(this.chooseType == 'coupon'){
+                } else if (this.chooseType == 'coupon') {
                     this.coupon_id = val.id;
-                }else if(this.chooseType == 'card'){
+                } else if (this.chooseType == 'card') {
                     this.card_id = val.id;
-                }else if(this.chooseType == 'svip'){
+                } else if (this.chooseType == 'svip') {
                     this.svip_id = val.id;
                 }
             },
@@ -1702,7 +1735,7 @@
                 this.pagination = {
                     page_count: 0
                 }
-                if(this.chooseType == 'integral' || this.chooseType == 'balance') {
+                if (this.chooseType == 'integral' || this.chooseType == 'balance') {
                     this.addRewards();
                     return false;
                 }
@@ -1711,20 +1744,20 @@
                     page: 1
                 }
                 this.keyword = '';
-                if(this.chooseType == 'goods') {
+                if (this.chooseType == 'goods') {
                     this.url = 'mall/goods/index';
                     this.title = '选择商品';
                     para.is_show_attr = 1;
                     para.plugin = 'exchange';
-                }else if(this.chooseType == 'coupon') {
+                } else if (this.chooseType == 'coupon') {
                     this.url = 'mall/coupon/index';
                     this.title = '选择优惠券'
                     para.is_expired = 1;
-                }else if(this.chooseType == 'card') {
+                } else if (this.chooseType == 'card') {
                     this.url = 'mall/card/index';
                     this.title = '选择卡券'
                     para.is_expired = 1;
-                }else if(this.chooseType == 'svip') {
+                } else if (this.chooseType == 'svip') {
                     this.url = 'plugin/vip_card/mall/card/index';
                     this.title = '选择子卡'
                 }
@@ -1736,15 +1769,15 @@
                     params: para,
                 }).then(e => {
                     if (e.data.code === 0) {
-                        if(this.chooseType == 'svip') {
-                            for(let item of e.data.data.list.detail) {
-                                if(item.num > 0) {
+                        if (this.chooseType == 'svip') {
+                            for (let item of e.data.data.list.detail) {
+                                if (item.num > 0) {
                                     this.list.push(item)
                                 }
                             }
                             this.pagination = e.data.data.pagination;
                             this.svip = e.data.data.list;
-                        }else {
+                        } else {
                             this.list = e.data.data.list;
                             this.pagination = e.data.data.pagination;
                         }
@@ -1759,54 +1792,54 @@
             // 保存设置
             saveEdit(formName) {
                 let msg = '';
-                if(this.form.rewards.length == 0) {
+                if (this.form.rewards.length == 0) {
                     msg = '请添加奖励品'
-                }else {
-                    for(let item of this.form.rewards) {
-                        if(item.type == 'goods') {
-                            if(!item.goods_num) {
+                } else {
+                    for (let item of this.form.rewards) {
+                        if (item.type == 'goods') {
+                            if (!item.goods_num) {
                                 msg = '商品数量不能为空'
-                            }else if(item.goods_num == 0) {
+                            } else if (item.goods_num == 0) {
                                 msg = '商品数量不能为零'
                             }
-                        }else if(item.type == 'coupon') {
-                            if(!item.coupon_num) {
+                        } else if (item.type == 'coupon') {
+                            if (!item.coupon_num) {
                                 msg = '优惠券数量不能为空'
-                            }else if(item.coupon_num == 0) {
+                            } else if (item.coupon_num == 0) {
                                 msg = '优惠券数量不能为零'
                             }
-                        }else if(item.type == 'card') {
-                            if(!item.card_num) {
+                        } else if (item.type == 'card') {
+                            if (!item.card_num) {
                                 msg = '卡券数量不能为空'
-                            }else if(item.card_num == 0) {
+                            } else if (item.card_num == 0) {
                                 msg = '卡券数量不能为零'
                             }
-                        }else if(item.type == 'integral') {
-                            if(!item.integral_num) {
+                        } else if (item.type == 'integral') {
+                            if (!item.integral_num) {
                                 msg = '积分不能为空'
-                            }else if(item.integral_num == 0) {
+                            } else if (item.integral_num == 0) {
                                 msg = '积分不能为零'
                             }
-                        }else if(item.type == 'balance') {
-                            if(!item.balance) {
+                        } else if (item.type == 'balance') {
+                            if (!item.balance) {
                                 msg = '余额不能为空'
-                            }else if(item.balance == 0) {
+                            } else if (item.balance == 0) {
                                 msg = '余额不能为零'
                             }
                         }
                     }
                 }
-                if(msg) {
+                if (msg) {
                     this.$message.error(msg);
                     return false
                 }
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        if(this.form.expire_type == 'fixed') {
+                        if (this.form.expire_type == 'fixed') {
                             this.form.expire_start_time = this.expire_time[0];
                             this.form.expire_end_time = this.expire_time[1];
                         }
-                        this.saveLoading =true;
+                        this.saveLoading = true;
                         request({
                             params: {
                                 r: '/plugin/exchange/mall/library/edit',
@@ -1840,26 +1873,28 @@
                     r: this.url,
                     page: 1
                 };
-                if(this.id == 0) {
+                if (this.id == 0) {
                     para.keyword = this.keyword
-                    if(this.chooseType == 'goods') {
+                    if (this.chooseType == 'goods') {
                         para.is_show_attr = 1;
                         para.plugin = 'exchange';
-                        para.search = {keyword: this.keyword};
+                        para.search = {
+                            keyword: this.keyword
+                        };
                     }
                 }
-                if(this.id > 0) {
-                    if(!this.log) {
+                if (this.id > 0) {
+                    if (!this.log) {
                         para.library_id = this.id;
                         para.code = this.codeSearch.keyword;
                         para.created_at = this.codeSearch.created_at;
-                        if(this.codeSearch.type > -1) {
+                        if (this.codeSearch.type > -1) {
                             para.type = this.codeSearch.type
                         }
-                        if(this.codeSearch.status > -2) {
+                        if (this.codeSearch.status > -2) {
                             para.status = this.codeSearch.status
                         }
-                    }else {
+                    } else {
                         para.library_id = this.id;
                         para.keyword = this.logSearch.keyword;
                         para.r_raffled_at = this.logSearch.r_raffled_at;
@@ -1891,12 +1926,12 @@
                 }).then(e => {
                     if (e.data.code === 0) {
                         this.form = e.data.data;
-                        this.rewards = this.form.rewards.slice(0,6);
-                        if(this.log) {
+                        this.rewards = this.form.rewards.slice(0, 6);
+                        if (this.log) {
                             this.logSearch.library_id = this.id;
                             this.url = 'plugin/exchange/mall/library/record-log'
                             this.getLog();
-                        }else {
+                        } else {
                             this.codeSearch.library_id = this.id;
                             this.url = 'plugin/exchange/mall/code/list'
                             this.getCode();
@@ -1954,21 +1989,24 @@
                     },
                 }).then(e => {
                     if (e.data.code === 0) {
-                        let para = {id: 'svip', img: './../plugins/exchange/assets/img/svip.png'}
+                        let para = {
+                            id: 'svip',
+                            img: './../plugins/exchange/assets/img/svip.png'
+                        }
                         this.reward_type[1].push(para)
                     }
                 })
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getSvip();
-            if(getQuery('id') > 0) {
+            if (getQuery('id') > 0) {
                 this.id = getQuery('id');
                 this.getList();
-                if(getQuery('log') > 0) {
+                if (getQuery('log') > 0) {
                     this.log = true;
                 }
-            }else {
+            } else {
                 this.first = false;
             }
         }

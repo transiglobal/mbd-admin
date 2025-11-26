@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -48,8 +49,8 @@ class GoodsEditForm extends BaseGoodsEdit
             }
 
             $goods = Goods::find()->where([
-                'sign' => $pluginName, 
-                'mall_id' => \Yii::$app->mall->id, 
+                'sign' => $pluginName,
+                'mall_id' => \Yii::$app->mall->id,
                 'is_delete' => 0
             ])
                 ->with('shareLevel')
@@ -116,15 +117,13 @@ class GoodsEditForm extends BaseGoodsEdit
                         $vModel->save();
                     }
                 }
-            }catch(\Exception $exception) {
-
+            } catch (\Exception $exception) {
             }
 
             $goods = $this->updateGoodsPic($goods);
 
             $transaction->commit();
             return $goods;
-
         } catch (\Exception $e) {
             $transaction->rollBack();
             \Yii::error('DIY商品异常----->' . $e->getMessage());
@@ -147,8 +146,7 @@ class GoodsEditForm extends BaseGoodsEdit
                 }
                 $goods->goodsWarehouse->pic_url = json_encode($picUrl);
                 $goods->goodsWarehouse->save();
-            }catch(\Exception $exception) {
-
+            } catch (\Exception $exception) {
             }
         }
 

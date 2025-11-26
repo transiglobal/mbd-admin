@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -163,12 +164,13 @@ class MultiMap implements BaseConst
     private function imageOne(array $list): array
     {
         return [
-            $this->setImage($this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), $this->hasExists('left-bottom'), $this->hasExists('right-bottom'))
-                , $this->width
-                , $this->height
-                , $this->left
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), $this->hasExists('left-bottom'), $this->hasExists('right-bottom')),
+                $this->width,
+                $this->height,
+                $this->left,
+                $this->top,
+                $this->mode
             )
         ];
     }
@@ -176,20 +178,22 @@ class MultiMap implements BaseConst
     private function imageTwo(array $list): array
     {
         return [
-            $this->setImage($this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), false, false)
-                , $this->width
-                , $this->height / 2
-                , $this->left
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), false, false),
+                $this->width,
+                $this->height / 2,
+                $this->left,
+                $this->top,
+                $this->mode
             ),
 
-            $this->setImage($this->radius(next($list), false, false, $this->hasExists('left-bottom'), $this->hasExists('right-bottom'))
-                , $this->width
-                , $this->height / 2
-                , $this->left
-                , $this->top + $this->height / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, $this->hasExists('left-bottom'), $this->hasExists('right-bottom')),
+                $this->width,
+                $this->height / 2,
+                $this->left,
+                $this->top + $this->height / 2,
+                $this->mode
             ),
         ];
     }
@@ -197,26 +201,29 @@ class MultiMap implements BaseConst
     private function imageThree(array $list): array
     {
         return [
-            $this->setImage($this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), false, false)
-                , $this->width
-                , $this->height / 2
-                , $this->left
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(current($list), $this->hasExists('left-top'), $this->hasExists('right-top'), false, false),
+                $this->width,
+                $this->height / 2,
+                $this->left,
+                $this->top,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, $this->hasExists('left-bottom'), false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left
-                , $this->top + $this->height / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, $this->hasExists('left-bottom'), false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left,
+                $this->top + $this->height / 2,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, false, $this->hasExists('left-bottom'))
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left + $this->width / 2
-                , $this->top + $this->height / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, false, $this->hasExists('left-bottom')),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left + $this->width / 2,
+                $this->top + $this->height / 2,
+                $this->mode
             ),
         ];
     }
@@ -224,33 +231,37 @@ class MultiMap implements BaseConst
     private function imageFour(array $list): array
     {
         return [
-            $this->setImage($this->radius(current($list), $this->hasExists('left-top'), false, false, false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(current($list), $this->hasExists('left-top'), false, false, false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left,
+                $this->top,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, $this->hasExists('right-top'), false, false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left + $this->width / 2
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, $this->hasExists('right-top'), false, false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left + $this->width / 2,
+                $this->top,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, $this->hasExists('left-bottom'), false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left
-                , $this->top + $this->height / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, $this->hasExists('left-bottom'), false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left,
+                $this->top + $this->height / 2,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, false, $this->hasExists('right-bottom'))
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left + $this->height / 2
-                , $this->top + $this->width / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, false, $this->hasExists('right-bottom')),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left + $this->height / 2,
+                $this->top + $this->width / 2,
+                $this->mode
             ),
         ];
     }
@@ -258,40 +269,45 @@ class MultiMap implements BaseConst
     private function imageFive(array $list): array
     {
         return [
-            $this->setImage($this->radius(current($list), $this->hasExists('left-top'), false, false, false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(current($list), $this->hasExists('left-top'), false, false, false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left,
+                $this->top,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, $this->hasExists('left-bottom'), false)
-                , $this->width / 2
-                , $this->height / 2
-                , $this->left
-                , $this->top + $this->height / 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, $this->hasExists('left-bottom'), false),
+                $this->width / 2,
+                $this->height / 2,
+                $this->left,
+                $this->top + $this->height / 2,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, $this->hasExists('right-top'), false, false)
-                , $this->width / 2
-                , $this->height / 3
-                , $this->left + $this->width / 2
-                , $this->top
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, $this->hasExists('right-top'), false, false),
+                $this->width / 2,
+                $this->height / 3,
+                $this->left + $this->width / 2,
+                $this->top,
+                $this->mode
             ),
-            $this->setImage(next($list)
-                , $this->width / 2
-                , $this->height / 3
-                , $this->left + $this->width / 2
-                , $this->top + $this->height / 3
-                , $this->mode
+            $this->setImage(
+                next($list),
+                $this->width / 2,
+                $this->height / 3,
+                $this->left + $this->width / 2,
+                $this->top + $this->height / 3,
+                $this->mode
             ),
-            $this->setImage($this->radius(next($list), false, false, false, $this->hasExists('right-bottom'))
-                , $this->width / 2
-                , $this->height / 3
-                , $this->left + $this->width / 2
-                , $this->top + $this->height / 3 * 2
-                , $this->mode
+            $this->setImage(
+                $this->radius(next($list), false, false, false, $this->hasExists('right-bottom')),
+                $this->width / 2,
+                $this->height / 3,
+                $this->left + $this->width / 2,
+                $this->top + $this->height / 3 * 2,
+                $this->mode
             ),
         ];
     }

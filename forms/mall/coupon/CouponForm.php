@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -74,8 +75,22 @@ class CouponForm extends Model
     {
         return [
             [['couponMember'], 'trim'],
-            [['id', 'mall_id', 'type', 'pic_url', 'total_count', 'is_join', 'sort', 'expire_type', 'expire_day',
-                'appoint_type', 'is_member', 'coupon_num', 'can_receive_count', 'is_expired'], 'integer'],
+            [[
+                'id',
+                'mall_id',
+                'type',
+                'pic_url',
+                'total_count',
+                'is_join',
+                'sort',
+                'expire_type',
+                'expire_day',
+                'appoint_type',
+                'is_member',
+                'coupon_num',
+                'can_receive_count',
+                'is_expired'
+            ], 'integer'],
             [['min_price', 'sub_price', 'discount_limit'], 'number', 'min' => 0, 'max' => 99999999],
             [['begin_time', 'end_time', 'user_id_list', 'cat_id_list', 'goods_id_list'], 'safe'],
             [['name', 'keyword', 'app_share_title', 'app_share_pic'], 'string', 'max' => 255],
@@ -185,8 +200,9 @@ class CouponForm extends Model
         ];
     }
 
-    public function getOptionList() {
-        
+    public function getOptionList()
+    {
+
         $list = Coupon::find()->where([
             'mall_id' => \Yii::$app->mall->id,
             'is_delete' => 0,
@@ -436,7 +452,12 @@ class CouponForm extends Model
             $this->couponMember = $this->couponMember && $this->is_member ? $this->couponMember : [];
             foreach ($this->couponMember as $v) {
                 $array[] = [
-                    \Yii::$app->mall->id, $model->id, $v, 0, date("Y-m-d H:i:s"), '0000-00-00 00:00:00',
+                    \Yii::$app->mall->id,
+                    $model->id,
+                    $v,
+                    0,
+                    date("Y-m-d H:i:s"),
+                    '0000-00-00 00:00:00',
                 ];
             }
             if (isset($array)) {

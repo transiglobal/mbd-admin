@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -161,7 +162,8 @@ class ActivityForm extends Model
             $query = $this->setDate($query);
             $query = $this->setKeyword($query);
             $query = $this->setStatus($query);
-            $query->orderBy("CASE
+            $query->orderBy(
+                "CASE
                     WHEN `open_date` = '" . date('Y-m-d') . "' THEN
 	                    1
                     WHEN `open_date` > '" . date('Y-m-d') . "' THEN
@@ -431,7 +433,8 @@ class ActivityForm extends Model
      * @param BaseActiveQuery $query
      * @return mixed
      */
-    private function setDate($query) {
+    private function setDate($query)
+    {
         if (isset($this->search['date_start']) && $this->search['date_start'] && isset($this->search['date_end']) && $this->search['date_end']) {
             $startH = date('H', strtotime($this->search['date_start']));
             $endH = date('H', strtotime($this->search['date_end']));

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -77,8 +78,8 @@
         <el-button @click="batchSetting" size="small" type="primary">批量设置</el-button>
 
         <el-dialog
-                :visible.sync="dialogVisible"
-                width="50%">
+            :visible.sync="dialogVisible"
+            width="50%">
             <div slot="title">
                 <div flex="dir:left">
                     <div class="batch-title">批量修改</div>
@@ -89,10 +90,10 @@
             <div flex="dir:left box:first">
                 <div class="batch-box-left" flex="dir:top">
                     <div v-for="(item, index) in newBatchList"
-                         :key='item.key'
-                         :class="{'batch-div-active': currentBatch === item.key ? true : false}"
-                         @click="currentBatch = item.key"
-                         flex="main:center">
+                        :key='item.key'
+                        :class="{'batch-div-active': currentBatch === item.key ? true : false}"
+                        @click="currentBatch = item.key"
+                        flex="main:center">
                         {{item.name}}
                     </div>
                 </div>
@@ -103,10 +104,10 @@
                                 <el-select size="small" v-model="member.level" placeholder="请选择会员等级">
                                     <el-option key="普通用户" label="普通用户" :value="0"></el-option>
                                     <el-option
-                                      v-for="item in mallMembers"
-                                      :key="item.name"
-                                      :label="item.name"
-                                      :value="item.level">
+                                        v-for="item in mallMembers"
+                                        :key="item.name"
+                                        :label="item.name"
+                                        :value="item.level">
                                     </el-option>
                                 </el-select>
                             </el-form-item>
@@ -168,7 +169,7 @@
             // 列表选中的数据
             chooseList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -178,14 +179,14 @@
              */
             batchList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
             // 批量操作额外参数
             batchExtraParams: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return []
                 }
             },
@@ -219,10 +220,9 @@
                 },
                 dialogTitle: '',
                 newBatchList: [],
-                baseBatchList: [
-                    {
+                baseBatchList: [{
                         name: '会员等级',
-                        key: 'member-level',// 唯一
+                        key: 'member-level', // 唯一
                     },
                     {
                         name: '积分',
@@ -250,7 +250,7 @@
             },
             batchAction(data) {
                 let self = this;
-                self.batchExtraParams.forEach(function (item) {
+                self.batchExtraParams.forEach(function(item) {
                     data.params[item.key] = item.value;
                 });
                 self.$confirm(data.content, '提示', {
@@ -278,8 +278,7 @@
                         self.$message.error(e.data.msg);
                         self.btnLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             getList() {
                 this.$emit('to-search')
@@ -327,9 +326,9 @@
                             params: params
                         });
                         break;
-                    // 自定义批量设置
+                        // 自定义批量设置
                     default:
-                        self.batchList.forEach(function (item) {
+                        self.batchList.forEach(function(item) {
                             if (self.currentBatch === item.key) {
                                 Object.assign(params, item.params);
                                 self.batchAction({
@@ -349,10 +348,10 @@
                     return false;
                 }
                 self.newBatchList = [];
-                self.baseBatchList.forEach(function (item) {
+                self.baseBatchList.forEach(function(item) {
                     self.newBatchList.push(item);
                 });
-                self.batchList.forEach(function (item) {
+                self.batchList.forEach(function(item) {
                     self.newBatchList.push(item)
                 });
                 self.currentBatch = self.newBatchList[0].key;

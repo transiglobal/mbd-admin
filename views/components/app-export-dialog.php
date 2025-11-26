@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
 ?>
 <style>
-    .app-export-dialog .el-dialog__body .el-checkbox + .el-checkbox {
+    .app-export-dialog .el-dialog__body .el-checkbox+.el-checkbox {
         margin-left: 0;
     }
 
@@ -41,9 +42,9 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
     <div class="app-export-dialog" style="display: inline-block">
         <el-button @click="confirm" type="primary" size="small">批量导出</el-button>
         <el-dialog
-                title="选择导出信息"
-                :visible.sync="dialogVisible"
-                width="50%">
+            title="选择导出信息"
+            :visible.sync="dialogVisible"
+            width="50%">
             <form target="_blank" :action="action_url" method="post">
                 <div class="modal-body">
                     <input name="_csrf" type="hidden" id="_csrf" value="<?= Yii::$app->request->csrfToken ?>">
@@ -51,11 +52,11 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                     <input name="fields" :value="checkedFields" type="hidden">
                     <input v-for="(value,key,index) in params" :name="key" :value="value" type="hidden">
                     <el-checkbox class="all-choose" :indeterminate="isIndeterminate" v-model="checkAll"
-                                 @change="exportCheckAll">全选
+                        @change="exportCheckAll">全选
                     </el-checkbox>
                     <el-checkbox-group class="choose-list" v-model="checkedFields" @change="exportCheck">
                         <el-checkbox class="export-checkbox" v-for="item in field_list" :key="item.key"
-                                     :label="item.key">{{item.value}}
+                            :label="item.key">{{item.value}}
                         </el-checkbox>
                     </el-checkbox-group>
                 </div>
@@ -75,7 +76,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
             action_url: {
                 type: String,
                 default: '<?= $url ?>'
-            },//跳转路由
+            }, //跳转路由
         },
         data() {
             return {

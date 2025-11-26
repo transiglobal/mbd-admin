@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -20,13 +21,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -48,7 +49,7 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -70,43 +71,43 @@
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="100">
+                    prop="id"
+                    label="ID"
+                    width="100">
                 </el-table-column>
                 <el-table-column
-                        label="收件人姓名"
-                        width="120">
+                    label="收件人姓名"
+                    width="120">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="联系方式"
-                        width="120">
+                    label="联系方式"
+                    width="120">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.mobile}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="详细地址" width="400">
+                    label="详细地址" width="400">
                     <template slot-scope="scope">
                         <app-ellipsis :line="2">{{scope.row.address}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="备注">
+                    label="备注">
                     <template slot-scope="scope">
                         <app-ellipsis :line="2">{{scope.row.remark}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作">
+                    label="操作">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" size="small" type="text" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -124,11 +125,11 @@
 
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        hide-on-single-page
-                        layout="prev, pager, next, jumper"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    hide-on-single-page
+                    layout="prev, pager, next, jumper"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -162,17 +163,17 @@
                         this.$message.success(e.data.msg);
                         this.list = e.data.data.list;
                         this.pageCount = e.data.data.pagination.page_count;
-                    }else{
+                    } else {
                         this.$alert(e.data.msg, '提示', {
-                          confirmButtonText: '确定'
+                            confirmButtonText: '确定'
                         })
-                }
+                    }
                 }).catch(e => {
                     this.listLoading = false;
                     this.$alert(e.data.msg, '提示', {
-                      confirmButtonText: '确定'
+                        confirmButtonText: '确定'
                     })
-                });        
+                });
             },
 
             pagination(currentPage) {
@@ -237,7 +238,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

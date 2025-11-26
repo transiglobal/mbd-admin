@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -31,7 +32,7 @@
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'mall/order-form/list'})">
+                        @click="$navigate({r:'mall/order-form/list'})">
                         表单列表
                     </span>
                 </el-breadcrumb-item>
@@ -46,16 +47,16 @@
                             <template slot='label'>
                                 <span>表单状态</span>
                                 <el-tooltip effect="dark"
-                                        placement="top">
-                                    <div slot="content">此表单只适用于结算页面<br/>开启自定义表单后，结算页面的买家留言将取消</div>
+                                    placement="top">
+                                    <div slot="content">此表单只适用于结算页面<br />开启自定义表单后，结算页面的买家留言将取消</div>
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
                             <div>
                                 <el-switch
-                                        v-model="ruleForm.status"
-                                        :active-value="1"
-                                        :inactive-value="0">
+                                    v-model="ruleForm.status"
+                                    :active-value="1"
+                                    :inactive-value="0">
                                 </el-switch>
                             </div>
                         </el-form-item>
@@ -82,12 +83,16 @@
         data() {
             return {
                 rules: {
-                    name: [
-                        {required: true, message: '请输入表单名称', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '请选择表单状态', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入表单名称',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '请选择表单状态',
+                        trigger: 'change'
+                    }, ],
                 },
                 ruleForm: {
                     status: 0,
@@ -109,11 +114,11 @@
                             this.$message.error('至少添加一项表单设置');
                             return;
                         }
-                        self.ruleForm.value.forEach(function (item, index) {
-//                            if (item.key === 'date') {
-//                                item.default = dayjs(item.default).isValid()
-//                                    ? dayjs(item.default).format('YYYY-MM-DD') : '';
-//                            }
+                        self.ruleForm.value.forEach(function(item, index) {
+                            //                            if (item.key === 'date') {
+                            //                                item.default = dayjs(item.default).isValid()
+                            //                                    ? dayjs(item.default).format('YYYY-MM-DD') : '';
+                            //                            }
                         });
 
                         self.btnLoading = true;
@@ -166,7 +171,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail(getQuery('id'));
             } else {

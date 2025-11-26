@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @link:http://www.mgy.cn/
- * @copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * @link:https://www.transiglobal.com
+ * @copyright: Copyright (c) 2018 云南传米科技有限公司
  *
  * Created by PhpStorm.
  * User: 风哀伤
@@ -57,16 +58,16 @@ class DistrictArr
      */
     public static function getList(&$arr, $level = null)
     {
-        $treeData = [];// 保存结果
+        $treeData = []; // 保存结果
         $catList = $arr;
         foreach ($catList as &$item) {
             if ($level && $item['level'] == $level) {
                 continue;
             }
             $parent_id = $item['parent_id'];
-            if (isset($catList[$parent_id]) && !empty($catList[$parent_id])) {// 肯定是子分类
+            if (isset($catList[$parent_id]) && !empty($catList[$parent_id])) { // 肯定是子分类
                 $catList[$parent_id]['list'][] = &$catList[$item['id']];
-            } else {// 肯定是一级分类
+            } else { // 肯定是一级分类
                 $treeData[] = &$catList[$item['id']];
             }
         }
@@ -157,9 +158,7 @@ class DistrictArr
             'code' => 0,
             'msg' => '',
             'data' => [
-                'district' => [
-
-                ]
+                'district' => []
             ]
         ];
         $county = [];
@@ -223,15 +222,15 @@ class DistrictArr
             return $data;
         }
         $arr = self::getArr();
-        $treeData = [];// 保存结果
+        $treeData = []; // 保存结果
         $catList = &$arr;
         foreach ($catList as &$item) {
             $item['selected'] = false;
             $item['show'] = false;
             $parent_id = $item['parent_id'];
-            if (isset($catList[$parent_id]) && !empty($catList[$parent_id])) {// 肯定是子分类
+            if (isset($catList[$parent_id]) && !empty($catList[$parent_id])) { // 肯定是子分类
                 $catList[$parent_id]['list'][] = &$catList[$item['id']];
-            } else {// 肯定是一级分类
+            } else { // 肯定是一级分类
                 $treeData[] = &$catList[$item['id']];
             }
         }

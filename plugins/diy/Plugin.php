@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -40,11 +41,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/diy/mall/market/list',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => 'DIY首页',
-//                'route' => 'plugin/diy/mall/home/index',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => 'DIY首页',
+            //                'route' => 'plugin/diy/mall/home/index',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             [
                 'name' => '微页面',
                 'route' => 'plugin/diy/mall/template/index',
@@ -91,9 +92,7 @@ class Plugin extends \app\plugins\Plugin
         ];
     }
 
-    public function handler()
-    {
-    }
+    public function handler() {}
 
     public function getOrderCreatedHandleClass()
     {

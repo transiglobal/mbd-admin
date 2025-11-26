@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/16 16:11
  */
@@ -506,7 +507,7 @@ class MsgNotifyController extends Controller
             }
 
             return 'success';
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
     }
@@ -557,9 +558,9 @@ class MsgNotifyController extends Controller
             if (!$res) {
                 throw new \Exception((new Model)->getErrorMsg($express));
             }
-            
+
             return 'success';
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
     }

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/12/11 15:18
  */
@@ -243,7 +244,7 @@ class PaymentController extends ApiController
     {
         try {
             $is_need_pay_password = \Yii::$app->request->get('is_need_pay_password');
-            $is_need_pay_password = in_array($is_need_pay_password, [0,1]) ? $is_need_pay_password : 1;
+            $is_need_pay_password = in_array($is_need_pay_password, [0, 1]) ? $is_need_pay_password : 1;
             \Yii::$app->payment->payBuyBalance($id, $pay_password, ['is_need_pay_password' => $is_need_pay_password]);
             return [
                 'code' => 0,

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -75,7 +75,7 @@ class BookingOrderSubmitForm extends OrderSubmitForm
 
         $newOrderForm = [];
         if ($goods->is_order_form) {
-        // 开启下单表单 且 用商城的表单表单
+            // 开启下单表单 且 用商城的表单表单
             if ($goods->order_form_type == 1) {
                 // 商城默认表单
                 /** @var Form $form */
@@ -138,10 +138,10 @@ class BookingOrderSubmitForm extends OrderSubmitForm
             $select = [
                 '*',
                 '(st_distance(point(longitude, latitude), point('
-                . $formData['longitude']
-                . ','
-                . $formData['latitude']
-                . ')) * 111195) as distance'
+                    . $formData['longitude']
+                    . ','
+                    . $formData['latitude']
+                    . ')) * 111195) as distance'
             ];
         } else {
             $select = ['*'];

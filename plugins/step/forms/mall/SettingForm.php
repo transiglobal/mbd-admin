@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\step\forms\mall;
 
 use app\core\response\ApiCode;
@@ -47,14 +49,24 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['convert_max', 'convert_ratio', 'invite_ratio', 'is_share', 'is_sms', 'is_mail', 'is_print', 'is_territorial_limitation',
-                'is_integral', 'is_coupon'], 'integer'],
-            [['rule', 'activity_rule','share_pic', 'share_title'], 'string', 'max' => 2000],
+            [[
+                'convert_max',
+                'convert_ratio',
+                'invite_ratio',
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_territorial_limitation',
+                'is_integral',
+                'is_coupon'
+            ], 'integer'],
+            [['rule', 'activity_rule', 'share_pic', 'share_title'], 'string', 'max' => 2000],
             [['qrcode_title'], 'string', 'min' => 0, 'max' => 12],
             [['title', 'remind_at', 'currency_name', 'ranking_pic', 'activity_pic'], 'string', 'max' => 255],
-            [['invite_ratio'], 'integer','min' => 0, 'max' => 1000],
-            [['convert_ratio'], 'integer','min' => 1, 'max' => 999999999],
-            [['convert_max', 'ranking_num'], 'integer','min' => 0, 'max' => 999999999],
+            [['invite_ratio'], 'integer', 'min' => 0, 'max' => 1000],
+            [['convert_ratio'], 'integer', 'min' => 1, 'max' => 999999999],
+            [['convert_max', 'ranking_num'], 'integer', 'min' => 0, 'max' => 999999999],
             [['qrcode_pic', 'step_poster', 'goods_poster'], 'trim'],
             [['convert_ratio', 'remind_at', 'invite_ratio', 'qrcode_pic'], 'required'],
             [['ranking_num', 'convert_max', 'send_type'], 'default', 'value' => 0],
@@ -141,7 +153,7 @@ class SettingForm extends Model
             if ($model->save()) {
                 $time = strtotime($model->remind_at) - time() + 10;
                 if ($time < 0) {
-                    $time +=24*60*60;
+                    $time += 24 * 60 * 60;
                 }
                 $id = \Yii::$app->queue->delay($time)->push(new StepRemindJob([
                     'model' => $model,

@@ -1,9 +1,10 @@
 <?php
 
 use app\models\License;
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_SETTING);
@@ -11,11 +12,11 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
 $hostInfo = \Yii::$app->request->hostInfo;
 
 $string = '';
-if(strpos($hostInfo,'http://') !== false){ 
+if (strpos($hostInfo, 'http://') !== false) {
     $string = 'http://';
 }
 
-if(strpos($hostInfo,'https://') !== false){ 
+if (strpos($hostInfo, 'https://') !== false) {
     $string = 'https://';
 }
 
@@ -25,7 +26,9 @@ $license = License::find()->andWhere(['domain' => $hostInfo, 'is_delete' => 0])-
 $license = json_encode($license);
 
 ?>
-<script>const passportBg = '<?=($indSetting && !empty($indSetting['passport_bg'])) ? $indSetting['passport_bg'] : ''?>';</script>
+<script>
+    const passportBg = '<?= ($indSetting && !empty($indSetting['passport_bg'])) ? $indSetting['passport_bg'] : '' ?>';
+</script>
 <style>
     .login {
         width: 100%;
@@ -58,7 +61,8 @@ $license = json_encode($license);
         height: 50px;
     }
 
-    .username, password {
+    .username,
+    password {
         margin-bottom: 20px;
     }
 
@@ -166,20 +170,20 @@ $license = json_encode($license);
                 <img v-if="user_type == 2" class="logo" :src="roleSetting.logo" alt="">
                 <img v-else class="logo" :src="login_logo" alt="">
                 <el-form :model="ruleForm" class="login-form" :rules="rules2" ref="ruleForm" label-width="0"
-                         size="small">
+                    size="small">
                     <div class="form-title">{{user_type == 1 ? '管理员登录' : roleSetting.name}}</div>
                     <el-form-item prop="username">
                         <el-input @keyup.enter.native="login('ruleForm')" placeholder="请输入用户名"
-                                  v-model="ruleForm.username"></el-input>
+                            v-model="ruleForm.username"></el-input>
                     </el-form-item>
                     <el-form-item prop="password">
                         <el-input @keyup.enter.native="login('ruleForm')" type="password" placeholder="请输入密码"
-                                  v-model="ruleForm.password"></el-input>
+                            v-model="ruleForm.password"></el-input>
                     </el-form-item>
                     <el-form-item prop="pic_captcha">
                         <el-input @keyup.enter.native="login('ruleForm')" placeholder="验证码"
-                                  style="width: 140px"
-                                  v-model="ruleForm.pic_captcha"></el-input>
+                            style="width: 140px"
+                            v-model="ruleForm.pic_captcha"></el-input>
                         <img :src="pic_captcha_src" class="pic-captcha" @click="loadPicCaptcha">
                     </el-form-item>
                     <el-form-item>
@@ -187,16 +191,18 @@ $license = json_encode($license);
                     </el-form-item>
                     <el-form-item>
                         <el-button class="login-btn" :loading="btnLoading" round type="primary"
-                                   @click="login('ruleForm')">登录
+                            @click="login('ruleForm')">登录
                         </el-button>
                     </el-form-item>
                 </el-form>
                 <img class="logo" :src="roleSetting.logo" alt="">
                 <div v-if="user_type == 1" class="register_box">
                     <span class="register" @click="forget">忘记密码?</span>
-                    <?php if ($indSetting
+                    <?php if (
+                        $indSetting
                         && isset($indSetting['open_register'])
-                        && $indSetting['open_register'] == 1) : ?>
+                        && $indSetting['open_register'] == 1
+                    ) : ?>
                         <span class="register" style="border-left: 1px solid #a9a9a9;" @click="register">注册账号</span>
                     <?php endif; ?>
                 </div>
@@ -212,7 +218,7 @@ $license = json_encode($license);
                 <template v-else>
                     <?php if ($indSetting && !empty($indSetting['copyright'])) : ?>
                         <a style="text-decoration: none" href="<?= $indSetting['copyright_url'] ?? '' ?>"
-                           target="_blank"><?= $indSetting['copyright'] ?></a>
+                            target="_blank"><?= $indSetting['copyright'] ?></a>
                     <?php else : ?>
                         <a href="#" target="_blank">底部版权</a>
                     <?php endif; ?>
@@ -250,15 +256,21 @@ $license = json_encode($license);
                 },
                 roleSetting: {},
                 rules2: {
-                    username: [
-                        {required: true, message: '请输入用户名', trigger: 'blur'},
-                    ],
-                    password: [
-                        {required: true, message: '请输入密码', trigger: 'blur'},
-                    ],
-                    pic_captcha: [
-                        {required: true, message: '请输入右侧图片上的文字', trigger: 'blur'},
-                    ],
+                    username: [{
+                        required: true,
+                        message: '请输入用户名',
+                        trigger: 'blur'
+                    }, ],
+                    password: [{
+                        required: true,
+                        message: '请输入密码',
+                        trigger: 'blur'
+                    }, ],
+                    pic_captcha: [{
+                        required: true,
+                        message: '请输入右侧图片上的文字',
+                        trigger: 'blur'
+                    }, ],
                 },
                 pic_captcha_src: null,
                 license: '<?= $license ?>'
@@ -293,7 +305,10 @@ $license = json_encode($license);
                                 });
                             } else {
                                 if (e.data.data && e.data.data.register) {
-                                    this.$navigate({r: 'admin/passport/register', active: 3});
+                                    this.$navigate({
+                                        r: 'admin/passport/register',
+                                        active: 3
+                                    });
                                 }
                                 this.loadPicCaptcha();
                                 this.$message.error(e.data.msg);
@@ -325,8 +340,7 @@ $license = json_encode($license);
                         r: 'site/pic-captcha',
                         refresh: true,
                     },
-                }).then(response => {
-                }).catch(response => {
+                }).then(response => {}).catch(response => {
                     if (response.data.url) {
                         this.pic_captcha_src = response.data.url;
                     }
@@ -347,7 +361,7 @@ $license = json_encode($license);
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.mall_id = getQuery('mall_id');
             this.user_type = this.mall_id ? '2' : '1';
             let height = document.body.clientHeight;

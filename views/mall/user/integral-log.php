@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -22,13 +23,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -50,10 +51,11 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
+
     .show-img {
         position: fixed;
         top: 0;
@@ -63,6 +65,7 @@
         width: 100%;
         height: 100%;
     }
+
     .show-img img {
         max-height: 100%;
         max-width: 100%;
@@ -76,8 +79,8 @@
             <div>
                 <span>积分记录</span>
                 <div style="float: right;margin: -5px 0">
-                    <app-new-export-dialog-2 
-                        :field_list='export_list' 
+                    <app-new-export-dialog-2
+                        :field_list='export_list'
                         :params="searchData"
                         action_url="mall/user/integral-log"
                         @selected="exportConfirm">
@@ -87,11 +90,11 @@
         </div>
         <div class="table-body">
             <el-date-picker size="small" v-model="date" type="datetimerange"
-                            style="float: left"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至" start-placeholder="开始日期"
-                            @change="selectDateTime"
-                            end-placeholder="结束日期">
+                style="float: left"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                range-separator="至" start-placeholder="开始日期"
+                @change="selectDateTime"
+                end-placeholder="结束日期">
             </el-date-picker>
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入昵称/订单号搜索" v-model="keyword" clearable @clear="search">
@@ -130,13 +133,13 @@
             <!--工具条 批量操作和分页-->
             <el-col :span="24" class="toolbar">
                 <el-pagination
-                        background
-                        layout="prev, pager, next, jumper"
-                        @current-change="pageChange"
-                        :page-size="pagination.pageSize"
-                        :total="pagination.total_count"
-                        style="float:right;margin:15px"
-                        v-if="pagination">
+                    background
+                    layout="prev, pager, next, jumper"
+                    @current-change="pageChange"
+                    :page-size="pagination.pageSize"
+                    :total="pagination.total_count"
+                    style="float:right;margin:15px"
+                    v-if="pagination">
                 </el-pagination>
             </el-col>
         </div>
@@ -229,8 +232,8 @@
                 this.listLoading = true;
             },
         },
-    mounted: function() {
-        this.getList();
-    }
-});
+        mounted: function() {
+            this.getList();
+        }
+    });
 </script>

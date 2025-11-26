@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2019 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019年10月11日 14:15:22
  */
@@ -104,7 +105,7 @@ class Plugin extends \app\plugins\Plugin
             }
 
             return true;
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('定制商品插件更新模板失败');
             \Yii::error($exception);
             return false;

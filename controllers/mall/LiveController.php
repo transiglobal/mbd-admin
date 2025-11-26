@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -52,7 +53,6 @@ class LiveController extends MallController
                 $form->attributes = \Yii::$app->request->post('form');
                 return $this->asJson($form->save());
             } else {
-
             }
         } else {
             return $this->render('goods-edit');
@@ -95,7 +95,6 @@ class LiveController extends MallController
                 $form->attributes = \Yii::$app->request->post('form');
                 return $this->asJson($form->save());
             } else {
-
             }
         } else {
             return $this->render('live-edit');
@@ -110,7 +109,6 @@ class LiveController extends MallController
                 $form->attributes = \Yii::$app->request->post('form');
                 return $this->asJson($form->save());
             } else {
-
             }
         } else {
             return $this->render('add-goods');

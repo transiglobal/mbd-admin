@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-wechat-reply');
@@ -17,22 +18,27 @@ Yii::$app->loadViewComponent('app-wechat-reply');
         margin-top: 12px;
         padding: 9px 15px;
     }
+
     .form_box .form-item .el-form-item__content .el-input {
         width: 345px;
     }
+
     .form_box .form-item .select-input .el-input .el-input--suffix {
         width: 124px;
     }
+
     .add-btn .el-button {
         background-color: #fff;
         padding: 9px 20px;
         border-color: #409EFF;
         color: #409EFF;
     }
+
     .select-input {
         position: relative;
         margin-bottom: 20px;
     }
+
     .select-input .del-keyword-btn {
         position: absolute;
         left: 365px;
@@ -40,6 +46,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
         padding: 0;
         border: 0;
     }
+
     .line-text {
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -48,24 +55,23 @@ Yii::$app->loadViewComponent('app-wechat-reply');
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" class="el-card-app" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span
                         style="color: #409EFF;cursor: pointer"
-                        @click="$navigate({r:'mall/wechat/reply',tab: 'two'})"
-                    >关键词回复</span>
+                        @click="$navigate({r:'mall/wechat/reply',tab: 'two'})">关键词回复</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>{{edit ? '编辑规则':'新建规则'}}</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <div class="form_box">
             <el-form :model="form" ref="form" :rules="rules" size="small" label-width="150px">
-                <el-form-item class="form-item" label="规则名称" prop="name" >
+                <el-form-item class="form-item" label="规则名称" prop="name">
                     <el-input size='small' v-model="form.name" placeholder="请输入规则名称" show-word-limit maxlength="15"></el-input>
                 </el-form-item>
-                <el-form-item class="form-item" label="关键词" prop="keyword" >
+                <el-form-item class="form-item" label="关键词" prop="keyword">
                     <div v-for="(item,index) in form.keyword_list" :key="index" class="select-input">
                         <el-input placeholder="请输入关键词" v-model="item.name" show-word-limit maxlength="15">
                             <el-select v-model="item.status" slot="prepend" placeholder="请选择">
@@ -131,7 +137,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                             </template>
                         </el-table-column>
                     </el-table>
-                        <el-button plain @click="addContent" size="small">+添加回复</el-button>
+                    <el-button plain @click="addContent" size="small">+添加回复</el-button>
                     <div class="add-btn">
                     </div>
                 </el-form-item>
@@ -164,27 +170,37 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 voice_url: '',
                 pic_url: '',
                 form: {
-                    keyword_list: [
-                        {status: 0, content: ''}
-                    ],
+                    keyword_list: [{
+                        status: 0,
+                        content: ''
+                    }],
                     show_reply_list: [],
                     status: 0,
                     name: ''
                 },
                 keyword_item: {
-                    status: 0, content: ''
+                    status: 0,
+                    content: ''
                 },
                 rules: {
-                    name: [
-                        {message: '请填写规则名称', trigger: 'blur', required: true},
-                        { min: 1, max: 15, message: '长度在 1 到 15 个字', trigger: 'blur' }
+                    name: [{
+                            message: '请填写规则名称',
+                            trigger: 'blur',
+                            required: true
+                        },
+                        {
+                            min: 1,
+                            max: 15,
+                            message: '长度在 1 到 15 个字',
+                            trigger: 'blur'
+                        }
                     ],
                 },
             };
         },
         methods: {
             destroyReply(index) {
-                this.form.show_reply_list.splice(index,1);
+                this.form.show_reply_list.splice(index, 1);
             },
             update(e) {
                 this.text = e.text
@@ -202,13 +218,13 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 this.pic_url = '';
                 this.valid = true;
                 this.replyForm = null;
-                setTimeout(()=>{
+                setTimeout(() => {
                     this.replyForm = JSON.parse(JSON.stringify(item));
                 })
             },
             addContent() {
                 this.replyForm = null;
-                setTimeout(()=>{
+                setTimeout(() => {
                     this.dialogVisible = true;
                     this.text = '';
                     this.video_url = '';
@@ -223,20 +239,20 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 })
             },
             addRlue() {
-                if(!this.valid) {
+                if (!this.valid) {
                     return false;
-                }else {
+                } else {
                     this.dialogBtnLoading = true;
-                    if(this.replyForm.type == 0) {
+                    if (this.replyForm.type == 0) {
                         this.replyForm.content = this.text;
                     }
-                    if(this.replyForm.type == 1) {
+                    if (this.replyForm.type == 1) {
                         this.replyForm.url = this.pic_url;
                     }
-                    if(this.replyForm.type == 2) {
+                    if (this.replyForm.type == 2) {
                         this.replyForm.url = this.voice_url;
                     }
-                    if(this.replyForm.type == 3) {
+                    if (this.replyForm.type == 3) {
                         this.replyForm.url = this.video_url;
                     }
                     request({
@@ -249,13 +265,13 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                         this.dialogBtnLoading = false;
                         if (e.data.code == 0) {
                             this.dialogVisible = false;
-                            if(this.replyForm.id > 0) {
-                                this.form.show_reply_list.splice(+this.replyForm.index -1, 1,this.replyForm)
-                            }else {
+                            if (this.replyForm.id > 0) {
+                                this.form.show_reply_list.splice(+this.replyForm.index - 1, 1, this.replyForm)
+                            } else {
                                 this.replyForm.id = e.data.data;
-                                this.replyForm.index = this.form.show_reply_list.length +1;
+                                this.replyForm.index = this.form.show_reply_list.length + 1;
                                 this.form.show_reply_list.push(this.replyForm);
-                                this.$nextTick(()=>{
+                                this.$nextTick(() => {
                                     this.$refs.reply_table.bodyWrapper.scrollTop = 999999;
                                 })
                             }
@@ -274,13 +290,13 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 this.form.keyword_list.push(item)
             },
             destroy(index) {
-                this.form.keyword_list.splice(index,1)
+                this.form.keyword_list.splice(index, 1)
             },
             store() {
                 let self = this;
                 self.btnLoading = true;
                 this.form.reply_list = [];
-                for(let item of this.form.show_reply_list) {
+                for (let item of this.form.show_reply_list) {
                     this.form.reply_list.push(item.id)
                 }
                 request({
@@ -293,9 +309,9 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                     self.btnLoading = false;
                     if (e.data.code == 0) {
                         self.$message.success(e.data.msg);
-                        setTimeout(function () {
+                        setTimeout(function() {
                             navigateTo({
-                                r:'mall/wechat/reply',
+                                r: 'mall/wechat/reply',
                                 tab: 'two'
                             })
                         }, 1000);
@@ -320,7 +336,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                     self.cardLoading = false;
                     if (e.data.code == 0) {
                         self.form = e.data.data;
-                        for(let index in this.form.show_reply_list) {
+                        for (let index in this.form.show_reply_list) {
                             this.form.show_reply_list[index].index = +index + 1;
                         }
                     } else {
@@ -331,7 +347,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail(getQuery('id'));
                 this.edit = true;

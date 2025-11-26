@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -137,21 +138,21 @@ class IndexForm extends Model
             $H = strlen($miaoshaGoods['open_time']) > 1 ? $miaoshaGoods['open_time'] : '0' . $miaoshaGoods['open_time'];
             $startTime = strtotime($miaoshaGoods['open_date'] . ' ' . $H . ':00:00');
             if (strtotime($miaoshaGoods['open_date']) < strtotime(date('Y-m-d'))) {
-                $miaoshaStatus = 0;// 已结束
+                $miaoshaStatus = 0; // 已结束
                 $miaoshaStatusLabel = '已结束';
                 $miaoshaTime = 0;
             } elseif ($miaoshaGoods['open_date'] == date('Y-m-d')) {
                 if ($miaoshaGoods['open_time'] > date('H')) {
-                    $miaoshaStatus = 2;// 未开始
+                    $miaoshaStatus = 2; // 未开始
                     $miaoshaStatusLabel = '未开始';
                     $miaoshaTime = $startTime - time();
                 } elseif ($miaoshaGoods['open_time'] == date('H')) {
-                    $miaoshaStatus = 1;// 正在进行中
+                    $miaoshaStatus = 1; // 正在进行中
                     $miaoshaStatusLabel = '正在进行中';
                     $time = strtotime(date('Y-m-d H') . ':00:00') + 60 * 60;
                     $miaoshaTime = $time - time();
                 } else {
-                    $miaoshaStatus = 0;// 已结束
+                    $miaoshaStatus = 0; // 已结束
                     $miaoshaStatusLabel = '已结束';
                     $miaoshaTime = 0;
                 }
@@ -197,7 +198,7 @@ class IndexForm extends Model
                         if ($attrInfo['price'] - $item['attrs']['price']) {
                             $item['reduce_price'] = price_format($reducePrice);
                         }
-                    }catch (\Exception $exception) {
+                    } catch (\Exception $exception) {
                     }
                 }
             } else {

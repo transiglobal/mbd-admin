@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -51,7 +52,7 @@ class QrCodeForm extends Model
             }
 
             if ($this->is_clerk_enter) {
-                $clerkUser= ClerkUser::find()->where([
+                $clerkUser = ClerkUser::find()->where([
                     'mall_id' => \Yii::$app->mall->id,
                     'mch_id' => \Yii::$app->user->identity->mch_id,
                     'is_delete' => 0,
@@ -71,7 +72,7 @@ class QrCodeForm extends Model
                     'qr_code' => $res
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage()

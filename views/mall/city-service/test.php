@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
 <style>
     .set-el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -32,12 +33,11 @@
         </div>
         <div class="table-body" v-loading="listLoading">
             <el-tabs v-model="activeName" @tab-click="handleClick">
-                <el-tab-pane 
+                <el-tab-pane
                     v-for="tab in tabs"
                     :key="tab.value"
-                    :label="tab.label" 
-                    :name="tab.value"
-                >
+                    :label="tab.label"
+                    :name="tab.value">
                 </el-tab-pane>
             </el-tabs>
             <!-- 顺丰 -->
@@ -51,36 +51,36 @@
                     :data="list"
                     style="width: 100%">
                     <el-table-column
-                      label="日期"
-                      width="180">
-                      <template slot-scope="scope">
-                        <i class="el-icon-time"></i>
-                        <span style="margin-left: 10px">{{ scope.row.date }}</span>
-                      </template>
+                        label="日期"
+                        width="180">
+                        <template slot-scope="scope">
+                            <i class="el-icon-time"></i>
+                            <span style="margin-left: 10px">{{ scope.row.date }}</span>
+                        </template>
                     </el-table-column>
                     <el-table-column
-                      label="姓名"
-                      width="180">
-                      <template slot-scope="scope">
-                        <el-popover trigger="hover" placement="top">
-                          <p>姓名: {{ scope.row.name }}</p>
-                          <p>住址: {{ scope.row.address }}</p>
-                          <div slot="reference" class="name-wrapper">
-                            <el-tag size="medium">{{ scope.row.name }}</el-tag>
-                          </div>
-                        </el-popover>
-                      </template>
+                        label="姓名"
+                        width="180">
+                        <template slot-scope="scope">
+                            <el-popover trigger="hover" placement="top">
+                                <p>姓名: {{ scope.row.name }}</p>
+                                <p>住址: {{ scope.row.address }}</p>
+                                <div slot="reference" class="name-wrapper">
+                                    <el-tag size="medium">{{ scope.row.name }}</el-tag>
+                                </div>
+                            </el-popover>
+                        </template>
                     </el-table-column>
                     <el-table-column label="操作">
-                      <template slot-scope="scope">
-                        <!-- <el-button
+                        <template slot-scope="scope">
+                            <!-- <el-button
                           size="mini"
                           @click="handleEdit(scope.$index, scope.row)">编辑</el-button>
                         <el-button
                           size="mini"
                           type="danger"
                           @click="handleDelete(scope.$index, scope.row)">删除</el-button> -->
-                      </template>
+                        </template>
                     </el-table-column>
                 </el-table>
             </template>
@@ -135,7 +135,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getSetting();
         }
     });

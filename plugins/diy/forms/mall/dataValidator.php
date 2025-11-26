@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -38,7 +39,7 @@ class dataValidator extends Validator
             if (isset($item['id']) && in_array($item['id'], $format)) {
                 $showBuyBtn = $item['data']['showBuyBtn'] ?: false;
                 $buyBtnText = $item['data']['buyBtnText'] ?: '';
-                if($showBuyBtn && empty($buyBtnText)){
+                if ($showBuyBtn && empty($buyBtnText)) {
                     $model->addError($attribute, "购买按钮文字不能为空");
                 }
             }

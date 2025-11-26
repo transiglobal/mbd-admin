@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -50,9 +51,11 @@
     .price-item {
         margin-bottom: 15px;
     }
+
     .price-item .el-radio {
         margin-right: 15px;
     }
+
     .input-item {
         width: 100%;
     }
@@ -65,7 +68,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span></span>
@@ -101,18 +104,18 @@
                         <span>计划直播时间</span>
                         <el-tooltip effect="dark" placement="top">
                             <div slot="content">
-                                开播时间需要在当前时间的10分钟后，并且开始时间不能在6个月后<br/>开播时间和结束时间间隔不得短于30分钟，不得超过12小时
+                                开播时间需要在当前时间的10分钟后，并且开始时间不能在6个月后<br />开播时间和结束时间间隔不得短于30分钟，不得超过12小时
                             </div>
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-date-picker
-                      v-model="ruleForm.date_time"
-                      type="datetimerange"
-                      value-format="yyyy-MM-dd HH:mm:ss"
-                      range-separator="至"
-                      start-placeholder="开始日期"
-                      end-placeholder="结束日期">
+                        v-model="ruleForm.date_time"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期">
                     </el-date-picker>
                 </el-form-item>
                 <el-form-item label="直播类型" prop="type">
@@ -145,39 +148,39 @@
                     <el-switch v-model="ruleForm.close_kf" :active-value="0" :inactive-value="1"></el-switch>
                     <div style="color: #999999">需要微信公众平台-小程序添加客服人员才可开启客服开关功能</div>
                 </el-form-item>
-                <el-form-item label="直播背景图" prop="cover_img" >
+                <el-form-item label="直播背景图" prop="cover_img">
                     <app-attachment :multiple="false" :max="1" v-model="ruleForm.cover_img">
                         <el-tooltip effect="dark" content="建议像素1080*1920,大小不超过2M" placement="top">
                             <el-button style="margin-bottom: 10px;" size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="ruleForm.cover_img" :show-delete="true" @deleted="ruleForm.cover_img = ''"
-                                 width="80px" height="80px">
+                        width="80px" height="80px">
                     </app-gallery>
                 </el-form-item>
-                <el-form-item label="直播分享图" prop="share_img" >
+                <el-form-item label="直播分享图" prop="share_img">
                     <app-attachment :multiple="false" :max="1" v-model="ruleForm.share_img">
                         <el-tooltip effect="dark" content="建议像素800*640,大小不超过1M" placement="top">
                             <el-button style="margin-bottom: 10px;" size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="ruleForm.share_img" :show-delete="true" @deleted="ruleForm.share_img = ''"
-                                 width="80px" height="80px">
+                        width="80px" height="80px">
                     </app-gallery>
                 </el-form-item>
-                <el-form-item label="频道封面图" prop="feedsImg" >
+                <el-form-item label="频道封面图" prop="feedsImg">
                     <app-attachment :multiple="false" :max="1" v-model="ruleForm.feedsImg">
                         <el-tooltip effect="dark" content="建议像素800*800,大小不超过100KB" placement="top">
                             <el-button style="margin-bottom: 10px;" size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="ruleForm.feedsImg" :show-delete="true" @deleted="ruleForm.feedsImg = ''"
-                                 width="80px" height="80px">
+                        width="80px" height="80px">
                     </app-gallery>
                 </el-form-item>
             </el-form>
         </div>
-        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small">    保存
+        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small"> 保存
         </el-button>
     </el-card>
 </div>
@@ -204,27 +207,41 @@
                     close_kf: 1,
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入直播间名称', trigger: 'change'},
-                    ],
-                    anchor_name: [
-                        {required: true, message: '请输入主播昵称', trigger: 'change'},
-                    ],
-                    anchor_wechat: [
-                        {required: true, message: '请输入主播微信号', trigger: 'change'},
-                    ],
-                    date_time: [
-                        {required: true, message: '请添加直播时间', trigger: 'change'},
-                    ],
-                    cover_img: [
-                        {required: true, message: '请选择直播背景图', trigger: 'change'},
-                    ],
-                    share_img: [
-                        {required: true, message: '请选择直播分享图', trigger: 'change'},
-                    ],
-                    feedsImg: [
-                        {required: true, message: '请选择频道封面图', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入直播间名称',
+                        trigger: 'change'
+                    }, ],
+                    anchor_name: [{
+                        required: true,
+                        message: '请输入主播昵称',
+                        trigger: 'change'
+                    }, ],
+                    anchor_wechat: [{
+                        required: true,
+                        message: '请输入主播微信号',
+                        trigger: 'change'
+                    }, ],
+                    date_time: [{
+                        required: true,
+                        message: '请添加直播时间',
+                        trigger: 'change'
+                    }, ],
+                    cover_img: [{
+                        required: true,
+                        message: '请选择直播背景图',
+                        trigger: 'change'
+                    }, ],
+                    share_img: [{
+                        required: true,
+                        message: '请选择直播分享图',
+                        trigger: 'change'
+                    }, ],
+                    feedsImg: [{
+                        required: true,
+                        message: '请选择频道封面图',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,

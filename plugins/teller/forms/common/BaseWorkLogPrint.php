@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -37,7 +38,7 @@ abstract class BaseWorkLogPrint extends Model
                     }
                 }
             }
-            
+
             $extra = array_merge($extra, $statisticsData);
             $data = array_merge([
                 'store_name' => $workLog->store->name,
@@ -90,7 +91,7 @@ abstract class BaseWorkLogPrint extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '打印成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

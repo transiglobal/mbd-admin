@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -40,7 +41,8 @@
         top: -8px;
         padding: 4px 4px;
     }
-     .app-share-bg {
+
+    .app-share-bg {
         position: relative;
         width: 280px;
         height: 500px;
@@ -65,19 +67,19 @@
                     <template slot='label'>
                         <span>服务名称</span>
                         <el-tooltip effect="dark" content="例如：正品保障|极速发货|7天退换货"
-                                placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
-                    <el-input  maxlength="30"
-                               show-word-limit v-model="ruleForm.name"></el-input>
+                    <el-input maxlength="30"
+                        show-word-limit v-model="ruleForm.name"></el-input>
                 </el-form-item>
-                <el-form-item  label="商品服务标识">
+                <el-form-item label="商品服务标识">
                     <el-row>
                         <el-col :span="4">
                             <app-attachment v-model="ruleForm.pic" :multiple="false" :max="1">
                                 <el-tooltip class="item" effect="dark" content="建议尺寸:28 * 28"
-                                            placement="top">
+                                    placement="top">
                                     <el-button size="mini">选择图片</el-button>
                                 </el-tooltip>
                             </app-attachment>
@@ -90,13 +92,13 @@
 
                     <div class="customize-share-title">
                         <app-image mode="aspectFill" width='80px' height='80px'
-                                   :src="ruleForm.pic ? ruleForm.pic : ''"></app-image>
+                            :src="ruleForm.pic ? ruleForm.pic : ''"></app-image>
                         <el-button v-if="ruleForm.pic" class="del-btn" size="mini"
-                                   type="danger" icon="el-icon-close" circle
-                                   @click="ruleForm.pic = ''"></el-button>
+                            type="danger" icon="el-icon-close" circle
+                            @click="ruleForm.pic = ''"></el-button>
                     </div>
                     <el-button @click="app_share.dialog = true;app_share.type = 'pic_bg'"
-                               type="text">查看图例
+                        type="text">查看图例
                     </el-button>
                 </el-form-item>
                 <el-form-item label="排序" prop="sort">
@@ -114,10 +116,10 @@
     </el-card>
     <!-- 自定义 -->
     <el-dialog title="查看商品服务标识图例"
-               :visible.sync="app_share.dialog" width="30%">
+        :visible.sync="app_share.dialog" width="30%">
         <div flex="dir:left main:center" class="app-share">
             <div class="app-share-bg"
-                 :style="{backgroundImage: 'url('+service_pic_example+')'}"></div>
+                :style="{backgroundImage: 'url('+service_pic_example+')'}"></div>
         </div>
         <div slot="footer" class="dialog-footer">
             <el-button @click="app_share.dialog = false" type="primary">我知道了</el-button>
@@ -133,25 +135,29 @@
                     is_default: '0',
                     remark: '',
                     sort: 100,
-                    pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl?>/statics/img/mall/goods/guarantee/service-pic.png",
+                    pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/service-pic.png",
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入服务名称', trigger: 'change'},
-                    ],
-                    sort: [
-                        {required: true, message: '请输入排序', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入服务名称',
+                        trigger: 'change'
+                    }, ],
+                    sort: [{
+                        required: true,
+                        message: '请输入排序',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
-                app_share:{
+                app_share: {
                     dialog: false
                 },
                 edit: false,
-                service_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl?>/statics/img/mall/goods/guarantee/service-pic.png",
+                service_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/service-pic.png",
                 service_pic_example: "<?= \Yii::$app->request->hostInfo .
-                \Yii::$app->request->baseUrl?>/statics/img/mall/goods/guarantee/service-pic-example.png",
+                                            \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/service-pic-example.png",
             };
         },
         methods: {
@@ -209,7 +215,7 @@
                 this.ruleForm.pic = this.service_pic;
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.edit = true;
                 this.getDetail();

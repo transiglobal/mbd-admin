@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -9,7 +10,7 @@ namespace app\plugins\fission\forms\receive\basic;
 
 class Integral extends BaseAbstract implements Base
 {
-    public function exchange(&$message,&$log)
+    public function exchange(&$message, &$log)
     {
         try {
             $integral_num = intval($this->reward['min_number']);

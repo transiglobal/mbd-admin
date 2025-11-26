@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -31,7 +32,8 @@ class MenusForm extends Model
         if ($this->userIdentity->is_admin == 1) {
             // 有些菜单上也有key标识、但无需进行删除
             $this->adminPermissions = array_merge(\Yii::$app->role->getPermission(), [
-                'cache_manage', 'rule_user'
+                'cache_manage',
+                'rule_user'
             ]);
             $this->permissionsStatus = CommonOption::get(
                 Option::NAME_PERMISSIONS_STATUS,

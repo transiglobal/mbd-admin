@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -50,23 +51,25 @@
     .price-item {
         margin-bottom: 15px;
     }
+
     .price-item .el-radio {
         margin-right: 15px;
     }
+
     .input-item {
         width: 100%;
     }
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span></span>
             </div>
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'mall/live/goods'})">直播商品</span></el-breadcrumb-item>
+                        @click="$navigate({r:'mall/live/goods'})">直播商品</span></el-breadcrumb-item>
                 <el-breadcrumb-item>添加直播商品</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -76,13 +79,13 @@
                     <template slot="label">
                         <span>商品编码</span>
                         <el-tooltip effect="dark" placement="top"
-                                    content="只能从商城(多商户)中获取商品信息，且基本信息与商城商品保持一致,">
+                            content="只能从商城(多商户)中获取商品信息，且基本信息与商城商品保持一致,">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-input :disabled="isDisabled" v-model="copyGoods.goods_id" type="number" min="0"
-                              oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                              placeholder="请输入商品id">
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        placeholder="请输入商品id">
                         <template slot="append">
                             <el-button :disabled="isDisabled" @click="getMallGoods(copyGoods.goods_id)" :loading="copyGoods.loading">获取
                             </el-button>
@@ -93,14 +96,14 @@
                     <el-input :disabled="isDisabled" v-model="ruleForm.goods_name" placeholder="请输入商品名称,最多可输入14个字" max="250"></el-input>
                 </el-form-item>
                 <template>
-                    <el-form-item label="商品图片" prop="pic_url" >
+                    <el-form-item label="商品图片" prop="pic_url">
                         <app-attachment v-if="!isDisabled" :multiple="false" :max="1" v-model="ruleForm.pic_url">
                             <el-tooltip effect="dark" content="上传一张作为缩略图,图片尺寸最大 300*300" placement="top">
-                                <el-button  style="margin-bottom: 10px;" size="mini">选择图片</el-button>
+                                <el-button style="margin-bottom: 10px;" size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery :url="ruleForm.pic_url" :show-delete="isDisabled ? false : true" @deleted="ruleForm.pic_url = ''"
-                                     width="80px" height="80px">
+                            width="80px" height="80px">
                         </app-gallery>
                     </el-form-item>
                 </template>
@@ -109,7 +112,7 @@
                         <el-radio v-model="ruleForm.price_type" label="1">一口价</el-radio>
                         <div class="input-item">
                             <el-input :disabled="ruleForm.price_type != 1" placeholder="请输入价格" v-model="ruleForm.price"
-                            type="number" oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');" :min="0">
+                                type="number" oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');" :min="0">
                                 <template slot="append">元</template>
                             </el-input>
                         </div>
@@ -152,7 +155,7 @@
         <template v-if="auditStatus == 0 || auditStatus == 3">
             <el-button class="button-item" :loading="btnLoading" type="primary" @click="submitAudit" size="small">提交审核
             </el-button>
-            <el-button class="button-item" :loading="btnLoading"  @click="store('ruleForm')" size="small">保存
+            <el-button class="button-item" :loading="btnLoading" @click="store('ruleForm')" size="small">保存
             </el-button>
         </template>
         <template v-else>
@@ -181,18 +184,26 @@
                 isDisabled: true,
                 auditStatus: -1,
                 rules: {
-                    goods_name: [
-                        {required: true, message: '请输入商品名称', trigger: 'change'},
-                    ],
-                    pic_url: [
-                        {required: true, message: '请添加商品图片', trigger: 'blur'},
-                    ],
-                    page_url: [
-                        {required: true, message: '请输入小程序路径', trigger: 'change'},
-                    ],
-                    price_type: [
-                        {required: true, message: '请输入价格', trigger: 'change'},
-                    ],
+                    goods_name: [{
+                        required: true,
+                        message: '请输入商品名称',
+                        trigger: 'change'
+                    }, ],
+                    pic_url: [{
+                        required: true,
+                        message: '请添加商品图片',
+                        trigger: 'blur'
+                    }, ],
+                    page_url: [{
+                        required: true,
+                        message: '请输入小程序路径',
+                        trigger: 'change'
+                    }, ],
+                    price_type: [{
+                        required: true,
+                        message: '请输入价格',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -273,7 +284,7 @@
                     self.copyGoods.loading = false;
                 });
             },
-            getDetail(){
+            getDetail() {
                 let self = this;
                 self.cardLoading = true;
                 request({
@@ -319,11 +330,11 @@
             submitAudit() {
                 let self = this;
                 this.$confirm('提交审核, 是否继续?', '提示', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
-                      request({
+                    request({
                         params: {
                             r: 'mall/live/submit-audit',
                         },

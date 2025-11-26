@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -22,7 +23,7 @@ class CommonRecommendSettingForm extends Model
             $this->getDefault()
         );
         $setting = \yii\helpers\ArrayHelper::toArray($setting);
-        $setting = array_merge($this->getDefault(),$setting);
+        $setting = array_merge($this->getDefault(), $setting);
         foreach ($setting as $key => &$item) {
             if (isset($item['is_recommend_status'])) {
                 $item['is_recommend_status'] = (int)$item['is_recommend_status'];

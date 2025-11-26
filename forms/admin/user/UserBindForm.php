@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -31,23 +32,23 @@ class UserBindForm extends Model
             return $this->getErrorResponse();
         }
         // TODO 这里为什么要判断用户权限？
-//        $app_admin = false;
-//        $permission_arr = \Yii::$app->role->getPermission();
-//        if (!is_array($permission_arr) && $permission_arr) {
-//            $app_admin = true;
-//        } else {
-//            foreach ($permission_arr as $value) {
-//                if ($value == 'app_admin') {
-//                    $app_admin = true;
-//                }
-//            }
-//        }
-//        if (!$app_admin) {
-//            return [
-//                'code' => ApiCode::CODE_ERROR,
-//                'msg' => '无权限操作',
-//            ];
-//        }
+        //        $app_admin = false;
+        //        $permission_arr = \Yii::$app->role->getPermission();
+        //        if (!is_array($permission_arr) && $permission_arr) {
+        //            $app_admin = true;
+        //        } else {
+        //            foreach ($permission_arr as $value) {
+        //                if ($value == 'app_admin') {
+        //                    $app_admin = true;
+        //                }
+        //            }
+        //        }
+        //        if (!$app_admin) {
+        //            return [
+        //                'code' => ApiCode::CODE_ERROR,
+        //                'msg' => '无权限操作',
+        //            ];
+        //        }
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             CommonAdminUser::bindAdminUser(['user_id' => $this->user_id]);

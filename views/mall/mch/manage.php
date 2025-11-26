@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -13,11 +14,11 @@
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -43,7 +44,7 @@
                     <el-col :span="12">
                         <el-form-item label="商户账号" prop="username">
                             <el-input disabled v-if="ruleForm.mchUser"
-                                      v-model="ruleForm.mchUser.username"></el-input>
+                                v-model="ruleForm.mchUser.username"></el-input>
                         </el-form-item>
                         <el-form-item label="联系人" prop="realname">
                             <el-input v-model="ruleForm.realname"></el-input>
@@ -57,23 +58,23 @@
                         <el-form-item label="所售类目" prop="mch_common_cat_id">
                             <el-select v-model="ruleForm.mch_common_cat_id" placeholder="请选择">
                                 <el-option
-                                        v-for="item in commonCats"
-                                        :key="item.id"
-                                        :label="item.name"
-                                        :value="item.id">
+                                    v-for="item in commonCats"
+                                    :key="item.id"
+                                    :label="item.name"
+                                    :value="item.id">
                                 </el-option>
                             </el-select>
                         </el-form-item>
                         <el-form-item label="手续费(千分之)" prop="transfer_rate">
                             <label slot="label">手续费(千分之)
                                 <el-tooltip class="item" effect="dark"
-                                            content="商户每笔订单交易金额扣除的手续费，请填写0~1000范围的整数"
-                                            placement="top">
+                                    content="商户每笔订单交易金额扣除的手续费，请填写0~1000范围的整数"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
                             <el-input min="0" max="1000" type="number" disabled
-                                      v-model.number="ruleForm.transfer_rate">
+                                v-model.number="ruleForm.transfer_rate">
                             </el-input>
                         </el-form-item>
                     </el-col>
@@ -89,9 +90,9 @@
                         <el-form-item label="店铺Logo" prop="logo">
                             <app-attachment :multiple="false" :max="1" v-model="ruleForm.logo">
                                 <el-tooltip class="item"
-                                            effect="dark"
-                                            content="建议尺寸:100 * 100"
-                                            placement="top">
+                                    effect="dark"
+                                    content="建议尺寸:100 * 100"
+                                    placement="top">
                                     <el-button size="mini">选择文件</el-button>
                                 </el-tooltip>
                             </app-attachment>
@@ -101,15 +102,15 @@
                         <el-form-item label="店铺背景图" prop="bg_pic_url">
                             <app-attachment :multiple="false" :max="1" @selected="picUrl">
                                 <el-tooltip class="item"
-                                            effect="dark"
-                                            content="建议尺寸:750 * 300"
-                                            placement="top">
+                                    effect="dark"
+                                    content="建议尺寸:750 * 300"
+                                    placement="top">
                                     <el-button size="mini">选择文件</el-button>
                                 </el-tooltip>
                             </app-attachment>
                             <app-image mode="aspectFill" width='80px' height='80px'
-                                       v-if="ruleForm.bg_pic_url"
-                                       :src="ruleForm.bg_pic_url.length ? ruleForm.bg_pic_url[0].pic_url : ''">
+                                v-if="ruleForm.bg_pic_url"
+                                :src="ruleForm.bg_pic_url.length ? ruleForm.bg_pic_url[0].pic_url : ''">
                             </app-image>
                         </el-form-item>
                         <el-form-item label="营业状态" prop="is_open">
@@ -135,7 +136,7 @@
                                 </el-checkbox-group>
                             </div>
                             <div v-if="ruleForm.open_type == 2" style="margin-top: 10px">
-<!--                                 <div v-for="(item,index) in ruleForm.time_list" :key="index" style="margin-bttom: 6px" flex="dir:left cross:center">
+                                <!--                                 <div v-for="(item,index) in ruleForm.time_list" :key="index" style="margin-bttom: 6px" flex="dir:left cross:center">
                                     <el-time-picker @focus="getTime(index)" v-if="ruleForm.open_type == 2" is-range v-model="item.value" range-separator="至" start-placeholder="开始时间" value-format="HH:mm:ss" end-placeholder="结束时间" placeholder="选择时间范围">
                                     </el-time-picker>
                                     <el-button type="text" size="mini" circle style="margin: 0 20px;" @click.native="deleteTime(index)">
@@ -146,21 +147,21 @@
                                 </div> -->
                                 <div v-for="(item,index) in ruleForm.time_list" :key="index" style="margin-bttom: 6px" flex="dir:left cross:center">
                                     <el-time-picker
-                                    v-model="item.value[0]"
-                                    :picker-options="{
+                                        v-model="item.value[0]"
+                                        :picker-options="{
                                     selectableRange: '00:00:00 - 23:59:59'
                                     }"
-                                    placeholder="开始时间"
-                                    value-format="HH:mm:ss">
+                                        placeholder="开始时间"
+                                        value-format="HH:mm:ss">
                                     </el-time-picker>
                                     <el-time-picker
-                                    style="margin: 0 20px;" 
-                                    v-model="item.value[1]"
-                                    :picker-options="{
+                                        style="margin: 0 20px;"
+                                        v-model="item.value[1]"
+                                        :picker-options="{
                                     selectableRange: '00:00:00 - 23:59:59'
                                     }"
-                                    placeholder="结束时间"
-                                    value-format="HH:mm:ss">
+                                        placeholder="结束时间"
+                                        value-format="HH:mm:ss">
                                     </el-time-picker>
                                     <el-button type="text" size="mini" circle @click.native="deleteTime(index)">
                                         <el-tooltip effect="dark" content="删除" placement="top">
@@ -189,19 +190,19 @@
                         <el-form-item prop="latitude_longitude">
                             <label slot="label">经纬度
                                 <el-tooltip class="item" effect="dark"
-                                            content="点击地图,可获取经纬度，用于店铺距离排序"
-                                            placement="top">
+                                    content="点击地图,可获取经纬度，用于店铺距离排序"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
                             <div flex="dir:left">
                                 <el-input v-model="ruleForm.latitude_longitude"
-                                          placeholder="请输入经纬度,用英文逗号分离">
+                                    placeholder="请输入经纬度,用英文逗号分离">
                                 </el-input>
                                 <app-map @map-submit="mapEvent"
-                                         :address="ruleForm.address"
-                                         :lat="ruleForm.store.latitude"
-                                         :long="ruleForm.store.longitude">
+                                    :address="ruleForm.address"
+                                    :lat="ruleForm.store.latitude"
+                                    :long="ruleForm.store.longitude">
                                     <el-button size="small">展开地图</el-button>
                                 </app-map>
                             </div>
@@ -240,39 +241,61 @@
                     store: {}
                 },
                 rules: {
-                    realname: [
-                        {required: true, message: '联系人', trigger: 'change'},
-                    ],
-                    mobile: [
-                        {required: true, message: '联系人电话', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '店铺名称', trigger: 'change'},
-                    ],
-                    logo: [
-                        {required: true, message: '店铺Logo', trigger: 'change'},
-                    ],
-                    bg_pic_url: [
-                        {required: true, message: '店铺背景图', trigger: 'change'},
-                    ],
-                    address: [
-                        {required: true, message: '店铺详细地址', trigger: 'change'},
-                    ],
-                    service_mobile: [
-                        {required: true, message: '客服电话', trigger: 'change'},
-                    ],
-                    mch_common_cat_id: [
-                        {required: true, message: '所售类目', trigger: 'change'},
-                    ],
-                    latitude_longitude: [
-                        {required: true, message: '店铺经纬度', trigger: 'change'},
-                    ],
-                    scope: [
-                        {required: true, message: '主营内容', trigger: 'change'},
-                    ],
-                    description: [
-                        {required: true, message: '店铺简介', trigger: 'change'},
-                    ],
+                    realname: [{
+                        required: true,
+                        message: '联系人',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '联系人电话',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '店铺名称',
+                        trigger: 'change'
+                    }, ],
+                    logo: [{
+                        required: true,
+                        message: '店铺Logo',
+                        trigger: 'change'
+                    }, ],
+                    bg_pic_url: [{
+                        required: true,
+                        message: '店铺背景图',
+                        trigger: 'change'
+                    }, ],
+                    address: [{
+                        required: true,
+                        message: '店铺详细地址',
+                        trigger: 'change'
+                    }, ],
+                    service_mobile: [{
+                        required: true,
+                        message: '客服电话',
+                        trigger: 'change'
+                    }, ],
+                    mch_common_cat_id: [{
+                        required: true,
+                        message: '所售类目',
+                        trigger: 'change'
+                    }, ],
+                    latitude_longitude: [{
+                        required: true,
+                        message: '店铺经纬度',
+                        trigger: 'change'
+                    }, ],
+                    scope: [{
+                        required: true,
+                        message: '主营内容',
+                        trigger: 'change'
+                    }, ],
+                    description: [{
+                        required: true,
+                        message: '店铺简介',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -291,28 +314,30 @@
                     password: '',
                 },
                 passwordRules: {
-                    password: [
-                        {required: true, message: '请输入新密码', trigger: 'change'},
-                    ],
+                    password: [{
+                        required: true,
+                        message: '请输入新密码',
+                        trigger: 'change'
+                    }, ],
                 }
             }
         },
         methods: {
             addTime() {
                 let para = {
-                    value: ['','']
+                    value: ['', '']
                 }
                 this.ruleForm.time_list.push(para)
             },
 
             getTime(i) {
-                if(this.ruleForm.time_list[i].value[0] == '' && this.ruleForm.time_list[i].value[1] == '') {
+                if (this.ruleForm.time_list[i].value[0] == '' && this.ruleForm.time_list[i].value[1] == '') {
                     this.ruleForm.time_list[i].value = [new Date(2020, 10, 10, 8, 0), new Date(2020, 10, 10, 23, 0)];
                 }
             },
 
             deleteTime(index) {
-                this.ruleForm.time_list.splice(index,1)
+                this.ruleForm.time_list.splice(index, 1)
             },
             getDetail() {
                 this.cardLoading = true;
@@ -327,11 +352,10 @@
                         this.ruleForm = e.data.data.detail;
                         this.nickname = this.ruleForm.user.nickname;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             store(formName) {
-                if(this.ruleForm.open_type == 2 && this.ruleForm.week_list.length == 0) {
+                if (this.ruleForm.open_type == 2 && this.ruleForm.week_list.length == 0) {
                     this.$message.error('请选择营业时间');
                     return false
                 }
@@ -374,8 +398,7 @@
                     if (e.data.code == 0) {
                         this.commonCats = e.data.data.list;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             //地图确定事件
             mapEvent(e, address) {
@@ -420,7 +443,7 @@
                 if (e.length) {
                     let self = this;
                     self.ruleForm.bg_pic_url = [];
-                    e.forEach(function (item, index) {
+                    e.forEach(function(item, index) {
                         self.ruleForm.bg_pic_url.push({
                             id: item.id,
                             pic_url: item.url
@@ -429,7 +452,7 @@
                 }
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
             this.getCommonCatList();
         }

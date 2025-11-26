@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -53,7 +54,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <div flex="dir:left">
                 <div flex="cross:center" flex-box="1">店铺微淘</div>
@@ -66,10 +67,10 @@
             <span>标签</span>
             <el-select @change="search" style="width: 150px;" size="small" v-model="searchData.tag_id" placeholder="请选择">
                 <el-option
-                  v-for="item in tagList"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value">
+                    v-for="item in tagList"
+                    :key="item.value"
+                    :label="item.label"
+                    :value="item.value">
                 </el-option>
             </el-select>
             <div class="input-item">
@@ -108,19 +109,19 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini"
-                                      v-model="sort"
-                                      autocomplete="off"></el-input>
-                            <el-button 
-                                type="text" 
+                                v-model="sort"
+                                autocomplete="off"></el-input>
+                            <el-button
+                                type="text"
                                 style="color: #F56C6C;padding: 0 5px"
                                 icon="el-icon-error"
                                 circle @click="quit()">
                             </el-button>
-                            <el-button 
+                            <el-button
                                 type="text"
                                 style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                icon="el-icon-success" 
-                                circle 
+                                icon="el-icon-success"
+                                circle
                                 @click="changeSortSubmit(scope.row)">
                             </el-button>
                         </div>
@@ -145,7 +146,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -312,7 +313,7 @@
                 this.search()
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

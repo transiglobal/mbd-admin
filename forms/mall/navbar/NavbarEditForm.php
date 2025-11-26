@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -53,8 +54,10 @@ class NavbarEditForm extends Model
         foreach ($this->data as $key => $item) {
             if ($key == 'navs') {
                 foreach ($item as $item2) {
-                    if (!$item2['active_color'] || !$item2['active_icon'] || !$item2['color']
-                        || !$item2['text'] || !$item2['icon'] || !$item2['url']) {
+                    if (
+                        !$item2['active_color'] || !$item2['active_icon'] || !$item2['color']
+                        || !$item2['text'] || !$item2['icon'] || !$item2['url']
+                    ) {
                         throw new \Exception('请检查信息是否填写完整x02');
                     }
                 }

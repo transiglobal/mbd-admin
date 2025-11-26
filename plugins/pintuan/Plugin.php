@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -44,11 +45,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/pintuan/mall/index',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/pintuan/mall/index/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/pintuan/mall/index/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             [
                 'name' => '拼团活动',
                 'route' => 'plugin/pintuan/mall/activity/index',
@@ -79,11 +80,11 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ]
             ],
-//            [
-//                'name' => '机器人设置',
-//                'route' => 'plugin/pintuan/mall/robot/index',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '机器人设置',
+            //                'route' => 'plugin/pintuan/mall/robot/index',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             $this->getStatisticsMenus(false)
         ];
     }
@@ -196,7 +197,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/pintuan/mall/activity/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                         'page_url_text' => '商品列表'
                     ]
                 ],
@@ -393,8 +394,8 @@ EOF;
         $goodsList = (new Goods())->getGoodsGroups($goods);
 
         $groups = [];
-        $groupsPriceMax = 0;// 所有阶梯团中最大价格
-        $groupsPriceMin = 0;// 所有阶梯团中最小价格
+        $groupsPriceMax = 0; // 所有阶梯团中最大价格
+        $groupsPriceMin = 0; // 所有阶梯团中最小价格
         $goodsStock = 0;
         /** @var Goods $gItem */
         foreach ($goodsList as $gItem) {

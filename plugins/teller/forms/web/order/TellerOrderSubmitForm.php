@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -52,7 +53,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     public function setSubmitData()
     {
         $tellerSetting = $this->getTellerSetting();
-        
+
         if (!isset($this->form_data['payment_type'])) {
             throw new OrderException('请传入参数payment_type');
         }
@@ -88,7 +89,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         try {
             $store = Store::findOne($cashier->store_id);
             $address = address_handle($store->address) . ' ' . $store->name;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $address = '';
         }
         $order->address = $address;
@@ -148,7 +149,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             }
 
             $transaction->commit();
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             throw new OrderException($exception->getMessage());
         }
@@ -209,9 +210,9 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             return $user;
         }
 
-    	$setting = $this->getTellerSetting();
+        $setting = $this->getTellerSetting();
 
-    	return User::findOne($setting['user_id']);
+        return User::findOne($setting['user_id']);
     }
 
     private function getTellerSetting()
@@ -222,7 +223,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     }
 
     /**
-     * 收银台 
+     * 收银台
      */
     protected function getSendType($mchItem)
     {
@@ -411,7 +412,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                     // 剩余的钱 加入最后一个商品价格上
                     if ($index == $key) {
                         $item['total_price'] = $item['total_price'] + $surplusPrice;
-                        $item['change_price'] = $surplusPrice;  
+                        $item['change_price'] = $surplusPrice;
                     } else {
                         $item['total_price'] = $item['total_price'] + $price;
                         $item['change_price'] = $price;
@@ -531,7 +532,7 @@ class TellerOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         // 抹零设置
         if ($tellerSetting['is_price'] == 1) {
             $data['total_price'] = 0; // 由于抹零 $data['total_price'] 需要重新计算
-            $data['erase_price'] = 0;// 收银台订单只会有一个mch_list 所以现在是按mch_list抹零
+            $data['erase_price'] = 0; // 收银台订单只会有一个mch_list 所以现在是按mch_list抹零
             foreach ($data['mch_list'] as &$item) {
                 if ($item['total_price'] <= 0) {
                     continue;

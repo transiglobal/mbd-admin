@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
 ?>
 <style>
-    .app-n-export-dialog .el-dialog__body .el-checkbox + .el-checkbox {
+    .app-n-export-dialog .el-dialog__body .el-checkbox+.el-checkbox {
         margin-left: 0;
     }
 
@@ -77,7 +78,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
             params: Object,
             action_url: {
                 type: String,
-                default: '<?=$url?>'
+                default: '<?= $url ?>'
             },
         },
         data() {
@@ -130,7 +131,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                         let [isHead, isClose, csv] = [this._isHead, this._isClose, ''];
                         if (!myCars || myCars.length === 0) {
                             csv = '';
-                            isClose = true;//xx
+                            isClose = true; //xx
                         } else if (isHead) {
                             let json2csvParser = new json2csv.Parser({
                                 header: true,
@@ -144,8 +145,8 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                             csv = "\r\n" + csv;
                         }
 
-                        let blob = new Blob(["\uFEFF"+csv], {
-                         type: 'text/csv,charset=utf-8'
+                        let blob = new Blob(["\uFEFF" + csv], {
+                            type: 'text/csv,charset=utf-8'
                         })
                         const readableStream = blob.stream().getReader();
                         readableStream.read().then(res => {
@@ -206,7 +207,9 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                 const myCars = this.downloadList;
                 const fields = Object.keys(myCars[0]);
                 const fileName = this.fileName;
-                const json2csvParser = new json2csv.Parser({fields})
+                const json2csvParser = new json2csv.Parser({
+                    fields
+                })
                 const csv = json2csvParser.parse(myCars)
                 let blob = new Blob(['\uFEFF' + csv], {
                     type: 'text/plaincharset=utf-8'

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -12,12 +13,12 @@
     }
 
     .app-comment-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
 
-    .app-comment-body .goods-info div{
+    .app-comment-body .goods-info div {
         height: 50px;
         line-height: 50px;
         white-space: nowrap;
@@ -39,13 +40,13 @@
         border-right: 0;
     }
 
-    .app-comment-body .input-item .el-input__inner:hover{
+    .app-comment-body .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .app-comment-body .input-item .el-input__inner:focus{
+    .app-comment-body .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -108,7 +109,7 @@
                         <el-tooltip class="item" effect="dark" v-else content="后台" placement="top">
                             <img src="statics/img/mall/site.png" alt="">
                         </el-tooltip>
-                    </template>                    
+                    </template>
                 </el-table-column>
                 <el-table-column prop="name" label="商品名称" width="300">
                     <template slot-scope="scope">
@@ -116,7 +117,7 @@
                             <app-image mode="aspectFill" style="margin-right: 10px;float: left" :src="scope.row.cover_pic"></app-image>
                             <div>
                                 {{scope.row.goods ? scope.row.goods.name : scope.row.name}}
-                            </div>   
+                            </div>
                         </div>
                     </template>
                 </el-table-column>
@@ -137,7 +138,7 @@
                     <template slot-scope="scope">
                         <div v-text="scope.row.content"></div>
                         <div>
-                            <div v-for="item in scope.row.pic_url" @click="openImg(item)" style="margin: 10px;display: inline-block;cursor: pointer" >
+                            <div v-for="item in scope.row.pic_url" @click="openImg(item)" style="margin: 10px;display: inline-block;cursor: pointer">
                                 <app-image mode="aspectFill" :key="item.id" :src="item"></app-image>
 
                             </div>
@@ -181,126 +182,134 @@
 
 </template>
 <script>
-Vue.component('app-comment', {
-    template: '#app-comment',
-    props: {
-        sign: {
-            type: String,
-            default: ''
+    Vue.component('app-comment', {
+        template: '#app-comment',
+        props: {
+            sign: {
+                type: String,
+                default: ''
+            },
+            reply_url: {
+                type: String,
+                default: 'mall/order-comments/reply',
+            },
+            edit_url: {
+                type: String,
+                default: 'mall/order-comments/edit'
+            }
         },
-        reply_url: {
-            type: String,
-            default: 'mall/order-comments/reply',
+        data() {
+            return {
+                form: [],
+                pageCount: 0,
+                comment_type: '0',
+                keyword: '',
+                listLoading: false,
+                btnLoading: false,
+                dialogImg: false,
+                click_img: null
+            };
         },
-        edit_url: {
-            type: String,
-            default: 'mall/order-comments/edit'
-        }
-    },
-    data() {
-        return {
-            form: [],
-            pageCount: 0,
-            comment_type: '0',
-            keyword: '',
-            listLoading: false,
-            btnLoading: false,
-            dialogImg: false,
-            click_img: null
-        };
-    },
-    methods: {
-        openImg(url) {
-            console.log(url)
-            this.click_img = url;
-            this.dialogImg = true;
-        },
+        methods: {
+            openImg(url) {
+                console.log(url)
+                this.click_img = url;
+                this.dialogImg = true;
+            },
 
-        reply(id){
-            navigateTo({r: this.reply_url, id:id});
-        },
-        edit(id) {
-            navigateTo({r: this.edit_url, id:id});
-        },
+            reply(id) {
+                navigateTo({
+                    r: this.reply_url,
+                    id: id
+                });
+            },
+            edit(id) {
+                navigateTo({
+                    r: this.edit_url,
+                    id: id
+                });
+            },
 
-        pagination(currentPage) {
-            this.page = currentPage;
-            this.getList();
-        },
-        // 搜索
-        search() {
-            this.page = 1;
-            this.getList();
-        },
+            pagination(currentPage) {
+                this.page = currentPage;
+                this.getList();
+            },
+            // 搜索
+            search() {
+                this.page = 1;
+                this.getList();
+            },
 
-        //删除
-        destroy: function(column) {
-            this.$confirm('确认删除该记录吗?', '提示', {
-                type: 'warning'
-            }).then(() => {
-                this.listLoading = true;
+            //删除
+            destroy: function(column) {
+                this.$confirm('确认删除该记录吗?', '提示', {
+                    type: 'warning'
+                }).then(() => {
+                    this.listLoading = true;
+                    request({
+                        params: {
+                            r: 'mall/order-comments/destroy'
+                        },
+                        data: {
+                            id: column.id
+                        },
+                        method: 'post'
+                    }).then(e => {
+                        location.reload();
+                        this.listLoading = false;
+                    }).catch(e => {
+                        this.listLoading = false;
+                    });
+                });
+            },
+
+            // 状态切换
+            switchShow(row) {
+                let self = this;
                 request({
                     params: {
-                        r: 'mall/order-comments/destroy'
+                        r: 'mall/order-comments/show',
                     },
-                    data: { id: column.id },
-                    method: 'post'
+                    method: 'post',
+                    data: {
+                        is_show: row.is_show,
+                        id: row.id
+                    }
                 }).then(e => {
-                    location.reload();
+                    if (e.data.code === 0) {
+                        self.$message.success(e.data.msg);
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    console.log(e);
+                });
+            },
+
+            getList() {
+                this.listLoading = true;
+                this.form = [];
+                request({
+                    params: {
+                        r: 'mall/order-comments/index',
+                        page: this.page,
+                        sign: this.sign,
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.form = e.data.data.list;
+                        this.pageCount = e.data.data.pagination.page_count;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
                     this.listLoading = false;
                 }).catch(e => {
                     this.listLoading = false;
                 });
-            });
+            },
         },
-
-        // 状态切换
-        switchShow(row) {
-            let self = this;
-            request({
-                params: {
-                    r: 'mall/order-comments/show',
-                },
-                method: 'post',
-                data: {
-                    is_show: row.is_show,
-                    id: row.id
-                }
-            }).then(e => {
-                if (e.data.code === 0) {
-                    self.$message.success(e.data.msg);
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                console.log(e);
-            });
-        },
-
-        getList() {
-            this.listLoading = true;
-            this.form = [];
-            request({
-                params: {
-                    r: 'mall/order-comments/index',
-                    page: this.page,
-                    sign: this.sign,
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.form = e.data.data.list;
-                    this.pageCount = e.data.data.pagination.page_count;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.listLoading = false;
-            }).catch(e => {
-                this.listLoading = false;
-            });
-        },
-    },
-    mounted: function() {
-        this.getList();
-    }
-});
+        mounted: function() {
+            this.getList();
+        }
+    });
 </script>

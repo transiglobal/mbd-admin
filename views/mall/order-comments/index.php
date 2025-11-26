@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 Yii::$app->loadViewComponent('order/app-edit-template');
@@ -61,6 +62,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
         border: 0;
         margin: 0 5px;
     }
+
     .open-img .el-dialog {
         margin-top: 0 !important;
     }
@@ -123,10 +125,10 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 <div flex="dir:right">
                     <div>
                         <el-button type="primary" size="small"
-                                   @click="$navigate({r: 'mall/order-comment-templates/index'})">回复模板
+                            @click="$navigate({r: 'mall/order-comment-templates/index'})">回复模板
                         </el-button>
                         <el-button v-if="mch_id == 0" type="primary" size="small"
-                                   @click="$navigate({r: 'mall/order-comments/edit'})">添加客户评价
+                            @click="$navigate({r: 'mall/order-comments/edit'})">添加客户评价
                         </el-button>
                     </div>
                 </div>
@@ -152,8 +154,8 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 </div>
                 <div class="input-item">
                     <el-input @keyup.enter.native="change" size="small" placeholder="请输入搜索内容" v-model="keyword"
-                              clearable
-                              @clear="change">
+                        clearable
+                        @clear="change">
                         <el-select size="small" v-model="type" slot="prepend" class="select">
                             <el-option key="1" label="昵称" value="1"></el-option>
                             <el-option key="2" label="商品名称" value="2"></el-option>
@@ -176,10 +178,10 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 </template>
             </div>
             <el-table :data="form" border style="width: 100%" v-loading="listLoading"
-                      @selection-change="handleSelectionChange">
+                @selection-change="handleSelectionChange">
                 <el-table-column
-                        type="selection"
-                        width="55">
+                    type="selection"
+                    width="55">
                 </el-table-column>
                 <el-table-column prop="id" label="ID" width="80"></el-table-column>
                 <el-table-column prop="nickname" label="用户" width="100"></el-table-column>
@@ -187,7 +189,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 <el-table-column prop="platform" align="center" label="平台" width="80">
                     <template slot-scope="scope">
                         <el-tooltip class="item" effect="dark" :content="scope.row.platform_text"
-                                    placement="top">
+                            placement="top">
                             <img width="24px" height="24px" :src="scope.row.platform_icon" alt="">
                         </el-tooltip>
                     </template>
@@ -196,11 +198,11 @@ $mchId = \Yii::$app->user->identity->mch_id;
                     <template slot-scope="scope">
                         <div class="goods-info">
                             <app-image mode="aspectFill" style="margin-right: 10px;float: left"
-                                       :src="scope.row.cover_pic"></app-image>
+                                :src="scope.row.cover_pic"></app-image>
                             <div style="display: -webkit-box;height:50px;line-height: 25px;-webkit-box-orient: vertical;-webkit-line-clamp: 2;">
                                 {{scope.row.name}}
                             </div>
-<!--                            <app-ellipsis :line="2">{{scope.row.name}}</app-ellipsis>-->
+                            <!--                            <app-ellipsis :line="2">{{scope.row.name}}</app-ellipsis>-->
                         </div>
                     </template>
                 </el-table-column>
@@ -210,11 +212,11 @@ $mchId = \Yii::$app->user->identity->mch_id;
                             <img src="statics/img/mall/good.png" alt="">
                         </el-tooltip>
                         <el-tooltip class="item" effect="dark" v-else-if="scope.row.score==2" content="中评"
-                                    placement="top">
+                            placement="top">
                             <img src="statics/img/mall/normal.png" alt="">
                         </el-tooltip>
                         <el-tooltip class="item" effect="dark" v-else-if="scope.row.score==1" content="差评"
-                                    placement="top">
+                            placement="top">
                             <img src="statics/img/mall/bad.png" alt="">
                         </el-tooltip>
                     </template>
@@ -231,7 +233,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                         </el-tooltip>
                         <div>
                             <div v-for="item in scope.row.pic_url" @click="openImg(item)"
-                                 style="margin: 10px;display: inline-block;cursor: pointer">
+                                style="margin: 10px;display: inline-block;cursor: pointer">
                                 <app-image mode="aspectFill" :key="item.id" :src="item"></app-image>
                             </div>
                         </div>
@@ -252,7 +254,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 <el-table-column prop="is_top" label="置顶" width="100">
                     <template slot-scope="scope">
                         <el-switch :active-value="1" :inactive-value="0" @change="switchTop(scope.row)"
-                                   v-model="scope.row.is_top"></el-switch>
+                            v-model="scope.row.is_top"></el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column prop="is_show" label="状态" width="100">
@@ -270,7 +272,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                         </el-button>
                         <template v-if="mch_id == 0">
                             <el-button size="small" type="text" v-if="scope.row.is_virtual == 1"
-                                   @click="$navigate({r: 'mall/order-comments/edit', id:scope.row.id})" circle>
+                                @click="$navigate({r: 'mall/order-comments/edit', id:scope.row.id})" circle>
                                 <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                     <img src="statics/img/mall/edit.png" alt="">
                                 </el-tooltip>
@@ -282,7 +284,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                             </el-button>
 
                             <el-button v-if="scope.row.is_show" size="small" type="text"
-                                       @click="switchShow(scope.row)" circle>
+                                @click="switchShow(scope.row)" circle>
                                 <el-tooltip class="item" effect="dark" content="隐藏" placement="top">
                                     <img src="statics/img/mall/icon-hidden.png" alt="">
                                 </el-tooltip>
@@ -298,7 +300,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
             </el-table>
             <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination @current-change="pagination" hide-on-single-page background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
             <el-dialog :visible.sync="dialogImg" class="open-img">
                 <img :src="click_img" class="click-img" alt="">
@@ -306,8 +308,8 @@ $mchId = \Yii::$app->user->identity->mch_id;
         </div>
 
         <el-dialog
-                :visible.sync="dialogVisible"
-                width="50%">
+            :visible.sync="dialogVisible"
+            width="50%">
             <template slot="title">
                 <div flex="dir:left cross:center">
                     <div style="margin-right: 10px">评价回复</div>
@@ -326,10 +328,10 @@ $mchId = \Yii::$app->user->identity->mch_id;
             </div>
             <template v-if="reply_type == 1">
                 <el-input
-                        type="textarea"
-                        :rows="10"
-                        placeholder="请输入回复内容"
-                        v-model="reply_text">
+                    type="textarea"
+                    :rows="10"
+                    placeholder="请输入回复内容"
+                    v-model="reply_text">
                 </el-input>
             </template>
             <template v-if="reply_type == 2">
@@ -364,21 +366,21 @@ $mchId = \Yii::$app->user->identity->mch_id;
                     </div>
                     <div style="text-align: right;margin: 20px 0;">
                         <el-pagination @current-change="dialogPagination" background layout="prev, pager, next, jumper"
-                                       :page-count="dialogPageCount"></el-pagination>
+                            :page-count="dialogPageCount"></el-pagination>
                     </div>
                 </div>
             </template>
             <span slot="footer" class="dialog-footer">
                 <el-button size="small" @click="dialogVisible = false">取 消</el-button>
                 <el-button size="small" :loading="dialogBtnLoading" type="primary"
-                           @click="batchReplySubmit">确 定</el-button>
+                    @click="batchReplySubmit">确 定</el-button>
             </span>
         </el-dialog>
         <app-edit-template
-                @close="dialogClose"
-                @submit="dialogSubmit"
-                :is-show="templateVisible"
-                :template="template">
+            @close="dialogClose"
+            @submit="dialogSubmit"
+            :is-show="templateVisible"
+            :template="template">
         </app-edit-template>
     </el-card>
 </div>
@@ -460,7 +462,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
             },
 
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -469,7 +471,9 @@ $mchId = \Yii::$app->user->identity->mch_id;
                         params: {
                             r: 'mall/order-comments/destroy'
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         location.reload();
@@ -681,7 +685,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                     },
                     method: 'get',
                 }).then(e => {
-                    if(e.data.code === 0) {
+                    if (e.data.code === 0) {
                         this.platformList = e.data.data
                     }
                 }).catch(e => {
@@ -689,7 +693,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.search();
             this.getPlatform();
         }

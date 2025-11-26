@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -111,7 +112,8 @@ class LotteryForm extends Model
                     ]);
                 }
             }
-        } : new CommonGoodsList();
+        }
+            : new CommonGoodsList();
         $form->model = 'app\plugins\lottery\models\Goods';
         $form->is_array = 1;
         $form->page = $this->page;
@@ -120,10 +122,10 @@ class LotteryForm extends Model
         $form->keyword = $this->keyword;
         $list = $form->search();
 
-        foreach($list as $k => $item) {
+        foreach ($list as $k => $item) {
             $attr_groups = \Yii::$app->serializer->decode($item['attr_groups']);
             $attr_str = '';
-            foreach($attr_groups as $item1) {
+            foreach ($attr_groups as $item1) {
                 $attr_str .= $item1['attr_group_name'] . ':' . $item1['attr_list'][0]['attr_name'] . ';';
             }
             $list[$k]['attr_str'] = $attr_str;

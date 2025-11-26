@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $baseUrl = Yii::$app->request->baseUrl;
@@ -89,7 +90,7 @@ $baseUrl = Yii::$app->request->baseUrl;
         text-align: center;
         border-radius: 12px;
         color: #fff;
-        border:  1px solid #fff;
+        border: 1px solid #fff;
         cursor: pointer;
     }
 
@@ -176,15 +177,15 @@ $baseUrl = Yii::$app->request->baseUrl;
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" v-loading="cardLoading" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <el-tabs v-model="activeName">
             <el-tab-pane label="小程序配置" name="first">
                 <div class="form_box" :class="{'form_box_box': !has_fast_create_wxapp_permission}">
                     <div v-if="has_fast_create_wxapp_permission" flex="dir:left cross:center"
-                         style="background-color: #e1f0ff;padding: 10px 24px">
+                        style="background-color: #e1f0ff;padding: 10px 24px">
                         <div style="color: #409EFF;padding-right: 24px">尚未注册小程序？ 点此快速注册小程序</div>
                         <el-button type="primary" size="small"
-                                   @click="$navigate({r:'plugin/wxapp/third-platform/fast-create'})">立即注册
+                            @click="$navigate({r:'plugin/wxapp/third-platform/fast-create'})">立即注册
                         </el-button>
                     </div>
                     <el-row :class="{'form_box_qx' : has_fast_create_wxapp_permission}">
@@ -201,9 +202,9 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 </el-form-item>
                                 <el-form-item v-if="is_third == 0" label="小程序appSecret" prop="appsecret">
                                     <el-input @focus="hidden.appsecret = false"
-                                              v-if="hidden.appsecret"
-                                              readonly
-                                              placeholder="已隐藏内容，点击查看或编辑">
+                                        v-if="hidden.appsecret"
+                                        readonly
+                                        placeholder="已隐藏内容，点击查看或编辑">
                                     </el-input>
                                     <el-input v-else v-model.trim="ruleForm.appsecret"></el-input>
                                 </el-form-item>
@@ -271,7 +272,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                                             <div class="program-text">版本生成时间：{{releaseVersion.created_at}}</div>
                                             <div class="program-text">发布时间 ：{{releaseVersion.release_at}}</div>
                                             <el-button @click="is_pass = false;check_status = -1"
-                                                       :loading="submitLoading" v-if="is_new" class="button">发现新版本，去更新
+                                                :loading="submitLoading" v-if="is_new" class="button">发现新版本，去更新
                                             </el-button>
                                         </div>
                                     </div>
@@ -285,7 +286,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                 <div class="form_box form_box_box">
                     <el-row>
                         <el-form :model="ruleForm" :rules="other_rules" size="small" ref="ruleForm2"
-                                 label-width="150px">
+                            label-width="150px">
                             <el-col :span="12">
                                 <el-form-item label="支付类型选择" prop="is_choise">
                                     <el-radio-group v-model="ruleForm.is_choise">
@@ -305,29 +306,29 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 <template v-if="ruleForm.is_choise != 1">
                                     <el-form-item label="微信支付Api密钥" prop="key">
                                         <el-input @focus="hidden.key = false"
-                                                  v-if="hidden.key"
-                                                  readonly
-                                                  placeholder="已隐藏内容，点击查看或编辑">
+                                            v-if="hidden.key"
+                                            readonly
+                                            placeholder="已隐藏内容，点击查看或编辑">
                                         </el-input>
                                         <el-input v-else v-model.trim="ruleForm.key"></el-input>
                                     </el-form-item>
                                     <el-form-item label="微信支付apiclient_cert.pem" prop="cert_pem">
                                         <el-input @focus="hidden.cert_pem = false"
-                                                  v-if="hidden.cert_pem"
-                                                  readonly
-                                                  type="textarea"
-                                                  :rows="5"
-                                                  placeholder="已隐藏内容，点击查看或编辑">
+                                            v-if="hidden.cert_pem"
+                                            readonly
+                                            type="textarea"
+                                            :rows="5"
+                                            placeholder="已隐藏内容，点击查看或编辑">
                                         </el-input>
                                         <el-input v-else type="textarea" :rows="5" v-model="ruleForm.cert_pem"></el-input>
                                     </el-form-item>
                                     <el-form-item label="微信支付apiclient_key.pem" prop="key_pem">
                                         <el-input @focus="hidden.key_pem = false"
-                                                  v-if="hidden.key_pem"
-                                                  readonly
-                                                  type="textarea"
-                                                  :rows="5"
-                                                  placeholder="已隐藏内容，点击查看或编辑">
+                                            v-if="hidden.key_pem"
+                                            readonly
+                                            type="textarea"
+                                            :rows="5"
+                                            placeholder="已隐藏内容，点击查看或编辑">
                                         </el-input>
                                         <el-input v-else type="textarea" :rows="5" v-model="ruleForm.key_pem"></el-input>
                                     </el-form-item>
@@ -341,21 +342,21 @@ $baseUrl = Yii::$app->request->baseUrl;
                                     </el-form-item>
                                     <el-form-item label="微信支付服务商Api密钥" prop="service_key">
                                         <el-input @focus="hidden.key = false"
-                                                  v-if="hidden.key"
-                                                  readonly
-                                                  placeholder="已隐藏内容，点击编辑">
+                                            v-if="hidden.key"
+                                            readonly
+                                            placeholder="已隐藏内容，点击编辑">
                                         </el-input>
                                         <el-input v-else v-model.trim="ruleForm.service_key"></el-input>
                                     </el-form-item>
                                     <el-form-item label="微信支付服务商apiclient_cert.pem">
                                         <app-upload @complete="updateSuccess" accept="" :params="params_cert"
-                                                    :simple="true" style="display: inline-block">
+                                            :simple="true" style="display: inline-block">
                                             <el-button size="small">上传文件</el-button>
                                         </app-upload>
                                     </el-form-item>
                                     <el-form-item label="微信支付服务商apiclient_key.pem">
                                         <app-upload @complete="updateSuccess" accept="" :params="params_key"
-                                                    :simple="true" style="display: inline-block">
+                                            :simple="true" style="display: inline-block">
                                             <el-button size="small">上传文件</el-button>
                                         </app-upload>
                                     </el-form-item>
@@ -378,8 +379,8 @@ $baseUrl = Yii::$app->request->baseUrl;
                         <el-form-item v-for="(item,index) in domain" :key="index">
                             <label slot="label">配置业务域名
                                 <el-tooltip class="item" effect="dark"
-                                            :content="'以https://开头，例:https://' + host"
-                                            placement="top">
+                                    :content="'以https://开头，例:https://' + host"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -459,33 +460,59 @@ $baseUrl = Yii::$app->request->baseUrl;
                     service_key: ''
                 },
                 rules: {
-                    appid: [
-                        {required: true, message: '请输入appid', trigger: 'change'},
-                    ],
-                    appsecret: [
-                        {required: true, message: '请输入appsecret', trigger: 'change'},
-                    ]
+                    appid: [{
+                        required: true,
+                        message: '请输入appid',
+                        trigger: 'change'
+                    }, ],
+                    appsecret: [{
+                        required: true,
+                        message: '请输入appsecret',
+                        trigger: 'change'
+                    }, ]
                 },
                 other_rules: {
-                    key: [
-                        {required: true, message: '请输入key', trigger: 'change'},
-                        {max: 32, message: '微信支付Api密钥最多为32个字符', trigger: 'change'},
+                    key: [{
+                            required: true,
+                            message: '请输入key',
+                            trigger: 'change'
+                        },
+                        {
+                            max: 32,
+                            message: '微信支付Api密钥最多为32个字符',
+                            trigger: 'change'
+                        },
                     ],
-                    is_choise: [
-                        {required: true, message: '请选择类型', trigger: 'change'},
-                    ],
-                    mchid: [
-                        {required: true, message: '请输入mchid', trigger: 'change'},
-                    ],
-                    service_appid: [
-                        {required: true, message: '请输入服务商appid', trigger: 'change'},
-                    ],
-                    service_mchid: [
-                        {required: true, message: '请输入服务商mchid', trigger: 'change'},
-                    ],
-                    service_key: [
-                        {required: false, message: '请输入key', trigger: 'change'},
-                        {max: 32, message: '微信支付服务商Api密钥最多为32个字符', trigger: 'change'},
+                    is_choise: [{
+                        required: true,
+                        message: '请选择类型',
+                        trigger: 'change'
+                    }, ],
+                    mchid: [{
+                        required: true,
+                        message: '请输入mchid',
+                        trigger: 'change'
+                    }, ],
+                    service_appid: [{
+                        required: true,
+                        message: '请输入服务商appid',
+                        trigger: 'change'
+                    }, ],
+                    service_mchid: [{
+                        required: true,
+                        message: '请输入服务商mchid',
+                        trigger: 'change'
+                    }, ],
+                    service_key: [{
+                            required: false,
+                            message: '请输入key',
+                            trigger: 'change'
+                        },
+                        {
+                            max: 32,
+                            message: '微信支付服务商Api密钥最多为32个字符',
+                            trigger: 'change'
+                        },
                     ],
                 },
                 btnLoading: false,
@@ -496,7 +523,7 @@ $baseUrl = Yii::$app->request->baseUrl;
         },
         methods: {
             delDomain(index) {
-                this.domain.splice(index,1)
+                this.domain.splice(index, 1)
             },
             addUrl() {
                 this.domain.push('')
@@ -506,7 +533,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                 this.urlVisible = false;
             },
             submitUrl() {
-                for(let item of this.domain) {
+                for (let item of this.domain) {
                     const reg = /(https):\/\/([\w.]+\/?)\S*/
                     if (!reg.test(item)) {
                         this.$message.error('请输入正确的网址');
@@ -519,15 +546,15 @@ $baseUrl = Yii::$app->request->baseUrl;
                         r: 'plugin/wxapp/third-platform/business-domain',
                     },
                     data: {
-                        domain:this.domain
+                        domain: this.domain
                     },
                     method: 'post'
                 }).then(e => {
                     this.urlLoading = false;
                     if (e.data.code === 0) {
                         this.$message({
-                          message: e.data.msg,
-                          type: 'success'
+                            message: e.data.msg,
+                            type: 'success'
                         });
                         this.urlVisible = false;
                     } else {
@@ -556,7 +583,7 @@ $baseUrl = Yii::$app->request->baseUrl;
             },
             // 授权弹窗
             auth() {
-                window.open('<?=$baseUrl?>/index.php?r=plugin/wxapp/third-platform/authorizer');
+                window.open('<?= $baseUrl ?>/index.php?r=plugin/wxapp/third-platform/authorizer');
                 this.$confirm('请在新窗口中完成微信小程序授权', '提示', {
                     confirmButtonText: '已成功授权',
                     cancelButtonText: '授权失败，重试',
@@ -567,8 +594,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         message: '已完成授权!'
                     });
                     this.getDetail();
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             // 提交审核
             toSubmitReview() {
@@ -598,15 +624,15 @@ $baseUrl = Yii::$app->request->baseUrl;
                             self.submitLoading = false;
                             if (e.data.code == 0) {
                                 this.$message({
-                                  message: e.data.msg,
-                                  type: 'success'
+                                    message: e.data.msg,
+                                    type: 'success'
                                 });
                                 this.checkSubmit();
                             } else {
                                 this.$message.error(e.data.msg);
                             }
                         })
-                    }else {
+                    } else {
                         this.$message.error(e.data.msg);
                     }
                 })
@@ -623,19 +649,19 @@ $baseUrl = Yii::$app->request->baseUrl;
                     if (e.data.code == 0) {
                         self.check_status = e.data.data.status;
                         self.releaseVersion = e.data.data.last;
-                        if(e.data.data.status == 1) {
+                        if (e.data.data.status == 1) {
                             self.errorMsg = e.data.data.reason;
                         }
-                        if(e.data.data.last) {
+                        if (e.data.data.last) {
                             self.have_version = true;
                             self.getQr();
-                            if(e.data.data.last.version == e.data.data.audit.version) {
+                            if (e.data.data.last.version == e.data.data.audit.version) {
                                 self.is_pass = true;
                             }
                             let nowVersion = e.data.data.last.version.split(".");
                             let newVersion = self.template.user_version.split(".");
-                            for(let i = 0;i < newVersion.length;i++) {
-                                if(+newVersion[i] > +nowVersion[i]) {
+                            for (let i = 0; i < newVersion.length; i++) {
+                                if (+newVersion[i] > +nowVersion[i]) {
                                     self.is_new = true;
                                     break;
                                 }
@@ -661,8 +687,8 @@ $baseUrl = Yii::$app->request->baseUrl;
                         self.submitLoading = false;
                         if (e.data.code == 0) {
                             self.$message({
-                              message: e.data.msg,
-                              type: 'success'
+                                message: e.data.msg,
+                                type: 'success'
                             });
                             self.check_status = -1;
                         } else {
@@ -684,8 +710,8 @@ $baseUrl = Yii::$app->request->baseUrl;
                     self.submitLoading = false;
                     if (e.data.code == 0) {
                         this.$message({
-                          message: e.data.msg,
-                          type: 'success'
+                            message: e.data.msg,
+                            type: 'success'
                         });
                         this.getDetail();
                     } else {
@@ -750,11 +776,11 @@ $baseUrl = Yii::$app->request->baseUrl;
                 }).then(e => {
                     this.checkSubmit();
                     if (e.data.code == 0) {
-                        if(e.data.data.list.template_list.length > 0) {
+                        if (e.data.data.list.template_list.length > 0) {
                             self.template_list = e.data.data.list.template_list;
                             self.template = e.data.data.list.template_list.pop();
                             self.have_version = true;
-                        }else {
+                        } else {
                             self.cardLoading = false;
                         }
                     } else {
@@ -818,15 +844,15 @@ $baseUrl = Yii::$app->request->baseUrl;
                     self.has_third_permission = e.data.data.has_third_permission;
                     self.has_fast_create_wxapp_permission = e.data.data.has_fast_create_wxapp_permission;
                     self.third = e.data.data.third;
-                    if(!self.has_third_permission) {
+                    if (!self.has_third_permission) {
                         self.is_third = 0;
                     }
-                    if(self.third && self.has_third_permission) {
+                    if (self.third && self.has_third_permission) {
                         self.is_third = 1;
                         this.getVersion();
                     }
                     if (e.data.code == 0) {
-                        if(e.data.data.third) {
+                        if (e.data.data.third) {
                             self.domain = JSON.parse(JSON.stringify(e.data.data.third.domain));
                         }
                         self.ruleForm = e.data.data.detail;
@@ -846,7 +872,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
             this.host = window.location.host;
         }

@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\mall\article;
 
 use app\core\response\ApiCode;
@@ -28,7 +30,7 @@ class ArticleForm extends Model
             [['sort', 'is_delete', 'id', 'page_size', 'status'], 'integer'],
             [['content', 'type'], 'string'],
             [['title', 'keyword'], 'string', 'max' => 255],
-            [['keyword', ], 'default', 'value' => ''],
+            [['keyword',], 'default', 'value' => ''],
             [['is_delete', 'sort', 'status'], 'default', 'value' => 0],
             [['page_size'], 'default', 'value' => 10],
             [['sort'], 'integer', 'min' => 0, 'max' => 999999999],
@@ -57,15 +59,15 @@ class ArticleForm extends Model
             'mall_id' => \Yii::$app->mall->id,
             'is_delete' => 0,
         ])
-        ->keyword($this->keyword, [
-            'or',
-            ['like', 'title', $this->keyword],
-            ['id' => $this->keyword]
-        ])->keyword($this->type === 'link', ['status' => 1])
-        ->orderBy('sort ASC,id DESC')
-        ->page($pagination)
-        ->asArray()
-        ->all();
+            ->keyword($this->keyword, [
+                'or',
+                ['like', 'title', $this->keyword],
+                ['id' => $this->keyword]
+            ])->keyword($this->type === 'link', ['status' => 1])
+            ->orderBy('sort ASC,id DESC')
+            ->page($pagination)
+            ->asArray()
+            ->all();
 
         return [
             'code' => ApiCode::CODE_SUCCESS,
@@ -159,7 +161,7 @@ class ArticleForm extends Model
         $model->attributes = $this->attributes;
         $model->mall_id = \Yii::$app->mall->id;
 
-        $model->article_cat_id = 0;//TODO
+        $model->article_cat_id = 0; //TODO
         if ($model->save()) {
             return [
                 'code' => ApiCode::CODE_SUCCESS,

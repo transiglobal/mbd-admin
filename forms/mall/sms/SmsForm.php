@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -34,7 +35,7 @@ class SmsForm extends Model
         $setting = CommonSms::getCommon()->getSetting();
         $result = [
             'status' => '0',
-            'platform' => 'aliyun',// 短信默认支持阿里云
+            'platform' => 'aliyun', // 短信默认支持阿里云
             'mobile_list' => [],
             'access_key_id' => '',
             'access_key_secret' => '',

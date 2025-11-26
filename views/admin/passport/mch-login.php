@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $imgUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mch');
@@ -125,7 +126,6 @@ foreach ($plugins as $plugin) {
         vertical-align: middle;
         cursor: pointer;
     }
-
 </style>
 
 <div id="app" v-cloak>
@@ -137,28 +137,28 @@ foreach ($plugins as $plugin) {
             </div>
         </el-header>
         <el-main flex="cross:center" style="min-height: 600px"
-                 :style="{'background-image':'url('+login_bg+')'}">
+            :style="{'background-image':'url('+login_bg+')'}">
             <el-card v-loading="loading" class="login-box">
                 <img @click="loginTypeChange" v-if="loginType == 1" class="qr_code"
-                     src="<?= $imgUrl . '/img/qr_code.png' ?>">
+                    src="<?= $imgUrl . '/img/qr_code.png' ?>">
                 <img @click="loginTypeChange" v-if="loginType == 2" class="qr_code"
-                     src="<?= $imgUrl . '/img/account.png' ?>">
+                    src="<?= $imgUrl . '/img/account.png' ?>">
                 <el-form :model="ruleForm" class="login-form" :rules="rules2" ref="ruleForm" label-width="0"
-                         size="small">
+                    size="small">
                     <template v-if="loginType == 1">
                         <div class="form-title">账号密码登录</div>
                         <el-form-item prop="username">
                             <el-input @keyup.enter.native="login('ruleForm')" placeholder="请输入用户名"
-                                      v-model="ruleForm.username"></el-input>
+                                v-model="ruleForm.username"></el-input>
                         </el-form-item>
                         <el-form-item prop="password">
                             <el-input @keyup.enter.native="login('ruleForm')" type="password" placeholder="请输入密码"
-                                      v-model="ruleForm.password"></el-input>
+                                v-model="ruleForm.password"></el-input>
                         </el-form-item>
                         <el-form-item prop="pic_captcha">
                             <el-input @keyup.enter.native="login('ruleForm')" placeholder="验证码"
-                                      style="width: 140px"
-                                      v-model="ruleForm.pic_captcha"></el-input>
+                                style="width: 140px"
+                                v-model="ruleForm.pic_captcha"></el-input>
                             <img :src="pic_captcha_src" class="pic-captcha" @click="loadPicCaptcha">
                         </el-form-item>
                         <el-form-item>
@@ -166,7 +166,7 @@ foreach ($plugins as $plugin) {
                         </el-form-item>
                         <el-form-item>
                             <el-button class="login-btn" :loading="btnLoading" round type="primary"
-                                       @click="login('ruleForm')">登录
+                                @click="login('ruleForm')">登录
                             </el-button>
                         </el-form-item>
                     </template>
@@ -175,12 +175,12 @@ foreach ($plugins as $plugin) {
                         <template v-if="!qrCodeImg">
                             <div flex="main:center">
                                 <div v-if="isWxapp" @click="qrCodeLogin(1)" class="login-type-box"
-                                     flex="dir:top cross:center">
+                                    flex="dir:top cross:center">
                                     <img class="login-type-img" src="<?= $imgUrl . '/img/wechat.png' ?>">
                                     <span class="login-type-label">微信登录</span>
                                 </div>
                                 <div v-if="isAlipay" @click="qrCodeLogin(2)" class="login-type-box"
-                                     flex="dir:top cross:center">
+                                    flex="dir:top cross:center">
                                     <img class="login-type-img" src="<?= $imgUrl . '/img/alipay.png' ?>">
                                     <span class="login-type-label">支付宝登录</span>
                                 </div>
@@ -189,14 +189,14 @@ foreach ($plugins as $plugin) {
                         <template v-else>
                             <div flex="dir:left main:center">
                                 <div v-if="isWxapp" @click="qrCodeLogin(1)"
-                                     :class="['login-type-box-mini', currentQrCodeType== 1 ? 'type-box-active' : '']"
-                                     flex="dir:left main:center cross:center">
+                                    :class="['login-type-box-mini', currentQrCodeType== 1 ? 'type-box-active' : '']"
+                                    flex="dir:left main:center cross:center">
                                     <img class="login-type-img-mini" src="<?= $imgUrl . '/img/wechat.png' ?>">
                                     <span class="login-type-label">微信</span>
                                 </div>
                                 <div v-if="isAlipay" @click="qrCodeLogin(2)"
-                                     :class="['login-type-box-mini', currentQrCodeType== 2 ? 'type-box-active' : '']"
-                                     flex="dir:left main:center cross:center">
+                                    :class="['login-type-box-mini', currentQrCodeType== 2 ? 'type-box-active' : '']"
+                                    flex="dir:left main:center cross:center">
                                     <img class="login-type-img-mini" src="<?= $imgUrl . '/img/alipay.png' ?>">
                                     <span class="login-type-label">支付宝</span>
                                 </div>
@@ -212,8 +212,8 @@ foreach ($plugins as $plugin) {
         </el-main>
         <el-footer flex="main:center" style="padding-top: 40px;">
             <a style="text-decoration:none; color: #000;"
-               target="_blank"
-               :href="mchSettingInfo.copyright_url">
+                target="_blank"
+                :href="mchSettingInfo.copyright_url">
                 {{mchSettingInfo.copyright}}
             </a>
         </el-footer>
@@ -235,17 +235,23 @@ foreach ($plugins as $plugin) {
                     checked: false,
                 },
                 rules2: {
-                    username: [
-                        {required: true, message: '请输入用户名', trigger: 'blur'},
-                    ],
-                    password: [
-                        {required: true, message: '请输入密码', trigger: 'blur'},
-                    ],
-                    pic_captcha: [
-                        {required: true, message: '请输入验证码', trigger: 'blur'},
-                    ],
+                    username: [{
+                        required: true,
+                        message: '请输入用户名',
+                        trigger: 'blur'
+                    }, ],
+                    password: [{
+                        required: true,
+                        message: '请输入密码',
+                        trigger: 'blur'
+                    }, ],
+                    pic_captcha: [{
+                        required: true,
+                        message: '请输入验证码',
+                        trigger: 'blur'
+                    }, ],
                 },
-                loginType: 1,//1.账号登录 2.扫码登录
+                loginType: 1, //1.账号登录 2.扫码登录
                 isWxapp: <?= $isWxapp ?>,
                 isAlipay: <?= $isAlipay ?>,
                 loading: false,
@@ -295,9 +301,9 @@ foreach ($plugins as $plugin) {
             },
             qrCodeLogin(type) {
                 let self = this;
-//                if (self.currentQrCodeType == type && self.qrCodeImg) {
-//                    return false;
-//                }
+                //                if (self.currentQrCodeType == type && self.qrCodeImg) {
+                //                    return false;
+                //                }
                 self.loading = true;
                 self.currentQrCodeType = type;
                 request({
@@ -309,15 +315,17 @@ foreach ($plugins as $plugin) {
                         type: type,
                         mall_id: getQuery('mall_id'),
                     },
-                    headers: {'x-app-platform': type == 1 ? 'wx' : 'ali'},
+                    headers: {
+                        'x-app-platform': type == 1 ? 'wx' : 'ali'
+                    },
                 }).then(e => {
                     self.loading = false;
                     if (e.data.code === 0) {
                         self.qrCodeImg = e.data.data.data.file_path;
-                        let interval = setInterval(function () {
+                        let interval = setInterval(function() {
                             self.checkQrCode(e.data.data.token)
                         }, 2000)
-//                        clearInterval(interval)
+                        //                        clearInterval(interval)
                     } else {
                         this.$message.error(e.data.msg);
                     }
@@ -356,8 +364,7 @@ foreach ($plugins as $plugin) {
                         r: 'site/pic-captcha',
                         refresh: true,
                     },
-                }).then(response => {
-                }).catch(response => {
+                }).then(response => {}).catch(response => {
                     if (response.data.url) {
                         this.pic_captcha_src = response.data.url;
                     }
@@ -383,7 +390,7 @@ foreach ($plugins as $plugin) {
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.loadPicCaptcha();
             this.mchSetting();
         }

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -18,7 +19,7 @@ use app\plugins\teller\Plugin;
 
 class OrderQueryForm extends Model
 {
-    public $id;// union_id
+    public $id; // union_id
     public $pay_type;
 
     public function rules()
@@ -42,7 +43,7 @@ class OrderQueryForm extends Model
         }
 
         $data = [
-            'pay_status' => 0,//0.未支付 1.已支付 2.取消支付
+            'pay_status' => 0, //0.未支付 1.已支付 2.取消支付
         ];
 
         \Yii::$app->setAppPlatform('teller');
@@ -127,8 +128,8 @@ class OrderQueryForm extends Model
                     \Yii::warning($res);
                     if ($res['return_code'] != 'SUCCESS') {
                         throw new \Exception($res['return_msg']);
-                    }                    
-                    
+                    }
+
                     break;
                 case Payment::PAY_TYPE_ALIPAY_SCAN:
                     // $plugin = \Yii::$app->plugin->getPlugin(\Yii::$app->appPlatform);
@@ -148,7 +149,7 @@ class OrderQueryForm extends Model
                     // \Yii::warning($res);
                     // if ($res['code'] != 10000) {
                     //     throw new \Exception($res['msg']);
-                    // } 
+                    // }
 
                     break;
                 default:
@@ -157,7 +158,7 @@ class OrderQueryForm extends Model
             }
 
             return true;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('撤销订单过程异常');
             \Yii::error($exception);
             throw $exception;

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -71,7 +72,7 @@ class DiyOrderSubmitForm extends OrderSubmitForm
         }
 
         $diyPage = DiyPage::find()->andWhere(['id' => $pageId, 'is_delete' => 0])
-                ->one();
+            ->one();
         $this->diyPage = $diyPage;
         if (!$diyPage) {
             throw new OrderException('微页面不存在');
@@ -80,7 +81,7 @@ class DiyOrderSubmitForm extends OrderSubmitForm
         $key = 'FORM_USER_' . \Yii::$app->user->id;
         $arrayData = json_decode(\Yii::$app->redis->get($key), true);
         if (!$arrayData) {
-            throw new OrderException('请返回上一页重新提交'); 
+            throw new OrderException('请返回上一页重新提交');
         }
         $this->appDiyFormData = $arrayData['form_data'];
         $this->new_price = $arrayData['new_price'];
@@ -114,7 +115,7 @@ class DiyOrderSubmitForm extends OrderSubmitForm
 
             foreach ($this->appDiyFormData as $value) {
                 if ($value['key'] == 'calendar' && $value['value']['s']['key'] == $key && isset($value['value']['data']) && !empty($value['value']['data'])) {
-                    
+
                     if ($dbCalendar) {
                         if ($dbCalendar['has_kuatian'] == 0) {
                             // 当天
@@ -214,9 +215,9 @@ class DiyOrderSubmitForm extends OrderSubmitForm
                 } else {
                     $memberPriceList = $buttonData['member_price'];
                 }
-                
+
                 $payTitle = $buttonData['pay_title'];
-                
+
                 break;
             // 多个价格
             case 'much':
@@ -403,7 +404,7 @@ class DiyOrderSubmitForm extends OrderSubmitForm
 
         $buttonData = $this->buttonData;
         $extra = [];
-        $extra['pay_title'] = '';// TODO
+        $extra['pay_title'] = ''; // TODO
         $extra['send_data'] = (new DiySendForm())->getSendData($buttonData, $this->num);
         if ($buttonData['after_trigger'] == 'event' && $buttonData['after_jump_status'] == 1 && $buttonData['after_jump_link']) {
             $extra['after_jump_link'] = $buttonData['after_jump_link'];
@@ -441,7 +442,7 @@ class DiyOrderSubmitForm extends OrderSubmitForm
                         if ($item['data']['stock_num'] < $this->num) {
                             throw new \Exception('库存不足');
                         }
-                        $item['data']['stock_num'] = $item['data']['stock_num'] - $this->num; 
+                        $item['data']['stock_num'] = $item['data']['stock_num'] - $this->num;
                         break;
                     // 多个价格
                     case 'much':

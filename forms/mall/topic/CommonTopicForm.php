@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,7 +39,7 @@ class CommonTopicForm extends Model
             if ($this->search_type === 'link') {
                 $condition[] = [
                     'type' => TopicType::find()->where(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0])
-                    ->andWhere(['like', 'name', $this->keyword])->select('id')
+                        ->andWhere(['like', 'name', $this->keyword])->select('id')
                 ];
             }
             $query->keyword($this->keyword, $condition);
@@ -152,8 +153,7 @@ class CommonTopicForm extends Model
         try {
             $plugin = \Yii::$app->plugin->getPlugin('mch');
             $relations[] = 'mchGoods';
-        }catch(\Exception $exception) {
-
+        } catch (\Exception $exception) {
         }
 
         $form->relations = $relations;
@@ -168,7 +168,7 @@ class CommonTopicForm extends Model
         }
         $list = $form->search();
 
-        $goodsList = array_map(function($goods) use($form) {
+        $goodsList = array_map(function ($goods) use ($form) {
             return $form->getDiyBack($goods);
         }, $list);
 

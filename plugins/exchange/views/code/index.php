@@ -1,8 +1,8 @@
-
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,7 +14,7 @@
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -29,13 +29,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -57,12 +57,12 @@
     }
 
 
-    .user-list{
+    .user-list {
         margin-top: 10px;
         width: 100%;
     }
 
-    .user-item .el-checkbox-button__inner{
+    .user-item .el-checkbox-button__inner {
         border: 1px solid #e2e2e2;
         height: 125px;
         width: 120px;
@@ -70,35 +70,37 @@
         text-align: center;
         margin: 0 20px 20px 0;
         cursor: pointer;
-        border-radius: 0!important;
+        border-radius: 0 !important;
     }
 
-    .user-item.active{
+    .user-item.active {
         background-color: #50A0E4;
         color: #fff;
     }
 
-    .user-list .avatar{
+    .user-list .avatar {
         height: 60px;
         width: 60px;
         border-radius: 30px;
     }
 
-    .username{
+    .username {
         margin-top: 10px;
         font-size: 13px;
-        overflow:hidden;
-        text-overflow:ellipsis;
-        white-space:nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         height: 20px;
     }
 
     .el-icon-warning:before {
         content: "\e7a3"
     }
+
     .no-label .el-checkbox {
         display: none;
     }
+
     .table-page {
         width: 900px;
         padding: 10px 0;
@@ -150,7 +152,7 @@
                     </div>
                 </el-form-item>
                 <el-form-item label="兑换奖励" prop="rewards">
-                    <el-table :header-cell-style="{'background-color': '#F6F7FA','margin-left':'5px'}"  class="table-info" :data="rewards" ref="multipleTable" border style="width: 800px">
+                    <el-table :header-cell-style="{'background-color': '#F6F7FA','margin-left':'5px'}" class="table-info" :data="rewards" ref="multipleTable" border style="width: 800px">
                         <el-table-column v-if="form.mode === 1" label-class-name="no-label" width="55">
                             <template slot-scope="props">
                                 <el-radio v-model="token" :label="props.row.token"></el-radio>
@@ -181,7 +183,7 @@
                                     </div>
                                 </div>
                                 <div style="width: 250px" v-if="props.row.type == 'integral'">
-                                        {{props.row.integral_num}}积分
+                                    {{props.row.integral_num}}积分
                                 </div>
                                 <div style="width: 250px" v-if="props.row.type == 'balance'">
                                     ￥{{props.row.balance}}
@@ -220,7 +222,7 @@
                 <template slot='label'>
                     <span>兑换用户</span>
                 </template>
-                    <el-input @keyup.enter.native="search" size="small" v-model="userKeyword" autocomplete="off" placeholder="昵称/ID/手机号" style="width: 20%"></el-input>
+                <el-input @keyup.enter.native="search" size="small" v-model="userKeyword" autocomplete="off" placeholder="昵称/ID/手机号" style="width: 20%"></el-input>
                 <el-button size="small" :loading=foundLoading @click="search">查找用户</el-button>
                 <el-checkbox-group @change="chooseUser" class="user-list" v-model="id" size="medium">
                     <el-checkbox-button class="user-item" v-for="item in user.list" :label="item.id" :key="item.id">
@@ -254,7 +256,7 @@
                 user: {
                     list: []
                 },
-                id:[],
+                id: [],
                 token: '',
                 keyword: '',
                 code: '',
@@ -277,11 +279,11 @@
         methods: {
             tablePage(page) {
                 this.currentPage = page;
-                this.rewards = this.form.rewards.slice((page-1)*6,(page-1)*6+6);
+                this.rewards = this.form.rewards.slice((page - 1) * 6, (page - 1) * 6 + 6);
             },
             submitUser() {
-                for(let item of this.user.list) {
-                    if(item.id == this.id[0]) {
+                for (let item of this.user.list) {
+                    if (item.id == this.id[0]) {
                         this.form.user = item;
                     }
                 }
@@ -289,16 +291,16 @@
                 this.isSearch = false;
             },
             submit() {
-                if(this.form.mode == 1 && !this.token) {
+                if (this.form.mode == 1 && !this.token) {
                     this.$message.error('请选择兑换奖励');
                     return false
                 }
-                for(let item of this.form.rewards) {
-                    if(this.form.mode == 0 && item.type != 'goods' && !this.form.user.id) {
+                for (let item of this.form.rewards) {
+                    if (this.form.mode == 0 && item.type != 'goods' && !this.form.user.id) {
                         this.$message.error('请选择用户');
                         return false
                     }
-                    if(this.form.mode == 1 && this.token == item.token && item.type != 'goods' && !this.form.user.id) {
+                    if (this.form.mode == 1 && this.token == item.token && item.type != 'goods' && !this.form.user.id) {
                         this.$message.error('请选择用户');
                         return false
                     }
@@ -341,7 +343,7 @@
                 let that = this;
                 that.form.rewards = [];
                 that.msg = '';
-                if(!that.keyword) {
+                if (!that.keyword) {
                     return false
                 }
                 that.loading = true;
@@ -356,24 +358,24 @@
                         that.code = that.keyword;
                         that.form.rewards = e.data.list.rewards;
                         that.form.mode = e.data.list.mode;
-                        that.rewards = this.form.rewards.slice((this.currentPage-1)*6,(this.currentPage-1)*6+6);
-                        if(that.form.mode == 0) {
-                            that.$nextTick(()=>{
+                        that.rewards = this.form.rewards.slice((this.currentPage - 1) * 6, (this.currentPage - 1) * 6 + 6);
+                        if (that.form.mode == 0) {
+                            that.$nextTick(() => {
                                 that.form.rewards.forEach(row => {
-                                    that.$refs.multipleTable.toggleRowSelection(row,true);
+                                    that.$refs.multipleTable.toggleRowSelection(row, true);
                                 });
                             })
                         }
-                    }else {
+                    } else {
                         that.msg = e.data.msg;
                         that.other = '';
-                        if(e.data.msg == '该兑换码未到使用时间!') {
+                        if (e.data.msg == '该兑换码未到使用时间!') {
                             that.other = e.data.data.valid_start_time + ' - ' + e.data.data.valid_end_time + ' 可用'
                         }
                     }
                 })
             },
-            search(){
+            search() {
                 this.foundLoading = true;
                 request({
                     params: {
@@ -383,15 +385,14 @@
                 }).then(e => {
                     this.isSearch = true;
                     this.foundLoading = false;
-                    if (e.data.code == 0) {     
+                    if (e.data.code == 0) {
                         this.user.list = e.data.data.list;
                     }
                 }).catch(e => {
                     this.foundLoading = false;
-                });                
+                });
             },
         },
-        mounted: function () {
-        }
+        mounted: function() {}
     });
 </script>

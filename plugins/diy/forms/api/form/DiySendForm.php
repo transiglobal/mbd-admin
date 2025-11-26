@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -111,7 +112,7 @@ class DiySendForm
                         throw new \Exception(sprintf('%s(%s) 卡券赠送失败', $goodsCard->name, $goodsCard->id));
                     }
                     $newSendCardList[] = $card;
-                }catch(\Exception $exception) {
+                } catch (\Exception $exception) {
                     \Yii::warning('赠送卡券异常');
                     \Yii::error($exception);
                 }
@@ -155,7 +156,7 @@ class DiySendForm
                         throw new \Exception('赠送优惠券失败');
                     }
                     $newSendCouponList[] = $item;
-                }catch(\Exception $exception) {
+                } catch (\Exception $exception) {
                     \Yii::error('赠送优惠券异常');
                     \Yii::error($exception);
                 }
@@ -230,7 +231,7 @@ class DiySendForm
                         'template' => $buttonData['m_sms_tempid'],
                         'delay' => $delay
                     ];
-                    
+
                     if ($args['delay'] < 0) {
                         throw new \Exception('超过发送时间，不发了');
                     }
@@ -269,7 +270,7 @@ class DiySendForm
                 );
                 \Yii::warning('赠送积分完成');
                 $sendIntegral = $integral;
-            } catch(\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error('赠送积分异常');
                 \Yii::error($exception);
             }
@@ -291,7 +292,7 @@ class DiySendForm
                 );
                 \Yii::warning('赠送余额完成');
                 $sendBalance = $balance;
-            } catch(\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error('赠送余额异常');
                 \Yii::error($exception);
             }
@@ -326,7 +327,7 @@ class DiySendForm
                 $user->identity->save();
 
                 \Yii::warning('赠送会员完成');
-            } catch(\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error('赠送会员异常');
                 \Yii::error($exception);
             }
@@ -367,7 +368,7 @@ class DiySendForm
 
             $newLimit = $limit;
             \Yii::warning('赠送抽奖次数完成');
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::warning('赠送抽奖次数异常');
             \Yii::error($exception);
         }
@@ -388,7 +389,7 @@ class DiySendForm
             if ($model->status != 1) {
                 throw new \Exception('邮件未开启');
             }
-            
+
             $mailer = new SendMail();
             $mailer->mall = $mall;
             $mailer->mailSetting = $model;

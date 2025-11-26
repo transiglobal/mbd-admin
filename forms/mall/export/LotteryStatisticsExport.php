@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -53,7 +54,7 @@ class LotteryStatisticsExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        
+
         $fieldsKeyList = [];
         foreach ($this->fieldsList() as $item) {
             $fieldsKeyList[] = $item['key'];

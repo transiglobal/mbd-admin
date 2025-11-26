@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -30,21 +31,24 @@
         width: 100%;
         border: 1px solid #e2e2e2;
     }
+
     .list-box .item-box {
         border: 1px solid #e2e2e2;
         padding: 10px;
         cursor: pointer;
     }
+
     .list-box .active {
         background-color: #e2e2e2;
     }
+
     .click-img {
         width: 100%;
     }
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div slot="header">
             <div>
                 <span></span>
@@ -52,8 +56,8 @@
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                  @click="$navigate({r:'mall/city-service/index'})">即时配送商家</span>
-              </el-breadcrumb-item>
+                        @click="$navigate({r:'mall/city-service/index'})">即时配送商家</span>
+                </el-breadcrumb-item>
                 <el-breadcrumb-item>配送商家{{city_service_id ? '编辑' : '添加'}}</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -70,8 +74,8 @@
                             v-for="(item, index) in corporation_list"
                             :key="index"
                             flex="dir:top cross:center main:center">
-                                <img :src="item.icon">
-                                <div>{{item.name}}</div>
+                            <img :src="item.icon">
+                            <div>{{item.name}}</div>
                         </div>
                     </div>
                 </el-form-item>
@@ -151,14 +155,14 @@
                 <!-- 美团 -->
                 <template v-if="ruleForm.distribution_corporation == 3">
                     <el-form-item label="配送服务" prop="data.delivery_service_code">
-                      <el-select v-model="ruleForm.data.delivery_service_code" filterable placeholder="请选择">
-                        <el-option
-                          v-for="item in delivery_service_code_list"
-                          :key="item.value"
-                          :label="item.label"
-                          :value="item.value">
-                        </el-option>
-                      </el-select>
+                        <el-select v-model="ruleForm.data.delivery_service_code" filterable placeholder="请选择">
+                            <el-option
+                                v-for="item in delivery_service_code_list"
+                                :key="item.value"
+                                :label="item.label"
+                                :value="item.value">
+                            </el-option>
+                        </el-select>
                     </el-form-item>
                     <el-form-item prop="data.pay_type_code" label="支付方式">
                         <el-radio v-model="ruleForm.data.pay_type_code" :label="0">账期支付</el-radio>
@@ -238,10 +242,10 @@
     </el-card>
 
     <!-- 查看图例 -->
-        <el-dialog :visible.sync="dialogImg" width="65%" class="open-img">
-            <div style="padding-bottom: 20px; font-size: 20px;">查看腾讯即时配送接口图例</div>
-            <img src="statics/img/mall/city_service/example.png" class="click-img" alt="">
-        </el-dialog>
+    <el-dialog :visible.sync="dialogImg" width="65%" class="open-img">
+        <div style="padding-bottom: 20px; font-size: 20px;">查看腾讯即时配送接口图例</div>
+        <img src="statics/img/mall/city_service/example.png" class="click-img" alt="">
+    </el-dialog>
 </div>
 <script>
     const app = new Vue({
@@ -256,36 +260,56 @@
                     }
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入配送名称', trigger: 'change'},
-                    ],
-                    distribution_corporation: [
-                        {required: true, message: '请选择配送公司', trigger: 'change'},
-                    ],
-                    'data.appkey': [
-                        {required: true, message: '请输入Appkey', trigger: 'change'},
-                    ],
-                    'data.appsecret': [
-                        {required: true, message: '请输入AppSecret', trigger: 'change'},
-                    ],
-                    'data.shop_no': [
-                        {required: true, message: '请输入商家门店编号', trigger: 'change'},
-                    ],
-                    'data.shop_id': [
-                        {required: true, message: '请输入商户ID', trigger: 'change'},
-                    ],
-                    'data.product_type': [
-                        {required: true, message: '物品类目', trigger: 'change'},
-                    ],
-                    'data.wx_product_type': [
-                        {required: true, message: '物品类目', trigger: 'change'},
-                    ],
-                    'data.delivery_service_code': [
-                        {required: true, message: '配送服务', trigger: 'change'},
-                    ],
-                    'data.pay_type_code': [
-                        {required: true, message: '支付方式', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入配送名称',
+                        trigger: 'change'
+                    }, ],
+                    distribution_corporation: [{
+                        required: true,
+                        message: '请选择配送公司',
+                        trigger: 'change'
+                    }, ],
+                    'data.appkey': [{
+                        required: true,
+                        message: '请输入Appkey',
+                        trigger: 'change'
+                    }, ],
+                    'data.appsecret': [{
+                        required: true,
+                        message: '请输入AppSecret',
+                        trigger: 'change'
+                    }, ],
+                    'data.shop_no': [{
+                        required: true,
+                        message: '请输入商家门店编号',
+                        trigger: 'change'
+                    }, ],
+                    'data.shop_id': [{
+                        required: true,
+                        message: '请输入商户ID',
+                        trigger: 'change'
+                    }, ],
+                    'data.product_type': [{
+                        required: true,
+                        message: '物品类目',
+                        trigger: 'change'
+                    }, ],
+                    'data.wx_product_type': [{
+                        required: true,
+                        message: '物品类目',
+                        trigger: 'change'
+                    }, ],
+                    'data.delivery_service_code': [{
+                        required: true,
+                        message: '配送服务',
+                        trigger: 'change'
+                    }, ],
+                    'data.pay_type_code': [{
+                        required: true,
+                        message: '支付方式',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 loading: false,
@@ -293,349 +317,350 @@
                 city_service_id: null,
                 // 查看图例
                 dialogImg: false,
-                product_list:[],
-                wx_product_list: [
-                    {
-                      value: '美食夜宵',
-                      label: '美食夜宵',
-                      children: [
-                          {
+                product_list: [],
+                wx_product_list: [{
+                        value: '美食夜宵',
+                        label: '美食夜宵',
+                        children: [{
                             value: '零食小吃',
                             label: '零食小吃',
-                          },{
+                        }, {
                             value: '香锅/烤鱼',
                             label: '香锅/烤鱼',
-                          },{
+                        }, {
                             value: '西餐',
                             label: '西餐',
-                          },{
+                        }, {
                             value: '日韩料理',
                             label: '日韩料理',
-                          },{
+                        }, {
                             value: '海鲜/烧烤',
                             label: '海鲜/烧烤',
-                          },{
+                        }, {
                             value: '快餐/地方菜',
                             label: '快餐/地方菜',
-                          },{
+                        }, {
                             value: '小龙虾',
                             label: '小龙虾',
-                          },{
+                        }, {
                             value: '披萨',
                             label: '披萨',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '甜品饮料',
-                      label: '甜品饮料',
-                      children: [
-                          {
+                        value: '甜品饮料',
+                        label: '甜品饮料',
+                        children: [{
                             value: '甜品',
                             label: '甜品',
-                          },{
+                        }, {
                             value: '奶茶果汁',
                             label: '奶茶果汁',
-                          },{
+                        }, {
                             value: '咖啡',
                             label: '咖啡',
-                          },{
+                        }, {
                             value: '面包/糕点',
                             label: '面包/糕点',
-                          },{
+                        }, {
                             value: '冰淇淋',
                             label: '冰淇淋',
-                          }
-                      ]
+                        }]
                     },
                     {
-                      value: '蛋糕',
-                      label: '蛋糕',
-                      children: [
-                          {
+                        value: '蛋糕',
+                        label: '蛋糕',
+                        children: [{
                             value: '蛋糕',
                             label: '蛋糕',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '日用百货',
-                      label: '日用百货',
-                      children: [
-                          {
-                            value: '便利店',
-                            label: '便利店',
-                          },
-                          {
-                            value: '水站/奶站',
-                            label: '水站/奶站',
-                          },
-                          {
-                            value: '零食/干果',
-                            label: '零食/干果',
-                          },
-                          {
-                            value: '五金日用',
-                            label: '五金日用',
-                          },
-                          {
-                            value: '粮油调味',
-                            label: '粮油调味',
-                          },
-                          {
-                            value: '文具店',
-                            label: '文具店',
-                          },
-                          {
-                            value: '酒水行',
-                            label: '酒水行',
-                          },
-                          {
-                            value: '地方特产',
-                            label: '地方特产',
-                          },
-                          {
-                            value: '进口食品',
-                            label: '进口食品',
-                          },
-                          {
-                            value: '宠物用品',
-                            label: '宠物用品',
-                          },
-                          {
-                            value: '超市',
-                            label: '超市',
-                          },
-                          {
-                            value: '书店',
-                            label: '书店',
-                          },
-                          {
-                            value: '宠物食品用品',
-                            label: '宠物食品用品',
-                          },
-                          {
-                            value: '办公家居用品',
-                            label: '办公家居用品',
-                          },
-                      ]
+                        value: '日用百货',
+                        label: '日用百货',
+                        children: [{
+                                value: '便利店',
+                                label: '便利店',
+                            },
+                            {
+                                value: '水站/奶站',
+                                label: '水站/奶站',
+                            },
+                            {
+                                value: '零食/干果',
+                                label: '零食/干果',
+                            },
+                            {
+                                value: '五金日用',
+                                label: '五金日用',
+                            },
+                            {
+                                value: '粮油调味',
+                                label: '粮油调味',
+                            },
+                            {
+                                value: '文具店',
+                                label: '文具店',
+                            },
+                            {
+                                value: '酒水行',
+                                label: '酒水行',
+                            },
+                            {
+                                value: '地方特产',
+                                label: '地方特产',
+                            },
+                            {
+                                value: '进口食品',
+                                label: '进口食品',
+                            },
+                            {
+                                value: '宠物用品',
+                                label: '宠物用品',
+                            },
+                            {
+                                value: '超市',
+                                label: '超市',
+                            },
+                            {
+                                value: '书店',
+                                label: '书店',
+                            },
+                            {
+                                value: '宠物食品用品',
+                                label: '宠物食品用品',
+                            },
+                            {
+                                value: '办公家居用品',
+                                label: '办公家居用品',
+                            },
+                        ]
                     },
                     {
-                      value: '果蔬生鲜',
-                      label: '果蔬生鲜',
-                      children: [
-                          {
+                        value: '果蔬生鲜',
+                        label: '果蔬生鲜',
+                        children: [{
                             value: '果蔬',
                             label: '果蔬',
-                          },{
+                        }, {
                             value: '海鲜水产',
                             label: '海鲜水产',
-                          },{
+                        }, {
                             value: '冷冻速食',
                             label: '冷冻速食',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '鲜花',
-                      label: '鲜花',
-                      children: [
-                          {
+                        value: '鲜花',
+                        label: '鲜花',
+                        children: [{
                             value: '鲜花',
                             label: '鲜花',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '医药健康',
-                      label: '医药健康',
-                      children: [
-                          {
-                            value: '送药',
-                            label: '送药',
-                          },
-                          {
-                            value: '器材器具',
-                            label: '器材器具',
-                          },
-                      ]
+                        value: '医药健康',
+                        label: '医药健康',
+                        children: [{
+                                value: '送药',
+                                label: '送药',
+                            },
+                            {
+                                value: '器材器具',
+                                label: '器材器具',
+                            },
+                        ]
                     },
                     {
-                      value: '美妆护肤',
-                      label: '美妆护肤',
-                      children: [
-                          {
+                        value: '美妆护肤',
+                        label: '美妆护肤',
+                        children: [{
                             value: '日化美妆',
                             label: '日化美妆',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '母婴',
-                      label: '母婴',
-                      children: [
-                          {
+                        value: '母婴',
+                        label: '母婴',
+                        children: [{
                             value: '孕婴用品',
                             label: '孕婴用品',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '文件或票务',
-                      label: '文件或票务',
-                      children: [
-                          {
-                            value: '保单',
-                            label: '保单',
-                          },
-                          {
-                            value: '票务文件',
-                            label: '票务文件',
-                          },
-                          {
-                            value: '政府文件',
-                            label: '政府文件',
-                          },
-                          {
-                            value: '证件',
-                            label: '证件',
-                          },
-                      ]
+                        value: '文件或票务',
+                        label: '文件或票务',
+                        children: [{
+                                value: '保单',
+                                label: '保单',
+                            },
+                            {
+                                value: '票务文件',
+                                label: '票务文件',
+                            },
+                            {
+                                value: '政府文件',
+                                label: '政府文件',
+                            },
+                            {
+                                value: '证件',
+                                label: '证件',
+                            },
+                        ]
                     },
                     {
-                      value: '服饰鞋帽',
-                      label: '服饰鞋帽',
-                      children: [
-                          {
+                        value: '服饰鞋帽',
+                        label: '服饰鞋帽',
+                        children: [{
                             value: '服饰鞋帽综合',
                             label: '服饰鞋帽综合',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '洗涤',
-                      label: '洗涤',
-                      children: [
-                          {
-                            value: '脏衣服收',
-                            label: '脏衣服收',
-                          },
-                          {
-                            value: '干净衣服派',
-                            label: '干净衣服派',
-                          },
-                      ]
+                        value: '洗涤',
+                        label: '洗涤',
+                        children: [{
+                                value: '脏衣服收',
+                                label: '脏衣服收',
+                            },
+                            {
+                                value: '干净衣服派',
+                                label: '干净衣服派',
+                            },
+                        ]
                     },
                     {
-                      value: '珠宝奢侈品',
-                      label: '珠宝奢侈品',
-                      children: [
-                          {
-                            value: '珠宝饰品',
-                            label: '珠宝饰品',
-                          },
-                          {
-                            value: '奢侈品',
-                            label: '奢侈品',
-                          },
-                      ]
+                        value: '珠宝奢侈品',
+                        label: '珠宝奢侈品',
+                        children: [{
+                                value: '珠宝饰品',
+                                label: '珠宝饰品',
+                            },
+                            {
+                                value: '奢侈品',
+                                label: '奢侈品',
+                            },
+                        ]
                     },
                     {
-                      value: '家居家装',
-                      label: '家居家装',
-                      children: [
-                          {
-                            value: '家具',
-                            label: '家具',
-                          },
-                          {
-                            value: '装修建材',
-                            label: '装修建材',
-                          },
-                          {
-                            value: '厨房卫浴',
-                            label: '厨房卫浴',
-                          },
-                      ]
+                        value: '家居家装',
+                        label: '家居家装',
+                        children: [{
+                                value: '家具',
+                                label: '家具',
+                            },
+                            {
+                                value: '装修建材',
+                                label: '装修建材',
+                            },
+                            {
+                                value: '厨房卫浴',
+                                label: '厨房卫浴',
+                            },
+                        ]
                     },
                     {
-                      value: '数码产品',
-                      label: '数码产品',
-                      children: [
-                          {
+                        value: '数码产品',
+                        label: '数码产品',
+                        children: [{
                             value: '数码产品',
                             label: '数码产品',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '配件器材',
-                      label: '配件器材',
-                      children: [
-                          {
+                        value: '配件器材',
+                        label: '配件器材',
+                        children: [{
                             value: '配件器材',
                             label: '配件器材',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '电商',
-                      label: '电商',
-                      children: [
-                          {
-                            value: '电视购物',
-                            label: '电视购物',
-                          },
-                          {
-                            value: '线上商城',
-                            label: '线上商城',
-                          },
-                      ]
+                        value: '电商',
+                        label: '电商',
+                        children: [{
+                                value: '电视购物',
+                                label: '电视购物',
+                            },
+                            {
+                                value: '线上商城',
+                                label: '线上商城',
+                            },
+                        ]
                     },
                     {
-                      value: '现场勘查',
-                      label: '现场勘查',
-                      children: [
-                          {
+                        value: '现场勘查',
+                        label: '现场勘查',
+                        children: [{
                             value: '现场勘查',
                             label: '现场勘查',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '快递业务',
-                      label: '快递业务',
-                      children: [
-                          {
+                        value: '快递业务',
+                        label: '快递业务',
+                        children: [{
                             value: '快递配送',
                             label: '快递配送',
-                          },
-                      ]
+                        }, ]
                     },
                     {
-                      value: '其他',
-                      label: '其他',
-                      children: [
-                          {
+                        value: '其他',
+                        label: '其他',
+                        children: [{
                             value: '其他',
                             label: '其他',
-                          },
-                      ]
+                        }, ]
                     },
                 ],
-                delivery_service_code_list: [
-                    { value: 4002, label: '飞速达' },
-                    { value: 4011, label: '快速达' },
-                    { value: 4012, label: '及时达' },
-                    { value: 4013, label: '集中送' },
-                    { value: 4031, label: '跑腿-帮送' },
-                    { value: 100001, label: '光速达-45' },
-                    { value: 100000, label: '光速达-40' },
-                    { value: 100002, label: '光速达-50' },
-                    { value: 100003, label: '光速达-55' },
-                    { value: 100004, label: '快速达-7590' },
-                    { value: 100005, label: '快速达-6090' },
-                    { value: 100006, label: '及时达-新' },
+                delivery_service_code_list: [{
+                        value: 4002,
+                        label: '飞速达'
+                    },
+                    {
+                        value: 4011,
+                        label: '快速达'
+                    },
+                    {
+                        value: 4012,
+                        label: '及时达'
+                    },
+                    {
+                        value: 4013,
+                        label: '集中送'
+                    },
+                    {
+                        value: 4031,
+                        label: '跑腿-帮送'
+                    },
+                    {
+                        value: 100001,
+                        label: '光速达-45'
+                    },
+                    {
+                        value: 100000,
+                        label: '光速达-40'
+                    },
+                    {
+                        value: 100002,
+                        label: '光速达-50'
+                    },
+                    {
+                        value: 100003,
+                        label: '光速达-55'
+                    },
+                    {
+                        value: 100004,
+                        label: '快速达-7590'
+                    },
+                    {
+                        value: 100005,
+                        label: '快速达-6090'
+                    },
+                    {
+                        value: 100006,
+                        label: '及时达-新'
+                    },
                 ]
             };
         },
@@ -740,7 +765,7 @@
                 this.product_list = item.goods_type;
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getOption();
         }
     });

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -83,7 +84,7 @@ trait TraitStyle
         return $this;
     }
 
-    protected function getPrice($left, $top, $has_center = false,$color = '#FF4544')
+    protected function getPrice($left, $top, $has_center = false, $color = '#FF4544')
     {
         if (($arr = $this->selectPlugin('traitPrice', $left, $top, $has_center, $color)) === false) {
             $model = new Price($left, $top, $has_center, $color);

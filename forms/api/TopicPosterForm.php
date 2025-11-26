@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -42,7 +43,7 @@ class TopicPosterForm extends StyleGrafika implements BaseStyle
             ];
 
             $code = (new CommonQrCode())->getQrCode(['id' => $this->id, 'user_id' => \Yii::$app->user->id], 124, 'pages/topic/topic');
-            $config[] = $this->setImage($code['file_path'], 124 , 124, 94, 495);
+            $config[] = $this->setImage($code['file_path'], 124, 124, 94, 495);
 
             $newConfig = $this->setText($topic->title, 0, 40, 28, '#333333');
             $arr = any2eucjp($newConfig['font'], 0, $this->font_path, $newConfig['text']);
@@ -51,7 +52,7 @@ class TopicPosterForm extends StyleGrafika implements BaseStyle
             $newConfig['text'] = $commonFun::autowrap($newConfig['font'], 0, $this->font_path, $newConfig['text'], 512, 2);
             $config[] = $newConfig;
 
-            
+
 
             $readNumber = $topic->read_number + $topic->virtual_read_count;
             $readNumber = $readNumber > 100000 ? '10w+人浏览' : $readNumber . '人浏览';
@@ -92,7 +93,7 @@ class TopicPosterForm extends StyleGrafika implements BaseStyle
             $poster = $this->getPoster($config);
 
             return $poster;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             throw $exception;
         }
     }
@@ -115,13 +116,14 @@ class TopicPosterForm extends StyleGrafika implements BaseStyle
         $zWidth = $width + 32;
         $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Rectangle', $zWidth, 36, [$this->mWidth - 24 - $zWidth, 119], 0, null, $extra['color']));
 
-        $this->apiText($goods_qrcode
-            , $newConfig['text']
-            , $newConfig['font']
-            , $newConfig['left']
-            , $newConfig['top']
-            , $newConfig['color']
-            , $this->font_path
+        $this->apiText(
+            $goods_qrcode,
+            $newConfig['text'],
+            $newConfig['font'],
+            $newConfig['left'],
+            $newConfig['top'],
+            $newConfig['color'],
+            $this->font_path
         );
     }
 }

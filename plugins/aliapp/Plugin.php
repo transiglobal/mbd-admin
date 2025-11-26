@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/12/13 11:58
  */
@@ -31,11 +32,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/aliapp/index/setting',
                 'icon' => 'el-icon-setting',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/aliapp/template-msg/setting',
-//                'icon' => 'el-icon-setting',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/aliapp/template-msg/setting',
+            //                'icon' => 'el-icon-setting',
+            //            ],
             [
                 'name' => '小程序发布',
                 'route' => 'plugin/aliapp/index/package',

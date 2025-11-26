@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -45,7 +46,7 @@
         box-shadow: 0 4px 4px 4px #ECECEC;
     }
 
-    .item:hover .choose{
+    .item:hover .choose {
         display: block;
     }
 
@@ -123,13 +124,13 @@
             </div>
             <div style="margin-top: 24px;" flex="dir:right">
                 <el-pagination
-                        v-if="pagination"
-                        style="display: inline-block;"
-                        background
-                        :page-size="pagination.pageSize"
-                        @current-change="getDetail"
-                        layout="prev, pager, next, jumper"
-                        :total="pagination.totalCount">
+                    v-if="pagination"
+                    style="display: inline-block;"
+                    background
+                    :page-size="pagination.pageSize"
+                    @current-change="getDetail"
+                    layout="prev, pager, next, jumper"
+                    :total="pagination.totalCount">
                 </el-pagination>
             </div>
         </div>
@@ -139,8 +140,8 @@
                 <img style="width: 375px;" :src="template.img" alt="">
             </div>
             <span slot="footer" class="dialog-footer">
-            <el-button size="small" @click="dialogVisible = false;template=null">取 消</el-button>
-            <el-button size="small" type="primary" @click="toUse(template)" :loading="useLoading">加载模版</el-button>
+                <el-button size="small" @click="dialogVisible = false;template=null">取 消</el-button>
+                <el-button size="small" type="primary" @click="toUse(template)" :loading="useLoading">加载模版</el-button>
             </span>
         </el-dialog>
     </el-card>
@@ -174,7 +175,7 @@
                     this.$alert('没有该模板的使用权限，请联系管理员', '提示', {
                         type: 'warning'
                     });
-                    return ;
+                    return;
                 } else {
                     if (item.type == 'home') {
                         this.$confirm('选择加载的是首页布局的模板，会覆盖当前的首页布局们是否确定加载？', '提示', {
@@ -208,11 +209,11 @@
                                 navigateTo({
                                     r: 'plugin/diy/mall/template/edit',
                                     id: response.data.data.id
-                                },true);
+                                }, true);
                             } else {
                                 navigateTo({
                                     r: 'mall/home-page/setting',
-                                },true);
+                                }, true);
                             }
                         })
                     } else {
@@ -253,7 +254,7 @@
                 this.loadData();
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.loadData();
         }
     });

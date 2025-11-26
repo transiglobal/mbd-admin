@@ -1,14 +1,16 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 Yii::$app->loadViewComponent('diy/diy-bg');
 ?>
 <style>
     .diy-exchange .diy-component-edit .goods-list {
-        line-height: normal;display:flex;
+        line-height: normal;
+        display: flex;
         flex-wrap: wrap;
     }
 
@@ -102,7 +104,6 @@ Yii::$app->loadViewComponent('diy/diy-bg');
         color: #ff4544;
         line-height: 48px;
     }
-
 </style>
 
 <template id="diy-exchange">
@@ -117,17 +118,17 @@ Yii::$app->loadViewComponent('diy/diy-bg');
             <el-form label-width="150px" @submit.native.prevent style="padding: 20px 0">
                 <el-form-item label="商品列表">
                     <draggable class="goods-list" flex
-                               v-model="data.list"
-                               ref="parentNode">
+                        v-model="data.list"
+                        ref="parentNode">
                         <div class="goods-item drag-drop" v-for="(goods,goodsIndex) in data.list"
 
-                             :style="'background-image: url('+goods.picUrl+');'">
+                            :style="'background-image: url('+goods.picUrl+');'">
                             <el-button @click="deleteGoods(goodsIndex)" class="goods-delete"
-                                       size="small" circle type="danger"
-                                       icon="el-icon-close"></el-button>
+                                size="small" circle type="danger"
+                                icon="el-icon-close"></el-button>
                         </div>
                         <div class="goods-add" flex="main:center cross:center"
-                             @click="goodsDialog.visible=true">
+                            @click="goodsDialog.visible=true">
                             <i class="el-icon-plus"></i>
                         </div>
                     </draggable>
@@ -153,7 +154,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                 <el-form-item label="商品样式">
                     <app-radio turn v-model="data.goodsStyle" :label="1">白底无边框</app-radio>
                     <app-radio turn v-model="data.goodsStyle" :label="2">白底有边框</app-radio>
-                    <app-radio turn v-model="data.goodsStyle" :label="3" v-if="false" >无底无边框</app-radio>
+                    <app-radio turn v-model="data.goodsStyle" :label="3" v-if="false">无底无边框</app-radio>
                 </el-form-item>
                 <el-form-item label="显示商品名称">
                     <el-switch v-model="data.showGoodsName"></el-switch>
@@ -181,7 +182,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                 </el-form-item>
                 <el-form-item label="商品角标样式" v-if="data.showGoodsTag">
                     <app-radio turn v-model="data.goodsTagPicUrl" v-for="tag in goodsTags" :label="tag.picUrl" :key="tag.name"
-                               @change="goodsTagChange">
+                        @change="goodsTagChange">
                         {{tag.name}}
                     </app-radio>
                     <app-radio turn v-model="data.customizeGoodsTag" :label="true" @change="customizeGoodsTagChange">自定义
@@ -194,11 +195,11 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                     <template slot="bg">
                         <el-form-item label="底部背景颜色">
                             <el-color-picker
-                                    @change="(row) => {row == null ? data.backgroundColor = '#ffffff' : ''}"
-                                    size="small"
-                                    v-model="data.backgroundColor"></el-color-picker>
+                                @change="(row) => {row == null ? data.backgroundColor = '#ffffff' : ''}"
+                                size="small"
+                                v-model="data.backgroundColor"></el-color-picker>
                             <el-input size="small" class="c-input-big"
-                                      v-model="data.backgroundColor"></el-input>
+                                v-model="data.backgroundColor"></el-input>
                         </el-form-item>
                     </template>
                 </app-padding>
@@ -206,7 +207,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
         </div>
         <el-dialog title="选择商品" :visible.sync="goodsDialog.visible" @open="goodsDialogOpened">
             <el-input size="mini" v-model="goodsDialog.keyword" placeholder="根据名称搜索" :clearable="true"
-                      @clear="goodsDialogPageChange(1)" @keyup.enter.native="goodsDialogPageChange(1)">
+                @clear="goodsDialogPageChange(1)" @keyup.enter.native="goodsDialogPageChange(1)">
                 <el-button slot="append" @click="goodsDialogPageChange(1)">搜索</el-button>
             </el-input>
             <el-table :data="goodsDialog.list" v-loading="goodsDialog.loading" @selection-change="goodsSelectionChange">
@@ -216,13 +217,13 @@ Yii::$app->loadViewComponent('diy/diy-bg');
             </el-table>
             <div style="text-align: center">
                 <el-pagination
-                        v-if="goodsDialog.pagination"
-                        style="display: inline-block"
-                        background
-                        @current-change="goodsDialogPageChange"
-                        layout="prev, pager, next, jumper"
-                        :page-size.sync="goodsDialog.pagination.pageSize"
-                        :total="goodsDialog.pagination.totalCount">
+                    v-if="goodsDialog.pagination"
+                    style="display: inline-block"
+                    background
+                    @current-change="goodsDialogPageChange"
+                    layout="prev, pager, next, jumper"
+                    :page-size.sync="goodsDialog.pagination.pageSize"
+                    :total="goodsDialog.pagination.totalCount">
                 </el-pagination>
             </div>
             <div slot="footer">
@@ -248,8 +249,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                     pagination: null,
                     selected: null,
                 },
-                goodsTags: [
-                    {
+                goodsTags: [{
                         name: '热销',
                         picUrl: _currentPluginBaseUrl + '/images/goods-tag-rx.png',
                     },
@@ -313,9 +313,9 @@ Yii::$app->loadViewComponent('diy/diy-bg');
         },
         computed: {
             cListStyle() {
-                if(this.data.backgroundColor) {
+                if (this.data.backgroundColor) {
                     return `background-color:${this.data.backgroundColor};background-image:url(${this.data.backgroundPicUrl});background-size:${this.data.backgroundWidth}% ${this.data.backgroundHeight}%;background-repeat:${this.repeat};background-position:${this.position}`
-                }else {
+                } else {
                     return `background-image:url(${this.data.backgroundPicUrl});background-size:${this.data.backgroundWidth}% ${this.data.backgroundHeight}%;background-repeat:${this.repeat};background-position:${this.position}`
                 }
             },
@@ -330,7 +330,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                         rule_price: '100',
                         rule_num: '3'
                     };
-                    return [item, item,];
+                    return [item, item, ];
                 } else {
                     return this.data.list;
                 }
@@ -363,7 +363,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                 let style = 'position:relative;';
                 if (this.data.listStyle !== -1) {
                     style += 'padding:20px;';
-                }else {
+                } else {
                     style += 'padding: 15px 20px 0 0;';
                 }
                 if (this.data.textStyle === 2) {
@@ -413,11 +413,11 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                 }
             },
             cShowBuyBtn() {
-                return this.data.textStyle !== 2
-                    && this.data.showBuyBtn;
+                return this.data.textStyle !== 2 &&
+                    this.data.showBuyBtn;
             },
             cShowEditBuyBtn() {
-                return this.data.textStyle !== 2 && this.data.listStyle !== 0  && this.data.listStyle !== 3
+                return this.data.textStyle !== 2 && this.data.listStyle !== 0 && this.data.listStyle !== 3
             },
         },
         watch: {
@@ -439,8 +439,8 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                 this.repeat = e;
             },
             cGoodsPicStyle(picUrl) {
-                let style = `background-image: url(${picUrl});`
-                    + `background-size: ${(this.data.fill === 1 ? 'cover' : 'contain')};`;
+                let style = `background-image: url(${picUrl});` +
+                    `background-size: ${(this.data.fill === 1 ? 'cover' : 'contain')};`;
                 return style;
             },
             listStyleChange(listStyle) {
@@ -466,8 +466,7 @@ Yii::$app->loadViewComponent('diy/diy-bg');
                         this.goodsDialog.list = response.data.data.list;
                         this.goodsDialog.pagination = response.data.data.pagination;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             goodsDialogPageChange(page) {
                 this.goodsDialog.page = page;

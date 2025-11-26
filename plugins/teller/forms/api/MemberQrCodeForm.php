@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -52,13 +53,13 @@ class MemberQrCodeForm extends Model
                 'file_path' => $res['file_path'],
                 'expiry_date' => strtotime($res['created_at']) + 300
             ];
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => $data,
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -108,7 +109,7 @@ class MemberQrCodeForm extends Model
                 ])->with('paymentOrder')->one();
 
                 $order = $union->paymentOrder[0]->order;
-                
+
                 $newData['amount'] = $union->amount;
                 $newData['pay_type'] = '余额';
                 $newData['order_no'] = $union->order_no;
@@ -140,7 +141,7 @@ class MemberQrCodeForm extends Model
                 'msg' => '请求成功',
                 'data' => $newData,
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

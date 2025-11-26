@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -138,7 +139,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/integral_mall/mall/goods/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                         'page_url_text' => '商品管理',
                     ],
                 ],

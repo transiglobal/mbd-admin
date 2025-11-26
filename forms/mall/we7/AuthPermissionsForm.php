@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -57,8 +58,10 @@ class AuthPermissionsForm extends Model
                     throw new \Exception('用户不存在');
                 }
             }
-            if (in_array('attachment', $this->permissions)
-                && (!isset($this->secondary_permissions['attachment']) || empty($this->secondary_permissions['attachment']))) {
+            if (
+                in_array('attachment', $this->permissions)
+                && (!isset($this->secondary_permissions['attachment']) || empty($this->secondary_permissions['attachment']))
+            ) {
                 throw new \Exception('请选择上传权限');
             }
 
@@ -96,7 +99,7 @@ class AuthPermissionsForm extends Model
             foreach ($this->user_ids as $id) {
                 $adminInfo = AdminInfo::find()->where(['we7_user_id' => $id, 'is_delete' => 0])
                     // TODO 后期加上
-//                    ->andWhere(['>', 'we7_user_id', 0])
+                    //                    ->andWhere(['>', 'we7_user_id', 0])
                     ->one();
 
                 if (!$adminInfo) {
@@ -108,8 +111,10 @@ class AuthPermissionsForm extends Model
                 if (empty($this->permissions) || !is_array($this->permissions)) {
                     $this->permissions = [];
                 }
-                if (in_array('attachment', $this->permissions)
-                    && (!isset($this->secondary_permissions['attachment']) || empty($this->secondary_permissions['attachment']))) {
+                if (
+                    in_array('attachment', $this->permissions)
+                    && (!isset($this->secondary_permissions['attachment']) || empty($this->secondary_permissions['attachment']))
+                ) {
                     throw new \Exception('请选择上传权限');
                 }
                 $adminInfo->permissions = \Yii::$app->serializer->encode($this->permissions);

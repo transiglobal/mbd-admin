@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -11,10 +12,10 @@ Yii::$app->loadViewComponent('app-goods-list');
 </style>
 <div id="app" v-cloak>
     <app-goods-list
-            ref="goodsList"
-            goods_url="plugin/step/mall/goods/index"
-            :is-show-svip="false"
-            edit_goods_url='plugin/step/mall/goods/edit'>
+        ref="goodsList"
+        goods_url="plugin/step/mall/goods/index"
+        :is-show-svip="false"
+        edit_goods_url='plugin/step/mall/goods/edit'>
 
         <template slot="column-col-sec">
             <el-table-column prop="stepGoods.currency" width="120" sortable="custom" label="所需活力币">
@@ -50,7 +51,7 @@ Yii::$app->loadViewComponent('app-goods-list');
             handleSelectionChange(row) {
                 this.choose_list = row;
             },
-            
+
             quit() {
                 this.id = null;
             },
@@ -153,7 +154,7 @@ Yii::$app->loadViewComponent('app-goods-list');
                 });
             },
             handleClick(row) {
-                
+
             },
             // 商品上下架
             switchStatus(row) {

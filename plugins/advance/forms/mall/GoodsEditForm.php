@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -50,8 +51,8 @@ class GoodsEditForm extends BaseGoodsEdit
         ]);
     }
 
-   public function save()
-   {
+    public function save()
+    {
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
@@ -70,7 +71,7 @@ class GoodsEditForm extends BaseGoodsEdit
             }
 
             $this->setGoodsShare();
-            $this->setGoodsMemberPrice();            
+            $this->setGoodsMemberPrice();
             $this->setGoodsService();
             $this->setCard();
             $this->setCoupon();
@@ -105,7 +106,7 @@ class GoodsEditForm extends BaseGoodsEdit
     }
 
     protected function checkData()
-    {        
+    {
         if ($this->use_attr == 1) {
             foreach ($this->attr as $item) {
                 if (!isset($item['deposit']) || $item['deposit'] < 0) {

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -46,7 +47,7 @@ class ManageIndexForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => [
-                    'cashier'=> $cashier,
+                    'cashier' => $cashier,
                     'mall' => $mall,
                     'tab_list' => $setting['is_tab'] ? $setting['new_tab_list'] : [],
                     'goods' => $goods,
@@ -54,7 +55,7 @@ class ManageIndexForm extends Model
                     'sales' => $sales
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -130,7 +131,7 @@ class ManageIndexForm extends Model
             'is_delete' => 0,
         ])->with('store')->all();
 
-        $list = array_map(function($item) {
+        $list = array_map(function ($item) {
             return [
                 'id' => $item->id,
                 'number' => $item->number,
@@ -177,7 +178,7 @@ class ManageIndexForm extends Model
             }
 
             $workLog->status = TellerWorkLog::FINISH;
-            $workLog->end_time = date('Y-m-d H:i:s' , time());
+            $workLog->end_time = date('Y-m-d H:i:s', time());
             $res = $workLog->save();
 
             if (!$res) {
@@ -194,8 +195,7 @@ class ManageIndexForm extends Model
                 ],
                 'msg' => '交班成功'
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -250,7 +250,7 @@ class ManageIndexForm extends Model
                     'order_info' => $extra
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -265,7 +265,7 @@ class ManageIndexForm extends Model
         $seconds = strtotime($endTime) - strtotime($startTime);
 
         if ($seconds > 3600) {
-            $hour = intval($seconds/3600);
+            $hour = intval($seconds / 3600);
             $minutes = intval(($seconds % 3600) / 60);
             return sprintf('%s小时%s分钟', $hour, $minutes);
         } else {
@@ -274,5 +274,4 @@ class ManageIndexForm extends Model
             return sprintf('%s分钟', $minutes);
         }
     }
-
 }

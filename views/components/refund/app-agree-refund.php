@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('order/app-send');
@@ -51,20 +52,20 @@ Yii::$app->loadViewComponent('order/app-send');
                 <span class="span-label">元将直接返还给用户！</span>
             </div>
             <span slot="footer" class="dialog-footer">
-                    <el-button size="mini" @click="refundConfirmVisible = false">取消</el-button>
-                    <el-button size="mini" type="primary" :loading="submitLoading" @click="refundOver">确定</el-button>
-                </span>
+                <el-button size="mini" @click="refundConfirmVisible = false">取消</el-button>
+                <el-button size="mini" type="primary" :loading="submitLoading" @click="refundOver">确定</el-button>
+            </span>
         </el-dialog>
 
         <!--售后换货 确认收货并发货 -->
         <app-send
-                @close="dialogClose"
-                @submit="dialogSubmit"
-                :is-show="sendVisible"
-                :send-type="sendType"
-                :is-refund="true"
-                :is-show-print="false"
-                :order="refundOrder">
+            @close="dialogClose"
+            @submit="dialogSubmit"
+            :is-show="sendVisible"
+            :send-type="sendType"
+            :is-refund="true"
+            :is-show-print="false"
+            :order="refundOrder">
         </app-send>
     </div>
 </template>
@@ -83,7 +84,7 @@ Yii::$app->loadViewComponent('order/app-send');
             },
             refundOrder: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -94,18 +95,18 @@ Yii::$app->loadViewComponent('order/app-send');
             // 此数据可在组件内部ajax获取
             address: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
             },
-            isShowConfirm: function (newVal) {
+            isShowConfirm: function(newVal) {
                 if (newVal) {
                     this.check()
                 } else {
@@ -134,7 +135,7 @@ Yii::$app->loadViewComponent('order/app-send');
                     this.agreeRefund(this.refundOrder);
                 } else if (this.refundOrder.order.send_type == 1 || this.refundOrder.order.send_type == 2 || this.refundOrder.order.send_type == 3) {
                     this.agreeCityRefund(this.refundOrder);
-                }else {
+                } else {
                     if (this.address.length > 0) {
                         this.dialogVisible = true;
                     } else {
@@ -188,8 +189,7 @@ Yii::$app->loadViewComponent('order/app-send');
                             type: 'warning'
                         });
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             // 确认收货
             check() {
@@ -235,8 +235,7 @@ Yii::$app->loadViewComponent('order/app-send');
                                 type: 'warning'
                             });
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 } else {
                     this.$message({
                         message: '退款金额不能小于0',
@@ -287,8 +286,7 @@ Yii::$app->loadViewComponent('order/app-send');
                                 type: 'warning'
                             });
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 }).catch(() => {
                     this.closeDialog();
                 });
@@ -327,8 +325,7 @@ Yii::$app->loadViewComponent('order/app-send');
                                 type: 'warning'
                             });
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 }).catch(() => {
                     this.closeDialog();
                 });

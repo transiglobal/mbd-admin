@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -25,7 +26,7 @@
             <el-form @submit.native.prevent label-position="left" label-width="180px" :model="form" ref="form">
                 <el-form-item label="小程序业务域名校验文件">
                     <app-upload @complete="updateSuccess" :accept="'text/plain'" :params="params"
-                                v-model="form.file" :simple="true">
+                        v-model="form.file" :simple="true">
                         <el-button size="small">上传文件</el-button>
                     </app-upload>
                     <div class="preview">仅支持上传 .txt 格式文件</div>
@@ -49,8 +50,7 @@
                 }
             };
         },
-        created() {
-        },
+        created() {},
         methods: {
             updateSuccess(e) {
                 this.$message.success('上传成功')

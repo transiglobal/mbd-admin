@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -81,10 +82,10 @@ class CommonGoods extends Model
             'is_delete' => 0,
             'id' => $pintuanGoodsIds,
         ])->andWhere([
-                'or',
-                ['end_time' => '0000-00-00 00:00:00'],
-                ['>', 'end_time', mysql_timestamp()]
-            ])->select('goods_id');
+            'or',
+            ['end_time' => '0000-00-00 00:00:00'],
+            ['>', 'end_time', mysql_timestamp()]
+        ])->select('goods_id');
 
         $query = Goods::find()->where([
             'id' => $goodsIds,
@@ -173,10 +174,10 @@ class CommonGoods extends Model
                 'is_delete' => 0,
                 'id' => $pintuanGoodsIds,
             ])->andWhere([
-                    'or',
-                    ['end_time' => '0000-00-00 00:00:00'],
-                    ['>', 'end_time', mysql_timestamp()]
-                ]);
+                'or',
+                ['end_time' => '0000-00-00 00:00:00'],
+                ['>', 'end_time', mysql_timestamp()]
+            ]);
             $goodsIds = $query->select('goods_id');
 
             $query = Goods::find()->where([
@@ -220,8 +221,8 @@ class CommonGoods extends Model
                     'is_delete' => 0,
                     'id' => $goodsIds
                 ])->with('attr')->all();
-                $groupMinPrice = 0;// 阶梯团规格最小价
-                $goodsStock = 0;// 商品总库存（单独购买 + 阶梯团）
+                $groupMinPrice = 0; // 阶梯团规格最小价
+                $goodsStock = 0; // 商品总库存（单独购买 + 阶梯团）
                 $goodsSales = 0;
                 /** @var Goods $gItem */
                 foreach ($goodsList as $gItem) {
@@ -248,7 +249,6 @@ class CommonGoods extends Model
                 unset($newItemGoods['attr']);
                 unset($newItemGoods['attr_groups']);
                 $newList['list'][] = $newItemGoods;
-
             }
             return $newList;
         } else {
@@ -273,7 +273,7 @@ class CommonGoods extends Model
         $goodsList = Goods::find()
             ->where(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $goodsIds])->with('attr')
             ->all();
-        $goodsStock = 0;// 商品总库存（单独购买 + 阶梯团）
+        $goodsStock = 0; // 商品总库存（单独购买 + 阶梯团）
         $groupMinPrice = 0;
         /** @var Goods $gItem */
         foreach ($goodsList as $gItem) {
@@ -292,7 +292,7 @@ class CommonGoods extends Model
 
         // TODO 拼团商品会员价 按阶梯团算还是单独购买商品算
         return [
-//            'level_price' => $this->getGoodsMemberPrice($goods),
+            //            'level_price' => $this->getGoodsMemberPrice($goods),
             'goods_stock' => $goodsStock,
             'goods_num' => $goodsStock,
             'price' => $groupMinPrice,

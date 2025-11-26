@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -104,7 +105,7 @@
                 </el-select>
                 <div class="input-item">
                     <el-input size="small" @keyup.enter.native="search" clearable @clear="search" placeholder="请输入搜索内容"
-                              v-model="key_name">
+                        v-model="key_name">
                         <el-select style="width: 100px" slot="prepend" v-model="key_code">
                             <el-option label="门店" value="0"></el-option>
                             <el-option label="昵称" value="2"></el-option>
@@ -119,28 +120,26 @@
             <div style="display: flex;margin: 10px 0;">
                 <div style="margin:5px 10px 5px 0;">
                     <el-date-picker
-                            @change="search"
-                            size="small"
-                            v-model="send_date"
-                            type="datetimerange"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至"
-                            start-placeholder="发放开始日期"
-                            end-placeholder="发放结束日期"
-                    ></el-date-picker>
+                        @change="search"
+                        size="small"
+                        v-model="send_date"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="发放开始日期"
+                        end-placeholder="发放结束日期"></el-date-picker>
                     <br>
                 </div>
                 <div style="margin:5px 0;">
                     <el-date-picker
-                            @change="search"
-                            size="small"
-                            v-model="clerk_date"
-                            type="datetimerange"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至"
-                            start-placeholder="核销开始日期"
-                            end-placeholder="核销结束日期"
-                    ></el-date-picker>
+                        @change="search"
+                        size="small"
+                        v-model="clerk_date"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="核销开始日期"
+                        end-placeholder="核销结束日期"></el-date-picker>
                 </div>
             </div>
             <el-table border :data="form" style="width: 100%" @selection-change="selsChange" v-loading="listLoading">
@@ -163,7 +162,7 @@
                             <div class="info p-2" style="border: 1px solid #ddd;">
                                 <div flex="dir:left box:first">
                                     <app-image style="border-radius:50%;margin:auto 5px" mode="aspectFill"
-                                               :src="scope.row.pic_url"></app-image>
+                                        :src="scope.row.pic_url"></app-image>
                                     <el-tooltip effect="dark" placement="top">
                                         <div slot="content" style="width: 300px;">
                                             {{scope.row.content}}
@@ -175,8 +174,8 @@
                             <div flex="dir:left box:first cross:top" style="margin-top: 8px;">
                                 <el-tag size="small">来源于</el-tag>
                                 <app-image style="border-radius:50%;margin:0 5px;flex-grow: 0" mode="aspectFill"
-                                           width="24px" height="24px"
-                                           :src="scope.row.from.platform"></app-image>
+                                    width="24px" height="24px"
+                                    :src="scope.row.from.platform"></app-image>
                                 <div>
                                     <app-ellipsis :line="1">{{scope.row.from.name}}</app-ellipsis>
                                     <el-tag size="mini" v-if="scope.row.from.id" :disable-transitions="true">原卡券id：{{scope.row.from.id}}</el-tag>
@@ -185,8 +184,8 @@
                             <div flex="dir:left box:first" v-if="scope.row.receive.name" style="margin-top: 8px;">
                                 <el-tag size="small" type="warning">已转赠</el-tag>
                                 <app-image style="border-radius:50%;margin:auto 5px;flex-grow: 0" mode="aspectFill"
-                                           width="24px" height="24px"
-                                           :src="scope.row.receive.platform"></app-image>
+                                    width="24px" height="24px"
+                                    :src="scope.row.receive.platform"></app-image>
                                 <div>
                                     <app-ellipsis :line="1">{{scope.row.receive.name}}</app-ellipsis>
                                 </div>
@@ -207,7 +206,7 @@
                         <div flex="dir:top">
                             <span v-if="scope.row.clerked_at != '0000-00-00 00:00:00'">{{scope.row.clerked_at}}</span>
                             <span @click="openDialog(scope.row)" v-if="scope.row.is_show_history == 1"
-                                  class="history-clerk">查看历史核销</span>
+                                class="history-clerk">查看历史核销</span>
                         </div>
                     </template>
                 </el-table-column>
@@ -223,7 +222,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -238,10 +237,10 @@
         </el-table>
         <div style="margin: 20px 0;" flex="dir:left box:last">
             <el-pagination
-                    @current-change="historyPagination"
-                    :current-page="historyForm.page"
-                    background layout="prev, pager, next, jumper"
-                    :page-count="historyForm.pageCount">
+                @current-change="historyPagination"
+                :current-page="historyForm.page"
+                background layout="prev, pager, next, jumper"
+                :page-count="historyForm.pageCount">
             </el-pagination>
 
             <el-button type="primary" size="small" @click="historyForm.dialogVisible = false">确定</el-button>
@@ -321,7 +320,7 @@
                 this.getList();
             },
 
-            batchDestroy: function () {
+            batchDestroy: function() {
                 if (this.ids.length == 0) {
                     this.$message.error('请先勾选商品');
                     return;
@@ -338,7 +337,9 @@
                         params: {
                             r: 'mall/user/card-batch-destroy'
                         },
-                        data: {ids: ids},
+                        data: {
+                            ids: ids
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {
@@ -351,7 +352,7 @@
                 });
             },
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -360,7 +361,9 @@
                         params: {
                             r: 'mall/user/card-destroy'
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {

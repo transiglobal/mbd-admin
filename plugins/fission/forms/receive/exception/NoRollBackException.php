@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -10,7 +11,4 @@ namespace app\plugins\fission\forms\receive\exception;
 /**
  * 是否回滚
  */
-class NoRollBackException extends \Exception
-{
-
-}
+class NoRollBackException extends \Exception {}

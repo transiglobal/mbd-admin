@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 try {
@@ -93,7 +94,7 @@ try {
 
 <template id="app-batch">
     <div class="app-batch" flex="dir:left cross:center">
-<!--        <el-checkbox @change="checkedChange" v-model="isAllChecked" style="margin-right: 10px;">修改全部</el-checkbox>-->
+        <!--        <el-checkbox @change="checkedChange" v-model="isAllChecked" style="margin-right: 10px;">修改全部</el-checkbox>-->
         <template v-if="isShowUpDown">
             <el-button @click="upDown(1)" size="mini">上架</el-button>
             <el-button @click="upDown(0)" size="mini">下架</el-button>
@@ -102,8 +103,8 @@ try {
         <el-button v-if="isShowBatchButton" @click="batchSetting" size="mini">批量设置</el-button>
 
         <el-dialog
-                :visible.sync="dialogVisible"
-                width="50%">
+            :visible.sync="dialogVisible"
+            width="50%">
             <div slot="title">
                 <div flex="dir:left">
                     <div class="batch-title">批量修改</div>
@@ -114,10 +115,10 @@ try {
             <div flex="dir:left box:first">
                 <div class="batch-box-left" flex="dir:top">
                     <div v-for="(item, index) in newBatchList"
-                         :key='item.key'
-                         :class="{'batch-div-active': currentBatch === item.key ? true : false}"
-                         @click="currentBatch = item.key"
-                         flex="main:center">
+                        :key='item.key'
+                        :class="{'batch-div-active': currentBatch === item.key ? true : false}"
+                        @click="currentBatch = item.key"
+                        flex="main:center">
                         {{item.name}}
                     </div>
                 </div>
@@ -132,7 +133,7 @@ try {
                             </el-form-item>
                             <el-form-item class="goods-price" label-width="80px" label="售价">
                                 <el-input size="small" oninput="this.value = this.value.replace(/[^0-9.]/, '');"
-                                          type="number" placeholder="请输入价格" v-model="goodsPrice.price">
+                                    type="number" placeholder="请输入价格" v-model="goodsPrice.price">
                                     <el-select v-model="goodsPrice.select_type" slot="prepend" placeholder="请选择">
                                         <el-option label="提高" :value="1"></el-option>
                                         <el-option label="降低" :value="2"></el-option>
@@ -145,11 +146,11 @@ try {
                             <el-form-item label="运费设置">
                                 <div style="display: inline-block">
                                     <el-tag v-if="expressRule" :disable-transitions="true" closable
-                                            @close="expressRule = null">{{expressRule.name}}
+                                        @close="expressRule = null">{{expressRule.name}}
                                     </el-tag>
                                     <el-button size="small" @click="selectExpressRule">选择运费</el-button>
                                     <span @click="$navigate({r:'mall/postage-rule/index'}, true)"
-                                          class="add-express-rule">新建</span>
+                                        class="add-express-rule">新建</span>
                                 </div>
                             </el-form-item>
                         </div>
@@ -157,11 +158,11 @@ try {
                             <el-form-item label="包邮规则">
                                 <div style="display: inline-block">
                                     <el-tag v-if="shipping" :disable-transitions="true" closable
-                                            @close="shipping = null">{{shipping.name}}
+                                        @close="shipping = null">{{shipping.name}}
                                     </el-tag>
                                     <el-button size="small" @click="selectShipping">选择包邮规则</el-button>
                                     <span @click="$navigate({r:'mall/postage-rule/index'}, true)"
-                                          class="add-express-rule">新建</span>
+                                        class="add-express-rule">新建</span>
                                 </div>
                             </el-form-item>
                         </div>
@@ -173,9 +174,9 @@ try {
                                         <div flex="dir:left">
                                             <div>
                                                 <el-input type="number" min="0" size="small" placeholder="请输入限购数量"
-                                                          oninput="this.value = this.value.replace(/[^0-9]/, '');"
-                                                          :disabled="confine.isGoodsConfine"
-                                                          v-model="confine.goodsCount">
+                                                    oninput="this.value = this.value.replace(/[^0-9]/, '');"
+                                                    :disabled="confine.isGoodsConfine"
+                                                    v-model="confine.goodsCount">
                                                     <template slot="append">件</template>
                                                 </el-input>
                                             </div>
@@ -189,10 +190,10 @@ try {
                                         <div flex="dir:left">
                                             <div>
                                                 <el-input type="number" size="small" placeholder="请输入限购单数"
-                                                          oninput="this.value = this.value.replace(/[^0-9]/, '');"
-                                                          min="0"
-                                                          :disabled="confine.isOrderConfine"
-                                                          v-model="confine.orderCount">
+                                                    oninput="this.value = this.value.replace(/[^0-9]/, '');"
+                                                    min="0"
+                                                    :disabled="confine.isOrderConfine"
+                                                    v-model="confine.orderCount">
                                                     <template slot="append">单</template>
                                                 </el-input>
                                             </div>
@@ -209,9 +210,9 @@ try {
                                 <div flex="dir:left">
                                     <div>
                                         <el-tooltip effect="dark"
-                                                    placement="top">
+                                            placement="top">
                                             <div slot="content">用户购物赠送的积分, 如果不填写或填写0，则默认为不赠送积分，
-                                                如果为百分比则为按成交价格的比例计算积分"<br/>
+                                                如果为百分比则为按成交价格的比例计算积分"<br />
                                                 如: 购买2件，设置10 积分, 不管成交价格是多少， 则购买后获得20积分</br>
                                                 如: 购买2件，设置10%积分, 成交价格2 * 200= 400， 则购买后获得 40 积分（400*10%）
                                             </div>
@@ -220,11 +221,11 @@ try {
                                     </div>
                                     <div style="margin-left: 5px;width: 100%;">
                                         <el-input type="number"
-                                                  size="small"
-                                                  oninput="this.value = this.value.replace(/[^0-9]/, '');"
-                                                  min="0"
-                                                  placeholder="请输入赠送积分数量"
-                                                  v-model="integral.give_integral">
+                                            size="small"
+                                            oninput="this.value = this.value.replace(/[^0-9]/, '');"
+                                            min="0"
+                                            placeholder="请输入赠送积分数量"
+                                            v-model="integral.give_integral">
                                             <template slot="append">
                                                 {{integral.give_integral_type === 1 ? '分' : '%'}}
                                                 <el-radio v-model="integral.give_integral_type" :label="1">固定值
@@ -240,18 +241,18 @@ try {
                                 <div flex="dir:left">
                                     <div>
                                         <el-tooltip effect="dark"
-                                                    placement="top">
+                                            placement="top">
                                             <div slot="content">如果设置0，则不支持积分抵扣 如果带%则为按成交价格的比例计算抵扣多少元</div>
                                             <i class="el-icon-info"></i>
                                         </el-tooltip>
                                     </div>
                                     <div style="margin-left: 5px;width: 100%;">
                                         <el-input type="number"
-                                                  size="small"
-                                                  oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');"
-                                                  placeholder="请输最高抵扣金额"
-                                                  :min="0"
-                                                  v-model="integral.forehead_integral">
+                                            size="small"
+                                            oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');"
+                                            placeholder="请输最高抵扣金额"
+                                            :min="0"
+                                            v-model="integral.forehead_integral">
                                             <template slot="prepend">最多抵扣</template>
                                             <template slot="append">
                                                 {{integral.forehead_integral_type === 1 ? '元': '%'}}
@@ -262,9 +263,9 @@ try {
                                             </template>
                                         </el-input>
                                         <el-checkbox
-                                                :true-label="1"
-                                                :false-label="0"
-                                                v-model="integral.accumulative">
+                                            :true-label="1"
+                                            :false-label="0"
+                                            v-model="integral.accumulative">
                                             允许多件累计抵扣
                                         </el-checkbox>
                                     </div>
@@ -293,15 +294,15 @@ try {
         </el-dialog>
 
         <el-dialog
-                class="express-dialog"
-                title="选择运费"
-                :visible.sync="freight.dialog"
-                width="25%">
+            class="express-dialog"
+            title="选择运费"
+            :visible.sync="freight.dialog"
+            width="25%">
             <el-card shadow="never" flex="dir:left" style="flex-wrap: wrap"
-                     v-loading="freight.loading">
+                v-loading="freight.loading">
                 <el-radio-group flex="dir:top" v-model="freight.checked">
                     <el-radio style="padding: 10px;" v-for="item in freight.list"
-                              :label="item" :key="item.id">{{item.name}}
+                        :label="item" :key="item.id">{{item.name}}
                     </el-radio>
                 </el-radio-group>
             </el-card>
@@ -311,15 +312,15 @@ try {
             </div>
         </el-dialog>
         <el-dialog
-                class="shipping-dialog"
-                title="选择包邮规则"
-                :visible.sync="shippingData.dialog"
-                width="25%">
+            class="shipping-dialog"
+            title="选择包邮规则"
+            :visible.sync="shippingData.dialog"
+            width="25%">
             <el-card shadow="never" flex="dir:left" style="flex-wrap: wrap"
-                     v-loading="shippingData.loading">
+                v-loading="shippingData.loading">
                 <el-radio-group flex="dir:top" v-model="shippingData.checked">
                     <el-radio style="padding: 10px;" v-for="item in shippingData.list"
-                              :label="item" :key="item.id">{{item.name}} {{item.id !== 0 ? '(' +  item.text  +' )' : ''}}
+                        :label="item" :key="item.id">{{item.name}} {{item.id !== 0 ? '(' +  item.text  +' )' : ''}}
                     </el-radio>
                 </el-radio-group>
             </el-card>
@@ -338,7 +339,7 @@ try {
             // 列表选中的数据
             chooseList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -373,7 +374,7 @@ try {
              */
             batchList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -419,7 +420,7 @@ try {
             // 批量操作额外参数
             batchExtraParams: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return []
                 }
             }
@@ -475,17 +476,17 @@ try {
                 dialogTitle: '',
                 newBatchList: [],
                 baseBatchList: [
-//                    {
-//                        name: '价格',
-//                        key: 'goods-price',// 唯一
-//                    },
+                    //                    {
+                    //                        name: '价格',
+                    //                        key: 'goods-price',// 唯一
+                    //                    },
                     {
                         name: '运费',
-                        key: 'express-price',// 唯一
+                        key: 'express-price', // 唯一
                     },
                     {
                         name: '包邮规则',
-                        key: 'shipping',// 唯一
+                        key: 'shipping', // 唯一
                     },
                     // {
                     //     name: '限购',
@@ -529,12 +530,12 @@ try {
                 }
                 console.log(this.chooseList);
                 let text = this.isAllChecked ? '警告:批量' + (command === 1 ? '上架' : '下架') + '所有商品?' : '批量' + (command === 1 ? '上架' : '下架') + ',是否继续';
-                if('<?= $sign ?>' == 'composition' || '<?= $sign ?>' == 'community' ) {
+                if ('<?= $sign ?>' == 'composition' || '<?= $sign ?>' == 'community') {
                     let ids = [];
-                    for(let i in this.chooseList) {
+                    for (let i in this.chooseList) {
                         ids.push(this.chooseList[i].id)
                     }
-                    if('<?= $sign ?>' == 'composition') {
+                    if ('<?= $sign ?>' == 'composition') {
                         this.batchAction({
                             url: self.batchUpdateStatusUrl,
                             content: text,
@@ -544,17 +545,17 @@ try {
                                 prop_value: command,
                             }
                         });
-                    }else {
+                    } else {
                         this.batchAction({
                             url: self.batchUpdateStatusUrl,
                             content: text,
                             params: {
                                 ids: ids,
-                                type: command == 1 ? 'up':'down',
+                                type: command == 1 ? 'up' : 'down',
                             }
                         });
                     }
-                }else {
+                } else {
                     this.batchAction({
                         url: self.batchUpdateStatusUrl,
                         content: text,
@@ -573,8 +574,7 @@ try {
                 if (res && text) {
                     this.$alert(text, '提示', {
                         confirmButtonText: '确定',
-                        callback: action => {
-                        }
+                        callback: action => {}
                     });
                 }
             },
@@ -585,12 +585,12 @@ try {
                 }
 
                 let text = this.isAllChecked ? '警告:是否确认删除所有商品?' : '是否确认删除选中的商品?';
-                if('<?= $sign ?>' == 'composition' || '<?= $sign ?>' == 'community' ) {
+                if ('<?= $sign ?>' == 'composition' || '<?= $sign ?>' == 'community') {
                     let ids = [];
-                    for(let i in this.chooseList) {
+                    for (let i in this.chooseList) {
                         ids.push(this.chooseList[i].id)
                     }
-                    if('<?= $sign ?>' == 'composition') {
+                    if ('<?= $sign ?>' == 'composition') {
                         this.batchAction({
                             url: self.batchUpdateStatusUrl,
                             content: text,
@@ -600,7 +600,7 @@ try {
                                 prop_value: 1,
                             }
                         });
-                    }else {
+                    } else {
                         this.batchAction({
                             url: self.batchUpdateStatusUrl,
                             content: '是否确认删除选中的活动',
@@ -610,7 +610,7 @@ try {
                             }
                         });
                     }
-                }else {
+                } else {
                     this.batchAction({
                         url: self.batchDestroyUrl,
                         content: text,
@@ -624,7 +624,7 @@ try {
             },
             batchAction(data) {
                 let self = this;
-                self.batchExtraParams.forEach(function (item) {
+                self.batchExtraParams.forEach(function(item) {
                     data.params[item.key] = item.value;
                 });
                 self.$confirm(data.content, '提示', {
@@ -652,8 +652,7 @@ try {
                         self.$message.error(e.data.msg);
                         self.btnLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             // 获取运费规则选项
             getFreight() {
@@ -759,15 +758,15 @@ try {
                         });
                         break;
                     case 'is-goods-member':
-                    params.status = this.isGoodsMember ? 1 : 0;
-                    var text = this.isAllChecked ? '警告:批量设置所有商品' + (params.status ? '享受' : '取消') + '会员功能,是否继续' : '批量' + (params.status ? '享受' : '取消') + '会员功能，是否继续';
-                    this.batchAction({
-                        url: 'mall/goods/batch-update-goods-member',
-                        content: text,
-                        params: params
-                    });
-                    break;
-                    // 修改商品价格
+                        params.status = this.isGoodsMember ? 1 : 0;
+                        var text = this.isAllChecked ? '警告:批量设置所有商品' + (params.status ? '享受' : '取消') + '会员功能,是否继续' : '批量' + (params.status ? '享受' : '取消') + '会员功能，是否继续';
+                        this.batchAction({
+                            url: 'mall/goods/batch-update-goods-member',
+                            content: text,
+                            params: params
+                        });
+                        break;
+                        // 修改商品价格
                     case 'goods-price':
                         var text = this.isAllChecked ? '警告:批量设置所有商品售价,是否继续' : '批量设置商品售价,是否继续';
                         params.goods_price = this.goodsPrice.price;
@@ -779,9 +778,9 @@ try {
                             params: params
                         });
                         break;
-                    // 插件自定义批量设置
+                        // 插件自定义批量设置
                     default:
-                        self.batchList.forEach(function (item) {
+                        self.batchList.forEach(function(item) {
                             if (self.currentBatch === item.key) {
                                 Object.assign(params, item.params);
                                 self.batchAction({
@@ -839,7 +838,7 @@ try {
                     return false;
                 }
                 self.newBatchList = [];
-                self.baseBatchList.forEach(function (item) {
+                self.baseBatchList.forEach(function(item) {
                     if (item.key === 'is-vip') {
                         if (self.isShowSvip && self.isSvipPermission) {
                             self.newBatchList.push(item);
@@ -856,15 +855,15 @@ try {
                         if (self.isShowIntegral) {
                             self.newBatchList.push(item);
                         }
-                    } else if(item.key === 'is-goods-member') {
-                        if(self.isShowGoodsMember){
+                    } else if (item.key === 'is-goods-member') {
+                        if (self.isShowGoodsMember) {
                             self.newBatchList.push(item);
                         }
-                    }else {
+                    } else {
                         self.newBatchList.push(item);
                     }
                 });
-                self.batchList.forEach(function (item) {
+                self.batchList.forEach(function(item) {
                     self.newBatchList.push(item)
                 });
                 self.currentBatch = self.newBatchList[0].key;

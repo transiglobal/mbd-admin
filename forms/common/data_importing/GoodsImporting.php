@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -105,8 +106,8 @@ class GoodsImporting extends BaseImporting
                 $goods->pieces = 0;
                 $goods->forehead = 0;
                 $goods->freight_id = 0;
-//                $goods->give_integral = '';
-//                $goods->give_integral_type = '';
+                //                $goods->give_integral = '';
+                //                $goods->give_integral_type = '';
                 $goods->forehead_integral = isset($integral['forehead']) && $integral['forehead'] ? (int)$integral['forehead'] : 0;
                 $goods->forehead_integral_type = 1;
                 $goods->accumulative = 0;
@@ -123,13 +124,13 @@ class GoodsImporting extends BaseImporting
                 }
 
                 $mallGoods = new MallGoods();
-                $mallGoods->mall_id= $this->mall->id;
-                $mallGoods->goods_id= $goods->id;
-                $mallGoods->is_quick_shop= $datum['quick_purchase'] ?? 0;
-                $mallGoods->is_sell_well= $datum['hot_cakes'] ?: 0;
-                $mallGoods->is_negotiable= $datum['is_negotiable'] ?: 0;
-                $mallGoods->created_at= date('Y-m-d H:i:s', $datum['addtime']);
-                $mallGoods->updated_at= date('Y-m-d H:i:s', $datum['addtime']);
+                $mallGoods->mall_id = $this->mall->id;
+                $mallGoods->goods_id = $goods->id;
+                $mallGoods->is_quick_shop = $datum['quick_purchase'] ?? 0;
+                $mallGoods->is_sell_well = $datum['hot_cakes'] ?: 0;
+                $mallGoods->is_negotiable = $datum['is_negotiable'] ?: 0;
+                $mallGoods->created_at = date('Y-m-d H:i:s', $datum['addtime']);
+                $mallGoods->updated_at = date('Y-m-d H:i:s', $datum['addtime']);
                 $res = $mallGoods->save();
                 if (!$res) {
                     throw new \Exception($this->getErrorMsg($mallGoods));

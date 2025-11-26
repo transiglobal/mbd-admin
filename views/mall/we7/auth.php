@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -89,7 +90,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                 <el-form-item>
                     <div class="input-item">
                         <el-input size="small" placeholder="请输入搜索内容" clearable @clear="clearInput"
-                                  v-model="search.keyword">
+                            v-model="search.keyword">
                             <el-button slot="append" @click="commonSearch" icon="el-icon-search"></el-button>
                         </el-input>
                     </div>
@@ -101,7 +102,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                     <template slot='label'>
                         <span>子账户默认权限</span>
                         <el-tooltip effect="dark" content="仅适用于新添加的账户从未设置过权限的账户"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -121,33 +122,33 @@ Yii::$app->loadViewComponent('app-dialog-template');
             </el-form>
             <div>
                 <el-table
-                        v-loading="listLoading"
-                        :data="list"
-                        border
-                        ref="multipleTable"
-                        @selection-change="handleSelectionChange">
+                    v-loading="listLoading"
+                    :data="list"
+                    border
+                    ref="multipleTable"
+                    @selection-change="handleSelectionChange">
                     <el-table-column
-                            type="selection"
-                            width="55">
+                        type="selection"
+                        width="55">
                     </el-table-column>
                     <el-table-column
-                            fixed
-                            prop="id"
-                            label="ID"
-                            width="80">
+                        fixed
+                        prop="id"
+                        label="ID"
+                        width="80">
                     </el-table-column>
                     <el-table-column
-                            prop="username"
-                            label="用户名"
-                            width="120">
+                        prop="username"
+                        label="用户名"
+                        width="120">
                     </el-table-column>
                     <el-table-column
-                            prop="created_at"
-                            label="注册时间">
+                        prop="created_at"
+                        label="注册时间">
                     </el-table-column>
                     <el-table-column
-                            label="操作"
-                            width="280">
+                        label="操作"
+                        width="280">
                         <template slot-scope="scope">
                             <el-button @click="edit(scope.row)" type="primary" size="mini">
                                 {{permissionText(scope.row)}}
@@ -163,11 +164,11 @@ Yii::$app->loadViewComponent('app-dialog-template');
                     </div>
                     <div>
                         <el-pagination
-                                v-if="pageCount > 0"
-                                @current-change="pagination"
-                                background
-                                layout="prev, pager, next, jumper"
-                                :page-count="pageCount">
+                            v-if="pageCount > 0"
+                            @current-change="pagination"
+                            background
+                            layout="prev, pager, next, jumper"
+                            :page-count="pageCount">
                         </el-pagination>
                     </div>
                 </div>
@@ -176,11 +177,11 @@ Yii::$app->loadViewComponent('app-dialog-template');
     </el-card>
 
     <el-dialog
-            @close="dialogClose"
-            title="添加权限"
-            :visible.sync="dialogVisible"
-            width="50%"
-            @click="dialogVisible = false">
+        @close="dialogClose"
+        title="添加权限"
+        :visible.sync="dialogVisible"
+        width="50%"
+        @click="dialogVisible = false">
         <div class="window">
             <!-- is_custom_edit 自定义权限编辑时不显示 -->
             <el-checkbox v-if="is_custom_edit" class="check-title" v-model="is_default" :true-label="1" :false-label="0">
@@ -192,7 +193,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             </el-checkbox>
             <template v-if="is_default == 0">
                 <el-checkbox class="check-title" :indeterminate="mallIndeterminate" v-model="checkMall"
-                             @change="handleCheckMallChange">基础权限
+                    @change="handleCheckMallChange">基础权限
                 </el-checkbox>
                 <el-checkbox-group class="check-list" v-model="checkedMallPermissions" @change="handleCheckedMallChange">
                     <el-checkbox v-for="item in permissions.mall" :label="item.name" :key="item.id">
@@ -200,21 +201,21 @@ Yii::$app->loadViewComponent('app-dialog-template');
                     </el-checkbox>
                 </el-checkbox-group>
                 <el-checkbox class="check-title" :indeterminate="pluginsIndeterminate" v-model="checkPlugins"
-                             @change="handleCheckPluginsChange">插件权限
+                    @change="handleCheckPluginsChange">插件权限
                 </el-checkbox>
                 <el-checkbox-group class="check-list" v-model="checkedPluginsPermissions"
-                                   @change="handleCheckedPluginsChange">
+                    @change="handleCheckedPluginsChange">
                     <el-checkbox v-for="item in permissions.plugins" :label="item.name" :key="item.id">
                         {{item.display_name}}
                     </el-checkbox>
                 </el-checkbox-group>
                 <template v-if="storageShow()">
                     <el-checkbox class="check-title" :indeterminate="storageIndeterminate()"
-                                 v-model="checkStorage"
-                                 @change="storageCheckAll">上传权限
+                        v-model="checkStorage"
+                        @change="storageCheckAll">上传权限
                     </el-checkbox>
                     <el-checkbox-group class="check-list" v-model="secondary_permissions.attachment"
-                                       @change="storageCheck">
+                        @change="storageCheck">
                         <el-checkbox v-for="(item, key) in storage" :label="key" :key="item">
                             {{item}}
                         </el-checkbox>
@@ -226,34 +227,34 @@ Yii::$app->loadViewComponent('app-dialog-template');
                         <div style="margin-right: 10px;">显示权限</div>
                         <div flex>
                             <el-button size="mini" type="text" style="margin-right: 10px;" @click="show = true"
-                                       v-if="secondary_permissions.template.is_all == 0">添加模板</el-button>
+                                v-if="secondary_permissions.template.is_all == 0">添加模板</el-button>
                             <el-checkbox v-model="secondary_permissions.template.is_all"
-                                         true-label="1" false-label="0">全部选择</el-checkbox>
+                                true-label="1" false-label="0">全部选择</el-checkbox>
                         </div>
                         <div v-if="secondary_permissions.template.is_all == 0">
                             <el-tag v-for="(item, key) in secondary_permissions.template.list" :key="key"
-                                    closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
-                                    @close="templateDel(key)">{{item.name}}
+                                closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
+                                @close="templateDel(key)">{{item.name}}
                             </el-tag>
                         </div>
                         <div style="margin-right: 10px;margin-top: 10px;">使用权限</div>
                         <div flex>
                             <el-button size="mini" type="text" style="margin-right: 10px;" @click="show_use = true"
-                                       v-if="secondary_permissions.template.use_all == 0">添加模板</el-button>
+                                v-if="secondary_permissions.template.use_all == 0">添加模板</el-button>
                             <el-checkbox v-model="secondary_permissions.template.use_all"
-                                         true-label="1" false-label="0">全部选择</el-checkbox>
+                                true-label="1" false-label="0">全部选择</el-checkbox>
                         </div>
                         <div v-if="secondary_permissions.template.use_all == 0">
                             <el-tag v-for="(item, key) in secondary_permissions.template.use_list" :key="key"
-                                    closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
-                                    @close="useTemplateDel(key)">{{item.name}}
+                                closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
+                                @close="useTemplateDel(key)">{{item.name}}
                             </el-tag>
                         </div>
                     </div>
                     <app-dialog-template :show="show" @selected="templateSelected" :status="1"
-                                         :selected="templateList"></app-dialog-template>
+                        :selected="templateList"></app-dialog-template>
                     <app-dialog-template :show="show_use" @selected="useTemplateSelected" :status="0"
-                                         :selected="useTemplateList"></app-dialog-template>
+                        :selected="useTemplateList"></app-dialog-template>
                 </template>
             </template>
         </div>
@@ -379,7 +380,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             handleCheckMallChange(val) {
                 let checkedArr = [];
                 if (val) {
-                    this.permissions.mall.forEach(function (item, index) {
+                    this.permissions.mall.forEach(function(item, index) {
                         checkedArr.push(item.name);
                     });
                 }
@@ -389,7 +390,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             handleCheckPluginsChange(val) {
                 let checkedArr = [];
                 if (val) {
-                    this.permissions.plugins.forEach(function (item, index) {
+                    this.permissions.plugins.forEach(function(item, index) {
                         checkedArr.push(item.name);
                     });
                 }
@@ -426,7 +427,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             // 更新权限
             updatePermission() {
                 let self = this;
-                
+
                 if (self.is_custom_edit) {
                     self.btnLoading = true;
                     self.checkedPermissions = this.checkedMallPermissions.concat(this.checkedPluginsPermissions);
@@ -499,7 +500,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             handleSelectionChange(val) {
                 let userIds = [];
                 if (val) {
-                    val.forEach(function (item, index) {
+                    val.forEach(function(item, index) {
                         userIds.push(item.id);
                     });
                 }
@@ -636,7 +637,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                 this.secondary_permissions.template.use_list.splice(key, 1);
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
             this.getPermissions();
         },

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/16 16:11
  */
@@ -59,7 +60,8 @@ class PayNotifyController extends Controller
         if (!$res) {
             throw new \Exception('请求数据错误: ' . $xml);
         }
-        if (empty($res['out_trade_no'])
+        if (
+            empty($res['out_trade_no'])
             || empty($res['sign'])
             || empty($res['total_fee'])
             || empty($res['result_code'])
@@ -187,7 +189,8 @@ class PayNotifyController extends Controller
         if (!$res) {
             throw new \Exception('请求数据错误');
         }
-        if (empty($res['out_trade_no'])
+        if (
+            empty($res['out_trade_no'])
             || empty($res['sign'])
             || empty($res['total_amount'])
         ) {
@@ -275,7 +278,8 @@ class PayNotifyController extends Controller
         if (!$res) {
             throw new \Exception('请求数据错误');
         }
-        if (empty($res['tpOrderId'])
+        if (
+            empty($res['tpOrderId'])
             || empty($res['rsaSign'])
             || empty($res['totalMoney'])
             || empty($res['orderId'])
@@ -384,7 +388,8 @@ class PayNotifyController extends Controller
         if (!$res) {
             throw new \Exception('请求数据错误');
         }
-        if (empty($res['orderId'])
+        if (
+            empty($res['orderId'])
             || empty($res['userId'])
             || empty($res['tpOrderId'])
             || empty($res['refundBatchId'])
@@ -424,10 +429,12 @@ class PayNotifyController extends Controller
         $responseData = [
             'errno' => 0,
             'msg' => 'success',
-            'data' => ['auditStatus' => 1,
+            'data' => [
+                'auditStatus' => 1,
                 'calculateRes' => [
                     'refundPayMoney' => $res['applyRefundMoney']
-                ]]
+                ]
+            ]
         ];
         \Yii::$app->response->data = $responseData;
         return;
@@ -681,15 +688,14 @@ class PayNotifyController extends Controller
 
                 $ttappOrder->money = $res['settle_info']['settle_amount'];
                 $ttappOrder->status = 1;
-                
+
                 $res = $ttappOrder->save();
                 if (!$res) {
                     throw new \Exception((new Model())->getErrorMsg($ttappOrder));
                 }
             }
             \Yii::$app->response->data = true;
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
 

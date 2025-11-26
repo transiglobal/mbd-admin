@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,7 +15,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'mall/goods/index'})">
+                        @click="$navigate({r:'mall/goods/index'})">
                         商品列表
                     </span>
                 </el-breadcrumb-item>
@@ -23,19 +24,19 @@ $mchId = Yii::$app->user->identity->mch_id;
             </el-breadcrumb>
         </div>
         <app-goods :is_member="is_mch ? 0 : 1"
-                   :is_cats="1"
-                   :is_show="1"
-                   :is_info="1"
-                   :form="form"
-                   :is_edit="is_edit"
-                   :is_detail="1"
-                   :is_mch="is_mch"
-                   :mch_id="mch_id"
-                   :referrer="url"
-                   :is_display_setting="0"
-                   sign="mall"
-                   :is_e_card="1"
-                   ref="appGoods">
+            :is_cats="1"
+            :is_show="1"
+            :is_info="1"
+            :form="form"
+            :is_edit="is_edit"
+            :is_detail="1"
+            :is_mch="is_mch"
+            :mch_id="mch_id"
+            :referrer="url"
+            :is_display_setting="0"
+            sign="mall"
+            :is_e_card="1"
+            ref="appGoods">
         </app-goods>
     </el-card>
 </div>
@@ -52,7 +53,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             }
         },
         created() {
-            if(getQuery('page') > 1) {
+            if (getQuery('page') > 1) {
                 this.url = {
                     r: 'mall/goods/index',
                     page: getQuery('page')

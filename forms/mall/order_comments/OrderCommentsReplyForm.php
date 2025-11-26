@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -43,7 +44,7 @@ class OrderCommentsReplyForm extends Model
             'is_delete' => 0,
             'id' => $this->id,
         ])
-            ->with('user','detail')
+            ->with('user', 'detail')
             ->with(['goods.goodsWarehouse' => function ($query) {
                 $query->select('name,cover_pic');
             }])

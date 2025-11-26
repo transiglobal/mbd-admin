@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -48,7 +49,7 @@ class ClerkCardExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        $query->with('user','store','userCard.card')->orderBy(['clerked_at' => SORT_DESC]);
+        $query->with('user', 'store', 'userCard.card')->orderBy(['clerked_at' => SORT_DESC]);
 
         $this->exportAction($query);
 

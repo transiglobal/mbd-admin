@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -20,7 +21,7 @@ class SetPayPasswordForm extends Model
     public function rules()
     {
         return [
-            [['pay_password' , 'verify_pay_password'], 'required'],
+            [['pay_password', 'verify_pay_password'], 'required'],
             [['pay_password', 'verify_pay_password', 'old_pay_password'], 'integer'],
         ];
     }
@@ -43,7 +44,7 @@ class SetPayPasswordForm extends Model
             $this->checkData();
 
             $user = $this->getUser();
-            
+
             if (!$user) {
                 throw new \Exception('会员不存在');
             }
@@ -60,12 +61,12 @@ class SetPayPasswordForm extends Model
             if (!$res) {
                 throw new \Exception($this->getErrorMsg($userInfo));
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '设置成功',
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -108,14 +109,14 @@ class SetPayPasswordForm extends Model
             $this->checkData();
 
             $user = $this->getUser();
-            
+
             if (!$user) {
                 throw new \Exception('会员不存在');
             }
 
             $userInfo = $user->userInfo;
 
-            if (!\Yii::$app->getSecurity()->validatePassword($this->old_pay_password, $this->user->userInfo->pay_password)){
+            if (!\Yii::$app->getSecurity()->validatePassword($this->old_pay_password, $this->user->userInfo->pay_password)) {
                 throw new \Exception('原密码错误');
             }
 
@@ -130,12 +131,12 @@ class SetPayPasswordForm extends Model
             if (!$res) {
                 throw new \Exception($this->getErrorMsg($userInfo));
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功',
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

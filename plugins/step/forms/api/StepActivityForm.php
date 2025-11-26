@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -83,13 +84,13 @@ class StepActivityForm extends Model
             $activityData = $query->orderBy('begin_at asc')->page($pagination, 3, $this->page)->asArray()->all();
 
             foreach ($activityData as &$item) {
-                $item['award_num'] = $item['award_num'] ?:0;//达标人数
+                $item['award_num'] = $item['award_num'] ?: 0; //达标人数
                 $item['currency_num'] = floor(($item['currency_num'] + $item['currency']) * 100) / 100; // 奖金池
                 $item['people_num'] = $item['people_num'] ?: 0;   // 参与人数
                 $item['log_status'] = $item['g_id'] ? $item['g_status'] : null;
                 $item['now_time_status'] = $item['begin_at'] <= date('Y-m-d') && $item['end_at'] >= date('Y-m-d');
 
-                if(!is_null($item['log_status'])) {
+                if (!is_null($item['log_status'])) {
                     $total_num = StepActivityInfo::find()->select(["IF(SUM(num), SUM(num), 0)"])->where([
                         'mall_id' => \Yii::$app->mall->id,
                         'activity_log_id' => $item['g_id']
@@ -131,7 +132,7 @@ class StepActivityForm extends Model
                     'AND',
                     ['a.mall_id' => \Yii::$app->mall->id],
                     ['a.is_delete' => 0],
-                    ['not',['a.type' => 2]]
+                    ['not', ['a.type' => 2]]
                 ]);
             }]);
 
@@ -140,7 +141,7 @@ class StepActivityForm extends Model
             ])->andWhere('activity_log_id = s.id')->select('sum(num)');
 
 
-            $list = $query->select(['s.*',"user_num" => $childQuery])
+            $list = $query->select(['s.*', "user_num" => $childQuery])
                 ->page($pagination)
                 ->orderBy('begin_at desc')
                 ->asArray()
@@ -152,10 +153,10 @@ class StepActivityForm extends Model
                 ->asArray()
                 ->one();
 
-                $info['total_bout'] =  $pagination->total_count;
-                $info['total_currency'] = $info['total_currency'] ??0;
-                $info['bout'] = $info['bout'] ??0;
-                $info['bout_ratio'] = $info['total_bout'] ? floor($info['bout'] / $info['total_bout'] * 100) : 0;
+            $info['total_bout'] =  $pagination->total_count;
+            $info['total_currency'] = $info['total_currency'] ?? 0;
+            $info['bout'] = $info['bout'] ?? 0;
+            $info['bout_ratio'] = $info['total_bout'] ? floor($info['bout'] / $info['total_bout'] * 100) : 0;
 
             foreach ($list as &$v) {
                 $v['activity']['now_time_status'] = $v['activity']['begin_at'] <= date('Y-m-d') && $v['activity']['end_at'] >= date('Y-m-d');
@@ -217,7 +218,7 @@ class StepActivityForm extends Model
             $activity = StepActivity::findOne([
                 'AND',
                 ['mall_id' => \Yii::$app->mall->id],
-                ['>','begin_at',date('Y-m-d')],
+                ['>', 'begin_at', date('Y-m-d')],
                 ['is_delete' => 0],
                 ['id' => $this->activity_id],
                 ['type' => 0],
@@ -249,7 +250,7 @@ class StepActivityForm extends Model
             $model->raffled_at = '0000-00-00 00:00:00';
 
             if ($model->save()) {
-                (new CommonCurrencyModel())->setUser()->sub(floor($activity->bail_currency), $activity->title, '活动报名ID'. $activity->id);
+                (new CommonCurrencyModel())->setUser()->sub(floor($activity->bail_currency), $activity->title, '活动报名ID' . $activity->id);
                 $t->commit();
                 return [
                     'code' => ApiCode::CODE_SUCCESS,

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -19,6 +20,7 @@ $isAdmin = Yii::$app->user->identity->identity->is_admin;
         background-color: #fff;
         margin-bottom: 10px;
     }
+
     .item {
         color: #92959B;
         margin-left: 1px;
@@ -33,15 +35,14 @@ $isAdmin = Yii::$app->user->identity->identity->is_admin;
         <div class="table-body">
             <span>选择门店</span>
             <el-select
-                    style="margin-left: 15px"
-                    size="small"
-                    v-model="search.mch_id"
-            >
+                style="margin-left: 15px"
+                size="small"
+                v-model="search.mch_id">
                 <el-option
-                        v-for="item in storeList"
-                        :key="item.id"
-                        :label="item.name"
-                        :value="item.id">
+                    v-for="item in storeList"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id">
                 </el-option>
             </el-select>
         </div>
@@ -87,7 +88,7 @@ $isAdmin = Yii::$app->user->identity->identity->is_admin;
                 })
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getStore();
         }
     });

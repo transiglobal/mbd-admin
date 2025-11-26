@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -96,7 +97,7 @@ class BirdPrint extends BaseForm
                 }
                 $commodityOne = [];
                 $commodityOne["GoodsName"] = $this->getGoodsName($v, $delivery, $goods_attr);
-                $customArea .= $this->getGoodsName($v, $delivery, $goods_attr, 500). "<br>";;
+                $customArea .= $this->getGoodsName($v, $delivery, $goods_attr, 500) . "<br>";;
                 $commodityOne["GoodsCode"] = "";
                 $commodityOne["Goodsquantity"] = (int)$v->num;
                 $commodityOne["GoodsPrice"] = $goods_attr['price'];

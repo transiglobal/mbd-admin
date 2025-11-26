@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -95,7 +95,7 @@ class LibraryForm extends Model
 
             $codeModel = ExchangeCode::find()->where(['mall_id' => \Yii::$app->mall->id]);
             $list = array_map(function ($item) use ($codeModel) {
-                $count = intval((clone $codeModel)->andWhere(['library_id' => $item['id']])->count());//总数
+                $count = intval((clone $codeModel)->andWhere(['library_id' => $item['id']])->count()); //总数
 
                 //已兑换
                 $item['record_num'] = intval(

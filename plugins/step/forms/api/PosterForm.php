@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -69,7 +70,7 @@ class PosterForm extends GrafikaOption
 
         if (isset($option['price'])) {
             $current_name = $setting['currency_name'];
-            $option['price']['text'] = $goods->currency . $current_name . '+￥'.$goods->goods->price;
+            $option['price']['text'] = $goods->currency . $current_name . '+￥' . $goods->goods->price;
         }
         isset($option['name']) && $option['name']['text'] = self::autowrap($option['name']['font'], 0, $this->font_path, $goods->goods->goodsWarehouse->name, 750 - $option['name']['left'], 2);
         isset($option['desc']) && $option['desc']['text'] = self::autowrap($option['desc']['font'], 0, $this->font_path, $option['desc']['text'], $option['desc']['width']);

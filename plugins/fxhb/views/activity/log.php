@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -34,13 +35,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -150,7 +151,7 @@
     }
 </style>
 <div id="app" v-cloak>
-    <el-card  shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+    <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <div>
                 <span>红包记录列表</span>
@@ -199,13 +200,13 @@
                             </div>
                             <div style="width: 10%;border-left: 1px #e2e2e2 solid;">
                                 <div class="item-center">
-                                    <el-tooltip class="item" effect="dark" content="进行中" placement="top">    
+                                    <el-tooltip class="item" effect="dark" content="进行中" placement="top">
                                         <img src="statics/img/mall/ing.png" v-if="item.status == 0" alt="">
                                     </el-tooltip>
-                                    <el-tooltip class="item" effect="dark" content="成功" placement="top">    
+                                    <el-tooltip class="item" effect="dark" content="成功" placement="top">
                                         <img src="statics/img/mall/already.png" v-if="item.status == 1" alt="">
                                     </el-tooltip>
-                                    <el-tooltip class="item" effect="dark" content="失败" placement="top">    
+                                    <el-tooltip class="item" effect="dark" content="失败" placement="top">
                                         <img src="statics/img/plugins/gameover.png" v-if="item.status == 2" alt="">
                                     </el-tooltip>
                                 </div>
@@ -226,18 +227,18 @@
                     <div></div>
                     <div>
                         <el-pagination
-                                v-if="pageCount > 0"
-                                @current-change="pagination"
-                                background
-                                layout="prev, pager, next, jumper"
-                                :page-count="pageCount">
+                            v-if="pageCount > 0"
+                            @current-change="pagination"
+                            background
+                            layout="prev, pager, next, jumper"
+                            :page-count="pageCount">
                         </el-pagination>
                     </div>
                 </div>
                 <el-dialog title="参与详情" :visible.sync="dialogVisible" width="30%">
                     <div v-for="value in detail_list" class="detail-item">
                         <app-image style="margin-right: 20px;float: left;" :src="value.user.userInfo.avatar" width="60px" height="60px"></app-image>
-                        <span class="detail-info" style="line-height: 1">{{value.user.nickname}}<br/>{{value.created_at}}</span>
+                        <span class="detail-info" style="line-height: 1">{{value.user.nickname}}<br />{{value.created_at}}</span>
                         <div style="float: right">￥{{value.get_price}}</div>
                     </div>
                     <div @click="more" v-if="detail.length > 5 && clickMore" class="load-more">加载更多...</div>
@@ -297,7 +298,7 @@
             },
             openList(row) {
                 this.detail = row.children;
-                this.detail_list = row.children.slice(0,5);
+                this.detail_list = row.children.slice(0, 5);
                 this.dialogVisible = !this.dialogVisible;
             },
 
@@ -310,7 +311,7 @@
                 this.getList();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('goods/app-attr');
@@ -17,66 +18,68 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
     .button-item {
         padding: 9px 25px;
     }
+
     .app-attr .box .el-form-item .el-form-item__label {
         width: 160px;
-        float:left;
-        text-align:right;
-        padding:0 12px 0 0;
+        float: left;
+        text-align: right;
+        padding: 0 12px 0 0;
     }
+
     .app-attr .box .el-form-item .el-form-item__content {
         margin-left: 160px;
     }
 
-    .app-attr .box .el-form-item .el-form-item__content > .el-input{
+    .app-attr .box .el-form-item .el-form-item__content>.el-input {
         width: 50%;
     }
 </style>
 <div id="app" v-cloak>
     <el-card class="app-goods" v-loading="cardLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/pintuan/mall/goods/index'})">商品列表</span>
+                        @click="$navigate({r:'plugin/pintuan/mall/goods/index'})">商品列表</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>阶梯团</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <div class="form-body">
             <el-form :model="ruleForm"
-                     :rules="rule"
-                     ref="ruleForm"
-                     label-position="top"
-                     label-width="160px"
-                     size="small">
+                :rules="rule"
+                ref="ruleForm"
+                label-position="top"
+                label-width="160px"
+                size="small">
                 <el-tabs v-model="activeName" @tab-click="handleClick">
                     <el-tab-pane label="拼团设置" name="first">
                         <el-form-item label-width="120px" prop="desc">
                             <el-table
-                                    style="margin-bottom: 15px;"
-                                    v-if="pintuan.length > 0"
-                                    :data="pintuan"
-                                    border
-                                    style="width: 100%">
+                                style="margin-bottom: 15px;"
+                                v-if="pintuan.length > 0"
+                                :data="pintuan"
+                                border
+                                style="width: 100%">
                                 <el-table-column
-                                        label="拼团人数"
-                                        width="200">
+                                    label="拼团人数"
+                                    width="200">
                                     <template slot-scope="scope">
                                         <el-input v-model.number="scope.row.people_num"
-                                                  placeholder="请输入拼团人数"></el-input>
+                                            placeholder="请输入拼团人数"></el-input>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        label="团长优惠"
-                                        width="200">
+                                    label="团长优惠"
+                                    width="200">
                                     <template slot-scope="scope">
                                         <el-input type="number" v-model="scope.row.preferential_price"
-                                                  placeholder="请输入团长优惠"></el-input>
+                                            placeholder="请输入团长优惠"></el-input>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        label="拼团时间"
-                                        width="400">
+                                    label="拼团时间"
+                                    width="400">
                                     <template slot-scope="scope">
                                         <el-input v-model.number="scope.row.pintuan_time" placeholder="请输入拼团时间">
                                             <template slot="append">小时</template>
@@ -84,9 +87,9 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        label="团长数量"
-                                        :render-header="renderHeader"
-                                        width="200">
+                                    label="团长数量"
+                                    :render-header="renderHeader"
+                                    width="200">
                                     <template slot-scope="scope">
                                         <el-input v-model.number="scope.row.group_num" placeholder="请输入团长数量">
                                             <template slot="append">人</template>
@@ -94,10 +97,10 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        label="操作">
+                                    label="操作">
                                     <template slot-scope="scope">
                                         <el-button size="small" @click="destroyPintuan(scope.$index)" circle
-                                                   type="text">
+                                            type="text">
                                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                                 <img src="statics/img/mall/del.png" alt="">
                                             </el-tooltip>
@@ -111,13 +114,13 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                             </el-button>
                         </el-form-item>
                         <el-card v-for="(item,index) in pintuan" style="margin-top: 24px;"
-                                 shadow="never">
+                            shadow="never">
                             <div slot="header">
                                 <el-tag type="danger">{{item.people_num}}人团</el-tag>
                             </div>
                             <el-form-item v-if="attrGroups.length" label="价格与库存">
                                 <app-attr :attr-groups="attrGroups" v-model="item.attr"
-                                          :list="{pintuan_price: '拼团价', pintuan_stock: '拼团库存'}"></app-attr>
+                                    :list="{pintuan_price: '拼团价', pintuan_stock: '拼团库存'}"></app-attr>
                             </el-form-item>
                         </el-card>
                     </el-tab-pane>
@@ -130,10 +133,10 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                             {{item.people_num}}人团
                                         </el-tag>
                                         <app-goods-share v-model="pintuan[index]" :attr-groups="attrGroups"
-                                                         :attr_setting_type="ruleForm.attr_setting_type"
-                                                         :share_type="ruleForm.share_type"
-                                                         :use_attr="ruleForm.use_attr"
-                                                         v-if="activeName == 'second'"></app-goods-share>
+                                            :attr_setting_type="ruleForm.attr_setting_type"
+                                            :share_type="ruleForm.share_type"
+                                            :use_attr="ruleForm.use_attr"
+                                            v-if="activeName == 'second'"></app-goods-share>
                                     </el-card>
                                 </template>
                                 <template v-else>
@@ -159,7 +162,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                             <!--多规格会员价设置-->
                                             <el-form-item label="会员价设置">
                                                 <app-attr :attr-groups="attrGroups" v-model="item.attr"
-                                                          :is-level="true" :members="memberLevel"></app-attr>
+                                                    :is-level="true" :members="memberLevel"></app-attr>
                                             </el-form-item>
                                         </template>
                                         <!-- 无规格默认会员价 -->
@@ -167,9 +170,9 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                             <el-form-item label="默认规格会员价设置">
                                                 <el-col :span="12">
                                                     <el-input v-for="mItem in item.defaultMemberPrice"
-                                                              :key="mItem.id"
-                                                              type="number"
-                                                              v-model="mItem.value">
+                                                        :key="mItem.id"
+                                                        type="number"
+                                                        v-model="mItem.value">
                                                         <span slot="prepend">{{mItem.name}}</span>
                                                         <span slot="append">元</span>
                                                     </el-input>
@@ -182,7 +185,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
 
                                         <el-form-item v-if="memberLevel.length == 0" label="会员价设置">
                                             <el-button type="danger"
-                                                       @click="$navigate({r: 'mall/mall-member/edit'})">
+                                                @click="$navigate({r: 'mall/mall-member/edit'})">
                                                 如需设置,请先添加会员
                                             </el-button>
                                         </el-form-item>
@@ -206,7 +209,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             </el-form>
         </div>
         <el-button class="button-item" :loading="btnLoading" type="primary" style="margin-top: 24px" size="small"
-                   @click="store('ruleForm')">保存
+            @click="store('ruleForm')">保存
         </el-button>
     </el-card>
 </div>
@@ -217,7 +220,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             return {
                 activeName: 'first',
                 ruleForm: {},
-                pintuan: [],//阶梯团
+                pintuan: [], //阶梯团
                 attrGroups: [],
                 rule: {},
                 btnLoading: false,
@@ -238,7 +241,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                 let self = this;
                 let defaultMemberPrice = [];
                 // 以下数据用于默认规格情况下的 会员价设置
-                self.memberLevel.forEach(function (item, index) {
+                self.memberLevel.forEach(function(item, index) {
                     let obj = {};
                     obj['id'] = index;
                     obj['name'] = item.name;
@@ -350,7 +353,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             batchAttr(key, index) {
                 let self = this;
                 if (self.batch[key] && self.batch[key] >= 0) {
-                    self.pintuan[index].attr.forEach(function (item) {
+                    self.pintuan[index].attr.forEach(function(item) {
                         // 批量设置会员价
                         // 判断字符串是否出现过，并返回位置
                         if (key.indexOf('level') !== -1) {
@@ -372,7 +375,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             // 添加阶梯团
             addPintuan() {
                 let attr = JSON.parse(JSON.stringify(this.ruleForm.attr));
-                attr.forEach(function (item, index) {
+                attr.forEach(function(item, index) {
                     item.pintuan_price = item.price;
                     item.pintuan_stock = item.stock;
                     item.goodsAttr = {
@@ -393,16 +396,18 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
             destroyPintuan(index) {
                 this.pintuan.splice(index, 1);
             },
-            renderHeader(h, {column, $index}){
+            renderHeader(h, {
+                column,
+                $index
+            }) {
                 return h(
-                    "el-popover",
-                    {
+                    "el-popover", {
                         props: {
                             placement: "top",
                             trigger: "hover",
-                            popperClass : "popperClassResOut"
+                            popperClass: "popperClassResOut"
                         }
-                    },//此对象是定义el-popover的各属性
+                    }, //此对象是定义el-popover的各属性
                     [
                         // h(
                         //     "div",
@@ -419,14 +424,13 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                         h(
                             "div",
                             [
-                               `可发起拼团的次数(包括正在拼团中、拼团完成),`,
+                                `可发起拼团的次数(包括正在拼团中、拼团完成),`,
                                 h('br'),
                                 `0代表不限制次数`,
                             ]
-                        ),//这个h函数可以替代上方注释的代码
+                        ), //这个h函数可以替代上方注释的代码
                         h(
-                            "span",
-                            {
+                            "span", {
                                 slot: "reference"
                             },
                             [
@@ -439,7 +443,7 @@ Yii::$app->loadViewComponent('goods/app-goods-share');
                                     }
                                 })
                             ]
-                        ),//这个h函数是渲染问号图标和被解释的表头字段文字
+                        ), //这个h函数是渲染问号图标和被解释的表头字段文字
                     ]
                 )
             }

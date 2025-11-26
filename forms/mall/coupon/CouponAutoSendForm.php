@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\mall\coupon;
 
 use app\core\response\ApiCode;
@@ -62,10 +64,10 @@ class CouponAutoSendForm extends Model
         ]);
 
         $list = $query->with('coupon')
-                ->page($pagination, $this->page_size, $this->page)
-                ->orderBy('id ASC,created_at DESC')
-                ->asArray()
-                ->all();
+            ->page($pagination, $this->page_size, $this->page)
+            ->orderBy('id ASC,created_at DESC')
+            ->asArray()
+            ->all();
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => [
@@ -109,9 +111,9 @@ class CouponAutoSendForm extends Model
             return $this->getErrorResponse();
         }
         $list = CouponAutoSend::find()->where([
-                'mall_id' => \Yii::$app->mall->id,
-                'id' => $this->id
-            ])->one();
+            'mall_id' => \Yii::$app->mall->id,
+            'id' => $this->id
+        ])->one();
         if ($list) {
             $userIdList = $list->user_list ? json_decode($list->user_list, true) : [];
             $userList = User::find()->where(['id' => $userIdList, 'mall_id' => \Yii::$app->mall->id])

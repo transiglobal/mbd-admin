@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -110,7 +111,7 @@ class TopicForm extends Model
                     ]);
                 }
                 $transaction->commit();
-            }catch(\Exception $e) {
+            } catch (\Exception $e) {
                 $transaction->rollBack();
             }
 
@@ -197,7 +198,7 @@ class TopicForm extends Model
                     'pagination' => $res['pagination']
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -212,7 +213,7 @@ class TopicForm extends Model
             'mall_id' => Yii::$app->mall->id,
             'is_delete' => 0
         ])->all();
-        $newSelect = array_map(function($item){
+        $newSelect = array_map(function ($item) {
             return [
                 'label' => $item->name,
                 'value' => $item->id
@@ -253,7 +254,7 @@ class TopicForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage()
@@ -399,7 +400,7 @@ class TopicForm extends Model
                     $newTopic['layout_type'] = $topic->layout;
                 }
             }
-                
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'data' => [
@@ -407,7 +408,7 @@ class TopicForm extends Model
                     'tag_list' => $this->getTypeOption(),
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -468,7 +469,7 @@ class TopicForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

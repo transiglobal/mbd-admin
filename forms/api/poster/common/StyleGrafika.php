@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -52,56 +53,61 @@ class StyleGrafika extends ApiGrafika implements BaseConst
                 if ($this->isUrl($item['image_url'])) {
                     $item['image_url'] = self::saveTempImage($this->destroyList($item['image_url']));
                 }
-                $this->apiBlend($goods_qrcode
-                    , $xx
-                    , $item['image_url']
-                    , $item['width']
-                    , $item['height']
-                    , 'normal'
-                    , 1
-                    , 'top-left'
-                    , $item['left']
-                    , $item['top']
-                    , $item['mode']
+                $this->apiBlend(
+                    $goods_qrcode,
+                    $xx,
+                    $item['image_url'],
+                    $item['width'],
+                    $item['height'],
+                    'normal',
+                    1,
+                    'top-left',
+                    $item['left'],
+                    $item['top'],
+                    $item['mode']
                 );
             }
             if ($item['file_type'] === self::TYPE_TEXT) {
-                $this->apiText($goods_qrcode
-                    , $item['text']
-                    , $item['font']
-                    , $item['left']
-                    , $item['top']
-                    , $item['color']
-                    , $item['font_path'] ?? ''
+                $this->apiText(
+                    $goods_qrcode,
+                    $item['text'],
+                    $item['font'],
+                    $item['left'],
+                    $item['top'],
+                    $item['color'],
+                    $item['font_path'] ?? ''
                 );
             };
             if ($item['file_type'] === self::TYPE_LINE) {
-                $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Line'
-                    , [$item['start_x'], $item['start_y']]
-                    , [$item['end_x'], $item['start_y']]
-                    , $item['height']
-                    , new Color($item['color'])
+                $this->model->draw($goods_qrcode, Grafika::createDrawingObject(
+                    'Line',
+                    [$item['start_x'], $item['start_y']],
+                    [$item['end_x'], $item['start_y']],
+                    $item['height'],
+                    new Color($item['color'])
                 ));
             };
             if ($item['file_type'] === self::TYPE_ELLIPSE) {
-                $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Ellipse'
-                    , $item['width']
-                    , $item['height']
-                    , [$item['left'], $item['top']]
-                    , 0
-                    , null
-                    , new Color($item['color'])
+                $this->model->draw($goods_qrcode, Grafika::createDrawingObject(
+                    'Ellipse',
+                    $item['width'],
+                    $item['height'],
+                    [$item['left'], $item['top']],
+                    0,
+                    null,
+                    new Color($item['color'])
                 ));
             };
             if ($item['file_type'] === self::TYPE_RECTANGLE) {
                 //radius
-                $this->model->draw($goods_qrcode, Grafika::createDrawingObject('Rectangle'
-                    , $item['width']
-                    , $item['height']
-                    , [$item['left'], $item['top']]
-                    , 0
-                    , null
-                    , new Color($item['color'])
+                $this->model->draw($goods_qrcode, Grafika::createDrawingObject(
+                    'Rectangle',
+                    $item['width'],
+                    $item['height'],
+                    [$item['left'], $item['top']],
+                    0,
+                    null,
+                    new Color($item['color'])
                 ));
             }
         }
@@ -112,14 +118,8 @@ class StyleGrafika extends ApiGrafika implements BaseConst
 
     public function resizeExact(&$goods_qrcode)
     {
-         $this->model->resizeExact($goods_qrcode, 750, 1334);
+        $this->model->resizeExact($goods_qrcode, 750, 1334);
     }
 
-    public function extraSetting(&$goods_qrcode)
-    {
-        
-    }
+    public function extraSetting(&$goods_qrcode) {}
 }
-
-
-

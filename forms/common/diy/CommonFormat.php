@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -164,7 +164,7 @@ class CommonFormat
         return [
             'background' => '#FFFFFF',
             'usePluginConfig' => true,
-            'top_bottom_padding' => 0,//del
+            'top_bottom_padding' => 0, //del
             'buy_bg' => '',
             'renew_bg' => '',
             'buy_big_color' => '',
@@ -266,7 +266,7 @@ class CommonFormat
             'url' => '',
             'video_id' => '',
             'video_title' => '',
-            'addType' => 'custom',//auto
+            'addType' => 'custom', //auto
             'hasAuto' => 0,
             'hasCycle' => 0,
             'c_padding_top' => 0,
@@ -426,9 +426,9 @@ class CommonFormat
             'startDateTime' => '',
             'endDateTime' => '',
             'type' => 1,
-            'title_before'=> '距离活动结束还有',
-            'title_progress'=> '距离活动结束还有',
-            'title_after'=> '活动已结束',
+            'title_before' => '距离活动结束还有',
+            'title_progress' => '距离活动结束还有',
+            'title_after' => '活动已结束',
             'c_padding_top' => 30,
             'c_padding_left' => 24,
             'title_color' => '#FFFFFF',

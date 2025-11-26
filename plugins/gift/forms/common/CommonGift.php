@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -102,7 +103,7 @@ class CommonGift extends Model
             ],
             'send_type' => ['express'],
             'background' => [
-                'bg_pic' => PHP_SAPI != 'cli' ? \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/plugins/pop-ups.png': '',
+                'bg_pic' => PHP_SAPI != 'cli' ? \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/plugins/pop-ups.png' : '',
                 'top' => 153,
                 'left' => 67,
                 'color' => 'rgb(255, 255, 255)'
@@ -225,7 +226,11 @@ class CommonGift extends Model
         } else {
             $user_order_list = GiftUserOrder::find()
                 ->where([
-                    'user_id' => $user_id, 'gift_id' => $gift_id, 'is_turn' => 0, 'is_receive' => 0, 'is_delete' => 0,
+                    'user_id' => $user_id,
+                    'gift_id' => $gift_id,
+                    'is_turn' => 0,
+                    'is_receive' => 0,
+                    'is_delete' => 0,
                     'is_win' => 0
                 ])
                 ->asArray()->one();
@@ -240,13 +245,13 @@ class CommonGift extends Model
             $gift_arr = [];
             foreach ($gift_order as $detail_list) {
                 foreach ($detail_list['detail'] as $detail) {
-                    $remnant_num = $detail['num'] - $detail['receive_num'];//剩余未领取礼物数
+                    $remnant_num = $detail['num'] - $detail['receive_num']; //剩余未领取礼物数
                     if ($remnant_num < 0) {
                         throw new \Exception(
                             '礼物领取超量' .
-                            '-gift_id:' . $gift_id .
-                            '-order_id:' . $detail_list['id'] .
-                            '-detail_id:' . $detail['id']
+                                '-gift_id:' . $gift_id .
+                                '-order_id:' . $detail_list['id'] .
+                                '-detail_id:' . $detail['id']
                         );
                     }
                     for ($i = 0; $i < $remnant_num; $i++) {
@@ -272,8 +277,8 @@ class CommonGift extends Model
                 $gift_order_model->gift_id = $gift_id;
                 $gift_order_model->mall_id = $gift_log->mall_id;
                 $gift_order_model->order_no = Order::getOrderNo('GF');
-                $gift_order_model->goods_id = $gift_arr[$goods_rand_num]['goods_id'];//随机获取的礼物ID
-                $gift_order_model->goods_attr_id = $gift_arr[$goods_rand_num]['goods_attr_id'];//随机获取的礼物规格ID
+                $gift_order_model->goods_id = $gift_arr[$goods_rand_num]['goods_id']; //随机获取的礼物ID
+                $gift_order_model->goods_attr_id = $gift_arr[$goods_rand_num]['goods_attr_id']; //随机获取的礼物规格ID
                 $gift_order_model->num = 1;
                 $gift_order_model->type = $type;
                 $gift_order_model->user_order_id = $user_order_arr[$user_order_num]['id'];
@@ -301,7 +306,8 @@ class CommonGift extends Model
                     'mall_id' => $gift_log->mall_id,
                     'is_delete' => 0,
                     'is_turn' => 0,
-                    'is_win' => 0]);
+                    'is_win' => 0
+                ]);
                 if (empty($user_order_model)) {
                     throw new \Exception('参与信息有误');
                 }
@@ -371,7 +377,8 @@ class CommonGift extends Model
                     'mall_id' => $gift_log->mall_id,
                     'is_delete' => 0,
                     'is_turn' => 0,
-                    'is_win' => 0]);
+                    'is_win' => 0
+                ]);
                 if (empty($user_order_model)) {
                     throw new \Exception($user_order_model->errors[0]);
                 }
@@ -536,7 +543,7 @@ class CommonGift extends Model
             ->all();
         if (empty($data)) {
             \Yii::error('礼物中奖订单未找到gift_id:' . $gift_id);
-//            return false;不能返回false
+            //            return false;不能返回false
         }
 
         \Yii::error('礼物结束流程开始');
@@ -704,7 +711,7 @@ class CommonGift extends Model
 
         // TODO 数据暂时没有
         $orderDetail->member_discount_price = price_format($item->member_discount_price * ($num / $total));
-//        $orderDetail->form_id = 0;
+        //        $orderDetail->form_id = 0;
 
         $orderDetail->goods_info = $item->goods_info;
         $orderDetail->is_refund = $item->is_refund;

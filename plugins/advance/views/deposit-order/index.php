@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2019 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2019 云南传米科技有限公司
  * author: fjt
  */
 Yii::$app->loadViewComponent('app-order');
@@ -11,6 +12,7 @@ Yii::$app->loadViewComponent('app-order');
         padding: 20px;
         background-color: #fff;
     }
+
     .app-order-title {
         background-color: #F3F5F6;
         height: 40px;
@@ -18,9 +20,11 @@ Yii::$app->loadViewComponent('app-order');
         display: flex;
         min-width: 750px;
     }
+
     .app-order-title div {
         text-align: center;
     }
+
     .app-order-user {
         margin-left: 30px;
     }
@@ -33,10 +37,12 @@ Yii::$app->loadViewComponent('app-order');
         border-radius: 50%;
         margin-right: 10px;
     }
+
     .app-order-offline {
         margin-left: 30px;
         margin-top: -2px;
     }
+
     .app-order-del {
         position: absolute;
         top: 20px;
@@ -46,30 +52,36 @@ Yii::$app->loadViewComponent('app-order');
         padding: 0;
         display: none;
     }
+
     .app-order-list .app-order-item:hover .app-order-del {
         display: block;
     }
+
     .app-order-info {
         width: 15px !important;
         margin-left: 30px;
     }
+
     .app-order-body {
         display: flex;
         flex-wrap: nowrap;
         height: 130px;
     }
+
     .app-order-list .goods-item {
         width: 40% !important;
         border-right: 1px solid #EBEEF5;
         display: flex;
         align-items: center;
     }
-     .good-cover {
+
+    .good-cover {
         width: 90px;
         height: 90px;
-         margin-left: 20px;
-         margin-right: 15px;
+        margin-left: 20px;
+        margin-right: 15px;
     }
+
     .goods-price {
         border-right: 1px solid #EBEEF5;
         width: 15% !important;
@@ -78,6 +90,7 @@ Yii::$app->loadViewComponent('app-order');
         align-items: center;
         justify-content: center;
     }
+
     .goods-number {
         border-right: 1px solid #EBEEF5;
         width: 15% !important;
@@ -86,6 +99,7 @@ Yii::$app->loadViewComponent('app-order');
         align-items: center;
         justify-content: center;
     }
+
     .goods-pay-price {
         border-right: 1px solid #EBEEF5;
         width: 15% !important;
@@ -95,6 +109,7 @@ Yii::$app->loadViewComponent('app-order');
         align-items: center;
         justify-content: center;
     }
+
     .goods-operating {
         width: 15%;
         display: flex;
@@ -102,6 +117,7 @@ Yii::$app->loadViewComponent('app-order');
         align-items: center;
         justify-content: center;
     }
+
     .good-re {
         width: 32px;
         height: 32px;
@@ -112,10 +128,12 @@ Yii::$app->loadViewComponent('app-order');
         margin-right: 10px;
         cursor: pointer;
     }
-    .good-re > image {
+
+    .good-re>image {
         width: 16px;
         height: 15px;
     }
+
     .good-refund {
         width: 32px;
         height: 32px;
@@ -126,10 +144,12 @@ Yii::$app->loadViewComponent('app-order');
         margin-right: 10px;
         cursor: pointer;
     }
-    .good-refund > image {
+
+    .good-refund>image {
         width: 32px;
         height: 32px;
     }
+
     .name {
         word-break: break-all;
         text-overflow: ellipsis;
@@ -138,6 +158,7 @@ Yii::$app->loadViewComponent('app-order');
         -webkit-line-clamp: 2;
         overflow: hidden;
     }
+
     .goods-item .el-tag--small {
         height: 19px;
         line-height: 19px;
@@ -160,13 +181,13 @@ Yii::$app->loadViewComponent('app-order');
                     <el-form-item label="">
                         <!-- 时间选择框 -->
                         <el-date-picker
-                                @change="changeTime"
-                                v-model="search.time"
-                                type="datetimerange"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
+                            @change="changeTime"
+                            v-model="search.time"
+                            type="datetimerange"
+                            value-format="yyyy-MM-dd HH:mm:ss"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期">
                         </el-date-picker>
                     </el-form-item>
                     <el-form-item label="所属平台">
@@ -182,10 +203,10 @@ Yii::$app->loadViewComponent('app-order');
                     <el-form-item>
                         <div class="input-item">
                             <el-input v-model="search.keyword" placeholder="请输入搜索内容" clearable @clear="searchOrderEmp"
-                                      @keyup.enter.native="searchOrderKey">
+                                @keyup.enter.native="searchOrderKey">
                                 <el-select style="width: 120px" slot="prepend" v-model="search.keyword_1">
                                     <el-option v-for="item in select_list" :key="item.value" :label="item.name"
-                                               :value="item.value"></el-option>
+                                        :value="item.value"></el-option>
                                 </el-select>
                             </el-input>
                         </div>
@@ -203,7 +224,7 @@ Yii::$app->loadViewComponent('app-order');
                     <div v-for="(item,index) in order_title" :key="index" :style="{width: item.width}">{{item.name}}</div>
                 </div>
                 <el-card v-loading="loading" v-for="(item, index) in list" class="app-order-item" :key="item.id"
-                        shadow="never">
+                    shadow="never">
                     <div slot="header" class="app-order-head">
                         <div class="app-order-time">{{ item.created_at }}</div>
                         <div class="app-order-user"><span class="app-order-time">订单号：</span>{{ item.advance_no }}</div>
@@ -215,9 +236,9 @@ Yii::$app->loadViewComponent('app-order');
                             <span>{{ item.nickname }}({{ item.user_id }})</span>
                         </div>
                         <div class="app-order-info" v-if="item.remark" style="display: inline-block;">
-                            <el-tooltip  effect="dark" placement="bottom" :content="`卖家备注：${item.remark}`">
+                            <el-tooltip effect="dark" placement="bottom" :content="`卖家备注：${item.remark}`">
                                 <div v-if="item.remark != ''"><img
-                                            src="statics/img/mall/order/remark.png" alt=""></div>
+                                        src="statics/img/mall/order/remark.png" alt=""></div>
                             </el-tooltip>
                         </div>
                         <div class="app-order-offline">
@@ -232,7 +253,7 @@ Yii::$app->loadViewComponent('app-order');
                             <div>
                                 <p>
                                     <span>
-                                        <el-tag size="small" type="warning" >预售</el-tag>
+                                        <el-tag size="small" type="warning">预售</el-tag>
                                         {{item.goods.goodsWarehouse.name}}
                                     </span>
                                     <span class="name" style="margin-left: 10px;"></span>
@@ -247,7 +268,7 @@ Yii::$app->loadViewComponent('app-order');
                             </div>
                         </div>
                         <div class="goods-price">
-                           ￥ {{item.goods.use_attr == 1 ? JSON.parse(item.goods_info).goods_attr.price : item.goods.price}}
+                            ￥ {{item.goods.use_attr == 1 ? JSON.parse(item.goods_info).goods_attr.price : item.goods.price}}
                         </div>
                         <div class="goods-number">
                             ×{{item.goods_num}}
@@ -267,28 +288,28 @@ Yii::$app->loadViewComponent('app-order');
                             <template v-if="item.order_id == 0">
                                 <el-tooltip class="item" effect="dark" content="订单退款" placement="top" v-if="item.is_pay  == 1 && item.is_refund == 0">
                                     <div class="good-refund" @click="refund(item.id)"><img
-                                                src="statics/img/plugins/refund.png" alt=""></div>
+                                            src="statics/img/plugins/refund.png" alt=""></div>
                                 </el-tooltip>
                                 <el-tooltip class="item" effect="dark" content="订单删除" placement="top" v-if="item.is_pay  == 0 && item.is_refund == 0">
                                     <div class="good-refund" @click="del(item.id, index)"><img
-                                                src="statics/img/mall/order/del.png" alt=""></div>
+                                            src="statics/img/mall/order/del.png" alt=""></div>
                                 </el-tooltip>
                             </template>
                             <el-tooltip class="item" effect="dark" content="商家备注" placement="top">
                                 <div class="good-re" @click="open(item, index)"><img
-                                            src="statics/img/mall/order/remark.png" alt=""></div>
+                                        src="statics/img/mall/order/remark.png" alt=""></div>
                             </el-tooltip>
                             <!-- 订单详情 -->
                             <el-tooltip class="item" effect="dark" content="查看订单详情" placement="top">
                                 <img class="app-order-icon" @click="toDetail(item.id)" src="statics/img/mall/order/detail.png"
-                                     alt="">
+                                    alt="">
                             </el-tooltip>
                         </div>
                     </div>
                 </el-card>
                 <el-card v-loading="loading" shadow="never" class="app-order-item"
-                         style="height: 100px;line-height: 100px;text-align: center;"
-                         v-if="list.length == 0">
+                    style="height: 100px;line-height: 100px;text-align: center;"
+                    v-if="list.length == 0">
                     暂无订单信息
                 </el-card>
             </div>
@@ -329,33 +350,56 @@ Yii::$app->loadViewComponent('app-order');
                     status: '-1',
                     page: 1,
                 },
-                select_list: [
-                    {value: '1', name: '订单号'},
-                    {value: '2', name: '昵称'},
-                    {value: '4', name: '用户ID'},
-                    {value: '5', name: '手机号'}
-                ],
-                order_title:  [
-                    {width: '40%', name: '商品'},
-                    {width: '15%', name: '单价'},
-                    {
-                    width: '15%',
-                    name: '数量'
+                select_list: [{
+                        value: '1',
+                        name: '订单号'
                     },
-                    {width: '15%', name: '实付金额'},
-                    {width: '15%', name: '操作'}
+                    {
+                        value: '2',
+                        name: '昵称'
+                    },
+                    {
+                        value: '4',
+                        name: '用户ID'
+                    },
+                    {
+                        value: '5',
+                        name: '手机号'
+                    }
+                ],
+                order_title: [{
+                        width: '40%',
+                        name: '商品'
+                    },
+                    {
+                        width: '15%',
+                        name: '单价'
+                    },
+                    {
+                        width: '15%',
+                        name: '数量'
+                    },
+                    {
+                        width: '15%',
+                        name: '实付金额'
+                    },
+                    {
+                        width: '15%',
+                        name: '操作'
+                    }
                 ]
             };
         },
-        created() {
-        },
+        created() {},
         methods: {
             open(item, index) {
                 this.$prompt('请输入商家备注', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
                     inputType: 'textarea',
-                }).then(({value}) => {
+                }).then(({
+                    value
+                }) => {
                     this.list[index].remark = value;
                     let para = {
                         r: 'plugin/advance/mall/deposit-order/remark',
@@ -380,8 +424,7 @@ Yii::$app->loadViewComponent('app-order');
                     });
                 });
             },
-            handleClick() {
-            },
+            handleClick() {},
             pageChange(data) {
                 this.search.page = data;
                 let para = {
@@ -422,7 +465,11 @@ Yii::$app->loadViewComponent('app-order');
                     method: 'get',
                 });
                 this.loading = false;
-                let { list, pagination, export_list }  = response.data.data;
+                let {
+                    list,
+                    pagination,
+                    export_list
+                } = response.data.data;
                 if (response.data.code === 0) {
                     this.list = list;
                     this.pagination = pagination;
@@ -449,7 +496,11 @@ Yii::$app->loadViewComponent('app-order');
                     method: 'get'
                 }).then(response => {
                     this.loading = false;
-                    let { list, pagination, export_list }  = response.data.data;
+                    let {
+                        list,
+                        pagination,
+                        export_list
+                    } = response.data.data;
                     if (response.data.code === 0) {
                         this.list = list;
                         this.pagination = pagination;
@@ -477,7 +528,11 @@ Yii::$app->loadViewComponent('app-order');
                     method: 'get'
                 }).then(response => {
                     this.loading = false;
-                    let { list, pagination, export_list }  = response.data.data;
+                    let {
+                        list,
+                        pagination,
+                        export_list
+                    } = response.data.data;
                     if (response.data.code === 0) {
                         this.list = list;
                         this.pagination = pagination;
@@ -486,7 +541,7 @@ Yii::$app->loadViewComponent('app-order');
                 })
             },
             searchOrder(data) {
-               this.search.platform = data;
+                this.search.platform = data;
                 let para = {
                     page: this.search.page,
                     time: this.search.time,
@@ -505,7 +560,11 @@ Yii::$app->loadViewComponent('app-order');
                     method: 'get'
                 }).then(response => {
                     this.loading = false;
-                    let { list, pagination, export_list }  = response.data.data;
+                    let {
+                        list,
+                        pagination,
+                        export_list
+                    } = response.data.data;
                     if (response.data.code === 0) {
                         this.list = list;
                         this.pagination = pagination;
@@ -540,7 +599,11 @@ Yii::$app->loadViewComponent('app-order');
                 }).then(response => {
                     this.loading = false;
 
-                    let { list, pagination, export_list }  = response.data.data;
+                    let {
+                        list,
+                        pagination,
+                        export_list
+                    } = response.data.data;
                     if (response.data.code === 0) {
                         this.list = list;
                         this.pagination = pagination;
@@ -596,7 +659,7 @@ Yii::$app->loadViewComponent('app-order');
                 });
 
             },
-            del(id,  index) {
+            del(id, index) {
                 this.$confirm('此操作将删除该商品, 是否继续?', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',

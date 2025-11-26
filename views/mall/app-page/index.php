@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -64,6 +65,7 @@
     .el-dialog {
         min-width: 400px;
     }
+
     .app-page {
         position: fixed;
         z-index: 10;
@@ -75,7 +77,7 @@
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <el-tabs class="app-page" :style="{'left': headLeft,'top': headTop, 'width': headWidth}" v-model="activeName" @tab-click="handleClick(activeName)">
             <el-tab-pane id="header" v-for="(tab, tabIndex) in tabList" :key="tabIndex" :label="tab.name" :name="tab.value"></el-tab-pane>
         </el-tabs>
@@ -91,13 +93,13 @@
                         <div style="width: 75%;word-break: break-all;display: none;">
                             <span ref="mini">
                                 {{item.value}}<template v-if="item.params"
-                                                        v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
+                                    v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
                             </span>
                         </div>
                         <div class="app-icon">
                             <el-tooltip effect="dark" content="复制链接" placement="top">
                                 <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                     data-clipboard-action="copy" @click="copyMethod(itemIndex, 0)">
+                                    data-clipboard-action="copy" @click="copyMethod(itemIndex, 0)">
                             </el-tooltip>
                             <el-tooltip effect="dark" content="二维码" placement="top">
                                 <img src="statics/img/mall/qr.png" @click="qrcode(item, 'all')" alt="">
@@ -107,13 +109,13 @@
                     <el-form-item v-if="wechat" label="公众号路径">
                         <div style="width: 75%;word-break: break-all;display: none;">
                             <span ref="wechat">{{wechat + item.value}}<template v-if="item.params"
-                                                        v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
+                                    v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
                             </span>
                         </div>
                         <div class="app-icon">
                             <el-tooltip effect="dark" content="复制链接" placement="top">
                                 <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                     data-clipboard-action="copy" @click="copyMethod(itemIndex, 1)">
+                                    data-clipboard-action="copy" @click="copyMethod(itemIndex, 1)">
                             </el-tooltip>
                             <el-tooltip effect="dark" content="二维码" placement="top">
                                 <img src="statics/img/mall/qr.png" @click="qrcode(item,'wechat')" alt="">
@@ -123,13 +125,13 @@
                     <el-form-item v-if="mobile" label="H5路径">
                         <div style="width: 75%;word-break: break-all;display: none;">
                             <span ref="mobile">{{mobile + item.value}}<template v-if="item.params"
-                                                        v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
+                                    v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
                             </span>
                         </div>
                         <div class="app-icon">
                             <el-tooltip effect="dark" content="复制链接" placement="top">
                                 <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                     data-clipboard-action="copy" @click="copyMethod(itemIndex, 2)">
+                                    data-clipboard-action="copy" @click="copyMethod(itemIndex, 2)">
                             </el-tooltip>
                             <el-tooltip effect="dark" content="二维码" placement="top">
                                 <img src="statics/img/mall/qr.png" @click="qrcode(item,'mobile')" alt="">
@@ -139,13 +141,13 @@
                     <el-form-item v-if="wechat" label="公众号跳转小程序路径" label-width="180px">
                         <div style="width: 75%;word-break: break-all;display: none;">
                             <span ref="jump">{{item.value}}.html<template v-if="item.params"
-                                                        v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
+                                    v-for="(param, index) in item.params">{{index === 0 ? `?` + param.key + `=` + param.value : `&` + param.key + `=` + param.value}}</template>
                             </span>
                         </div>
                         <div class="app-icon">
                             <el-tooltip effect="dark" content="复制链接" placement="top">
                                 <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                     data-clipboard-action="copy" @click="copyMethod(itemIndex, 3)">
+                                    data-clipboard-action="copy" @click="copyMethod(itemIndex, 3)">
                             </el-tooltip>
                         </div>
                     </el-form-item>
@@ -164,8 +166,6 @@
 </div>
 <script src="<?= Yii::$app->request->baseUrl ?>/statics/js/clipboard.min.js"></script>
 <script>
-
-
     const app = new Vue({
         el: '#app',
         data() {
@@ -189,17 +189,17 @@
             };
         },
         methods: {
-            copyMethod(i,type) {
+            copyMethod(i, type) {
                 let list = ['mini', 'wechat', 'mobile', 'jump'];
                 // let value = type == 0 ? this.$refs.mini[i].innerText.replace(/\s+/g,"") : type == 1 ? this.$refs.wechat[i].innerText.replace(/\s+/g,"") : type == 2 ? this.$refs.mobile[i].innerText.replace(/\s+/g,"") : '';
-                let value = this.$refs[list[type]][i].innerText.replace(/\s+/g,"");
+                let value = this.$refs[list[type]][i].innerText.replace(/\s+/g, "");
                 let clipboard = new Clipboard('.copy-btn', {
                     text: function() {
                         return value;
                     }
                 });
                 let self = this;
-                clipboard.on('success', function (e) {
+                clipboard.on('success', function(e) {
                     self.$message({
                         message: '复制成功',
                         type: 'success'
@@ -207,7 +207,7 @@
                     e.clearSelection();
                     clipboard.destroy()
                 });
-                clipboard.on('error', function (e) {
+                clipboard.on('error', function(e) {
                     self.$message.error('复制失败，请手动复制')
                     clipboard.destroy()
                 });
@@ -227,23 +227,23 @@
                 this.list = [];
                 this.page = 1;
                 this.load = false;
-                setTimeout(()=>{
+                setTimeout(() => {
                     this.list = this.detail[e]
-                },0)
+                }, 0)
             },
             paperScroll() {
-                if(this.activeName == 'diy') {
+                if (this.activeName == 'diy') {
                     let innerHeight = window.innerHeight;
                     let top = this.$refs['item'][this.list.length - 1].getBoundingClientRect().top;
                     let domHeight = this.$refs['item'][this.list.length - 1].getBoundingClientRect().height;
-                    if(top + domHeight < innerHeight * 1.8) {
+                    if (top + domHeight < innerHeight * 1.8) {
                         this.getMore();
                     }
                 }
             },
             getMore() {
                 let self = this;
-                if(self.load) {
+                if (self.load) {
                     return false;
                 }
                 self.load = true;
@@ -259,14 +259,14 @@
                     self.load = false;
                     self.loadText = '';
                     if (e.data.code == 0) {
-                        if(e.data.data.list.diy) {
+                        if (e.data.data.list.diy) {
                             self.list = self.list.concat(e.data.data.list.diy);
-                        }else {
+                        } else {
                             self.loadText = '没有更多了';
                             self.load = true;
-                            setTimeout(()=>{
+                            setTimeout(() => {
                                 self.loadText = ''
-                            },800)
+                            }, 800)
                         }
                     } else {
                         self.$message.error(e.data.msg);
@@ -276,7 +276,7 @@
                 });
             },
 
-            qrcode(row,type) {
+            qrcode(row, type) {
                 this.cardLoading = true;
                 let value = row.value.replace('/', '')
                 let para = {
@@ -326,7 +326,7 @@
                     if (e.data.code == 0) {
                         self.detail = e.data.data.list;
                         if (typeof self.detail.plugin != 'undefined') {
-                            self.detail.plugin.forEach(function (row) {
+                            self.detail.plugin.forEach(function(row) {
                                 row.goods_id = ''
                             })
                         }
@@ -379,16 +379,16 @@
                     }
                 })
                 this.tabList = newTabList;
-                this.$nextTick(()=>{
-                    this.headTop = (this.$refs['header'].getBoundingClientRect().top -20 ) + 'px';
+                this.$nextTick(() => {
+                    this.headTop = (this.$refs['header'].getBoundingClientRect().top - 20) + 'px';
                     this.headLeft = (this.$refs['header'].getBoundingClientRect().left - 20) + 'px';
                     this.headWidth = (this.$refs['header'].getBoundingClientRect().width + 20) + 'px';
                 })
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
-            window.addEventListener('scroll',this.paperScroll, true)
+            window.addEventListener('scroll', this.paperScroll, true)
         }
     });
 </script>

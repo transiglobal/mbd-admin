@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -101,7 +102,6 @@ class PintuanSuccessForm extends Model
                             $this->sendSms($item->order);
                         }
                     }
-
                 }
                 $count = Order::updateAll([
                     'status' => 1
@@ -127,7 +127,7 @@ class PintuanSuccessForm extends Model
         $user = User::findOne($item->user_id);
         if (!$user) {
             \Yii::warning('用户不存在！,拼团成功模板消息发送失败');
-            return ;
+            return;
         }
 
         $goodsName = '';
@@ -217,7 +217,7 @@ class PintuanSuccessForm extends Model
             }
             $printer = new PrintOrder();
             $printer->print($order, $order->id, $orderType);
-        } catch (PrintException|\Exception $exception) {
+        } catch (PrintException | \Exception $exception) {
             \Yii::error('小票打印机打印:' . $exception->getMessage());
         }
         return $this;
@@ -240,7 +240,7 @@ class PintuanSuccessForm extends Model
             if ($smsConfig['status'] == 1 && $smsConfig['mobile_list']) {
                 $sms->sendOrderMessage($smsConfig['mobile_list'], $order->order_no);
             }
-        } catch (NoGatewayAvailableException|\Exception $exception) {
+        } catch (NoGatewayAvailableException | \Exception $exception) {
             \Yii::error('短信发送: ' . $exception->getMessage());
         }
         return $this;

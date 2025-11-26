@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -21,13 +22,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -49,7 +50,7 @@
     }
 
     .table-body .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -111,11 +112,11 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                          autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px" icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text" style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="sortSubmit(scope.row)">
+                                icon="el-icon-success" circle @click="sortSubmit(scope.row)">
                             </el-button>
                         </div>
                     </template>
@@ -131,8 +132,8 @@
                     </template>
                 </el-table-column>
             </el-table>
-            <div  flex="dir:right" style="margin-top: 20px;">
-                <el-pagination @current-change="pagination" hide-on-single-page background  layout="prev, pager, next, jumper" :page-count="pageCount"></el-pagination>
+            <div flex="dir:right" style="margin-top: 20px;">
+                <el-pagination @current-change="pagination" hide-on-single-page background layout="prev, pager, next, jumper" :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -163,9 +164,11 @@
                 id: null,
                 sort: 0,
                 sortAddFormRules: {
-                    cat_list: [
-                        { required: true, message: '分类ID不能为空', trigger: 'blur' },
-                    ],
+                    cat_list: [{
+                        required: true,
+                        message: '分类ID不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
                 defaultProps: {
                     children: 'child',
@@ -199,7 +202,9 @@
                     if (valid) {
                         let cat_list = this.sortAddForm.cat_list;
                         let cat_id = cat_list[cat_list.length - 1];
-                        let para = Object.assign(this.sortAddForm, { cat_id: cat_id });
+                        let para = Object.assign(this.sortAddForm, {
+                            cat_id: cat_id
+                        });
 
                         this.btnLoading = true;
                         request({
@@ -270,7 +275,9 @@
                         params: {
                             r: 'mall/quick-shop/destroy',
                         },
-                        data: { id: column.id },
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {

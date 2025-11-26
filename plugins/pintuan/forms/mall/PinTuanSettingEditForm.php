@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,10 +39,31 @@ class PinTuanSettingEditForm extends Model
     public function rules()
     {
         return [
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_territorial_limitation', 'is_advertisement', 'is_coupon',
-                'is_member_price', 'is_integral', 'svip_status', 'is_full_reduce'], 'integer'],
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_territorial_limitation', 'is_advertisement',
-                'is_coupon', 'is_member_price', 'is_integral', 'svip_status'], 'required'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_territorial_limitation',
+                'is_advertisement',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'is_full_reduce'
+            ], 'integer'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_territorial_limitation',
+                'is_advertisement',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status'
+            ], 'required'],
             [['payment_type', 'goods_poster', 'send_type', 'bannerIds', 'advertisement'], 'safe'],
             [['new_rules'], 'string'],
         ];
@@ -85,7 +107,7 @@ class PinTuanSettingEditForm extends Model
                 'new_rules' => $this->new_rules,
                 'payment_type' => json_encode($this->payment_type),
                 'send_type' => json_encode($this->send_type),
-                'goods_poster' =>\Yii::$app->serializer->encode((new CommonOptionP())->saveEnd($this->goods_poster)),
+                'goods_poster' => \Yii::$app->serializer->encode((new CommonOptionP())->saveEnd($this->goods_poster)),
                 'is_member_price' => $this->is_member_price,
                 'is_integral' => $this->is_integral,
                 'svip_status' => $this->svip_status,

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -94,11 +95,11 @@
             <el-col :span="24" class="toolbar" style="padding-bottom: 0px">
                 <div class="input-item">
                     <el-input @keyup.enter.native="searchList"
-                              size="small"
-                              placeholder="请输入规格名或规格值搜索"
-                              v-model="search.keyword"
-                              clearable
-                              @clear="searchList">
+                        size="small"
+                        placeholder="请输入规格名或规格值搜索"
+                        v-model="search.keyword"
+                        clearable
+                        @clear="searchList">
                         <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                     </el-input>
                 </div>
@@ -131,35 +132,34 @@
             </el-table>
 
             <!--工具条 分页-->
-            <el-col  flex="dir:right" style="margin-top: 20px;">
+            <el-col flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
-                        background
-                        hide-on-single-page
-                        layout="prev, pager, next, jumper"
-                        @current-change="pageChange"
-                        :page-size="pagination.pageSize"
-                        :total="pagination.total_count"
-                        style="float:right;margin:15px 0">
+                    background
+                    hide-on-single-page
+                    layout="prev, pager, next, jumper"
+                    @current-change="pageChange"
+                    :page-size="pagination.pageSize"
+                    :total="pagination.total_count"
+                    style="float:right;margin:15px 0">
                 </el-pagination>
             </el-col>
         </div>
         <!--新增界面-->
         <el-dialog :title="title" :visible.sync="ruleFormVisible" class="attr-template">
             <el-form :model="ruleForm" :rules="rules" size="small" ref="ruleForm" label-width="120px"
-                     @submit.native.prevent>
+                @submit.native.prevent>
                 <el-form-item label="规格名" prop="attr_group_name" style="width: 450px">
                     <el-input v-model="ruleForm.attr_group_name" placeholder="请输入规格名"></el-input>
                 </el-form-item>
                 <el-form-item label="规格值" prop="attr_list">
                     <draggable :options="{draggable:'.attr-list'}" @end="makeAttrGroup" :mask="false"
-                               flex="dir:left" style="flex-wrap: wrap" v-model="ruleForm.attr_list">
+                        flex="dir:left" style="flex-wrap: wrap" v-model="ruleForm.attr_list">
                         <div class="attr-list" v-for="(attr, j) in ruleForm.attr_list" :key="j">
                             <el-input style="width:152px"
-                                      size="mini"
-                                      type="text"
-                                      placeholder="请输入规格值"
-                                      v-model.trim="attr.attr_name"
-                            ></el-input>
+                                size="mini"
+                                type="text"
+                                placeholder="请输入规格值"
+                                v-model.trim="attr.attr_name"></el-input>
                             <i class="el-icon-error close" @click="handleAttrListDel(j)"></i>
                         </div>
                         <div slot="footer">
@@ -192,10 +192,15 @@
                 ruleForm: {},
                 ruleFormVisible: false,
                 rules: {
-                    attr_group_name: [
-                        {required: true, message: '规格名不能为空', trigger: 'blur'},
+                    attr_group_name: [{
+                            required: true,
+                            message: '规格名不能为空',
+                            trigger: 'blur'
+                        },
                         {
-                            required: true, type: 'string', validator: (rule, value, callback) => {
+                            required: true,
+                            type: 'string',
+                            validator: (rule, value, callback) => {
                                 let preg = /[\'"\\=]/;
                                 if (preg.test(value)) {
                                     callback(`规格名称不能包含\ ' " \\ =等特殊符`);
@@ -204,10 +209,15 @@
                             }
                         }
                     ],
-                    attr_list: [
-                        {required: true, message: '规格值不能为空', trigger: 'change'},
+                    attr_list: [{
+                            required: true,
+                            message: '规格值不能为空',
+                            trigger: 'change'
+                        },
                         {
-                            required: true, type: 'array', validator: (rule, value, callback) => {
+                            required: true,
+                            type: 'array',
+                            validator: (rule, value, callback) => {
                                 let s = new Set();
                                 let sentinel = false;
                                 let preg = /[\'"\\=]/;
@@ -296,7 +306,9 @@
                             self.ruleFormVisible = false;
                             if (e.data.code === 0) {
                                 self.$message.success(e.data.msg);
-                                navigateTo({r: 'mall/goods-attr-template/index'});
+                                navigateTo({
+                                    r: 'mall/goods-attr-template/index'
+                                });
                             } else {
                                 self.$message.error(e.data.msg);
                             }
@@ -310,7 +322,9 @@
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
-                    let para = {id: row.id};
+                    let para = {
+                        id: row.id
+                    };
                     request({
                         params: {
                             r: 'mall/goods-attr-template/destroy'
@@ -330,7 +344,10 @@
             getList() {
                 const self = this;
                 self.listLoading = true;
-                const params = Object.assign({r: 'mall/goods-attr-template/index',page: self.page}, self.search);
+                const params = Object.assign({
+                    r: 'mall/goods-attr-template/index',
+                    page: self.page
+                }, self.search);
                 request({
                     params,
                     method: 'get',

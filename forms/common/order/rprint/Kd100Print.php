@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -49,7 +49,7 @@ class Kd100Print extends BaseForm
         $query['width'] = (string)$delivery['kd100_t_width'];
 
         $query['remark'] = '';
-        $query['siid'] = $config['kd100_siid'];//重赋
+        $query['siid'] = $config['kd100_siid']; //重赋
         $query['sendMan'] = $this->selectSendMan($delivery);
         $query['recMan'] = $this->selectRecMan($order);
 
@@ -101,7 +101,7 @@ class Kd100Print extends BaseForm
         $requestUrl = 'https://poll.kuaidi100.com/printapi/printtask.do';
         if ($config['kd100_yum'] == 0) {
             unset($param['siid']);
-            $this->getPrintImg($requestUrl, $body, $param);//普通打印
+            $this->getPrintImg($requestUrl, $body, $param); //普通打印
         }
         $param = json_encode($param, JSON_UNESCAPED_UNICODE);
         $body['param'] = $param;

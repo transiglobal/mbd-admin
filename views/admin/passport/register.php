@@ -1,15 +1,17 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
 $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_SETTING);
 ?>
-<script>const registeredBg = '<?=($indSetting && !empty($indSetting['registered_bg'])) ? $indSetting['registered_bg'] : ''?>';</script>
+<script>
+    const registeredBg = '<?= ($indSetting && !empty($indSetting['registered_bg'])) ? $indSetting['registered_bg'] : '' ?>';
+</script>
 <style>
-
     .el-header {
         font-size: 16px;
         color: #333;
@@ -252,23 +254,23 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
 
             <div class="box-card">
                 <el-form v-if="!forget" style="padding: 0 50px;" v-show="active != 3"
-                         :model="ruleForm"
-                         status-icon
-                         :rules="rules"
-                         ref="ruleForm"
-                         label-width="150px"
-                         size="small">
+                    :model="ruleForm"
+                    status-icon
+                    :rules="rules"
+                    ref="ruleForm"
+                    label-width="150px"
+                    size="small">
                     <div v-show="active == 1">
                         <el-form-item label="账户名" prop="username">
                             <el-input v-model="ruleForm.username" autocomplete="off" placeholder="请输入账户名"></el-input>
                         </el-form-item>
                         <el-form-item label="设置密码" prop="pass">
                             <el-input type="password" v-model="ruleForm.pass" autocomplete="off"
-                                      placeholder="请输入密码"></el-input>
+                                placeholder="请输入密码"></el-input>
                         </el-form-item>
                         <el-form-item label="确认密码" prop="checkPass">
                             <el-input type="password" v-model="ruleForm.checkPass" autocomplete="off"
-                                      placeholder="请再次输入密码"></el-input>
+                                placeholder="请再次输入密码"></el-input>
                         </el-form-item>
                         <el-form-item>
                             <el-checkbox v-model="read">
@@ -336,13 +338,13 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                     <el-form-item>
                         <template v-if="active == 2">
                             <el-button style="float: right;font-size: 16px;width: 100px;margin-left: 20px" round
-                                       :loading="btnLoading" type="primary" @click="store('ruleForm')">提交
+                                :loading="btnLoading" type="primary" @click="store('ruleForm')">提交
                             </el-button>
                             <el-button style="float: right;font-size: 16px;width: 100px;" round @click="prev">上一步
                             </el-button>
                         </template>
                         <el-button type="primary" style="float: right;font-size: 16px;width: 100px;" v-else
-                                   @click="next('ruleForm')" round :loading="nextStepLoading">下一步
+                            @click="next('ruleForm')" round :loading="nextStepLoading">下一步
                         </el-button>
                     </el-form-item>
                 </el-form>
@@ -351,7 +353,7 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                         <img :src="submit" alt="">
                         <div>{{text}}</div>
                         <el-button style="margin-top: 25px;" type="primary" round
-                                   @click="$navigate({r:'admin/passport/login'})">我知道了
+                            @click="$navigate({r:'admin/passport/login'})">我知道了
                         </el-button>
                     </div>
                     <?php if (($indSetting && !empty($indSetting['qr1'])) || ($indSetting && !empty($indSetting['qr2']))) : ?>
@@ -382,18 +384,18 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                         <el-form-item class="code" label="短信验证码" prop="captcha">
                             <el-input v-model="form.captcha" placeholder="请输入短信验证码">
                                 <el-button @click="sendResetPasswordCaptcha" slot="append"
-                                           :loading="sendResetPasswordCaptchaLoading"
-                                           :disabled="sendResetPasswordCaptchaDisabled">{{sendResetPasswordCaptchaText}}
+                                    :loading="sendResetPasswordCaptchaLoading"
+                                    :disabled="sendResetPasswordCaptchaDisabled">{{sendResetPasswordCaptchaText}}
                                 </el-button>
                             </el-input>
                         </el-form-item>
                         <el-form-item label="选择账户" prop="user_id">
                             <el-select v-model="form.user_id" placeholder="请选择账户" style="width: 100%;">
                                 <el-option
-                                        v-for="item in user_list"
-                                        :key="item.id"
-                                        :label="item.username"
-                                        :value="item.id">
+                                    v-for="item in user_list"
+                                    :key="item.id"
+                                    :label="item.username"
+                                    :value="item.id">
                                     <span style="float: left">{{item.username}}</span>
                                     <span style="float: right; color: #909399;">{{item.nickname}}</span>
                                 </el-option>
@@ -401,15 +403,15 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                         </el-form-item>
                         <el-form-item label="设置密码" prop="pass">
                             <el-input type="password" v-model="form.pass" placeholder="请输入新密码"
-                                      autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                         </el-form-item>
                         <el-form-item label="确认密码" prop="checkPass">
                             <el-input type="password" v-model="form.checkPass" placeholder="请再次输入新密码"
-                                      autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                         </el-form-item>
                         <el-form-item>
                             <el-button type="primary" class="forget-submit" round @click="resetPasswordSubmit('form')"
-                                       :loading="resetPasswordLoading">提交
+                                :loading="resetPasswordLoading">提交
                             </el-button>
                         </el-form-item>
                     </el-form>
@@ -419,7 +421,7 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
         <el-footer class="el-footer">
             <?php if ($indSetting && !empty($indSetting['copyright'])) : ?>
                 <a style="text-decoration: none" href="<?= $indSetting['copyright_url'] ?>"
-                   target="_blank"><?= $indSetting['copyright'] ?></a>
+                    target="_blank"><?= $indSetting['copyright'] ?></a>
             <?php else : ?>
                 &copy;2019 <a href="https://www.mgy.cn" target="_blank">云南蘑菇云科技</a>
             <?php endif; ?>
@@ -547,50 +549,78 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                     business_pic: '',
                 },
                 rules2: {
-                    user_id: [
-                        {required: true, message: '请选择账户', trigger: 'blur'},
-                    ],
-                    pass: [
-                        {required: true, validator: validatePass, trigger: 'blur'}
-                    ],
-                    checkPass: [
-                        {required: true, validator: validatePass3, trigger: 'blur'}
-                    ],
-                    code: [
-                        {required: true, message: '验证码不能为空', trigger: 'blur'},
-                    ],
-                    mobile: [
-                        {required: true, message: '手机号不能为空', trigger: 'blur'},
-                    ],
-                    captcha: [
-                        {required: true, message: '手机验证码不能为空', trigger: 'blur'},
-                    ],
+                    user_id: [{
+                        required: true,
+                        message: '请选择账户',
+                        trigger: 'blur'
+                    }, ],
+                    pass: [{
+                        required: true,
+                        validator: validatePass,
+                        trigger: 'blur'
+                    }],
+                    checkPass: [{
+                        required: true,
+                        validator: validatePass3,
+                        trigger: 'blur'
+                    }],
+                    code: [{
+                        required: true,
+                        message: '验证码不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '手机号不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    captcha: [{
+                        required: true,
+                        message: '手机验证码不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
                 rules: {
-                    username: [
-                        {required: true, validator: checkName, trigger: 'change'}
-                    ],
-                    pass: [
-                        {required: true, validator: validatePass, trigger: 'change'}
-                    ],
-                    checkPass: [
-                        {required: true, validator: validatePass2, trigger: 'change'}
-                    ],
-                    name: [
-                        {required: true, message: '姓名/企业名不能为空', trigger: 'blur'},
-                    ],
-                    mobile: [
-                        {required: true, validator: checkPhone, trigger: 'blur'},
-                    ],
-                    captcha: [
-                        {required: true, message: '验证码不能为空', trigger: 'blur'},
-                    ],
-                    remark: [
-                        {required: true, message: '申请原因不能为空', trigger: 'blur'},
-                    ],
-                    info: [
-                        {required: false, validator: checkPic, trigger: 'blur'}
-                    ],
+                    username: [{
+                        required: true,
+                        validator: checkName,
+                        trigger: 'change'
+                    }],
+                    pass: [{
+                        required: true,
+                        validator: validatePass,
+                        trigger: 'change'
+                    }],
+                    checkPass: [{
+                        required: true,
+                        validator: validatePass2,
+                        trigger: 'change'
+                    }],
+                    name: [{
+                        required: true,
+                        message: '姓名/企业名不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        validator: checkPhone,
+                        trigger: 'blur'
+                    }, ],
+                    captcha: [{
+                        required: true,
+                        message: '验证码不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    remark: [{
+                        required: true,
+                        message: '申请原因不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    info: [{
+                        required: false,
+                        validator: checkPic,
+                        trigger: 'blur'
+                    }],
                 },
                 sendSmsCaptchaLoading: false,
                 sendSmsCaptchaDisabled: false,
@@ -654,24 +684,23 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                     }
                 });
             },
-            onUsernameChange() {
-            },
+            onUsernameChange() {},
             // 步骤条 下一步
             next(formName) {
                 let self = this;
                 let isValid = true;
                 if (this.read) {
-                    self.$refs[formName].validateField('username', function (error) {
+                    self.$refs[formName].validateField('username', function(error) {
                         if (error) {
                             isValid = false;
                         }
                     });
-                    self.$refs[formName].validateField('pass', function (error) {
+                    self.$refs[formName].validateField('pass', function(error) {
                         if (error) {
                             isValid = false;
                         }
                     });
-                    self.$refs[formName].validateField('checkPass', function (error) {
+                    self.$refs[formName].validateField('checkPass', function(error) {
                         if (error) {
                             isValid = false;
                         }
@@ -814,8 +843,7 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                         } else {
                             this.$message.error(e.data.msg);
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 });
             },
             resetPasswordSubmit(formName) {
@@ -833,7 +861,9 @@ $indSetting = \app\forms\common\CommonOption::get(\app\models\Option::NAME_IND_S
                     }).then(e => {
                         if (e.data.code === 0) {
                             this.$alert(e.data.msg, '提示').then(() => {
-                                this.$navigate({r: 'admin/passport/login'});
+                                this.$navigate({
+                                    r: 'admin/passport/login'
+                                });
                             });
                         } else {
                             this.resetPasswordLoading = false;

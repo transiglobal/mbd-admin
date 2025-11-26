@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -74,8 +75,8 @@ class OrderForm extends BaseOrderForm
             2
         );
         //分红详情
-//        CommonForm::getAddressId($order['regionOrder']);//取得地址ID//分红池表已存入地址ID
-        CommonForm::getBonusData($order['regionOrder']);//分红数据
+        //        CommonForm::getAddressId($order['regionOrder']);//取得地址ID//分红池表已存入地址ID
+        CommonForm::getBonusData($order['regionOrder']); //分红数据
         return $order['regionOrder'];
     }
 

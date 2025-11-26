@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-wechat-reply');
@@ -38,7 +39,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
             <el-tab-pane label="关键词回复" name="two">
                 <el-card shadow="never">
                     <el-button type="primary" size="small"
-                               @click="$navigate({r:'mall/wechat/keyword-rule'})">新增关键词回复
+                        @click="$navigate({r:'mall/wechat/keyword-rule'})">新增关键词回复
                     </el-button>
                     <el-table v-loading="listLoading" border :data="list" style="width: 100%;margin-top: 15px">
                         <el-table-column prop="name" label="规则名称"></el-table-column>
@@ -63,10 +64,10 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                         <el-pagination
                             background
                             hide-on-single-page
-                           :page-size="pagination.pageSize"
+                            :page-size="pagination.pageSize"
                             @current-change="pageChange"
                             layout="prev, pager, next, jumper"
-                           :total="pagination.total_count">
+                            :total="pagination.total_count">
                         </el-pagination>
                     </div>
                 </el-card>
@@ -102,30 +103,29 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                     cancelButtonText: '取消',
                     type: 'warning'
                 }).then(() => {
-                request({
-                    params: {
-                        r: 'mall/wechat/operate'
-                    },
-                    data: {
-                        id: id,
-                        type: 'keyword_reply',
-                        operate: 'delete'
-                    },
-                    method: 'post'
-                }).then(e => {
-                    this.btnLoading = false;
-                    if (e.data.code == 0) {
-                        this.list = [];
-                        this.getList(this.page);
-                    } else {
+                    request({
+                        params: {
+                            r: 'mall/wechat/operate'
+                        },
+                        data: {
+                            id: id,
+                            type: 'keyword_reply',
+                            operate: 'delete'
+                        },
+                        method: 'post'
+                    }).then(e => {
+                        this.btnLoading = false;
+                        if (e.data.code == 0) {
+                            this.list = [];
+                            this.getList(this.page);
+                        } else {
+                            this.$message.error(e.data.msg);
+                        }
+                    }).catch(e => {
                         this.$message.error(e.data.msg);
-                    }
-                }).catch(e => {
-                    this.$message.error(e.data.msg);
-                    this.btnLoading = false;
-                });
-                }).catch(() => {
-                });
+                        this.btnLoading = false;
+                    });
+                }).catch(() => {});
             },
             pageChange(page) {
                 this.page = page;
@@ -134,14 +134,14 @@ Yii::$app->loadViewComponent('app-wechat-reply');
             },
             edit(id) {
                 navigateTo({
-                    r:'mall/wechat/keyword-rule',
+                    r: 'mall/wechat/keyword-rule',
                     id: id
                 })
             },
             tabClick() {
-                if(this.activeName == 'first') {
+                if (this.activeName == 'first') {
                     this.getDetail();
-                }else {
+                } else {
                     this.getList();
                 }
             },
@@ -154,7 +154,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 this.valid = e.valid;
             },
             submit() {
-                if(this.valid) {
+                if (this.valid) {
                     this.$confirm('是否保存回复内容?', '提示', {
                         confirmButtonText: '确定',
                         cancelButtonText: '取消',
@@ -166,16 +166,16 @@ Yii::$app->loadViewComponent('app-wechat-reply');
             },
             store() {
                 this.btnLoading = true;
-                if(this.form.type == 0) {
+                if (this.form.type == 0) {
                     this.form.content = this.text;
                 }
-                if(this.form.type == 1) {
+                if (this.form.type == 1) {
                     this.form.url = this.pic_url;
                 }
-                if(this.form.type == 2) {
+                if (this.form.type == 2) {
                     this.form.url = this.voice_url;
                 }
-                if(this.form.type == 3) {
+                if (this.form.type == 3) {
                     this.form.url = this.video_url;
                 }
                 request({
@@ -208,16 +208,16 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                     self.cardLoading = false;
                     if (e.data.code == 0) {
                         self.form = e.data.data;
-                        if(this.form.type == 0) {
+                        if (this.form.type == 0) {
                             this.text = this.form.content;
                         }
-                        if(this.form.type == 1) {
+                        if (this.form.type == 1) {
                             this.pic_url = this.form.url;
                         }
-                        if(this.form.type == 2) {
+                        if (this.form.type == 2) {
                             this.voice_url = this.form.url;
                         }
-                        if(this.form.type == 3) {
+                        if (this.form.type == 3) {
                             this.video_url = this.form.url;
                         }
                     } else {
@@ -249,7 +249,7 @@ Yii::$app->loadViewComponent('app-wechat-reply');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.activeName = getQuery('tab') || 'first';
             this.tabClick();
         }

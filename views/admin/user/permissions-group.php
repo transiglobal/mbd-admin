@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('admin/app-batch-permission');
@@ -66,32 +67,31 @@ Yii::$app->loadViewComponent('admin/app-batch-permission');
             <div>
                 <el-select style="width: 130px;" size="small" v-model="keyword_name" placeholder="请选择">
                     <el-option
-                      v-for="item in options"
-                      :key="item.value"
-                      :label="item.label"
-                      :value="item.value">
+                        v-for="item in options"
+                        :key="item.value"
+                        :label="item.label"
+                        :value="item.value">
                     </el-option>
                 </el-select>
                 <div class="input-item">
-                    <el-input 
-                        @keyup.enter.native="search" 
+                    <el-input
+                        @keyup.enter.native="search"
                         style="width: 260px;"
-                        size="small" 
-                        placeholder="请输入权限套餐名称或插件名称" 
-                        clearable 
-                        v-model="keyword_value" 
-                        @clear='getList'
-                    >
+                        size="small"
+                        placeholder="请输入权限套餐名称或插件名称"
+                        clearable
+                        v-model="keyword_value"
+                        @clear='getList'>
                         <el-button slot="append" @click="search" icon="el-icon-search"></el-button>
                     </el-input>
                 </div>
                 <el-button size="small" type="primary" @click="edit">新建权限套餐</el-button>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
                     prop="name"
                     label="权限套餐名称">
@@ -110,13 +110,13 @@ Yii::$app->loadViewComponent('admin/app-batch-permission');
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="created_at"
-                        width="180"
-                        label="创建日期">
+                    prop="created_at"
+                    width="180"
+                    label="创建日期">
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        width="220">
+                    label="操作"
+                    width="220">
                     <template slot-scope="scope">
                         <div class="action-box">
                             <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
@@ -136,12 +136,12 @@ Yii::$app->loadViewComponent('admin/app-batch-permission');
 
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        v-if="isPageShow"
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next"
-                        :current-page.sync="page"
-                        :page-count="pageCount">
+                    v-if="isPageShow"
+                    @current-change="pagination"
+                    background
+                    layout="prev, pager, next"
+                    :current-page.sync="page"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -163,11 +163,11 @@ Yii::$app->loadViewComponent('admin/app-batch-permission');
                 multipleSelection: [],
 
                 options: [{
-                  value: 'name',
-                  label: '权限套餐名称'
+                    value: 'name',
+                    label: '权限套餐名称'
                 }, {
-                  value: 'plugin_name',
-                  label: '插件名称'
+                    value: 'plugin_name',
+                    label: '插件名称'
                 }],
                 isPageShow: false
             };
@@ -242,7 +242,7 @@ Yii::$app->loadViewComponent('admin/app-batch-permission');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.page = getQuery('page') ? getQuery('page') : 1;
             this.getList();
         }

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -38,7 +38,7 @@ abstract class BaseForm extends Model
 
     abstract function track(...$params);
 
-    protected function getGoodsName($goods, $delivery, &$goods_attr,$maxLength = 100)
+    protected function getGoodsName($goods, $delivery, &$goods_attr, $maxLength = 100)
     {
         /** 规格名 **/
         $goods_info = \yii\helpers\BaseJson::decode($goods['goods_info']);
@@ -55,7 +55,7 @@ abstract class BaseForm extends Model
         $unit = $goods->goods->goodsWarehouse->unit;
         $goodsName = $goodsName . '（' . trim(join($attr_str), ';') . '）' . '【' . $goods['num'] . ($unit ?: '个') . '】';
         $text = substr($goodsName, 0, $maxLength);
-        $goodsName === $text || $goodsName = mb_substr($text, 0, mb_strlen($text) - 1);// 乱码
+        $goodsName === $text || $goodsName = mb_substr($text, 0, mb_strlen($text) - 1); // 乱码
         return str_replace('+', '', $goodsName);
     }
 }

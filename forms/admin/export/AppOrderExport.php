@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -50,7 +51,7 @@ class AppOrderExport extends BaseExport
     {
         $query = $this->query;
         $query = $query->orderBy('created_at');
-        
+
         $this->exportAction($query);
 
         return true;
@@ -84,10 +85,10 @@ class AppOrderExport extends BaseExport
         try {
             // 关闭日志存储
             ModelActiveRecord::$log = false;
-            
+
             // 获取数据总数
             $query2 = clone $query;
-            $count =$query2->count();
+            $count = $query2->count();
 
             $fieldsNameList = $this->getFields();
 
@@ -129,7 +130,7 @@ class AppOrderExport extends BaseExport
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 

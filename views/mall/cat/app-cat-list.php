@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -138,6 +139,7 @@
     .app-cat-list .edit-sort-box .el-button.is-circle {
         padding: 3px;
     }
+
     .app-cat-list .card-item-box .el-card__header {
         padding: 18px 0;
     }
@@ -150,8 +152,8 @@
                 <el-form-item>
                     <div class="input-item">
                         <el-input @keyup.enter.native="searchCat" clearable @clear="searchCat" size="small"
-                                  placeholder="请输入搜索内容"
-                                  v-model="search.keyword">
+                            placeholder="请输入搜索内容"
+                            v-model="search.keyword">
                             <el-button slot="append" icon="el-icon-search" @click="searchCat"></el-button>
                         </el-input>
                     </div>
@@ -170,11 +172,11 @@
         </el-form>
         <div class="cat-list" flex="dir:left box:mean">
             <el-card v-loading="listLoading"
-                     v-for="(cItem, cIndex) in catList"
-                     :key="cIndex"
-                     shadow="never"
-                     class="card-item-box"
-                     body-style="padding:0;height: 500px;overflow:auto">
+                v-for="(cItem, cIndex) in catList"
+                :key="cIndex"
+                shadow="never"
+                class="card-item-box"
+                body-style="padding:0;height: 500px;overflow:auto">
                 <div slot="header" v-if="cItem.list.length > 0">
                     <el-row style="cursor: pointer;">
                         <el-col :span="2" flex="main:center">
@@ -188,15 +190,15 @@
                 <div v-if="cItem.list.length > 0">
                     <draggable v-model="cItem.list" :options="{disabled:!isEditSort}">
                         <div :style="{'cursor': isEditSort ? 'move' : 'pointer'}"
-                             v-for="(item,index) in cItem.list"
-                             :key="index"
-                             class="cat-item"
-                             @click="select(item, cItem)"
-                             :class="cItem.currentId == item.id ? 'active':''">
+                            v-for="(item,index) in cItem.list"
+                            :key="index"
+                            class="cat-item"
+                            @click="select(item, cItem)"
+                            :class="cItem.currentId == item.id ? 'active':''">
                             <el-row flex="cross:center" style="height: 50px">
                                 <el-col :span="2" flex="main:center">
                                     <el-checkbox @change="itemChange(cItem)" :disabled="cItem.id !== 1 ? true : false"
-                                                 v-model="item.checked"></el-checkbox>
+                                        v-model="item.checked"></el-checkbox>
                                 </el-col>
                                 <el-col :span="4">
                                     <el-tooltip class="item" effect="dark" :content="item.id" placement="top">
@@ -205,7 +207,7 @@
                                 </el-col>
                                 <el-col :span="11" flex="cross:center">
                                     <app-image class="cat-icon" :src="item.pic_url" width="30px"
-                                               height="30px"></app-image>
+                                        height="30px"></app-image>
                                     <div class="cat-name-info">
                                         <el-tooltip class="item" effect="dark" :content="item.name" placement="top">
                                             <span>{{item.name}}</span>
@@ -214,11 +216,11 @@
                                 </el-col>
                                 <el-col :span="7">
                                     <el-form v-if="!isEditSort" flex="cross:center" :inline="true"
-                                             @submit.native.prevent>
+                                        @submit.native.prevent>
                                         <el-form-item>
                                             <el-button style="display: block;" type="text"
-                                                       class="set-el-button"
-                                                       size="mini" circle @click="edit(item.id)">
+                                                class="set-el-button"
+                                                size="mini" circle @click="edit(item.id)">
                                                 <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                                     <img src="statics/img/mall/edit.png" alt="">
                                                 </el-tooltip>
@@ -226,8 +228,8 @@
                                         </el-form-item>
                                         <el-form-item>
                                             <el-button style="display: block;" type="text"
-                                                       class="set-el-button"
-                                                       size="mini" circle @click="destroy(item)">
+                                                class="set-el-button"
+                                                size="mini" circle @click="destroy(item)">
                                                 <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                                     <img src="statics/img/mall/del.png" alt="">
                                                 </el-tooltip>
@@ -254,7 +256,7 @@
                     <template slot-scope="scope">
                         <div style="display: flex;align-items: center;justify-content: center">
                             <app-image style="margin-right: 10px" :src="scope.row.pic_url" width="30px"
-                                       height="30px"></app-image>
+                                height="30px"></app-image>
                             <span>{{scope.row.name}}</span>
                         </div>
                     </template>
@@ -291,8 +293,7 @@
 
                 submitLoading: false,
                 isEditSort: false,
-                catList: [
-                    {
+                catList: [{
                         id: 1,
                         title: '一级分类',
                         list: [],
@@ -358,8 +359,7 @@
                                     type: 'warning'
                                 });
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -502,7 +502,7 @@
                 self.catList[1].list = [];
                 self.catList[2].list = [];
 
-                self.catList[0].list.forEach(function (lItem) {
+                self.catList[0].list.forEach(function(lItem) {
                     if (lItem.id == row.id) {
                         self.catList[0].currentId = lItem.id;
 

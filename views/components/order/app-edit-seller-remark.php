@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -38,7 +39,7 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -48,7 +49,7 @@
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
@@ -85,7 +86,7 @@
                     data: {
                         order_id: this.order.id,
                         seller_remark: this.seller_remark,
-                        remark: this.seller_remark,// TODO 部分接口参数不一样,可优化接口
+                        remark: this.seller_remark, // TODO 部分接口参数不一样,可优化接口
                     },
                     method: 'post'
                 }).then(e => {
@@ -98,8 +99,7 @@
                         this.$message.error(e.data.msg);
                     }
 
-                }).catch(e => {
-                });
+                }).catch(e => {});
             }
         }
     })

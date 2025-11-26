@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -51,9 +52,9 @@
                 </el-input>
             </div>
             <el-table
-                    :data="list"
-                    v-loading="listLoading"
-                    style="width: 100%;font-size: 12px;">
+                :data="list"
+                v-loading="listLoading"
+                style="width: 100%;font-size: 12px;">
                 <el-table-column label="申请帐号" prop="username" width="150">
                 </el-table-column>
                 <el-table-column label="申请人信息" prop="name" width="220">
@@ -64,8 +65,8 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="申请时间"
-                        prop="created_at" width="90">
+                    label="申请时间"
+                    prop="created_at" width="90">
                 </el-table-column>
                 <el-table-column label="申请理由" prop="remark">
                     <template slot-scope="props">
@@ -86,13 +87,13 @@
                             <el-button @click="audit(scope.row.id, 2)" plain size="mini" type="info">拒绝</el-button>
                         </template>
                         <el-button disabled v-if="scope.row.status == 1" plain type="info"
-                                   size="mini">已通过
+                            size="mini">已通过
                         </el-button>
                         <el-button disabled v-if="scope.row.status == 2" plain type="info"
-                                   size="mini">已拒绝
+                            size="mini">已拒绝
                         </el-button>
                         <el-button v-if="scope.row.status != 0" @click="destroy(scope.row.id)" plain type="info"
-                                   size="mini">删除
+                            size="mini">删除
                         </el-button>
                     </template>
                 </el-table-column>
@@ -100,10 +101,10 @@
 
             <div style="text-align: center;margin: 20px 0;">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    layout="prev, pager, next"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -160,7 +161,6 @@
     .el-tooltip__popper {
         max-width: 30%;
     }
-
 </style>
 
 <script>
@@ -207,9 +207,9 @@
                         for (let i = 0; i < self.list.length; i++) {
                             console.log(self.list[i].remark.length)
                             self.list[i].created_at = self.list[i].created_at.slice(0, 10)
-                            if(self.list[i].remark.length > 30) {
-                                self.list[i].lessRemark = self.list[i].remark.slice(0,30) + '...'
-                            }else {
+                            if (self.list[i].remark.length > 30) {
+                                self.list[i].lessRemark = self.list[i].remark.slice(0, 30) + '...'
+                            } else {
                                 self.list[i].lessRemark = self.list[i].remark
                             }
                         }
@@ -250,8 +250,7 @@
                     }).catch(e => {
                         console.log(e);
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             destroy(id) {
                 let self = this;
@@ -283,7 +282,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

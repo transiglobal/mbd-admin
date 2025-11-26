@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -21,7 +22,7 @@ class AdminCommonExport extends Model
         if (!isset($params['params']) || !is_array($params['params'])) {
             throw new \Exception('参数 params 必传且为数组');
         }
-        
+
         $dataArr = [
             'export_class' => $params['export_class'],
             'user' => \Yii::$app->user->identity,

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('pick-link/app-customer');
@@ -33,35 +33,35 @@ Yii::$app->loadViewComponent('pick-link/app-link-weitao');
 ?>
 
 <style>
-.app-pick-link .el-checkbox+.el-checkbox {
-    margin-left: 0;
-}
+    .app-pick-link .el-checkbox+.el-checkbox {
+        margin-left: 0;
+    }
 
-.app-pick-link .checkbox-div-box {
-    height: 350px;
-    overflow: auto;
-}
+    .app-pick-link .checkbox-div-box {
+        height: 350px;
+        overflow: auto;
+    }
 
-.app-pick-link .edit-img {
-    width: 18px;
-    height: 18px;
-    display: inline-block;
-    margin-left: 10px;
-    cursor: pointer;
-}
+    .app-pick-link .edit-img {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        margin-left: 10px;
+        cursor: pointer;
+    }
 
-.app-pick-link .el-dialog {
-    width: 800px;
-}
+    .app-pick-link .el-dialog {
+        width: 800px;
+    }
 
-.app-pick-link .el-checkbox {
-    margin-right: 0;
-    height: 32px;
-}
+    .app-pick-link .el-checkbox {
+        margin-right: 0;
+        height: 32px;
+    }
 
-.app-pick-link .el-checkbox__input {
-    margin-top: 4px;
-}
+    .app-pick-link .el-checkbox__input {
+        margin-top: 4px;
+    }
 </style>
 
 <template id="app-pick-link">
@@ -423,306 +423,306 @@ Yii::$app->loadViewComponent('pick-link/app-link-weitao');
     </div>
 </template>
 <script>
-Vue.component('app-pick-link', {
-    template: '#app-pick-link',
-    props: {
-        mallId: {
-            default: null,
-        },
-        title: String,
-        type: {
-            type: String,
-            default: 'single', // single|单个,multiple|多个
-        },
-        params: Object,
-        ignore: String, // navigate|导航底栏
-        use: String, // navigate|导航底栏
-        showCustomer: {
-            type: Boolean,
-            default: true
-        },
-        link: {
-            type: [Object, Array],
-            default () {
-                return {}
-            }
-        },
-    },
-    data() {
-        return {
-            loadText: '',
-            dialogFormVisible: false,
-            loading: true,
-            options: [],
-            activeName: 'base',
-            keyword: '',
-            currentCheckedItem: {}, //当前选择链接
-            checkedList: [], // 全部选中链接
-            checkedCities: [],
-            form_rules: {
-                key_name: [{
-                    required: true,
-                    message: '请输入名称',
-                    trigger: 'change'
-                }, ],
+    Vue.component('app-pick-link', {
+        template: '#app-pick-link',
+        props: {
+            mallId: {
+                default: null,
             },
-            page: 1,
-            load: false
-        };
-    },
-    created() {},
-    computed: {
-        isShowParams() {
-            let self = this;
-            let num = 0;
-            if (self.currentCheckedItem.params) {
-                self.currentCheckedItem.params.forEach(function(item) {
-                    if (item.is_show != false) {
-                        num += 1;
-                    }
-                })
-            }
-            if (num && self.currentCheckedItem.params && self.currentCheckedItem.params.length > 0 || self
-                .currentCheckedItem.remark) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-    },
-    methods: {
-        dialogOpened() {
-            this.currentCheckedItem = {};
-            this.checkedList = [];
-            this.checkedCities = [];
-            if (this.options.length == 0) {
-                this.loadList({})
-            }
-        },
-        // clearSearch() {
-        //     let that = this;
-        //     that.options.diy.forEach(function(row){
-        //         row.show = true;
-        //         that.$forceUpdate();
-        //     })
-        // },
-
-        search() {
-            let that = this;
-            if (that.activeName != 'diy') {
-                return false;
-            }
-            that.load = true;
-            that.page = 1;
-            const params = {
-                r: 'mall/link/index',
-                type: that.type,
-                ignore: that.ignore,
-                keyword: that.keyword,
-                page: that.page,
-                use: that.use,
-            };
-            if (that.mallId) {
-                params.mall_id = that.mallId;
-            }
-            request({
-                params: params,
-            }).then(e => {
-                that.load = false;
-                if (e.data.code == 0) {
-                    if (e.data.data.list.diy) {
-                        that.options.diy = e.data.data.list.diy;
-                    } else {}
-                } else {
-                    that.$message.error(e.data.msg);
+            title: String,
+            type: {
+                type: String,
+                default: 'single', // single|单个,multiple|多个
+            },
+            params: Object,
+            ignore: String, // navigate|导航底栏
+            use: String, // navigate|导航底栏
+            showCustomer: {
+                type: Boolean,
+                default: true
+            },
+            link: {
+                type: [Object, Array],
+                default () {
+                    return {}
                 }
-            }).catch(e => {
-                console.log(e);
-            });
+            },
         },
-        loadMore() {
-            let self = this;
-            if (self.load || self.activeName != 'diy') {
-                return false;
-            }
-            self.loadText = '加载中...';
-            self.load = true;
-            self.page++;
-            const params = {
-                r: 'mall/link/index',
-                type: self.type,
-                ignore: self.ignore,
-                keyword: self.keyword,
-                page: self.page,
-                use: self.use,
+        data() {
+            return {
+                loadText: '',
+                dialogFormVisible: false,
+                loading: true,
+                options: [],
+                activeName: 'base',
+                keyword: '',
+                currentCheckedItem: {}, //当前选择链接
+                checkedList: [], // 全部选中链接
+                checkedCities: [],
+                form_rules: {
+                    key_name: [{
+                        required: true,
+                        message: '请输入名称',
+                        trigger: 'change'
+                    }, ],
+                },
+                page: 1,
+                load: false
             };
-            if (self.mallId) {
-                params.mall_id = self.mallId;
+        },
+        created() {},
+        computed: {
+            isShowParams() {
+                let self = this;
+                let num = 0;
+                if (self.currentCheckedItem.params) {
+                    self.currentCheckedItem.params.forEach(function(item) {
+                        if (item.is_show != false) {
+                            num += 1;
+                        }
+                    })
+                }
+                if (num && self.currentCheckedItem.params && self.currentCheckedItem.params.length > 0 || self
+                    .currentCheckedItem.remark) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
-            request({
-                params: params,
-            }).then(e => {
-                self.load = false;
-                self.loadText = '';
-                if (e.data.code == 0) {
-                    if (e.data.data.list.diy) {
-                        self.options.diy = self.options.diy.concat(e.data.data.list.diy);
+        },
+        methods: {
+            dialogOpened() {
+                this.currentCheckedItem = {};
+                this.checkedList = [];
+                this.checkedCities = [];
+                if (this.options.length == 0) {
+                    this.loadList({})
+                }
+            },
+            // clearSearch() {
+            //     let that = this;
+            //     that.options.diy.forEach(function(row){
+            //         row.show = true;
+            //         that.$forceUpdate();
+            //     })
+            // },
+
+            search() {
+                let that = this;
+                if (that.activeName != 'diy') {
+                    return false;
+                }
+                that.load = true;
+                that.page = 1;
+                const params = {
+                    r: 'mall/link/index',
+                    type: that.type,
+                    ignore: that.ignore,
+                    keyword: that.keyword,
+                    page: that.page,
+                    use: that.use,
+                };
+                if (that.mallId) {
+                    params.mall_id = that.mallId;
+                }
+                request({
+                    params: params,
+                }).then(e => {
+                    that.load = false;
+                    if (e.data.code == 0) {
+                        if (e.data.data.list.diy) {
+                            that.options.diy = e.data.data.list.diy;
+                        } else {}
                     } else {
-                        self.loadText = '没有更多了';
-                        self.load = true;
-                        setTimeout(() => {
-                            self.loadText = ''
-                        }, 800)
+                        that.$message.error(e.data.msg);
                     }
-                } else {
-                    self.$message.error(e.data.msg);
+                }).catch(e => {
+                    console.log(e);
+                });
+            },
+            loadMore() {
+                let self = this;
+                if (self.load || self.activeName != 'diy') {
+                    return false;
                 }
-            }).catch(e => {
-                console.log(e);
-            });
-        },
-
-        loadList() {
-            this.loading = true;
-            let url = 'mall/link/index';
-            if (this.ignore == 'admin_copyright') {
-                url = 'admin/setting/copyright-link'
-            }
-            const params = {
-                r: url,
-                type: this.type,
-                ignore: this.ignore,
-                use: this.use,
-            };
-            if (this.mallId) {
-                params.mall_id = this.mallId;
-            }
-            request({
-                params: params,
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.options = e.data.data.list;
-                    this.loading = false;
-                } else {
-                    this.$message.error(e.data.msg);
-                    this.dialogFormVisible = false;
+                self.loadText = '加载中...';
+                self.load = true;
+                self.page++;
+                const params = {
+                    r: 'mall/link/index',
+                    type: self.type,
+                    ignore: self.ignore,
+                    keyword: self.keyword,
+                    page: self.page,
+                    use: self.use,
+                };
+                if (self.mallId) {
+                    params.mall_id = self.mallId;
                 }
-            }).catch();
-        },
-        confirm(formName) {
-            let self = this;
-            let sign = true;
-            self.checkedList.forEach(function(cItem, cIndex) {
-                if (cItem.params) {
-                    let params = '';
-                    // 拼接路由参数
-                    cItem.params.forEach(function(pItem, pIndex) {
-                        if (!pItem.value && pItem.is_required === true) {
-                            sign = false;
-                            self.$message.error(cItem.name + '->' + pItem.desc)
+                request({
+                    params: params,
+                }).then(e => {
+                    self.load = false;
+                    self.loadText = '';
+                    if (e.data.code == 0) {
+                        if (e.data.data.list.diy) {
+                            self.options.diy = self.options.diy.concat(e.data.data.list.diy);
+                        } else {
+                            self.loadText = '没有更多了';
+                            self.load = true;
+                            setTimeout(() => {
+                                self.loadText = ''
+                            }, 800)
                         }
-                        if (pItem['key'] === 'tel') {
-                            let sentinel =
-                                /(^1\d{10}$)|(^([0-9]{3,4}-)?\d{7,8}$)|(^400[0-9]{7}$)|(^800[0-9]{7}$)|(^(400)-(\d{3})-(\d{4})(.)(\d{1,4})$)|(^(400)-(\d{3})-(\d{4}$))/
-                                .test(pItem.value);
-                            if (!sentinel) {
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    console.log(e);
+                });
+            },
+
+            loadList() {
+                this.loading = true;
+                let url = 'mall/link/index';
+                if (this.ignore == 'admin_copyright') {
+                    url = 'admin/setting/copyright-link'
+                }
+                const params = {
+                    r: url,
+                    type: this.type,
+                    ignore: this.ignore,
+                    use: this.use,
+                };
+                if (this.mallId) {
+                    params.mall_id = this.mallId;
+                }
+                request({
+                    params: params,
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.options = e.data.data.list;
+                        this.loading = false;
+                    } else {
+                        this.$message.error(e.data.msg);
+                        this.dialogFormVisible = false;
+                    }
+                }).catch();
+            },
+            confirm(formName) {
+                let self = this;
+                let sign = true;
+                self.checkedList.forEach(function(cItem, cIndex) {
+                    if (cItem.params) {
+                        let params = '';
+                        // 拼接路由参数
+                        cItem.params.forEach(function(pItem, pIndex) {
+                            if (!pItem.value && pItem.is_required === true) {
                                 sign = false;
-                                self.$message.error('请填写有效的联系电话或手机');
+                                self.$message.error(cItem.name + '->' + pItem.desc)
                             }
-                        }
-                        let value = pItem['value'];
-                        if (pItem['key'] === 'we_path') {
-                            value = value.slice(1);
-                        }
-                        if (pItem['key'] === 'url') {
-                            value = encodeURIComponent(value);
-                        }
-                        params += pItem['key'] + '=' + value + '&';
-                    });
-                    params = params.substr(0, params.length - 1);
+                            if (pItem['key'] === 'tel') {
+                                let sentinel =
+                                    /(^1\d{10}$)|(^([0-9]{3,4}-)?\d{7,8}$)|(^400[0-9]{7}$)|(^800[0-9]{7}$)|(^(400)-(\d{3})-(\d{4})(.)(\d{1,4})$)|(^(400)-(\d{3})-(\d{4}$))/
+                                    .test(pItem.value);
+                                if (!sentinel) {
+                                    sign = false;
+                                    self.$message.error('请填写有效的联系电话或手机');
+                                }
+                            }
+                            let value = pItem['value'];
+                            if (pItem['key'] === 'we_path') {
+                                value = value.slice(1);
+                            }
+                            if (pItem['key'] === 'url') {
+                                value = encodeURIComponent(value);
+                            }
+                            params += pItem['key'] + '=' + value + '&';
+                        });
+                        params = params.substr(0, params.length - 1);
 
-                    // 拼接路由、参数
-                    cItem.new_link_url = cItem['value'] + '?' + params;
-                } else {
-                    cItem.new_link_url = cItem['value'];
-                }
-            });
-            if (!sign) {
-                return;
-            }
-            self.$emit('selected', self.checkedList, self.params);
-            self.dialogFormVisible = false;
-        },
-        handleClick(tab, event) {
-            console.log(tab, event);
-        },
-        selectChecked(item, index) {
-            let self = this;
-            let newItem = JSON.parse(JSON.stringify(item));
-            self.currentCheckedItem = newItem;
-
-            // 如果是单选 只能勾选一个
-            if (self.type === 'single') {
-                self.checkedCities = [];
-                self.checkedCities.push(item.value)
-            }
-
-            let sign = true;
-            self.checkedList.forEach(function(cItem, cIndex) {
-                if (cItem.id === item.id) {
-                    self.checkedList.splice(cIndex, 1);
-                    if (self.type === 'multiple') {
-                        self.currentCheckedItem = {};
+                        // 拼接路由、参数
+                        cItem.new_link_url = cItem['value'] + '?' + params;
+                    } else {
+                        cItem.new_link_url = cItem['value'];
                     }
-                    sign = false;
+                });
+                if (!sign) {
+                    return;
                 }
-            });
-            if (sign) {
+                self.$emit('selected', self.checkedList, self.params);
+                self.dialogFormVisible = false;
+            },
+            handleClick(tab, event) {
+                console.log(tab, event);
+            },
+            selectChecked(item, index) {
+                let self = this;
+                let newItem = JSON.parse(JSON.stringify(item));
+                self.currentCheckedItem = newItem;
+
                 // 如果是单选 只能勾选一个
                 if (self.type === 'single') {
-                    self.checkedList = [];
-                    self.checkedList.push(newItem);
-                } else if (self.type === 'multiple') {
-                    self.checkedList.push(newItem);
-                } else {
-                    console.log('pickLink 组件参数type错误：请检查')
+                    self.checkedCities = [];
+                    self.checkedCities.push(item.value)
                 }
-            }
-        },
-        pickLinkEdit(item) {
-            let self = this;
-            let sign = true;
-            self.checkedList.forEach(function(cItem, cIndex) {
-                if (cItem.id === item.id) {
-                    self.currentCheckedItem = cItem;
-                    sign = false;
-                }
-            });
-            if (sign) {
-                self.currentCheckedItem = item;
-            }
-        },
-        isShowParamsButton(currentItem) {
-            let num = 0;
-            if (currentItem.params) {
-                currentItem.params.forEach(function(item) {
-                    if (item.is_show !== false) {
-                        num += 1;
-                    }
-                })
-            }
 
-            return num > 0;
+                let sign = true;
+                self.checkedList.forEach(function(cItem, cIndex) {
+                    if (cItem.id === item.id) {
+                        self.checkedList.splice(cIndex, 1);
+                        if (self.type === 'multiple') {
+                            self.currentCheckedItem = {};
+                        }
+                        sign = false;
+                    }
+                });
+                if (sign) {
+                    // 如果是单选 只能勾选一个
+                    if (self.type === 'single') {
+                        self.checkedList = [];
+                        self.checkedList.push(newItem);
+                    } else if (self.type === 'multiple') {
+                        self.checkedList.push(newItem);
+                    } else {
+                        console.log('pickLink 组件参数type错误：请检查')
+                    }
+                }
+            },
+            pickLinkEdit(item) {
+                let self = this;
+                let sign = true;
+                self.checkedList.forEach(function(cItem, cIndex) {
+                    if (cItem.id === item.id) {
+                        self.currentCheckedItem = cItem;
+                        sign = false;
+                    }
+                });
+                if (sign) {
+                    self.currentCheckedItem = item;
+                }
+            },
+            isShowParamsButton(currentItem) {
+                let num = 0;
+                if (currentItem.params) {
+                    currentItem.params.forEach(function(item) {
+                        if (item.is_show !== false) {
+                            num += 1;
+                        }
+                    })
+                }
+
+                return num > 0;
+            },
+            customer(param) {
+                this.currentCheckedItem.button_text = param;
+                this.currentCheckedItem.button_text.link_name = this.currentCheckedItem.name;
+                this.currentCheckedItem.params.forEach(e => {
+                    e.value = param[e.key];
+                })
+                console.log(param);
+                console.log(this.currentCheckedItem);
+            }
         },
-        customer(param) {
-            this.currentCheckedItem.button_text = param;
-            this.currentCheckedItem.button_text.link_name = this.currentCheckedItem.name;
-            this.currentCheckedItem.params.forEach(e => {
-                e.value = param[e.key];
-            })
-            console.log(param);
-            console.log(this.currentCheckedItem);
-        }
-    },
-});
+    });
 </script>

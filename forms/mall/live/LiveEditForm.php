@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -37,7 +38,7 @@ class LiveEditForm extends Model
         return [
             [['name', 'cover_img', 'start_time', 'end_time', 'anchor_name', 'anchor_wechat', 'share_img', 'type', 'screen_type', 'close_like', 'close_goods', 'close_comment', 'feedsImg'], 'required'],
             [['name', 'cover_img', 'start_time', 'end_time', 'anchor_name', 'anchor_wechat', 'share_img', 'feedsImg'], 'string'],
-            [['type', 'screen_type', 'close_like', 'close_goods', 'close_comment','is_feeds_public', 'close_replay', 'close_share', 'close_kf'], 'integer'],
+            [['type', 'screen_type', 'close_like', 'close_goods', 'close_comment', 'is_feeds_public', 'close_replay', 'close_share', 'close_kf'], 'integer'],
             [['name', 'anchor_name', 'anchor_wechat'], 'trim'],
         ];
     }

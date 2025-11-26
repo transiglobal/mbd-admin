@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 Yii::$app->loadViewComponent('app-activity-list');
@@ -17,8 +18,7 @@ Yii::$app->loadViewComponent('app-activity-list');
         activity_detail_url="plugin/miaosha/mall/activity/detail"
         edit_activity_url='plugin/miaosha/mall/activity/edit'
         edit_activity_status_url="plugin/miaosha/mall/activity/batch-update-status"
-        edit_activity_destroy_url="plugin/miaosha/mall/activity/batch-destroy"
-    ></app-activity-list>
+        edit_activity_destroy_url="plugin/miaosha/mall/activity/batch-destroy"></app-activity-list>
 </div>
 
 <script>
@@ -26,8 +26,7 @@ Yii::$app->loadViewComponent('app-activity-list');
         el: '#app',
         data() {
             return {
-                tabs: [
-                    {
+                tabs: [{
                         name: '全部',
                         value: '1'
                     },
@@ -50,9 +49,7 @@ Yii::$app->loadViewComponent('app-activity-list');
                 ]
             };
         },
-        created() {
-        },
-        methods: {
-        }
+        created() {},
+        methods: {}
     });
 </script>

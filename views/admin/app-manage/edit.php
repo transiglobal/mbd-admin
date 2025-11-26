@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -96,7 +97,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         <div class="form">
             <el-form @submit.native.prevent ref="form" label-position="left" :model="form" :rules="rules" label-width="130px" size="small">
                 <el-form-item label="应用名称" prop="display_name">
-                    <el-input  class="common-width" v-model="form.display_name" maxlength="8" show-word-limit></el-input>
+                    <el-input class="common-width" v-model="form.display_name" maxlength="8" show-word-limit></el-input>
                 </el-form-item>
                 <el-form-item label="应用图标" prop="pic_url_type">
                     <el-radio v-model="form.pic_url_type" :label="1">系统默认</el-radio>
@@ -108,16 +109,16 @@ Yii::$app->loadViewComponent('app-rich-text');
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery
-                            :url="form.pic_url" 
-                            :show-delete="true" 
+                            :url="form.pic_url"
+                            :show-delete="true"
                             @deleted="form.pic_url = ''"
-                            width="80px" 
+                            width="80px"
                             height="80px">
                         </app-gallery>
                     </template>
                 </el-form-item>
                 <el-form-item label="应用简介" prop="content">
-                    <el-input  class="common-width" v-model="form.content" show-word-limit></el-input>
+                    <el-input class="common-width" v-model="form.content" show-word-limit></el-input>
                 </el-form-item>
                 <el-form-item label="未购买用户可见" prop="is_show">
                     <el-switch v-model="form.is_show" :active-value="1" :inactive-value="0"></el-switch>
@@ -127,11 +128,11 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-radio v-model="form.pay_type" label="service">联系客服</el-radio>
                 </el-form-item>
                 <el-form-item label="售价" prop="price">
-                    <el-input 
-                            type="number" 
-                            min="0"
-                             oninput="this.value = this.value.replace(/[^0-9\.]/, '');"
-                            v-model="form.price">
+                    <el-input
+                        type="number"
+                        min="0"
+                        oninput="this.value = this.value.replace(/[^0-9\.]/, '');"
+                        v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
@@ -164,19 +165,33 @@ Yii::$app->loadViewComponent('app-rich-text');
                     detail: '',
                 },
                 rules: {
-                    display_name: [
-                        {required: true, message: '请填写应用名称', trigger: 'change'},
-                        {min: 1, max: 15, message: '长度在 1 到 8 个字符', trigger: 'change'}
+                    display_name: [{
+                            required: true,
+                            message: '请填写应用名称',
+                            trigger: 'change'
+                        },
+                        {
+                            min: 1,
+                            max: 15,
+                            message: '长度在 1 到 8 个字符',
+                            trigger: 'change'
+                        }
                     ],
-                    pic_url: [
-                        {required: true, message: '请添加应用图标', trigger: 'change'},
-                    ],
-                    pay_type: [
-                        {required: true, message: '请选择购买方式', trigger: 'change'},
-                    ],
-                    price: [
-                        {required: true, message: '请填写售价', trigger: 'change'},
-                    ],
+                    pic_url: [{
+                        required: true,
+                        message: '请添加应用图标',
+                        trigger: 'change'
+                    }, ],
+                    pay_type: [{
+                        required: true,
+                        message: '请选择购买方式',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请填写售价',
+                        trigger: 'change'
+                    }, ],
                 }
             };
         },

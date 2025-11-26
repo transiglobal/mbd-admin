@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -292,7 +293,7 @@ class OrderRefundForm extends Model
                         if (\Yii::$app->plugin->getInstalledPlugin('advance') && $bool) {
                             \Yii::info('预售货到付款退款只退定金');
                             if ($price > $orderRefund->order->total_price) {
-//退款金额大于尾款金额
+                                //退款金额大于尾款金额
                                 $advance_refund = $price - $orderRefund->order->total_price;
                                 $price = $orderRefund->order->total_price; //总退款大于商品总价，取商品总价
                             }

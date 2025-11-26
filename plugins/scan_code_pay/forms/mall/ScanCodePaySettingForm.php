@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -39,7 +40,7 @@ class ScanCodePaySettingForm extends Model
             $goods = $common->transformAttr($goods);
             $newGoods['attr'] = $goods['attr'];
         }
-        
+
         try {
             $newGoods['attr_groups'] = \Yii::$app->serializer->decode($goods->attr_groups);
         } catch (\Exception $exception) {
@@ -76,9 +77,9 @@ class ScanCodePaySettingForm extends Model
         foreach ($list as $key => $value) {
             if ($value->getName() != APP_PLATFORM_BDAPP) {
                 $newList[] = [
-                'label' => $value->getDisplayName(),
-                'value' => $value->getName()
-            ];
+                    'label' => $value->getDisplayName(),
+                    'value' => $value->getName()
+                ];
             }
         }
 

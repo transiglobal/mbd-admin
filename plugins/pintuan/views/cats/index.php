@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -92,7 +93,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="listLoading">
+        v-loading="listLoading">
         <div slot="header">
             <div>
                 <span>商品分类</span>
@@ -109,7 +110,7 @@
                     </el-input>
                 </div>
                 <el-alert type="info" style="height: 32px;padding: 0 16px;margin-left: 10px;width: auto"
-                          :closable="false">
+                    :closable="false">
                     <template>
                         温馨提示：商品分类修改至“
                         <el-button type="text" @click="$navigate({r:'mall/cat/index'}, true)">商品管理-分类</el-button>
@@ -141,11 +142,11 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                          autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px" icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text" style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="sortSubmit(scope.row)">
+                                icon="el-icon-success" circle @click="sortSubmit(scope.row)">
                             </el-button>
                         </div>
                     </template>
@@ -163,7 +164,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -172,7 +173,7 @@
         <el-form :model="sortAddForm" label-width="80px" :rules="sortAddFormRules" ref="sortAddForm">
             <el-form-item label="分类" prop="cat_list" size="small">
                 <el-cascader v-model="sortAddForm.cat_list" :options="cats" :show-all-levels="false" change-on-select
-                             :props="defaultProps"></el-cascader>
+                    :props="defaultProps"></el-cascader>
             </el-form-item>
             <el-form-item label="排序" prop="sort" size="small">
                 <el-input v-model="sortAddForm.sort"></el-input>
@@ -193,9 +194,11 @@
                 dialogSortAdd: false,
                 sortAddForm: {},
                 sortAddFormRules: {
-                    cat_list: [
-                        {required: true, message: '分类ID不能为空', trigger: 'blur'},
-                    ],
+                    cat_list: [{
+                        required: true,
+                        message: '分类ID不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
                 defaultProps: {
                     children: 'child',
@@ -227,7 +230,9 @@
                     if (valid) {
                         let cat_list = this.sortAddForm.cat_list;
                         let cat_id = cat_list[cat_list.length - 1];
-                        let para = Object.assign(this.sortAddForm, {cat_id: cat_id});
+                        let para = Object.assign(this.sortAddForm, {
+                            cat_id: cat_id
+                        });
 
                         this.btnLoading = true;
                         request({
@@ -293,7 +298,7 @@
             },
 
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -302,7 +307,9 @@
                         params: {
                             r: 'plugin/pintuan/mall/cats/destroy',
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {
@@ -341,7 +348,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

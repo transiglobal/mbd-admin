@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -37,8 +38,16 @@ class MallMemberEditForm extends Model
     public function rules()
     {
         return [
-            [['name', 'pic_url', 'bg_pic_url', 'level', 'discount', 'status', 'is_purchase',
-                'auto_update'], 'required'],
+            [[
+                'name',
+                'pic_url',
+                'bg_pic_url',
+                'level',
+                'discount',
+                'status',
+                'is_purchase',
+                'auto_update'
+            ], 'required'],
             [['pic_url', 'bg_pic_url', 'name', 'money', 'discount', 'price',], 'string'],
             [['id', 'level', 'status', 'is_purchase', 'auto_update'], 'integer'],
             [['rights', 'rules'], 'safe'],
@@ -185,13 +194,19 @@ class MallMemberEditForm extends Model
                     }
                 } else {
                     $attributes[] = [
-                        $this->member->id, $item['title'], $item['content'], $item['pic_url']
+                        $this->member->id,
+                        $item['title'],
+                        $item['content'],
+                        $item['pic_url']
                     ];
                 }
             }
             $query = \Yii::$app->db->createCommand();
             $res = $query->batchInsert(MallMemberRights::tableName(), [
-                'member_id', 'title', 'content', 'pic_url'
+                'member_id',
+                'title',
+                'content',
+                'pic_url'
             ], $attributes)
                 ->execute();
 

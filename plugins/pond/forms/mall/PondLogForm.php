@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\pond\forms\mall;
 
 use app\core\response\ApiCode;
@@ -33,8 +35,8 @@ class PondLogForm extends Model
         };
 
         $list = PondLog::find()->alias('p')->where([
-                'p.mall_id' => \Yii::$app->mall->id
-            ])
+            'p.mall_id' => \Yii::$app->mall->id
+        ])
             ->with("coupon")
             ->with("goods.goodsWarehouse")
             ->joinWith(['user u' => function ($query) {

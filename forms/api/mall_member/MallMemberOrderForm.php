@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -55,7 +56,8 @@ class MallMemberOrderForm extends Model
                 if ($member['level'] == $currentLevel) {
                     $detail['before_update'] = ArrayHelper::toArray($member);
                 }
-                if ($member['level'] > $currentLevel
+                if (
+                    $member['level'] > $currentLevel
                     && $member['level'] <= $this->member_level
                     && $member['is_purchase'] == 1
                 ) {
@@ -105,7 +107,6 @@ class MallMemberOrderForm extends Model
                     'pay_id' => $id
                 ]
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,

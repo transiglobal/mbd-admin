@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -107,15 +108,14 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
         <div class="form">
             <el-form @submit.native.prevent ref="form" label-position="left" :model="form" :rules="rules" label-width="120px" size="small">
                 <el-form-item label="权限套餐名称" prop="name">
-                    <el-input  class="common-width" v-model="form.name" maxlength="15" show-word-limit></el-input>
+                    <el-input class="common-width" v-model="form.name" maxlength="15" show-word-limit></el-input>
                 </el-form-item>
                 <el-form-item label="插件" prop="permissions">
-                    <app-permissions-setting 
+                    <app-permissions-setting
                         @submit="updatePermissions"
                         :mall-permissions="form.permissions.mall_permissions"
                         :plugin-permissions="form.permissions.plugin_permissions"
-                        :secondary-permissions="form.permissions.secondary_permissions"
-                    >
+                        :secondary-permissions="form.permissions.secondary_permissions">
                     </app-permissions-setting>
                 </el-form-item>
                 <el-form-item>
@@ -143,13 +143,23 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                     }
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入权限套餐名称', trigger: 'change'},
-                        {min: 1, max: 15, message: '长度在 1 到 15 个字符', trigger: 'change'}
+                    name: [{
+                            required: true,
+                            message: '请输入权限套餐名称',
+                            trigger: 'change'
+                        },
+                        {
+                            min: 1,
+                            max: 15,
+                            message: '长度在 1 到 15 个字符',
+                            trigger: 'change'
+                        }
                     ],
-                    permissions: [
-                        {required: true, message: '请选择插件', trigger: 'change'},
-                    ]
+                    permissions: [{
+                        required: true,
+                        message: '请选择插件',
+                        trigger: 'change'
+                    }, ]
                 },
 
                 id: null
@@ -219,7 +229,7 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 this.form.permissions.plugin_permissions = e.plugin_permissions;
                 this.form.permissions.secondary_permissions = e.secondary_permissions;
             },
-            checkPermissions(){
+            checkPermissions() {
                 if (this.form.permissions.mall_permissions.length == 0 && this.form.permissions.plugin_permissions.length == 0) {
                     this.$message.warning('请选择插件');
                     return false;

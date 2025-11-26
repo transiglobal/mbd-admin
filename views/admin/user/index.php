@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -64,95 +65,66 @@
         <div class="table-body">
             <div>
                 <el-select @change="search" style="width: 120px;" size="small" v-model="type" placeholder="请选择">
-                    <el-option
-                      v-for="item in options"
-                      :key="item.value"
-                      :label="item.label"
-                      :value="item.value">
+                    <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value">
                     </el-option>
                 </el-select>
                 <div class="input-item">
-                    <el-input @keyup.enter.native="search" size="small" placeholder="请输入用户名、手机号或备注" clearable v-model="keyword" clearable @clear='getList'>
+                    <el-input @keyup.enter.native="search" size="small" placeholder="请输入用户名、手机号或备注" clearable
+                        v-model="keyword" clearable @clear='getList'>
                         <el-button slot="append" @click="search" icon="el-icon-search"></el-button>
                     </el-input>
                 </div>
                 <el-button size="small" type="primary" @click="batchSettingUserGroup">批量设置用户组</el-button>
             </div>
-            <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    @selection-change="handleSelectionChange"
-                    style="width: 100%">
-                <el-table-column
-                        type="selection"
-                        width="55">
+            <el-table v-loading="listLoading" :data="list" border @selection-change="handleSelectionChange"
+                style="width: 100%">
+                <el-table-column type="selection" width="55">
                 </el-table-column>
-                <el-table-column
-                        width="120"
-                        prop="username"
-                        label="账户">
+                <el-table-column width="120" prop="username" label="账户">
                     <template slot-scope="scope">
                         <div flex="dir:top">
                             <span>{{scope.row.username}}</span>
                             <span style="color: #999999;">{{scope.row.mobile}}</span>
-                            <el-tooltip v-if="scope.row.adminInfo.remark.length > 16" class="item" effect="dark" :content="scope.row.adminInfo.remark" placement="bottom">
+                            <el-tooltip v-if="scope.row.adminInfo.remark.length > 16" class="item" effect="dark"
+                                :content="scope.row.adminInfo.remark" placement="bottom">
                                 <span style="color: #999999;">{{scope.row.remark}}</span>
                             </el-tooltip>
                             <span v-else style="color: #999999;">{{scope.row.adminInfo.remark}}</span>
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column
-                        prop="user_group_name"
-                        width="150"
-                        label="用户组">
+                <el-table-column prop="user_group_name" width="150" label="用户组">
                 </el-table-column>
-                <el-table-column
-                        prop="permissions_group_name"
-                        width="150"
-                        label="权限套餐">
+                <el-table-column prop="permissions_group_name" width="150" label="权限套餐">
                 </el-table-column>
-                <el-table-column
-                        prop="subjoin_permissions_number"
-                        width="80"
-                        label="附加权限">
+                <el-table-column prop="subjoin_permissions_number" width="80" label="附加权限">
                     <template slot-scope="scope">
-                        <a href="#" style="text-decoration:none; color: #409EFF;" @click="edit(scope.row.id)">{{scope.row.subjoin_permissions_number}}</a>
+                        <a href="#" style="text-decoration:none; color: #409EFF;"
+                            @click="edit(scope.row.id)">{{scope.row.subjoin_permissions_number}}</a>
                     </template>
                 </el-table-column>
-                <el-table-column
-                        prop=""
-                        label="可创建小程序数量">
+                <el-table-column prop="" label="可创建小程序数量">
                     <template slot-scope="scope">
                         <span v-if="scope.row.adminInfo.app_max_count == -1">无限制</span>
                         <span v-else>{{scope.row.adminInfo.app_max_count}}</span>
                     </template>
                 </el-table-column>
-                <el-table-column
-                        label="已创建小程序数量">
+                <el-table-column label="已创建小程序数量">
                     <template slot-scope="scope">
-                        <a href="#" style="text-decoration:none; color: #409EFF;" @click="toMallList(scope.row)">{{scope.row.create_app_count}}</a>
+                        <a href="#" style="text-decoration:none; color: #409EFF;"
+                            @click="toMallList(scope.row)">{{scope.row.create_app_count}}</a>
                     </template>
                 </el-table-column>
-                <el-table-column
-                        width="240"
-                        label="有效期">
-                        <template slot-scope="scope">
-                            <el-tag v-if="scope.row.expired_type == '未到期'" type="success">未到期</el-tag>
-                            <el-tag v-if="scope.row.expired_type == '已到期'" type="warning">已到期</el-tag>
-                            <span>{{scope.row.adminInfo.expired_at == '0000-00-00 00:00:00' ? '永久' : scope.row.adminInfo.expired_at}}</span>
-                        </template>
+                <el-table-column width="240" label="有效期">
+                    <template slot-scope="scope">
+                        <el-tag v-if="scope.row.expired_type == '未到期'" type="success">未到期</el-tag>
+                        <el-tag v-if="scope.row.expired_type == '已到期'" type="warning">已到期</el-tag>
+                        <span>{{scope.row.adminInfo.expired_at == '0000-00-00 00:00:00' ? '永久' : scope.row.adminInfo.expired_at}}</span>
+                    </template>
                 </el-table-column>
-                <el-table-column
-                        prop="created_at"
-                        width="180"
-                        label="创建日期">
+                <el-table-column prop="created_at" width="180" label="创建日期">
                 </el-table-column>
-                <el-table-column
-                        fixed="right"
-                        label="操作"
-                        width="220">
+                <el-table-column fixed="right" label="操作" width="220">
                     <template slot-scope="scope">
                         <div class="action-box">
                             <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
@@ -175,29 +147,25 @@
                 </el-table-column>
             </el-table>
 
-            <el-dialog
-              title="批量设置用户组"
-              :visible.sync="batchUserGroup.visible"
-              width="30%">
-                <el-form @submit.native.prevent :model="batchUserGroup.form" :rules="batchUserGroup.rules" ref="ruleForm" label-width="100px">
-                  <el-form-item label="用户组名称" prop="user_group_id">
-                    <el-autocomplete size="small" v-model="batchUserGroup.form.user_group_name" value-key="name" :fetch-suggestions="querySearchAsync" placeholder="请输入用户组名" @select="selectUserGroup"></el-autocomplete>
-                  </el-form-item>
+            <el-dialog title="批量设置用户组" :visible.sync="batchUserGroup.visible" width="30%">
+                <el-form @submit.native.prevent :model="batchUserGroup.form" :rules="batchUserGroup.rules"
+                    ref="ruleForm" label-width="100px">
+                    <el-form-item label="用户组名称" prop="user_group_id">
+                        <el-autocomplete size="small" v-model="batchUserGroup.form.user_group_name" value-key="name"
+                            :fetch-suggestions="querySearchAsync" placeholder="请输入用户组名" @select="selectUserGroup">
+                        </el-autocomplete>
+                    </el-form-item>
                 </el-form>
-              <span slot="footer" class="dialog-footer">
-                <el-button size="small" @click="batchUserGroup.visible = false">取 消</el-button>
-                <el-button :loading="batchUserGroup.btnLoading" size="small" type="primary" @click="batchSubmit('ruleForm')">确 定</el-button>
-              </span>
+                <span slot="footer" class="dialog-footer">
+                    <el-button size="small" @click="batchUserGroup.visible = false">取 消</el-button>
+                    <el-button :loading="batchUserGroup.btnLoading" size="small" type="primary"
+                        @click="batchSubmit('ruleForm')">确 定</el-button>
+                </span>
             </el-dialog>
 
             <div style="text-align: right;margin: 20px 0;">
-                <el-pagination
-                        v-if="isPageShow"
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next"
-                        :current-page.sync="page"
-                        :page-count="pageCount">
+                <el-pagination v-if="isPageShow" @current-change="pagination" background layout="prev, pager, next"
+                    :current-page.sync="page" :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -218,14 +186,14 @@
                 multipleSelection: [],
 
                 options: [{
-                  value: '全部',
-                  label: '全部'
+                    value: '全部',
+                    label: '全部'
                 }, {
-                  value: '未到期',
-                  label: '未到期'
-                },{
-                  value: '已到期',
-                  label: '已到期'
+                    value: '未到期',
+                    label: '未到期'
+                }, {
+                    value: '已到期',
+                    label: '已到期'
                 }],
                 isPageShow: false,
                 batchUserGroup: {
@@ -236,9 +204,11 @@
                         user_group_name: ''
                     },
                     rules: {
-                      user_group_id: [
-                        { required: true, message: '请选择用户组', trigger: 'change' },
-                      ],
+                        user_group_id: [{
+                            required: true,
+                            message: '请选择用户组',
+                            trigger: 'change'
+                        }, ],
                     }
                 }
             };
@@ -278,9 +248,9 @@
                         self.list = e.data.data.list;
                         self.pageCount = e.data.data.pagination.page_count;
                         self.page = e.data.data.pagination.current_page;
-                        self.list.forEach(function(item){
-                            if(item.adminInfo.remark.length > 16) {
-                                item.remark = item.adminInfo.remark.slice(0,16) + '...'
+                        self.list.forEach(function(item) {
+                            if (item.adminInfo.remark.length > 16) {
+                                item.remark = item.adminInfo.remark.slice(0, 16) + '...'
                             }
 
                         })
@@ -334,7 +304,9 @@
                     inputPattern: /\S+/,
                     inputErrorMessage: '请输入新密码',
                     inputType: 'password',
-                }).then(({value}) => {
+                }).then(({
+                    value
+                }) => {
                     request({
                         params: {
                             r: 'admin/user/edit-password',
@@ -440,7 +412,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.page = getQuery('page') ? getQuery('page') : 1;
             this.getList();
         }

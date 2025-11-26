@@ -1,8 +1,8 @@
-
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-platform');
@@ -14,7 +14,7 @@ Yii::$app->loadViewComponent('app-platform');
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -29,13 +29,13 @@ Yii::$app->loadViewComponent('app-platform');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -129,7 +129,7 @@ Yii::$app->loadViewComponent('app-platform');
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -137,8 +137,8 @@ Yii::$app->loadViewComponent('app-platform');
         <el-form @submit.native.prevent :model="addForm" label-width="100px" :rules="addFormRules" ref="addForm">
             <el-form-item label="昵称搜索" prop="nickname">
                 <el-autocomplete style="width: 50%" size="small" v-model="addForm.nickname" value-key="nickname"
-                                 :fetch-suggestions="querySearchAsync" placeholder="请输入内容"
-                                 @select="clerkClick"></el-autocomplete>
+                    :fetch-suggestions="querySearchAsync" placeholder="请输入内容"
+                    @select="clerkClick"></el-autocomplete>
             </el-form-item>
             <el-form-item>
                 <el-button size="small" style="float: right;padding: 0;width: 80px;height: 32px;margin-right: 20px" type="primary" @click="addSubmit" :loading="btnLoading">保存</el-button>
@@ -170,15 +170,21 @@ Yii::$app->loadViewComponent('app-platform');
                 btnLoading: false,
                 addForm: {},
                 addFormRules: {
-                    nickname: [
-                        {required: true, message: '用户不能为空', trigger: ['blur']},
-                        {validator: validatePass, trigger: 'blur'}
+                    nickname: [{
+                            required: true,
+                            message: '用户不能为空',
+                            trigger: ['blur']
+                        },
+                        {
+                            validator: validatePass,
+                            trigger: 'blur'
+                        }
                     ],
                 },
             };
         },
         methods: {
-        	querySearchAsync(queryString, cb) {
+            querySearchAsync(queryString, cb) {
                 this.userKeyword = queryString;
                 this.clerkUser(cb);
             },
@@ -197,8 +203,7 @@ Yii::$app->loadViewComponent('app-platform');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
 
             addSubmit() {
@@ -246,12 +251,12 @@ Yii::$app->loadViewComponent('app-platform');
             },
 
             update(row) {
-            	let that = this;
+                let that = this;
                 request({
                     params: {
                         r: 'admin/user/bind'
                     },
-                    data:{
+                    data: {
                         user_id: row.user_id
                     },
                     method: 'post'
@@ -267,9 +272,9 @@ Yii::$app->loadViewComponent('app-platform');
                     }
                 }).catch(e => {
                     that.listLoading = false;
-                });            
+                });
             },
-      
+
             down(row) {
                 this.$confirm('确认移除管理员?', '提示', {
                     type: 'warning'
@@ -278,7 +283,7 @@ Yii::$app->loadViewComponent('app-platform');
                         params: {
                             r: 'admin/user/destroy-bind'
                         },
-                        data:{
+                        data: {
                             id: row.user_id
                         },
                         method: 'post'
@@ -324,7 +329,7 @@ Yii::$app->loadViewComponent('app-platform');
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

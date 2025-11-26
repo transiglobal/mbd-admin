@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -84,8 +85,7 @@ class TellerSettingEditForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功',
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -94,25 +94,25 @@ class TellerSettingEditForm extends Model
         }
     }
 
-    public function checkData($data) 
+    public function checkData($data)
     {
         if (count($data['tab_list']) > 10) {
             throw new \Exception('分类标签最多设置10个');
         }
 
-        if (!in_array($data['price_type'], [1,2,3,4])) {
+        if (!in_array($data['price_type'], [1, 2, 3, 4])) {
             throw new \Exception('抹零类型不合法');
         }
 
-        if (!in_array($data['cashier_push_type'], [1,2])) {
+        if (!in_array($data['cashier_push_type'], [1, 2])) {
             throw new \Exception('收银员提成类型不合法');
         }
 
-        if (!in_array($data['sales_push_type'], [1,2])) {
+        if (!in_array($data['sales_push_type'], [1, 2])) {
             throw new \Exception('导购员提成类型不合法');
         }
 
-        if (!in_array($data['is_goods_change_price_type'], [1,2])) {
+        if (!in_array($data['is_goods_change_price_type'], [1, 2])) {
             throw new \Exception('商品改价类型不合法');
         }
 

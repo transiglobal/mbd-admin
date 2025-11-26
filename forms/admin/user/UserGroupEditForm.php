@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -67,7 +68,6 @@ class UserGroupEditForm extends Model
                 ])
                     ->andWhere(['!=', 'id', $this->id])
                     ->one();
-
             } else {
                 $group = new AccountUserGroup();
 
@@ -80,7 +80,7 @@ class UserGroupEditForm extends Model
             if ($isExist) {
                 throw new \Exception('用户组名称已存在');
             }
-            
+
             $group->name = $this->name;
             $group->permissions_group_id = $this->permissions_group_id;
             $res = $group->save();

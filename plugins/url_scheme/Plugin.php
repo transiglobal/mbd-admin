@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -22,10 +23,7 @@ class Plugin extends \app\plugins\Plugin
         ];
     }
 
-    public function handler()
-    {
-
-    }
+    public function handler() {}
 
     /**
      * 插件唯一id，小写英文开头，仅限小写英文、数字、下划线
@@ -72,14 +70,10 @@ class Plugin extends \app\plugins\Plugin
     {
         $iconBaseUrl = PluginHelper::getPluginBaseAssetsUrl($this->getName()) . '/image/pick-link';
 
-        return [
-        ];
+        return [];
     }
 
-    public function getHomePage($type)
-    {
-
-    }
+    public function getHomePage($type) {}
 
     public function getStatisticsMenus($bool = true)
     {

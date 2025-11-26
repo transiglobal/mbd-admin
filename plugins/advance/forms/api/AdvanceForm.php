@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -47,10 +48,22 @@ class AdvanceForm extends Model
         }
 
         $model = AdvanceOrder::find()->alias('ao')
-            ->select(['ao.*', 'ag.goods_id', 'ag.start_prepayment_at', 'ag.end_prepayment_at', 'ag.ladder_rules',
-                'ag.pay_limit', 'IFNULL(`o`.`is_pay`, 0) AS order_is_pay', 'o.is_send', 'o.sale_status', 'o.pay_type',
-                'IFNULL(o.cancel_status,0) AS cancel_status', 'IFNULL(`o`.`auto_cancel_time`, 0) AS auto_cancel_time',
-                'or.status as or_status', 'or.is_confirm'])
+            ->select([
+                'ao.*',
+                'ag.goods_id',
+                'ag.start_prepayment_at',
+                'ag.end_prepayment_at',
+                'ag.ladder_rules',
+                'ag.pay_limit',
+                'IFNULL(`o`.`is_pay`, 0) AS order_is_pay',
+                'o.is_send',
+                'o.sale_status',
+                'o.pay_type',
+                'IFNULL(o.cancel_status,0) AS cancel_status',
+                'IFNULL(`o`.`auto_cancel_time`, 0) AS auto_cancel_time',
+                'or.status as or_status',
+                'or.is_confirm'
+            ])
             ->where([
                 'ao.user_id' => \Yii::$app->user->id,
                 'ao.is_delete' => 0,
@@ -67,17 +80,17 @@ class AdvanceForm extends Model
         }
 
         switch ($this->keyword) {
-            case -1://全部
+            case -1: //全部
                 break;
-            case 1://定金待支付
+            case 1: //定金待支付
                 $model->andWhere(['ao.is_pay' => 0, 'ao.is_cancel' => 0, 'ao.is_refund' => 0, 'ao.order_id' => 0]);
                 break;
-            case 2://尾款支付未开始
+            case 2: //尾款支付未开始
                 $model->andWhere(['ao.is_pay' => 1, 'ao.is_cancel' => 0, 'ao.is_refund' => 0, 'ao.order_id' => 0])
                     ->andWhere(['<', 'ag.start_prepayment_at', date('Y-m-d H:i:s', time())])
                     ->andWhere(['>', 'ag.end_prepayment_at', date('Y-m-d H:i:s', time())]);
                 break;
-            case 3://尾款待支付
+            case 3: //尾款待支付
                 $model->andWhere(['ao.is_pay' => 1, 'ao.is_cancel' => 0, 'ao.is_refund' => 0])
                     ->andWhere(['IFNULL(`o`.`is_pay`, 0)' => 0])
                     ->andWhere(['<>', 'IFNULL(`o`.`pay_type`, 0)', 2])
@@ -85,33 +98,38 @@ class AdvanceForm extends Model
                     ->andWhere(['<', 'ag.end_prepayment_at', date('Y-m-d H:i:s', time())])
                     ->andWhere(['>', 'DATE_ADD(ag.end_prepayment_at,INTERVAL case ag.pay_limit when -1 then 10000 end DAY)', date('Y-m-d H:i:s', time())]);
                 break;
-            case 4://购买成功
+            case 4: //购买成功
                 $model->andWhere(['ao.is_pay' => 1, 'ao.is_cancel' => 0, 'ao.is_refund' => 0])
                     ->andWhere(['<>', 'ao.order_id', 0])
                     ->andWhere(['or', ['o.is_pay' => 1], ['o.pay_type' => 2]])
                     ->andWhere(['<>', 'o.cancel_status', 1])
                     ->andWhere(['o.sale_status' => 0]);
                 break;
-//            case 5://订单已取消
-//                break;
-//            case 6://订单已售后
-//                break;
-            case 5://购买失败
+            //            case 5://订单已取消
+            //                break;
+            //            case 6://订单已售后
+            //                break;
+            case 5: //购买失败
                 $model->andWhere(
-                    ['or',
+                    [
+                        'or',
                         ['ao.is_cancel' => 1],
-                        ['and',
+                        [
+                            'and',
                             ['ao.is_refund' => 1],
                             ['<>', 'o.sale_status', 1]
                         ],
-                        ['and',
-                            ['o.is_pay' => 0], ['<>', 'o.pay_type', 2],
+                        [
+                            'and',
+                            ['o.is_pay' => 0],
+                            ['<>', 'o.pay_type', 2],
                             ['<', 'DATE_ADD(ag.end_prepayment_at,INTERVAL case ag.pay_limit when -1 then 10000 end DAY)', date('Y-m-d H:i:s', time())]
                         ]
-                    ]);
+                    ]
+                );
                 break;
         }
-//        var_dump($model->createCommand()->getRawSql());die;
+        //        var_dump($model->createCommand()->getRawSql());die;
         if ($this->id) {
             $model->andWhere(['ao.id' => $this->id]);
         }
@@ -128,20 +146,26 @@ class AdvanceForm extends Model
                 $list[$key]['status'] = '定金待支付';
                 $list[$key]['status_num'] = '1';
             }
-            if ($item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0 && $item['order_id'] == 0
-                && strtotime($item['start_prepayment_at']) < time() && strtotime($item['end_prepayment_at']) > time()) {
+            if (
+                $item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0 && $item['order_id'] == 0
+                && strtotime($item['start_prepayment_at']) < time() && strtotime($item['end_prepayment_at']) > time()
+            ) {
                 $list[$key]['status'] = '尾款支付未开始';
                 $list[$key]['status_num'] = '2';
             }
-            if ($item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0
+            if (
+                $item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0
                 && $item['order_is_pay'] == 0 && $item['cancel_status'] != 1 && strtotime($item['end_prepayment_at']) < time()
-                && (strtotime($item['end_prepayment_at']) + ($item['pay_limit'] > 0 ? $item['pay_limit'] : 10000) * 86400) > time()) {
+                && (strtotime($item['end_prepayment_at']) + ($item['pay_limit'] > 0 ? $item['pay_limit'] : 10000) * 86400) > time()
+            ) {
                 $list[$key]['status'] = '尾款待支付';
                 $list[$key]['status_num'] = '3';
             }
-            if ($item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0 && $item['order_id'] != 0
+            if (
+                $item['is_pay'] == 1 && $item['is_cancel'] == 0 && $item['is_refund'] == 0 && $item['order_id'] != 0
                 && $item['cancel_status'] != 1 && $item['sale_status'] == 0
-                && ($item['pay_type'] == 2 || $item['order_is_pay'] == 1)) {
+                && ($item['pay_type'] == 2 || $item['order_is_pay'] == 1)
+            ) {
                 $list[$key]['status'] = '购买成功';
                 $list[$key]['status_num'] = '4';
             }
@@ -169,7 +193,7 @@ class AdvanceForm extends Model
             $order_model = AdvanceOrder::find()->where([
                 'mall_id' => \Yii::$app->mall->id,
                 'goods_id' => $item['goods_id'],
-//            'goods_attr_id' => $item['goods_attr_id'],
+                //            'goods_attr_id' => $item['goods_attr_id'],
                 'is_pay' => 1,
                 'is_cancel' => 0,
                 'is_refund' => 0,
@@ -179,7 +203,7 @@ class AdvanceForm extends Model
             /* @var AdvanceOrder $order_info */
             $order_info = $order_model->andWhere(['id' => $item['id']])->one();
 
-            $discount = 10;//初始10折，等于没有优惠折扣
+            $discount = 10; //初始10折，等于没有优惠折扣
             if (!is_array($item['ladder_rules'])) {
                 $item['ladder_rules'] = json_decode($item['ladder_rules'], true);
             }
@@ -192,7 +216,7 @@ class AdvanceForm extends Model
 
             $goods_info = json_decode($order_info['goods_info'], true);
             $price = $setting['is_member_price'] ? $goods_info['goods_attr']['member_price'] : $goods_info['goods_attr']['price'];
-            $list[$key]['tail_money'] = bcmul(bcsub(bcdiv(bcmul($price, $discount), 10), $item['swell_deposit']), $item['goods_num']);//先阶梯折扣，后膨胀金优惠，再乘以数量
+            $list[$key]['tail_money'] = bcmul(bcsub(bcdiv(bcmul($price, $discount), 10), $item['swell_deposit']), $item['goods_num']); //先阶梯折扣，后膨胀金优惠，再乘以数量
 
             $list[$key]['tail_money'] = ($list[$key]['tail_money'] < 0) ? 0 : $list[$key]['tail_money'];
 

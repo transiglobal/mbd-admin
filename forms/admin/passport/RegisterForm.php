@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -46,7 +47,8 @@ class RegisterForm extends Model
             [['username', 'pass', 'checkPass', 'mobile', 'remark', 'name', 'captcha', 'validate_code_id'], 'required'],
             [['mobile'], PhoneNumberValidator::className()],
             [
-                ['captcha'], ValidateCodeValidator::class,
+                ['captcha'],
+                ValidateCodeValidator::class,
                 'mobileAttribute' => 'mobile',
                 'validateCodeIdAttribute' => 'validate_code_id',
             ],

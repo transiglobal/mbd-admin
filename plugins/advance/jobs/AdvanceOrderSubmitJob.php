@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/17 10:56
  */
@@ -173,7 +174,7 @@ class AdvanceOrderSubmitJob extends BaseObject implements JobInterface
                     'member_price' => $member_price,
                     'integral_price' => 0,
                     'use_integral' => 0,
-                    'discount' => [],// TODO 折扣为什么是数组
+                    'discount' => [], // TODO 折扣为什么是数组
                     'extra' => [],
                     'goods_warehouse_id' => $goods_info->goods_warehouse_id,
                     'name' => $goods_info->getName(),
@@ -261,9 +262,11 @@ class AdvanceOrderSubmitJob extends BaseObject implements JobInterface
             if (isset($group['list']) && is_array($group['list'])) {
                 foreach ($group['list'] as $item) {
                     if (isset($item['id'])) {
-                        if ($item['id'] == $address->province_id
+                        if (
+                            $item['id'] == $address->province_id
                             || $item['id'] == $address->city_id
-                            || $item['id'] == $address->district_id) {
+                            || $item['id'] == $address->district_id
+                        ) {
                             return true;
                         }
                     }
@@ -272,5 +275,4 @@ class AdvanceOrderSubmitJob extends BaseObject implements JobInterface
         }
         return false;
     }
-
 }

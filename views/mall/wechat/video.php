@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -47,7 +48,7 @@
     }
 
     .action-box:hover {
-        background: rgba(0,0,0,50%);
+        background: rgba(0, 0, 0, 50%);
         cursor: pointer;
     }
 
@@ -79,13 +80,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -113,31 +114,31 @@
         </div>
         <div class="form_box">
             <el-form :model="ruleForm"
-                     ref="ruleForm"
-                     label-width="172px"
-                     size="small">
+                ref="ruleForm"
+                label-width="172px"
+                size="small">
                 <el-form-item label="开关" prop="is_video_number">
                     <el-switch v-model="ruleForm.is_video_number"
-                               :active-value="1"
-                               :inactive-value="0">
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
                 <el-form-item>
                     <template slot='label'>
                         <span>接受消息用户</span>
                         <el-tooltip effect="dark" content="接受消息用户公众号openId"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-form-item label="openId1" label-width="100px">
                         <el-input v-model="ruleForm.video_number_user_1"
-                                  placeholder="请输入用户openId1">
+                            placeholder="请输入用户openId1">
                         </el-input>
                     </el-form-item>
                     <el-form-item label="openId2" label-width="100px">
                         <el-input v-model="ruleForm.video_number_user_2"
-                                  placeholder="请输入用户openId2">
+                            placeholder="请输入用户openId2">
                         </el-input>
                         <div style="color: #409EFF;cursor: pointer;" @click="openDialog2">查看获取管理员openid示例</div>
                     </el-form-item>
@@ -147,29 +148,29 @@
                 </el-form-item>
                 <el-form-item label="分销等级可用权限" prop="is_video_number_member">
                     <el-switch v-model="ruleForm.is_video_number_member"
-                               :active-value="1"
-                               :inactive-value="0">
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.is_video_number_member" label="分销等级" prop="video_number_member_list">
                     <el-tag
-                      style="margin-right: 5px;margin-bottom: 5px;"
-                      v-for="(tag, index) in ruleForm.video_number_member_list"
-                      :key="tag.name"
-                      @close="memberHandleClose(index)"
-                      closable>
-                      {{tag.name}}
+                        style="margin-right: 5px;margin-bottom: 5px;"
+                        v-for="(tag, index) in ruleForm.video_number_member_list"
+                        :key="tag.name"
+                        @close="memberHandleClose(index)"
+                        closable>
+                        {{tag.name}}
                     </el-tag>
                     <el-button @click="getShareLevel" size="small">选择分销等级</el-button>
                 </el-form-item>
                 <el-form-item label="公众号模板" prop="video_number_template_list">
                     <el-tag
-                      style="margin-right: 5px;margin-bottom: 5px;"
-                      v-for="(tag, index) in ruleForm.video_number_template_list"
-                      :key="tag.name"
-                      @close="templateHandleClose(index)"
-                      closable>
-                      {{tag.name}}
+                        style="margin-right: 5px;margin-bottom: 5px;"
+                        v-for="(tag, index) in ruleForm.video_number_template_list"
+                        :key="tag.name"
+                        @close="templateHandleClose(index)"
+                        closable>
+                        {{tag.name}}
                     </el-tag>
                     <el-button v-if="ruleForm.video_number_template_list && ruleForm.video_number_template_list.length == 0" @click="getTemplates" size="small">选择模板</el-button>
                 </el-form-item>
@@ -180,45 +181,45 @@
                         <el-button slot="append" icon="el-icon-search" @click="getShareLevel"></el-button>
                     </el-input>
                 </div>
-              <el-table v-loading="shareListLoading" :data="shareList" @selection-change="handleSelectionChange">
-                <el-table-column type="selection" width="55"></el-table-column>
-                <el-table-column property="name" label="分销等级名称"></el-table-column>
-              </el-table>
-              <div style="margin-top: 10px; text-align: right;">
-                  <el-pagination @current-change="memberPagination" hide-on-single-page background layout="prev, pager, next" :page-count="memberPageCount" :current-page="memberCurrentPage"></el-pagination>
-              </div>
-              <div slot="footer" class="dialog-footer">
-                <el-button size="small" @click="memberDialogVisible = false">取 消</el-button>
-                <el-button size="small" type="primary" @click="memberSubmit">确 定</el-button>
-              </div>
-            </el-dialog>
-
-            <el-dialog
-              title="选择模板"
-              :visible.sync="templateDialogVisible"
-              width="60%">
-              <div class="template-box">
-                <div @mouseover="mouseover(item)" @mouseleave="mouseleave" class="template-item" v-for="item in templateList">
-                  <img class="template-img" :src="item.pic_url">
-                  <div class="action-box" v-if="currentTemplateId == item.id">
-                      <div @click="templateSubmit(item)" class="action-button">选择模板</div>
-                      <div @click="templatePreview(item)" class="action-button">预览模板</div>
-                  </div>
+                <el-table v-loading="shareListLoading" :data="shareList" @selection-change="handleSelectionChange">
+                    <el-table-column type="selection" width="55"></el-table-column>
+                    <el-table-column property="name" label="分销等级名称"></el-table-column>
+                </el-table>
+                <div style="margin-top: 10px; text-align: right;">
+                    <el-pagination @current-change="memberPagination" hide-on-single-page background layout="prev, pager, next" :page-count="memberPageCount" :current-page="memberCurrentPage"></el-pagination>
                 </div>
-              </div>
+                <div slot="footer" class="dialog-footer">
+                    <el-button size="small" @click="memberDialogVisible = false">取 消</el-button>
+                    <el-button size="small" type="primary" @click="memberSubmit">确 定</el-button>
+                </div>
             </el-dialog>
 
             <el-dialog
-              title="手机端预览"
-              :visible.sync="previewDialogVisible"
-              width="30%">
-              <div style="height: 500px;overflow-y: scroll;">
-                  <img style="width: 100%;" :src="currentTemplate.preview_pic_url">
-              </div>
-              <span slot="footer" class="dialog-footer">
-                <el-button size="small" @click="previewDialogVisible = false">取 消</el-button>
-                <el-button size="small" type="primary" @click="templateSubmit(currentTemplate)">选择模板</el-button>
-              </span>
+                title="选择模板"
+                :visible.sync="templateDialogVisible"
+                width="60%">
+                <div class="template-box">
+                    <div @mouseover="mouseover(item)" @mouseleave="mouseleave" class="template-item" v-for="item in templateList">
+                        <img class="template-img" :src="item.pic_url">
+                        <div class="action-box" v-if="currentTemplateId == item.id">
+                            <div @click="templateSubmit(item)" class="action-button">选择模板</div>
+                            <div @click="templatePreview(item)" class="action-button">预览模板</div>
+                        </div>
+                    </div>
+                </div>
+            </el-dialog>
+
+            <el-dialog
+                title="手机端预览"
+                :visible.sync="previewDialogVisible"
+                width="30%">
+                <div style="height: 500px;overflow-y: scroll;">
+                    <img style="width: 100%;" :src="currentTemplate.preview_pic_url">
+                </div>
+                <span slot="footer" class="dialog-footer">
+                    <el-button size="small" @click="previewDialogVisible = false">取 消</el-button>
+                    <el-button size="small" type="primary" @click="templateSubmit(currentTemplate)">选择模板</el-button>
+                </span>
             </el-dialog>
 
             <el-dialog title="如何获取OpenId" :visible.sync="dialogVisible2">
@@ -250,8 +251,7 @@
                 shareKeyword: '',
                 templateDialogVisible: false,
                 currentTemplateId: null,
-                templateList: [
-                    {
+                templateList: [{
                         id: 1,
                         name: '模板一',
                         pic_url: 'statics/img/mall/sph/template-1-1.png',
@@ -336,8 +336,7 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             handleSelectionChange(val) {
                 this.multipleSelection = val;
@@ -422,7 +421,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

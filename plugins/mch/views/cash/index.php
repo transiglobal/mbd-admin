@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -68,7 +69,7 @@
         </div>
         <div class="table-body">
             <div class="input-item">
-                <el-input  @keyup.enter.native="searchList" size="small" placeholder="请输入订单号搜索" v-model="keyword" clearable @clear='searchList'>
+                <el-input @keyup.enter.native="searchList" size="small" placeholder="请输入订单号搜索" v-model="keyword" clearable @clear='searchList'>
                     <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                 </el-input>
             </div>
@@ -79,23 +80,23 @@
                 <el-tab-pane label="未通过" name="fourth"></el-tab-pane>
             </el-tabs>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="60">
+                    prop="id"
+                    label="ID"
+                    width="60">
                 </el-table-column>
                 <el-table-column
-                        label="订单号"
-                        prop="order_no"
-                        width="180">
+                    label="订单号"
+                    prop="order_no"
+                    width="180">
                 </el-table-column>
                 <el-table-column
-                        width="150"
-                        label="店铺信息">
+                    width="150"
+                    label="店铺信息">
                     <template slot-scope="scope">
                         <div flex="cross:center">
                             <app-image width="25" height="25" :src="scope.row.mch.store.cover_url"></app-image>
@@ -105,8 +106,8 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        width="180"
-                        label="用户">
+                    width="180"
+                    label="用户">
                     <template slot-scope="scope">
                         <div>
                             <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.mch.user ? scope.row.mch.user.nickname : ''}}
@@ -143,21 +144,21 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="提现金额"
-                        prop="money">
+                    label="提现金额"
+                    prop="money">
                 </el-table-column>
                 <el-table-column
-                        label="申请时间"
-                        prop="created_at"
-                        width="180">
+                    label="申请时间"
+                    prop="created_at"
+                    width="180">
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        width="180">
+                    label="操作"
+                    width="180">
                     <template slot-scope="scope">
                         <template v-if="scope.row.status == 0">
                             <el-button @click="edit(scope.row, 1)" type="text" circle
-                                       size="mini">
+                                size="mini">
                                 <el-tooltip class="item" effect="dark" content="同意" placement="top">
                                     <img class="app-order-icon" src="statics/img/mall/pass.png" alt="">
                                 </el-tooltip>
@@ -176,9 +177,9 @@
                             <span style="color: #ff4544;" v-else-if="scope.row.transfer_status == 2">拒绝打款</span>
                             <template v-else>
                                 <el-button @click="transfer(scope.row, 1)"
-                                           type="text"
-                                           circle
-                                           size="mini">
+                                    type="text"
+                                    circle
+                                    size="mini">
                                     <el-tooltip class="item" effect="dark" content="确认打款" placement="top">
                                         <img class="app-order-icon" src="statics/img/mall/transfer.png" alt="">
                                     </el-tooltip>
@@ -196,10 +197,10 @@
 
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next, jumper"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    layout="prev, pager, next, jumper"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -325,7 +326,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

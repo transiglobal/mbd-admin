@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -111,7 +112,7 @@ class ImportGoodsForm extends Model
             $maxNum = $this->current_num * $actionNum - 1;
             foreach ($list as $key => $item) {
                 if ($key >= $minNum && $key <= $maxNum) {
-                    try {                                                              
+                    try {
                         $this->saveGoods($item);
                         $successCount += 1;
                     } catch (\Exception $exception) {
@@ -200,7 +201,7 @@ class ImportGoodsForm extends Model
             }
 
             $csvFile = fopen($file, 'r'); //开始读取csv文件数据
-            $i = 0;//记录cvs的行
+            $i = 0; //记录cvs的行
             $list = [];
             while ($file_data = fgetcsv($csvFile)) {
                 $i++;
@@ -216,7 +217,7 @@ class ImportGoodsForm extends Model
             }
             fclose($csvFile);
 
-            $data = [];//返回的文件数据行
+            $data = []; //返回的文件数据行
             foreach ($list as $key => $value) {
                 $arr = [];
                 $arr['name'] = $this->getNewData($value['商品名称']);
@@ -285,7 +286,7 @@ class ImportGoodsForm extends Model
         } else {
             $string = mb_convert_encoding($string, "UTF-8", 'GBK');
         }
-        
+
         return trim($string);
     }
 
@@ -392,7 +393,7 @@ class ImportGoodsForm extends Model
                 $mchGoods->mall_id = \Yii::$app->mall->id;
                 $mchGoods->mch_id = \Yii::$app->user->identity->mch_id;
                 $mchGoods->goods_id = $goods->id;
-                $mchGoods->sort = $data['sort'];// TODO 这里排序需要优化
+                $mchGoods->sort = $data['sort']; // TODO 这里排序需要优化
                 if ($option['is_goods_audit'] == 1) {
                     $goods->status = $this->goods_status ? 0 : $this->goods_status;
                     $mchGoods->status = $this->goods_status ? 1 : 0;

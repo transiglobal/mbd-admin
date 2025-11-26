@@ -2,7 +2,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author xay
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  */
 ?>
 <section id="app" v-cloak>
@@ -48,19 +48,23 @@
                 form: {},
                 loading: false,
                 FormRules: {
-                    title: [
-                        {min: 0, max: 30, message: "标题长度在0-30个字符内"},
-                    ],
-                    sort: [
-                        {required: false, pattern: /^[0-9]\d{0,8}$/, message: '排序必须在9位整数内'},
-                    ],
+                    title: [{
+                        min: 0,
+                        max: 30,
+                        message: "标题长度在0-30个字符内"
+                    }, ],
+                    sort: [{
+                        required: false,
+                        pattern: /^[0-9]\d{0,8}$/,
+                        message: '排序必须在9位整数内'
+                    }, ],
                 },
             };
         },
         methods: {
             selectAdvertUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.form.page_url = item.new_link_url;
                     self.form.open_type = item.open_type;
                 })
@@ -73,7 +77,9 @@
             onSubmit() {
                 this.$refs.form.validate((valid) => {
                     if (valid) {
-                        let para = Object.assign({type: getQuery('type')}, this.form);
+                        let para = Object.assign({
+                            type: getQuery('type')
+                        }, this.form);
                         request({
                             params: {
                                 r: 'mall/banner/edit'
@@ -82,12 +88,14 @@
                             method: 'post'
                         }).then(e => {
                             if (e.data.code === 0) {
-                                navigateTo({r: 'mall/banner/index', type: getQuery('type')});
+                                navigateTo({
+                                    r: 'mall/banner/index',
+                                    type: getQuery('type')
+                                });
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     }
                 });
             },
@@ -104,8 +112,7 @@
                     if (e.data.code == 0) {
                         this.form = e.data.data;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
         },
         created() {

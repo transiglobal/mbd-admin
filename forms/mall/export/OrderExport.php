@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -324,7 +325,7 @@ class OrderExport extends BaseExport
                         $newArr['goods_num'] = intval($detailItem->num);
                         $costPrice = $goodsInfo['goods_attr']['cost_price'] ?? 0;
                         $newArr['cost_price'] = (float)($costPrice * $detailItem->num);
-                        $newArr['original_price'] =isset($goodsInfo['goods_attr']['original_price']) ? (float)$goodsInfo['goods_attr']['original_price']: 0;
+                        $newArr['original_price'] = isset($goodsInfo['goods_attr']['original_price']) ? (float)$goodsInfo['goods_attr']['original_price'] : 0;
                         $newArr['price'] = isset($goodsInfo['goods_attr']['price']) ? (float)$goodsInfo['goods_attr']['price'] : 0;
 
                         $newArr['attr'] = $attr;
@@ -386,7 +387,7 @@ class OrderExport extends BaseExport
                     }
                     $newList[] = $arr;
                 }
-            }catch(\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error('订单数据处理异常，订单ID:' . $item->id);
                 \Yii::error($exception);
                 throw $exception;

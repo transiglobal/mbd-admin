@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-wechat-info');
@@ -19,6 +20,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
         margin-top: 12px;
         padding: 9px 25px;
     }
+
     .el-tabs__header {
         padding: 0 20px;
         height: 56px;
@@ -134,12 +136,14 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
         left: 0;
         width: 100%;
     }
+
     .required-icon .el-form-item__label:before {
         content: '*';
         color: #F56C6C;
         margin-right: 4px;
     }
-    .build-qr-item  .build-update-version {
+
+    .build-qr-item .build-update-version {
         position: absolute;
         bottom: 56px;
         left: 0;
@@ -174,9 +178,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                             </app-attachment>
                             <div style="margin: 10px 0;position: relative;width: 80px;">
                                 <app-image width="80px"
-                                           height="80px"
-                                           mode="aspectFill"
-                                           :src="ruleForm.logo">
+                                    height="80px"
+                                    mode="aspectFill"
+                                    :src="ruleForm.logo">
                                 </app-image>
                             </div>
                         </el-form-item>
@@ -188,9 +192,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                             </app-attachment>
                             <div style="margin: 10px 0;position: relative;width: 80px;">
                                 <app-image width="80px"
-                                           height="80px"
-                                           mode="aspectFill"
-                                           :src="ruleForm.qrcode">
+                                    height="80px"
+                                    mode="aspectFill"
+                                    :src="ruleForm.qrcode">
                                 </app-image>
                             </div>
                         </el-form-item>
@@ -203,7 +207,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                                     <div id="path" style="max-width: 40%;margin: 0 20px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap">{{path}}</div>
                                     <el-tooltip style="cursor:pointer" effect="dark" content="复制链接" placement="top">
                                         <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                             data-clipboard-action="copy" data-clipboard-target="#path">
+                                            data-clipboard-action="copy" data-clipboard-target="#path">
                                     </el-tooltip>
                                 </div>
                                 <div class="build-update-version">
@@ -236,7 +240,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                                     <div id="path" style="max-width: 40%;margin: 0 20px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap">{{path}}</div>
                                     <el-tooltip style="cursor:pointer" effect="dark" content="复制链接" placement="top">
                                         <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                                             data-clipboard-action="copy" data-clipboard-target="#path">
+                                            data-clipboard-action="copy" data-clipboard-target="#path">
                                     </el-tooltip>
                                 </div>
                                 <div class="build-update-version">
@@ -258,11 +262,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({
@@ -289,9 +293,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                     qrcode: ''
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入公众号名称', trigger: 'change'},
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请输入公众号名称',
+                        trigger: 'change'
+                    }, ]
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -310,7 +316,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
             },
             // 授权弹窗
             auth() {
-                window.open('<?=$baseUrl?>/index.php?r=plugin/wechat/mall/third-platform/authorizer');
+                window.open('<?= $baseUrl ?>/index.php?r=plugin/wechat/mall/third-platform/authorizer');
                 this.$confirm('请在新窗口中完成微信公众号授权', '提示', {
                     confirmButtonText: '已成功授权',
                     cancelButtonText: '授权失败，重试',
@@ -321,8 +327,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                         message: '已完成授权!'
                     });
                     this.getDetail();
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             issue() {
                 this.qrLoading = true;
@@ -364,11 +369,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
             },
             store(formName) {
                 let self = this;
-                if(!self.ruleForm.logo) {
+                if (!self.ruleForm.logo) {
                     this.$message.error('请选择公众号头像');
                     return false;
                 }
-                if(!self.ruleForm.qrcode) {
+                if (!self.ruleForm.qrcode) {
                     this.$message.error('请选择关注公众号二维码');
                     return false;
                 }
@@ -419,10 +424,10 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                     self.version = e.data.data.version;
                     self.last_version = e.data.data.last_version;
                     self.qrcode = e.data.data.qrcode;
-                    if(!self.has_third_permission) {
+                    if (!self.has_third_permission) {
                         self.is_third = 0;
                     }
-                    if(self.third && self.has_third_permission) {
+                    if (self.third && self.has_third_permission) {
                         self.is_third = 1;
                     }
                     if (e.data.code == 0) {
@@ -437,7 +442,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('wechat') . '/i
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

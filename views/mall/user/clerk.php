@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -62,9 +63,11 @@ Yii::$app->loadViewComponent('app-platform');
         border: 0;
         margin: 0 5px;
     }
+
     .user-info-box {
         margin-left: 5px;
     }
+
     .platform-img {
         width: 24px;
         height: 24px;
@@ -76,11 +79,11 @@ Yii::$app->loadViewComponent('app-platform');
             <div>
                 <span>核销员</span>
                 <div style="float: right;" flex="dir:left cross:center">
-                    <el-button style="margin-right: 10px;"  type="primary" @click="dialogAdd = true" size="small">
-                    添加核销员
+                    <el-button style="margin-right: 10px;" type="primary" @click="dialogAdd = true" size="small">
+                        添加核销员
                     </el-button>
-                    <app-new-export-dialog-2 
-                        :field_list='exportList' 
+                    <app-new-export-dialog-2
+                        :field_list='exportList'
                         :params="searchData"
                         action_url="mall/user/clerk"
                         @selected="exportConfirm">
@@ -116,10 +119,10 @@ Yii::$app->loadViewComponent('app-platform');
                         </div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="store.name" width="200" label="所属门店" >
+                <el-table-column prop="store.name" width="200" label="所属门店">
                     <template slot-scope="scope">
                         <div style="display: -webkit-box;height:50px;line-height: 25px;-webkit-box-orient: vertical;-webkit-line-clamp: 2;">
-                            <div v-for="item in scope.row.store" >
+                            <div v-for="item in scope.row.store">
                                 {{item.name}}
                             </div>
                         </div>
@@ -129,18 +132,18 @@ Yii::$app->loadViewComponent('app-platform');
                 <el-table-column prop="order_count" label="核销订单数">
                     <template slot-scope="scope">
                         <el-button type="text"
-                                   @click="$navigate({r: 'mall/order/index', clerk_id:scope.row.id, is_offline: 1})"
-                                   v-text="scope.row.order_count"></el-button>
+                            @click="$navigate({r: 'mall/order/index', clerk_id:scope.row.id, is_offline: 1})"
+                            v-text="scope.row.order_count"></el-button>
                     </template>
                 </el-table-column>
                 <el-table-column prop="total_price" label="核销总额"></el-table-column>
                 <el-table-column v-if="mchId == 0" prop="card_count" label="核销卡券次数">
                     <template slot-scope="scope">
                         <el-button type="text" @click="$navigate({r: 'mall/user/card', clerk_id:scope.row.user_id})"
-                                   v-text="scope.row.card_count"></el-button>
+                            v-text="scope.row.card_count"></el-button>
                     </template>
                 </el-table-column>
-                <el-table-column label="操作" width="180"  fixed="right">
+                <el-table-column label="操作" width="180" fixed="right">
                     <template slot-scope="scope">
                         <el-button type="text" circle size="mini" @click="handleClerkEdit(scope.row)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -157,7 +160,7 @@ Yii::$app->loadViewComponent('app-platform');
             </el-table>
             <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination @current-change="pagination" hide-on-single-page background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
         <!-- 修改门店 -->
@@ -171,7 +174,7 @@ Yii::$app->loadViewComponent('app-platform');
                         value-key="name_id"
                         :fetch-suggestions="storeQuerySearchAsync"
                         placeholder="请输入内容"
-                        @select="editStoreClick"> 
+                        @select="editStoreClick">
                     </el-autocomplete>
                 </el-form-item>
                 <el-form-item>
@@ -192,13 +195,13 @@ Yii::$app->loadViewComponent('app-platform');
                         value-key="name_id"
                         :fetch-suggestions="storeQuerySearchAsync"
                         placeholder="请输入内容"
-                        @select="storeClick"> 
+                        @select="storeClick">
                     </el-autocomplete>
                 </el-form-item>
                 <el-form-item label="昵称搜索" prop="nickname">
                     <el-autocomplete style="width: 50%" size="small" v-model="addForm.nickname" value-key="nickname"
-                                     :fetch-suggestions="querySearchAsync" placeholder="请输入内容"
-                                     @select="clerkClick"></el-autocomplete>
+                        :fetch-suggestions="querySearchAsync" placeholder="请输入内容"
+                        @select="clerkClick"></el-autocomplete>
                 </el-form-item>
                 <el-form-item>
                     <el-button size="small" style="float: right;padding: 0;width: 80px;height: 32px;margin-right: 20px" type="primary" @click="addSubmit" :loading="btnLoading">保存</el-button>
@@ -241,22 +244,36 @@ Yii::$app->loadViewComponent('app-platform');
                 dialogAdd: false,
                 addForm: {},
                 addFormRules: {
-                    name_id: [
-                        {required: true, message: '门店不能为空', trigger: 'blur'},
-                        {validator: validatePass2, trigger: 'blur'}
+                    name_id: [{
+                            required: true,
+                            message: '门店不能为空',
+                            trigger: 'blur'
+                        },
+                        {
+                            validator: validatePass2,
+                            trigger: 'blur'
+                        }
                     ],
-                    nickname: [
-                        {required: true, message: '用户不能为空', trigger: ['blur']},
-                        {validator: validatePass, trigger: 'blur'}
+                    nickname: [{
+                            required: true,
+                            message: '用户不能为空',
+                            trigger: ['blur']
+                        },
+                        {
+                            validator: validatePass,
+                            trigger: 'blur'
+                        }
                     ],
                 },
                 //修改门店
                 dialogEdit: false,
                 editForm: {},
                 editFormRules: {
-                    name_id: [
-                        {required: true, message: '门店不能为空', trigger: 'blur'},
-                    ],
+                    name_id: [{
+                        required: true,
+                        message: '门店不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
                 mchId: '<?= $mchId ?>',
 
@@ -312,8 +329,7 @@ Yii::$app->loadViewComponent('app-platform');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
 
             clerkUser(cb) {
@@ -328,14 +344,15 @@ Yii::$app->loadViewComponent('app-platform');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
 
             //编辑
             handleClerkEdit(row) {
                 let store_id = row.store ? row.store.id : '';
-                this.editForm = Object.assign({store_id: store_id}, row);
+                this.editForm = Object.assign({
+                    store_id: store_id
+                }, row);
                 this.dialogEdit = true;
             },
 
@@ -439,7 +456,7 @@ Yii::$app->loadViewComponent('app-platform');
                 this.searchData.keyword = this.keyword;
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

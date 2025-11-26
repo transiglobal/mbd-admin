@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -37,9 +38,9 @@
                     <el-tab-pane label="基础设置" name="first">
                         <el-form-item label="修改密码状态">
                             <el-switch
-                                    v-model="ruleForm.update_password_status"
-                                    :active-value="1"
-                                    :inactive-value="0">
+                                v-model="ruleForm.update_password_status"
+                                :active-value="1"
+                                :inactive-value="0">
                             </el-switch>
                         </el-form-item>
                     </el-tab-pane>
@@ -51,17 +52,17 @@
                                         <template slot="append">
                                             <app-attachment v-model="ruleForm.logo" :multiple="false" :max="1">
                                                 <el-tooltip class="item"
-                                                            effect="dark"
-                                                            content="建议尺寸:325 * 325"
-                                                            placement="top">
+                                                    effect="dark"
+                                                    content="建议尺寸:325 * 325"
+                                                    placement="top">
                                                     <el-button size="mini">上传图片</el-button>
                                                 </el-tooltip>
                                             </app-attachment>
                                         </template>
                                     </el-input>
                                     <img class="my-img"
-                                         style="background-color: #100a46;border-color: #100a46; height: 36px;"
-                                         v-if="ruleForm.logo" :src="ruleForm.logo">
+                                        style="background-color: #100a46;border-color: #100a46; height: 36px;"
+                                        v-if="ruleForm.logo" :src="ruleForm.logo">
                                     <div v-else class="preview">建议尺寸98*36</div>
                                 </el-form-item>
                                 <el-form-item label="员工页面版权信息">
@@ -69,11 +70,11 @@
                                 </el-form-item>
                                 <el-form-item label="员工页面版权链接">
                                     <el-input class="currency-width" v-model="ruleForm.copyright_url"
-                                              placeholder="例如:https://www.baidu.com"></el-input>
+                                        placeholder="例如:https://www.baidu.com"></el-input>
                                 </el-form-item>
                                 <el-form-item label="员工登陆文字自定义">
                                     <el-input class="currency-width" v-model="ruleForm.name"
-                                              placeholder="例如:员工登陆" maxlength="9" show-word-limit></el-input>
+                                        placeholder="例如:员工登陆" maxlength="9" show-word-limit></el-input>
                                 </el-form-item>
                             </el-col>
                         </el-row>
@@ -93,9 +94,11 @@
                 ruleForm: {},
                 permissions: [],
                 rules: {
-                    name: [
-                        {required: true, message: '请输入角色名称', trigger: 'change'},
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请输入角色名称',
+                        trigger: 'change'
+                    }, ]
                 },
                 treeLoading: false,
                 btnLoading: false,
@@ -151,7 +154,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getSetting();
         }
     });

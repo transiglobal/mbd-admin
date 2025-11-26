@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-poster');
@@ -106,6 +107,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #ff4544;
         margin-left: 10px;
     }
+
     .doit {
         position: absolute;
         right: 10px;
@@ -128,6 +130,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         top: 100%;
         left: 0;
     }
+
     .required-icon .el-form-item__label:before {
         content: '*';
         color: #F56C6C;
@@ -137,12 +140,13 @@ Yii::$app->loadViewComponent('app-rich-text');
     .exchange-setting .el-input {
         height: 34px;
         margin: 0 10px;
-        width: 200px; 
+        width: 200px;
     }
 
     .exchange-setting .el-input input {
         height: 34px;
     }
+
     .reset {
         position: absolute;
         top: 1px;
@@ -161,23 +165,23 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <el-form-item label="使用说明">
                                 <div flex="dir:left cross:center">
                                     <el-switch v-model="form.is_rules" :active-value="1"
-                                           :inactive-value="0"></el-switch>
+                                        :inactive-value="0"></el-switch>
                                     <el-button @click="dialogVisible = true;" type="text" style="margin-left: 20px">查看图例</el-button>
                                 </div>
                                 <div v-if="form.is_rules == 1" style="padding-top: 10px;">
-                                    <app-rich-text  style="width: 490px;" v-model="form.rules"></app-rich-text>
+                                    <app-rich-text style="width: 490px;" v-model="form.rules"></app-rich-text>
                                 </div>
                             </el-form-item>
                             <el-form-item>
                                 <template slot='label'>
                                     <span>兑换码防刷</span>
                                     <el-tooltip effect="dark" content="在兑换中心设置某个用户在N分钟内输入N次错误冻结N小时"
-                                            placement="top">
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </template>
                                 <el-switch v-model="form.is_anti_brush" :active-value="1"
-                                           :inactive-value="0"></el-switch>
+                                    :inactive-value="0"></el-switch>
                                 <div flex="dir:left cross:center" v-if="form.is_anti_brush == 1" style="padding-top: 10px;">
                                     <div>
                                         <el-input type="number" oninput="this.value = this.value.replace(/[^0-9]/g, '');" min="0" style="margin-left: 0;" v-model="form.anti_brush_minute">
@@ -198,7 +202,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     </div>
                                 </div>
                             </el-form-item>
-<!--                             <el-form-item>
+                            <!--                             <el-form-item>
                                 <template slot='label'>
                                     <span>限制兑换次数</span>
                                     <el-tooltip effect="dark" content="每个用户每天能成功兑换的次数"
@@ -235,7 +239,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <div slot="header">跳转设置</div>
                             <el-form-item label="兑换中心跳转礼品卡开关">
                                 <el-switch v-model="form.is_to_gift" :active-value="1"
-                                           :inactive-value="0"></el-switch>
+                                    :inactive-value="0"></el-switch>
                                 <div style="position: relative;margin-top: 10px" v-if="form.is_to_gift == 1">
                                     <app-attachment :multiple="false" :max="1" @selected="toGiftPic">
                                         <el-tooltip class="item" effect="dark" content="建议尺寸:54*54" placement="top">
@@ -244,32 +248,32 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     </app-attachment>
                                     <div style="margin-top: 10px;position: relative">
                                         <app-image width="100px"
-                                                   height="100px"
-                                                   mode="aspectFill"
-                                                   :src="form.to_gift_pic">
-                                            </app-image>
-                                        </div>
-                                        <el-button size="mini" @click="resetImg(2)" class="reset" type="primary">恢复默认</el-button>
+                                            height="100px"
+                                            mode="aspectFill"
+                                            :src="form.to_gift_pic">
+                                        </app-image>
                                     </div>
+                                    <el-button size="mini" @click="resetImg(2)" class="reset" type="primary">恢复默认</el-button>
+                                </div>
                             </el-form-item>
                             <el-form-item label="礼品卡跳转兑换中心开关">
-                                    <el-switch v-model="form.is_to_exchange" :active-value="1"
-                                           :inactive-value="0"></el-switch>
-                                    <div style="position: relative;margin-top: 10px" v-if="form.is_to_exchange == 1">
-                                        <app-attachment :multiple="false" :max="1" @selected="toExchangePic">
-                                            <el-tooltip class="item" effect="dark" content="建议尺寸:54*54" placement="top">
-                                                <el-button size="mini">选择图标</el-button>
-                                            </el-tooltip>
-                                        </app-attachment>
-                                        <div style="margin-top: 10px;position: relative">
-                                            <app-image width="100px"
-                                                       height="100px"
-                                                       mode="aspectFill"
-                                                       :src="form.to_exchange_pic">
-                                            </app-image>
-                                        </div>
-                                        <el-button size="mini" @click="resetImg(1)" class="reset" type="primary">恢复默认</el-button>
+                                <el-switch v-model="form.is_to_exchange" :active-value="1"
+                                    :inactive-value="0"></el-switch>
+                                <div style="position: relative;margin-top: 10px" v-if="form.is_to_exchange == 1">
+                                    <app-attachment :multiple="false" :max="1" @selected="toExchangePic">
+                                        <el-tooltip class="item" effect="dark" content="建议尺寸:54*54" placement="top">
+                                            <el-button size="mini">选择图标</el-button>
+                                        </el-tooltip>
+                                    </app-attachment>
+                                    <div style="margin-top: 10px;position: relative">
+                                        <app-image width="100px"
+                                            height="100px"
+                                            mode="aspectFill"
+                                            :src="form.to_exchange_pic">
+                                        </app-image>
                                     </div>
+                                    <el-button size="mini" @click="resetImg(1)" class="reset" type="primary">恢复默认</el-button>
+                                </div>
                             </el-form-item>
                         </el-card>
                     </app-setting>
@@ -279,29 +283,29 @@ Yii::$app->loadViewComponent('app-rich-text');
                         <div class="mobile-box">
                             <div class="bg-box">
                                 <div class="bg-pic"
-                                     :style="{'background-image':'url('+form.poster.bg_pic.url+')'}"></div>
+                                    :style="{'background-image':'url('+form.poster.bg_pic.url+')'}"></div>
                                 <app-image v-if="form.poster.head.is_show == 1"
-                                           mode="aspectFill"
-                                           radius="50%"
-                                           :style="{
+                                    mode="aspectFill"
+                                    radius="50%"
+                                    :style="{
                                                     position: 'absolute',
                                                     top: form.poster.head.top + 'px',
                                                     left: form.poster.head.left + 'px'}"
-                                           :width='form.poster.head.size + ""'
-                                           :height='form.poster.head.size + ""'
-                                           src="statics/img/mall/poster/default_head.png">
+                                    :width='form.poster.head.size + ""'
+                                    :height='form.poster.head.size + ""'
+                                    src="statics/img/mall/poster/default_head.png">
                                 </app-image>
                                 <span v-if="form.poster.nickname.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                     position: 'absolute',
                                                     top: form.poster.nickname.top + 'px',
                                                     left: form.poster.nickname.left + 'px',
                                                     fontSize: form.poster.nickname.font * 2 + 'px',
                                                     color: form.poster.nickname.color}">
-                                          用户昵称
+                                    用户昵称
                                 </span>
                                 <span v-if="form.poster.exchange_prompt.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.exchange_prompt.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -310,10 +314,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.exchange_prompt.left + 'px',
                                                 fontSize: form.poster.exchange_prompt.font * 2 + 'px',
                                                 color: form.poster.exchange_prompt.color}">
-                                        {{form.poster.exchange_prompt.text}}
+                                    {{form.poster.exchange_prompt.text}}
                                 </span>
                                 <span v-if="form.poster.big_title.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.big_title.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -322,10 +326,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.big_title.left + 'px',
                                                 fontSize: form.poster.big_title.font * 2 + 'px',
                                                 color: form.poster.big_title.color}">
-                                        {{form.poster.big_title.text}}
+                                    {{form.poster.big_title.text}}
                                 </span>
                                 <span v-if="form.poster.big_title.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.small_title.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -334,10 +338,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.small_title.left + 'px',
                                                 fontSize: form.poster.small_title.font * 2 + 'px',
                                                 color: form.poster.small_title.color}">
-                                        {{form.poster.small_title.text}}
+                                    {{form.poster.small_title.text}}
                                 </span>
                                 <span v-if="form.poster.message.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.message.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -346,21 +350,21 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.message.left + 'px',
                                                 fontSize: form.poster.message.font * 2 + 'px',
                                                 color: form.poster.message.color}">
-                                        {{form.poster.message.text}}
+                                    {{form.poster.message.text}}
                                 </span>
                                 <app-image v-if="form.poster.qr_code.is_show == 1"
-                                           mode="aspectFill"
-                                           :radius="form.poster.qr_code.type == 1 ? '50%' : '0%'"
-                                           :style="{
+                                    mode="aspectFill"
+                                    :radius="form.poster.qr_code.type == 1 ? '50%' : '0%'"
+                                    :style="{
                                                     position: 'absolute',
                                                     top: form.poster.qr_code.top + 'px',
                                                     left: form.poster.qr_code.left + 'px'}"
-                                           :width='form.poster.qr_code.size + ""'
-                                           :height='form.poster.qr_code.size + ""'
-                                           src="statics/img/mall/poster/default_qr_code.png">
+                                    :width='form.poster.qr_code.size + ""'
+                                    :height='form.poster.qr_code.size + ""'
+                                    src="statics/img/mall/poster/default_qr_code.png">
                                 </app-image>
                                 <span v-if="form.poster.desc.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.desc.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -369,10 +373,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.desc.left + 'px',
                                                 fontSize: form.poster.desc.font * 2 + 'px',
                                                 color: form.poster.desc.color}">
-                                        {{form.poster.desc.text}}
+                                    {{form.poster.desc.text}}
                                 </span>
                                 <span v-if="form.poster.code.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: form.poster.code.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -381,10 +385,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.code.left + 'px',
                                                 fontSize: form.poster.code.font * 2 + 'px',
                                                 color: form.poster.code.color}">
-                                        {{form.poster.code.text}}
+                                    {{form.poster.code.text}}
                                 </span>
                                 <span v-if="form.poster.valid_time.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
                                                 position: 'absolute',
@@ -392,18 +396,18 @@ Yii::$app->loadViewComponent('app-rich-text');
                                                 left: form.poster.valid_time.left + 'px',
                                                 fontSize: form.poster.valid_time.font * 2 + 'px',
                                                 color: form.poster.valid_time.color}">
-                                        {{form.poster.valid_time.text}}
+                                    {{form.poster.valid_time.text}}
                                 </span>
                             </div>
                         </div>
                         <div class="form-body" flex="dir:top">
                             <div flex="dir:left" style="margin-bottom: 15px">
                                 <app-attachment :multiple="false" :max="1" @selected="picUrl"
-                                                v-model="form.poster.bg_pic.url">
+                                    v-model="form.poster.bg_pic.url">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:750 * 1334"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:750 * 1334"
+                                        placement="top">
                                         <el-button size="mini">
                                             {{form.poster.bg_pic.url ? '更换背景图' : '添加背景图'}}
                                         </el-button>
@@ -411,24 +415,24 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 </app-attachment>
                                 <el-button style="margin-left: 10px;" @click="reset" size="mini">恢复默认</el-button>
                                 <el-button v-if="form.poster.bg_pic.url" @click="removeBgPic()"
-                                           style="margin-left: 10px;"
-                                           type="danger"
-                                           size="mini">
+                                    style="margin-left: 10px;"
+                                    type="danger"
+                                    size="mini">
                                     删除背景
                                 </el-button>
                             </div>
                             <div flex="wrap:wrap" style="width: 100%;">
                                 <div v-for="(item,index) in component"
-                                     @click="componentItemClick(index)"
-                                     class="component-item"
-                                     :class="componentKey == item.key ? 'active' : ''"
-                                     flex="dir:top cross:center main:center">
+                                    @click="componentItemClick(index)"
+                                    class="component-item"
+                                    :class="componentKey == item.key ? 'active' : ''"
+                                    flex="dir:top cross:center main:center">
                                     <img :src="item.icon_url">
                                     <div>{{item.title}}</div>
                                     <img v-if="test(index)"
-                                         @click.stop="componentItemRemove(index)"
-                                         class="component-item-remove"
-                                         src="statics/img/mall/poster/icon_delete.png">
+                                        @click.stop="componentItemRemove(index)"
+                                        class="component-item-remove"
+                                        src="statics/img/mall/poster/icon_delete.png">
                                 </div>
                             </div>
                             <el-card shadow="never" class="box-card" style="width: 100%;">
@@ -439,26 +443,26 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     <template v-if="componentKey == 'head'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=40
-                                                    :max=300
-                                                    v-model="form.poster.head.size"
-                                                    show-input>
+                                                :min=40
+                                                :max=300
+                                                v-model="form.poster.head.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.head.size)
-                                                    v-model="form.poster.head.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.head.size)
+                                                v-model="form.poster.head.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.head.size)
-                                                    v-model="form.poster.head.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.head.size)
+                                                v-model="form.poster.head.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
@@ -466,34 +470,34 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     <template v-else-if="componentKey == 'nickname'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=40
-                                                    v-model="form.poster.nickname.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=40
+                                                v-model="form.poster.nickname.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.nickname.font)
-                                                    v-model="form.poster.nickname.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.nickname.font)
+                                                v-model="form.poster.nickname.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.nickname.font)
-                                                    v-model="form.poster.nickname.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.nickname.font)
+                                                v-model="form.poster.nickname.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.nickname.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.nickname.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -505,26 +509,26 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=30
-                                                    :max=300
-                                                    v-model="form.poster.qr_code.size"
-                                                    show-input>
+                                                :min=30
+                                                :max=300
+                                                v-model="form.poster.qr_code.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.qr_code.size)
-                                                    v-model="form.poster.qr_code.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.qr_code.size)
+                                                v-model="form.poster.qr_code.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.qr_code.size)
-                                                    v-model="form.poster.qr_code.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.qr_code.size)
+                                                v-model="form.poster.qr_code.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
@@ -535,42 +539,42 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.desc.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.desc.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.desc.font)
-                                                    v-model="form.poster.desc.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.desc.font)
+                                                v-model="form.poster.desc.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.desc.font)
-                                                    v-model="form.poster.desc.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.desc.font)
+                                                v-model="form.poster.desc.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.desc.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.desc.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.desc.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.desc.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -578,42 +582,42 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     <template v-else-if="componentKey == 'code'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.code.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.code.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.code.font)
-                                                    v-model="form.poster.code.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.code.font)
+                                                v-model="form.poster.code.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.code.font)
-                                                    v-model="form.poster.code.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.code.font)
+                                                v-model="form.poster.code.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.code.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.code.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.code.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.code.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -624,42 +628,42 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.exchange_prompt.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.exchange_prompt.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.exchange_prompt.font)
-                                                    v-model="form.poster.exchange_prompt.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.exchange_prompt.font)
+                                                v-model="form.poster.exchange_prompt.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.exchange_prompt.font)
-                                                    v-model="form.poster.exchange_prompt.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.exchange_prompt.font)
+                                                v-model="form.poster.exchange_prompt.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.exchange_prompt.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.exchange_prompt.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.exchange_prompt.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.exchange_prompt.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -667,34 +671,34 @@ Yii::$app->loadViewComponent('app-rich-text');
                                     <template v-else-if="componentKey == 'valid_time'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.valid_time.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.valid_time.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.valid_time.font)
-                                                    v-model="form.poster.valid_time.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.valid_time.font)
+                                                v-model="form.poster.valid_time.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.valid_time.font)
-                                                    v-model="form.poster.valid_time.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.valid_time.font)
+                                                v-model="form.poster.valid_time.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.valid_time.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.valid_time.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -704,42 +708,42 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.message.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.message.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.message.font)
-                                                    v-model="form.poster.message.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.message.font)
+                                                v-model="form.poster.message.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.message.font)
-                                                    v-model="form.poster.message.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.message.font)
+                                                v-model="form.poster.message.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.message.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.message.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.message.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.message.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -749,42 +753,42 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="大标题大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.big_title.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.big_title.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.big_title.font)
-                                                    v-model="form.poster.big_title.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.big_title.font)
+                                                v-model="form.poster.big_title.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.big_title.font)
-                                                    v-model="form.poster.big_title.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.big_title.font)
+                                                v-model="form.poster.big_title.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.big_title.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.big_title.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.big_title.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.big_title.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                         <el-form-item label="副标题内容">
@@ -792,49 +796,49 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         </el-form-item>
                                         <el-form-item label="副标题大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="form.poster.small_title.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="form.poster.small_title.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(form.poster.small_title.font)
-                                                    v-model="form.poster.small_title.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(form.poster.small_title.font)
+                                                v-model="form.poster.small_title.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(form.poster.small_title.font)
-                                                    v-model="form.poster.small_title.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(form.poster.small_title.font)
+                                                v-model="form.poster.small_title.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="form.poster.small_title.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="form.poster.small_title.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="form.poster.small_title.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="form.poster.small_title.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
                                 </div>
                             </el-card>
                             <el-button class="poster-button-item" :loading="btnLoading" type="primary"
-                                       @click="submit('form')" size="small">保存
+                                @click="submit('form')" size="small">保存
                             </el-button>
                         </div>
                     </div>
@@ -849,7 +853,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             <img src="./../plugins/exchange/assets/img/rule.png" width="240" alt="">
         </div>
         <span slot="footer" class="dialog-footer">
-        <el-button type="primary" size="small" @click="dialogVisible = false">我知道了</el-button>
+            <el-button type="primary" size="small" @click="dialogVisible = false">我知道了</el-button>
         </span>
     </el-dialog>
 </div>
@@ -874,8 +878,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                     banner: '',
                     poster: {},
                 },
-                component: [
-                    {
+                component: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -943,7 +946,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         computed: {
             // 控制显示的内容
             test() {
-                return function (index) {
+                return function(index) {
                     var isShow = this.form.poster[this.component[index].key].is_show;
                     return isShow == 1 ? true : false;
                 }
@@ -954,9 +957,9 @@ Yii::$app->loadViewComponent('app-rich-text');
         },
         methods: {
             resetImg(index) {
-                if(index == 1) {
+                if (index == 1) {
                     this.form.to_exchange_pic = this.default_setting.to_exchange_pic
-                }else {
+                } else {
                     this.form.to_gift_pic = this.default_setting.to_gift_pic
                 }
             },
@@ -1019,24 +1022,24 @@ Yii::$app->loadViewComponent('app-rich-text');
                 })
             },
             async loadSetting() {
-               try {
-                   this.loading = true;
-                   const e = await request({
-                       params: {
-                           r: 'plugin/exchange/mall/setting'
-                       },
-                       method: 'get'
-                   });
-                   this.loading = false;
-                   if (e.data.code === 0) {
-                       this.form = e.data.data.setting;
-                       this.default_setting = e.data.data.default_setting;
-                       this.default_poster = e.data.data.default_poster;
-                   }
-               } catch (e) {
-                   this.loading = false;
-                   throw new Error(e);
-               }
+                try {
+                    this.loading = true;
+                    const e = await request({
+                        params: {
+                            r: 'plugin/exchange/mall/setting'
+                        },
+                        method: 'get'
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        this.form = e.data.data.setting;
+                        this.default_setting = e.data.data.default_setting;
+                        this.default_poster = e.data.data.default_poster;
+                    }
+                } catch (e) {
+                    this.loading = false;
+                    throw new Error(e);
+                }
             },
         },
     });

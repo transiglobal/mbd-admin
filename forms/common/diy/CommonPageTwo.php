@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -279,7 +279,7 @@ class CommonPageTwo extends Model
         if ($pageId) {
             $query->andWhere(['id' => $pageId]);
         } elseif ($isIndex) {
-//            $query->findInSet(\Yii::$app->appPlatform, 'platform');
+            //            $query->findInSet(\Yii::$app->appPlatform, 'platform');
             $query->andWhere([
                 'or',
                 'find_in_set(\'' . \Yii::$app->appPlatform . '\', `platform`)',
@@ -859,7 +859,7 @@ class CommonPageTwo extends Model
 
     //视频
     public function sVideo(bool $is_show, array $arr)
-    {        
+    {
         if ($is_show) {
             $diyVideoForm = new DiyVideoForm();
             $arr['data'] = $diyVideoForm->getNewData($arr['data']);

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -36,8 +36,15 @@ class LibraryEditForm extends Model
     {
         return [
             [['name', 'rewards', 'expire_type', 'mode', 'code_format'], 'required'],
-            [['expire_start_day', 'expire_end_day', 'mode', 'id',
-                'is_limit', 'limit_user_num', 'limit_user_success_num'], 'integer'],
+            [[
+                'expire_start_day',
+                'expire_end_day',
+                'mode',
+                'id',
+                'is_limit',
+                'limit_user_num',
+                'limit_user_success_num'
+            ], 'integer'],
             [['remark'], 'string'],
             [['rewards'], 'trim'],
             [['expire_start_time', 'expire_end_time'], 'safe'],

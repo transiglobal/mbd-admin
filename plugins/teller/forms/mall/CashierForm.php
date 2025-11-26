@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -63,7 +64,7 @@ class CashierForm extends Model
 
         $cashiers = $query->with('store', 'creator', 'user')->orderBy(['id' => SORT_DESC])->page($pagination)->all();
 
-        $list = array_map(function($cashier) {
+        $list = array_map(function ($cashier) {
             return [
                 'id' => $cashier->id,
                 'number' => $cashier->number,
@@ -124,7 +125,7 @@ class CashierForm extends Model
                     'cashier' => $cashier,
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -162,7 +163,7 @@ class CashierForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -201,7 +202,7 @@ class CashierForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -247,7 +248,7 @@ class CashierForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

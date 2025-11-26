@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -87,8 +87,13 @@ class OrderCommentsForm extends Model
         }
         switch ($this->type) {
             case 1:
-                $query->keyword($this->keyword, ['or', [
-                    'like', 'u.nickname', $this->keyword],
+                $query->keyword($this->keyword, [
+                    'or',
+                    [
+                        'like',
+                        'u.nickname',
+                        $this->keyword
+                    ],
                     ['like', 'o.virtual_user', $this->keyword]
                 ]);
                 break;
@@ -177,8 +182,7 @@ class OrderCommentsForm extends Model
         $newList = [];
         foreach ($list as $item) {
             $newItem = ArrayHelper::toArray($item);
-            $newItem['name'] = $item->goodsWarehouse->name;
-            {
+            $newItem['name'] = $item->goodsWarehouse->name; {
                 $newItem['attr'] = ArrayHelper::toArray($item->attr);
                 foreach ($newItem['attr'] as $k => $v) {
                     $attr_list = (new Goods())->signToAttr($v['sign_id'], $item['attr_groups']);

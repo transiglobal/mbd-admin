@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('pick-link/app-show-link');
@@ -13,12 +14,13 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
 
-    .el-button.change-quit,.el-button.change-success {
+    .el-button.change-quit,
+    .el-button.change-success {
         padding: 10px 5px;
         display: block;
         float: right;
@@ -33,18 +35,18 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -73,45 +75,45 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
         <div class="table-body">
             <div class="input-item">
                 <el-input size="small" placeholder="请输入搜索内容" v-model="keyword" clearable
-                          @clear="search" @keyup.enter.native="search">
+                    @clear="search" @keyup.enter.native="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="100">
+                    prop="id"
+                    label="ID"
+                    width="100">
                 </el-table-column>
                 <el-table-column
-                        label="名称"
-                        width="120">
+                    label="名称"
+                    width="120">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="导航图标"
-                        width="80">
+                    label="导航图标"
+                    width="80">
                     <template slot-scope="scope">
                         <app-image width="35" height="35" mode="aspectFill" :src="scope.row.icon_url"></app-image>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="导航链接">
+                    label="导航链接">
                     <template slot-scope="scope">
-                        <app-show-link :link="scope.row.link ? scope.row.link : {url:scope.row.url}" 
-                                       :is-border="false" :is-padding="false"></app-show-link>
-<!--                        <app-ellipsis :line="1">{{scope.row.url}}</app-ellipsis>-->
+                        <app-show-link :link="scope.row.link ? scope.row.link : {url:scope.row.url}"
+                            :is-border="false" :is-padding="false"></app-show-link>
+                        <!--                        <app-ellipsis :line="1">{{scope.row.url}}</app-ellipsis>-->
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="排序"
-                        width="180">
+                    label="排序"
+                    width="180">
                     <template slot-scope="scope">
                         <div v-if="id != scope.row.id">
                             <el-tooltip class="item" effect="dark" content="排序" placement="top">
@@ -123,30 +125,30 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                          autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px" icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text" style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="change(scope.row)">
+                                icon="el-icon-success" circle @click="change(scope.row)">
                             </el-button>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="是否显示"
-                        width="120">
+                    label="是否显示"
+                    width="120">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchStatus(scope)"
-                                v-model="scope.row.status"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="switchStatus(scope)"
+                            v-model="scope.row.status"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        width="220">
+                    label="操作"
+                    width="220">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" size="small" type="text" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -164,10 +166,10 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
 
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next, jumper"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    layout="prev, pager, next, jumper"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -192,7 +194,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                 this.page = 1;
                 this.getList();
             },
-            
+
             editSort(row) {
                 this.id = row.id;
                 this.sort = row.sort;
@@ -201,7 +203,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
             quit() {
                 this.id = null;
             },
-            
+
             change(row) {
                 let self = this;
                 row.sort = self.sort;
@@ -316,7 +318,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

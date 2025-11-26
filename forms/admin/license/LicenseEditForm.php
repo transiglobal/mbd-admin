@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -101,7 +102,7 @@ class LicenseEditForm extends Model
                 throw new \Exception('备案信息不存在');
             }
 
-            $isExist = License::find()->andWhere(['domain' => $this->domain, 'is_delete' => 0])->andWhere(['!=', 'id' , $this->id])->one();
+            $isExist = License::find()->andWhere(['domain' => $this->domain, 'is_delete' => 0])->andWhere(['!=', 'id', $this->id])->one();
             if ($isExist) {
                 throw new \Exception('域名已存在');
             }

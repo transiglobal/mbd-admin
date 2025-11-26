@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 ?>
@@ -42,7 +43,8 @@
         margin: 0 20px;
     }
 
-    .input-1 .el-input-group__append, .el-input-group__prepend {
+    .input-1 .el-input-group__append,
+    .el-input-group__prepend {
         padding: 0;
     }
 
@@ -50,7 +52,7 @@
         padding: 0;
     }
 
-    .image-dialog .el-dialog__wrapper > div {
+    .image-dialog .el-dialog__wrapper>div {
         margin-top: 25vh !important;
         min-width: 550px;
     }
@@ -63,44 +65,45 @@
             <template v-if="printStatus">
                 <div class="title-box">
                     <span class="text">选择打印商品</span>
-                    <span>(默认全选)</span></div>
+                    <span>(默认全选)</span>
+                </div>
                 <el-table
-                        ref="multipleTable"
-                        :data="orderDetail"
-                        tooltip-effect="dark"
-                        style="width: 100%"
-                        max-height="250"
-                        @selection-change="handleSelectionChange">
+                    ref="multipleTable"
+                    :data="orderDetail"
+                    tooltip-effect="dark"
+                    style="width: 100%"
+                    max-height="250"
+                    @selection-change="handleSelectionChange">
                     <el-table-column
-                            type="selection"
-                            width="55">
+                        type="selection"
+                        width="55">
                     </el-table-column>
                     <el-table-column
-                            label="图片"
-                            width="60">
+                        label="图片"
+                        width="60">
                         <template slot-scope="scope">
                             <app-image width="30" height="30"
-                                       :src="scope.row.goods_info.goods_attr.cover_pic"></app-image>
+                                :src="scope.row.goods_info.goods_attr.cover_pic"></app-image>
                         </template>
                     </el-table-column>
                     <el-table-column
-                            label="名称"
-                            show-overflow-tooltip>
+                        label="名称"
+                        show-overflow-tooltip>
                         <template slot-scope="scope">
                             <el-tag v-if="scope.row.expressRelation" type="success" size="mini">已发货</el-tag>
                             <span>{{scope.row.goods_info.goods_attr.name}}</span>
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="goods_info.goods_attr.number"
-                            label="数量"
-                            width="80"
-                            show-overflow-tooltip>
+                        prop="goods_info.goods_attr.number"
+                        label="数量"
+                        width="80"
+                        show-overflow-tooltip>
                     </el-table-column>
                     <el-table-column
-                            label="规格"
-                            width="120"
-                            show-overflow-tooltip>
+                        label="规格"
+                        width="120"
+                        show-overflow-tooltip>
                         <template slot-scope="scope">
                             <span v-for="attrItem in scope.row.goods_info.attr_list">
                                 {{attrItem.attr_group_name}}:{{attrItem.attr_name}}
@@ -113,28 +116,27 @@
                 <span class="text">选择发货单模板</span>
             </div>
             <el-form label-width="130px"
-                     class="sendForm"
-                     :model="express"
-                     @submit.native.prevent="getExpress"
-                     ref="sendForm">
+                class="sendForm"
+                :model="express"
+                @submit.native.prevent="getExpress"
+                ref="sendForm">
                 <el-form-item class="input-1">
                     <el-input
-                            v-model="keyword"
-                            @keyup.enter.native="getExpress"
-                            clearable
-                            @clear="getExpress"
-                            size="small"
-                            placeholder="请输入模板名称"
-                            class="input-with-select"
-                    >
+                        v-model="keyword"
+                        @keyup.enter.native="getExpress"
+                        clearable
+                        @clear="getExpress"
+                        size="small"
+                        placeholder="请输入模板名称"
+                        class="input-with-select">
                         <el-button style="padding:0" slot="append" icon="el-icon-search"></el-button>
                     </el-input>
                 </el-form-item>
                 <el-table
-                        v-loading="printLoading"
-                        :data="express_list"
-                        max-height="250"
-                        style="width: 100%">
+                    v-loading="printLoading"
+                    :data="express_list"
+                    max-height="250"
+                    style="width: 100%">
                     <el-table-column width="50">
                         <template slot-scope="scope">
                             <el-radio v-model="invoice_template" :label="scope.row.id"></el-radio>
@@ -143,7 +145,7 @@
                     <el-table-column label="图片">
                         <template slot-scope="scope">
                             <image style="width:28px;height:28px;cursor:pointer;" @click="getImg(scope.row)"
-                                   :src="scope.row.cover_pic"/>
+                                :src="scope.row.cover_pic" />
                         </template>
                     </el-table-column>
                     <el-table-column label="发货单模板名称" prop="name"></el-table-column>
@@ -151,7 +153,7 @@
                 <el-form-item style="text-align: right">
                     <el-button size="small" @click="dialogVisible=false">取 消</el-button>
                     <el-button size="small" type="primary"
-                               @click="print()">
+                        @click="print()">
                         打印
                     </el-button>
                 </el-form-item>
@@ -159,17 +161,16 @@
         </el-dialog>
         <div class="image-dialog">
             <el-dialog
-                    :title="template_name"
-                    :visible.sync="imageVisible"
-                    width="18%"
-            >
+                :title="template_name"
+                :visible.sync="imageVisible"
+                width="18%">
                 <div style="width: 100%; position: relative;padding-top: 35px;">
                     <image style="width: 100%;position: relative;left: 50%;transform: translateX(-50%);"
-                           :src="image_url"></image>
+                        :src="image_url"></image>
                 </div>
                 <span slot="footer" class="dialog-footer">
-                <el-button type="primary" @click="imageVisible = false" size="small">我知道了</el-button>
-            </span>
+                    <el-button type="primary" @click="imageVisible = false" size="small">我知道了</el-button>
+                </span>
             </el-dialog>
         </div>
     </div>
@@ -185,7 +186,7 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -207,7 +208,7 @@
             },
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openExpress();
                     if (this.printStatus) {
@@ -218,7 +219,7 @@
                     this.keyword = '';
                 }
             },
-            keyword: function (newVal) {
+            keyword: function(newVal) {
                 this.getExpress();
             }
         },

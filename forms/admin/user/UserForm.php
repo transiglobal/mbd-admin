@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -145,7 +146,7 @@ class UserForm extends Model
                 $all = json_decode($detail['adminInfo']['permissions'], true);
                 $newAll = array_flip($all);
 
-                
+
                 foreach ($permissions['mall'] as $item) {
                     if (isset($newAll[$item['name']])) {
                         $mallPermissions[] = $item['name'];
@@ -157,8 +158,7 @@ class UserForm extends Model
                         $pluginPermissions[] = $item['name'];
                     }
                 }
-            }catch(\Exception $exception) {
-
+            } catch (\Exception $exception) {
             }
 
             $detail['adminInfo']['mall_permissions'] = $mallPermissions;
@@ -267,7 +267,7 @@ class UserForm extends Model
             if (!$res) {
                 throw new \Exception($this->getErrorMsg($userIdentity));
             }
-            
+
             $res = Mall::updateAll([
                 'is_disable' => 1,
             ], [
@@ -298,23 +298,23 @@ class UserForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-//        $app_admin = false;
-//        $permission_arr = \Yii::$app->role->getPermission();
-//        if (!is_array($permission_arr) && $permission_arr) {
-//            $app_admin = true;
-//        } else {
-//            foreach ($permission_arr as $value) {
-//                if ($value == 'app_admin') {
-//                    $app_admin = true;
-//                }
-//            }
-//        }
-//        if (!$app_admin) {
-//            return [
-//                'code' => ApiCode::CODE_ERROR,
-//                'msg' => '无权限操作',
-//            ];
-//        }
+        //        $app_admin = false;
+        //        $permission_arr = \Yii::$app->role->getPermission();
+        //        if (!is_array($permission_arr) && $permission_arr) {
+        //            $app_admin = true;
+        //        } else {
+        //            foreach ($permission_arr as $value) {
+        //                if ($value == 'app_admin') {
+        //                    $app_admin = true;
+        //                }
+        //            }
+        //        }
+        //        if (!$app_admin) {
+        //            return [
+        //                'code' => ApiCode::CODE_ERROR,
+        //                'msg' => '无权限操作',
+        //            ];
+        //        }
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $userIdentity = UserIdentity::find()->where(['user_id' => $this->id])->one();

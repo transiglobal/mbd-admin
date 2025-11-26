@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/16 16:27
  */
@@ -111,7 +112,7 @@ class Payment extends Component
                     $appendPayTypes[] = static::PAY_TYPE_TOUTIAO;
                     $appendPayTypes[] = static::PAY_TYPE_WECHAT_H5;
                     $appendPayTypes[] = static::PAY_TYPE_ALIPAY_H5;
-//                    $appendPayTypes[] = static::PAY_TYPE_UNIONPAY;
+                    //                    $appendPayTypes[] = static::PAY_TYPE_UNIONPAY;
                     unset($supportPayTypes[$index]);
                     break;
                 }
@@ -152,9 +153,11 @@ class Payment extends Component
         }
 
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array($payType, $supportPayTypes)) {
+            && !in_array($payType, $supportPayTypes)
+        ) {
             if ($paymentOrderUnion->amount != 0) { // 订单金额为0时使用余额支付
                 throw new PaymentException('该订单不支持此支付方式。');
             }
@@ -414,7 +417,7 @@ class Payment extends Component
                     'total_fee' => $paymentOrderUnion->amount * 100,
                     'auth_code' => $this->auth_code,
                 ]);
-                
+
                 $data = array_merge([
                     'id' => $paymentOrderUnion->id
                 ], $payData);
@@ -450,7 +453,7 @@ class Payment extends Component
                 ]);
 
                 $payData = $aop->execute($request)->getData();
-                
+
                 $data = array_merge([
                     'id' => $paymentOrderUnion->id
                 ], $payData);
@@ -482,9 +485,11 @@ class Payment extends Component
             throw new PaymentException('订单已支付。');
         }
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array(static::PAY_TYPE_BALANCE, $supportPayTypes)) {
+            && !in_array(static::PAY_TYPE_BALANCE, $supportPayTypes)
+        ) {
             if ($paymentOrderUnion->amount != 0) { // 订单金额为0时可以使用余额支付
                 throw new PaymentException('暂不支持余额支付。');
             }
@@ -506,7 +511,7 @@ class Payment extends Component
                 throw new PaymentException('请输入支付密码');
             }
 
-            if (!\Yii::$app->getSecurity()->validatePassword($pay_number, $userInfo->pay_password)){
+            if (!\Yii::$app->getSecurity()->validatePassword($pay_number, $userInfo->pay_password)) {
                 throw new \Exception('支付密码错误');
             }
         }
@@ -585,7 +590,7 @@ class Payment extends Component
     {
         $rechargeForm = new RechargeSettingForm();
         $rechargeSetting = $rechargeForm->setting();
-        
+
         return $rechargeSetting['is_pay_password'] ? true : false;
     }
 
@@ -606,9 +611,11 @@ class Payment extends Component
             throw new PaymentException('订单已支付。');
         }
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array(static::PAY_TYPE_CASH, $supportPayTypes)) {
+            && !in_array(static::PAY_TYPE_CASH, $supportPayTypes)
+        ) {
             if ($paymentOrderUnion->amount != 0) { // 订单金额为0时可以使用现金支付
                 throw new PaymentException('暂不支持现金支付。');
             }
@@ -641,7 +648,7 @@ class Payment extends Component
                     'notifyClass' => $paymentOrder->notify_class,
                     'payType' => static::PAY_TYPE_CASH,
                 ]);
-                
+
                 try {
                     $notifyObject->notify($po);
                 } catch (\Exception $exception) {
@@ -673,9 +680,11 @@ class Payment extends Component
             throw new PaymentException('订单已支付。');
         }
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array(static::PAY_TYPE_POS, $supportPayTypes)) {
+            && !in_array(static::PAY_TYPE_POS, $supportPayTypes)
+        ) {
             if ($paymentOrderUnion->amount != 0) { // 订单金额为0时可以使用现金支付
                 throw new PaymentException('暂不支持Pos支付。');
             }
@@ -708,7 +717,7 @@ class Payment extends Component
                     'notifyClass' => $paymentOrder->notify_class,
                     'payType' => static::PAY_TYPE_POS,
                 ]);
-                
+
                 try {
                     $notifyObject->notify($po);
                 } catch (\Exception $exception) {
@@ -740,9 +749,11 @@ class Payment extends Component
             throw new PaymentException('待支付订单不存在。');
         }
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array(static::PAY_TYPE_HUODAO, $supportPayTypes)) {
+            && !in_array(static::PAY_TYPE_HUODAO, $supportPayTypes)
+        ) {
             throw new PaymentException('暂不支持货到付款。');
         }
         $t = \Yii::$app->db->beginTransaction();
@@ -808,9 +819,11 @@ class Payment extends Component
             throw new PaymentException('订单已支付。');
         }
         $supportPayTypes = (array)$paymentOrderUnion->decodeSupportPayTypes($paymentOrderUnion->support_pay_types);
-        if (!empty($supportPayTypes)
+        if (
+            !empty($supportPayTypes)
             && is_array($supportPayTypes)
-            && !in_array(static::PAY_TYPE_BALANCE, $supportPayTypes)) {
+            && !in_array(static::PAY_TYPE_BALANCE, $supportPayTypes)
+        ) {
             if ($paymentOrderUnion->amount != 0) { // 订单金额为0时可以使用余额支付
                 throw new PaymentException('暂不支持余额支付。');
             }
@@ -1024,7 +1037,8 @@ class Payment extends Component
         }
 
         $model = \app\models\PaymentTransfer::find()->where([
-            'order_no' => $paymentTransfer->orderNo, 'user_id' => $paymentTransfer->user->id,
+            'order_no' => $paymentTransfer->orderNo,
+            'user_id' => $paymentTransfer->user->id,
             'mall_id' => $paymentTransfer->user->mall_id
         ])->one();
 

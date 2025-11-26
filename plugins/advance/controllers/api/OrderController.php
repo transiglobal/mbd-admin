@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -81,9 +82,10 @@ class OrderController extends ApiController
     }
 
     //定金付款
-    public function  actionPayData(){
-        $form=new AdvanceOrderPayForm();
-        $form->attributes=\Yii::$app->request->post();
+    public function  actionPayData()
+    {
+        $form = new AdvanceOrderPayForm();
+        $form->attributes = \Yii::$app->request->post();
         return $this->asJson($form->getResponseData());
     }
 }

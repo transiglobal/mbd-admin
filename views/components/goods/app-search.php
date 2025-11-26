@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $mchId = Yii::$app->user->identity->mch_id;
@@ -69,22 +70,22 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 <div flex="cross:center" style="height: 32px;">商品类型：</div>
                 <el-select @change="getList" v-model="search.type" style="width: 150px;" placeholder="请选择" size="small">
                     <el-option
-                            label="全部"
-                            value="">
+                        label="全部"
+                        value="">
                     </el-option>
                     <el-option
-                            label="实体商品"
-                            value="goods">
+                        label="实体商品"
+                        value="goods">
                     </el-option>
                     <el-option
-                            v-if="(is_show_ecard && !is_mch)"
-                            label="虚拟商品"
-                            value="ecard">
+                        v-if="(is_show_ecard && !is_mch)"
+                        label="虚拟商品"
+                        value="ecard">
                     </el-option>
                     <el-option
-                             v-if="is_show_form_goods"
-                            label="定制商品"
-                            value="form-goods">
+                        v-if="is_show_form_goods"
+                        label="定制商品"
+                        value="form-goods">
                     </el-option>
                 </el-select>
             </div>
@@ -95,21 +96,21 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             <div class="div-box" flex="dir:left">
                 <div flex="cross:center" style="height: 32px;">{{dateLabel}}：</div>
                 <el-date-picker
-                        size="small"
-                        @change="changeTime"
-                        v-model="datetime"
-                        type="datetimerange"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        range-separator="至"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期">
+                    size="small"
+                    @change="changeTime"
+                    v-model="datetime"
+                    type="datetimerange"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期">
                 </el-date-picker>
             </div>
             <div v-if="isShowSearch" class="input-item div-box" flex="cross-center">
                 <div>
                     <el-input @keyup.enter.native="toSearch" size="small" :placeholder="placeHolder"
-                              v-model="search.keyword" clearable
-                              @clear="toSearch">
+                        v-model="search.keyword" clearable
+                        @clear="toSearch">
                         <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
                     </el-input>
                 </div>
@@ -126,7 +127,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
         props: {
             newSearch: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {
                         keyword: '',
                         status: '-1',
@@ -141,9 +142,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             tabs: {
                 type: Array,
-                default: function () {
-                    return [
-                        {
+                default: function() {
+                    return [{
                             name: '全部',
                             value: '-1'
                         },
@@ -249,8 +249,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 this.getList();
             },
             checkClear() {
-                if (this.search.keyword || (this.search.cats && this.search.cats.length > 0)
-                    || (this.search.date_start && this.search.date_end)) {
+                if (this.search.keyword || (this.search.cats && this.search.cats.length > 0) ||
+                    (this.search.date_start && this.search.date_end)) {
                     this.isShowClear = true;
                 } else {
                     this.isShowClear = false;

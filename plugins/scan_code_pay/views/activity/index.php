@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -61,7 +62,7 @@
                 <span>买单设置</span>
                 <div style="float: right;margin-top: -5px">
                     <el-button type="primary" size="small"
-                               @click="$navigate({r: 'plugin/scan_code_pay/mall/activity/edit'})">
+                        @click="$navigate({r: 'plugin/scan_code_pay/mall/activity/edit'})">
                         添加活动
                     </el-button>
                 </div>
@@ -70,7 +71,7 @@
         <div class="table-body">
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入活动名称搜索" v-model="keyword" clearable
-                          @clear="search">
+                    @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
@@ -81,16 +82,16 @@
                 <el-table-column prop="status" label="状态(是否启用)" width="150">
                     <template slot-scope="scope">
                         <el-switch :active-value="1"
-                                   :inactive-value="0"
-                                   @change="switchDefault(scope.row)"
-                                   v-model="scope.row.status">
+                            :inactive-value="0"
+                            @change="switchDefault(scope.row)"
+                            v-model="scope.row.status">
                         </el-switch>
                     </template>
                 </el-table-column>
-                <el-table-column fixed="right"  label="操作" width="200">
+                <el-table-column fixed="right" label="操作" width="200">
                     <template slot-scope="scope">
                         <el-button circle size="mini" type="text"
-                                   @click="$navigate({r: 'plugin/scan_code_pay/mall/activity/edit',activity_id:scope.row.id})">
+                            @click="$navigate({r: 'plugin/scan_code_pay/mall/activity/edit',activity_id:scope.row.id})">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -106,7 +107,7 @@
             </el-table>
             <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination hide-on-single-page @current-change="pageChange" background layout="prev, pager, next, jumper"
-                               :page-size="pagination.pageSize" :total="pagination.total_count"></el-pagination>
+                    :page-size="pagination.pageSize" :total="pagination.total_count"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -145,12 +146,11 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
 
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -159,7 +159,9 @@
                         params: {
                             r: 'plugin/scan_code_pay/mall/activity/destroy'
                         },
-                        data: {activity_id: column.id},
+                        data: {
+                            activity_id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         this.listLoading = false;
@@ -199,7 +201,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

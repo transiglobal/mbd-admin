@@ -1,9 +1,11 @@
 <?php
+
 /**
-* link: http://www.mgy.cn/
-* copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
-* author: xay
-*/
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
+ * author: xay
+ */
+
 namespace app\forms\mall\topic;
 
 use app\core\response\ApiCode;
@@ -29,9 +31,9 @@ class TopicTypeForm extends Model
     public function rules()
     {
         return [
-            [['sort', 'is_delete','id', 'status'], 'integer'],
+            [['sort', 'is_delete', 'id', 'status'], 'integer'],
             [['name'], 'string', 'max' => 255],
-            [['is_delete', 'sort','status'], 'default', 'value' => 0],
+            [['is_delete', 'sort', 'status'], 'default', 'value' => 0],
             [['sort'], 'integer', 'min' => 0, 'max' => 999999999],
             [['page'], 'default', 'value' => 1],
             [['page_size'], 'default', 'value' => 10],
@@ -70,11 +72,11 @@ class TopicTypeForm extends Model
             ['like', 'id', $this->keyword]
         ])
             ->keyword($this->type === 'link', ['status' => 1])
-                ->page($pagination, $this->page_size)
-                ->orderBy('sort ASC,id DESC')
-                ->all();
+            ->page($pagination, $this->page_size)
+            ->orderBy('sort ASC,id DESC')
+            ->all();
 
-        $newList = array_map(function($item) {
+        $newList = array_map(function ($item) {
             return [
                 'id' => $item->id,
                 'name' => $item->name,
@@ -149,7 +151,6 @@ class TopicTypeForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -181,7 +182,6 @@ class TopicTypeForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功'
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -197,7 +197,7 @@ class TopicTypeForm extends Model
             return $this->getErrorResponse();
         }
 
-        $topicType = TopicType::findOne(['mall_id' => \Yii::$app->mall->id,'id' => $this->id]);
+        $topicType = TopicType::findOne(['mall_id' => \Yii::$app->mall->id, 'id' => $this->id]);
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => (object)$topicType
@@ -237,7 +237,7 @@ class TopicTypeForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage()

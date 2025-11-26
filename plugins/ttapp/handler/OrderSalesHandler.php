@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -29,7 +30,7 @@ class OrderSalesHandler extends OrderSalesHandlerClass
 
             $plugin = \Yii::$app->plugin->getPlugin('ttapp');
             $plugin->settle($ttOrder);
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('分账异常');
             \Yii::error($exception);
         }

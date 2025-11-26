@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -32,7 +33,7 @@ class OrderSalesEventHandler extends OrderSalesHandlerClass
     public $new_send_data = [];
 
     protected function action()
-    {    
+    {
         $diyForm = DiyForm::find()->andWhere(['order_no' => $this->event->order->order_no])->one();
         if (!$diyForm) {
             throw new \Exception('form订单不存在');
@@ -41,7 +42,7 @@ class OrderSalesEventHandler extends OrderSalesHandlerClass
         $this->extra_attributes = json_decode($diyForm->extra_attributes, true);
 
         parent::action();
-        
+
         $this->sendDiyMember();
         $this->sendLotteryNumber();
 
@@ -57,7 +58,7 @@ class OrderSalesEventHandler extends OrderSalesHandlerClass
             if (!$res) {
                 throw new \Exception((new Model())->getErrorMsg($this->diy_form));
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('过售后保存赠送信息异常');
             \Yii::error($exception);
         }

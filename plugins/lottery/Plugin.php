@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -66,11 +67,11 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ]
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/lottery/mall/lottery/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/lottery/mall/lottery/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             $this->getStatisticsMenus(false)
         ];
     }
@@ -156,7 +157,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/lottery/mall/lottery',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                         'page_url_text' => '奖品列表'
                     ]
                 ],

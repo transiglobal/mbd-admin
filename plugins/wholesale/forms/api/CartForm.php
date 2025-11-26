@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -35,8 +36,8 @@ class CartForm extends Model
     public function rules()
     {
         return [
-//            [['goods_id', 'num'], 'integer'],
-//            [['attr_id'], 'safe'],
+            //            [['goods_id', 'num'], 'integer'],
+            //            [['attr_id'], 'safe'],
             [['attr'], 'string'],
         ];
     }
@@ -248,18 +249,18 @@ class CartForm extends Model
     public function getCartExtraData($goods_id)
     {
         $data = [
-            'up_num' => 0,//起购数
-            'limit_num' => 0,//限购数
-            'discount_type' => 0,//优惠方式，0折扣，1减钱
-            'discount_rules' => ''//优惠规则
+            'up_num' => 0, //起购数
+            'limit_num' => 0, //限购数
+            'discount_type' => 0, //优惠方式，0折扣，1减钱
+            'discount_rules' => '' //优惠规则
         ];
         $goods_info = WholesaleGoods::findOne(['goods_id' => $goods_id, 'is_delete' => 0]);
         if (!empty($goods_info)) {
             $data = [
-                'up_num' => $goods_info->rise_num ?? 0,//起购数
-                'limit_num' => 0,//限购数
-                'discount_type' => $goods_info->type ?? 0,//优惠方式，0折扣，1减钱
-                'discount_rules' => json_decode($goods_info->wholesale_rules ?? [], true)//优惠规则
+                'up_num' => $goods_info->rise_num ?? 0, //起购数
+                'limit_num' => 0, //限购数
+                'discount_type' => $goods_info->type ?? 0, //优惠方式，0折扣，1减钱
+                'discount_rules' => json_decode($goods_info->wholesale_rules ?? [], true) //优惠规则
             ];
         }
 

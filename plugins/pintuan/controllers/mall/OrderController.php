@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -55,8 +56,10 @@ class OrderController extends Controller
             $form->attributes = \Yii::$app->request->get();
             $res = $form->setSign(\Yii::$app->plugin->getCurrentPlugin()->getName())->search();
             $order = $res['data']['order'];
-            if ($order['orderRelation']['pintuanOrder']['status'] == 1 ||
-                $order['orderRelation']['pintuanOrder']['status'] == 3) {
+            if (
+                $order['orderRelation']['pintuanOrder']['status'] == 1 ||
+                $order['orderRelation']['pintuanOrder']['status'] == 3
+            ) {
                 $order['is_send_show'] = 0;
                 $order['is_cancel_show'] = 0;
                 $order['is_clerk_show'] = 0;
@@ -88,7 +91,7 @@ class OrderController extends Controller
 
     public function actionCreateJob()
     {
-        $orderId = [1,2,3];
+        $orderId = [1, 2, 3];
         $pintuanOrders = PintuanOrders::find()->where([
             'mall_id' => \Yii::$app->mall->id,
             'id' => $orderId,
@@ -101,7 +104,7 @@ class OrderController extends Controller
             \Yii::$app->queue->delay(0)
                 ->push(new PintuanCreatedOrderJob([
                     'pintuan_order_id' => $pintuanOrder->id,
-            ]));
+                ]));
         }
 
         return '成功执行' . $count . '条';

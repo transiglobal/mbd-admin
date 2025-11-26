@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -83,7 +84,7 @@ class BuyOrderForm extends Model
             'b.is_delete' => 0,
         ])->select('order_id');
 
-//        dd($this->keyword);
+        //        dd($this->keyword);
         $list = Order::find()->alias('o')->where([
             'o.is_pay' => 1,
             'o.mall_id' => \Yii::$app->mall->id,
@@ -130,7 +131,6 @@ class BuyOrderForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -54,7 +55,7 @@
                         </template>
                     </el-table-column>
                 </el-table>
-                 <div style="text-align: right;margin: 20px 0;">
+                <div style="text-align: right;margin: 20px 0;">
                     <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper" :page-count="pageCount"></el-pagination>
                 </div>
             </el-tabs>
@@ -62,90 +63,92 @@
     </el-card>
 </div>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            form: [],
-            date: '',
-            page: 1,
-            listLoading: false,
-            status: '0',
-            pageCount: 10
-        };
-    },
-    methods: {
-        //格式化
-        subPriceFormatter(row) {
-            if (row.type == 2) {
-                return '优惠：' + row.sub_price + '元';
-            } else {
-                return row.discount + '折';
-            }
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                form: [],
+                date: '',
+                page: 1,
+                listLoading: false,
+                status: '0',
+                pageCount: 10
+            };
         },
-        timeFormatter(row) {
-            return row.start_time + `--` + row.end_time;
-        },
+        methods: {
+            //格式化
+            subPriceFormatter(row) {
+                if (row.type == 2) {
+                    return '优惠：' + row.sub_price + '元';
+                } else {
+                    return row.discount + '折';
+                }
+            },
+            timeFormatter(row) {
+                return row.start_time + `--` + row.end_time;
+            },
 
-        UseFormatter(row) {
-            return row.is_use==1 ? '已使用' : (new Date(row.end_time).valueOf() < new Date().valueOf() ? '已过期' : '未使用');
-        },
+            UseFormatter(row) {
+                return row.is_use == 1 ? '已使用' : (new Date(row.end_time).valueOf() < new Date().valueOf() ? '已过期' : '未使用');
+            },
 
-        //
-        search() {
-            this.page = 1;
-            this.getList();
-        },
-        pagination(currentPage) {
-            this.page = currentPage;
-            this.getList();
-        },
-        //删除
-        destroy: function(column) {
-            this.$confirm('确认删除该记录吗?', '提示', {
-                type: 'warning'
-            }).then(() => {
+            //
+            search() {
+                this.page = 1;
+                this.getList();
+            },
+            pagination(currentPage) {
+                this.page = currentPage;
+                this.getList();
+            },
+            //删除
+            destroy: function(column) {
+                this.$confirm('确认删除该记录吗?', '提示', {
+                    type: 'warning'
+                }).then(() => {
+                    this.listLoading = true;
+                    request({
+                        params: {
+                            r: 'mall/user/coupon-destroy'
+                        },
+                        data: {
+                            id: column.id
+                        },
+                        method: 'post'
+                    }).then(e => {
+                        if (e.data.code === 0) {
+                            location.reload();
+                        }
+                    }).catch(e => {
+                        this.listLoading = false;
+                    });
+                });
+            },
+
+            getList() {
                 this.listLoading = true;
                 request({
                     params: {
-                        r: 'mall/user/coupon-destroy'
+                        r: 'mall/user/coupon',
+                        user_id: getQuery('user_id'),
+                        status: this.status,
+                        date: this.date,
+                        page: this.page,
                     },
-                    data: { id: column.id },
-                    method: 'post'
                 }).then(e => {
-                    if (e.data.code === 0) {
-                        location.reload();
-                    }
-                }).catch(e => {
                     this.listLoading = false;
+                    if (e.data.code == 0) {
+                        this.form = e.data.data.list;
+                        this.pageCount = e.data.data.pagination.page_count;
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
                 });
-            });
+            },
         },
 
-        getList() {
-            this.listLoading = true;
-            request({
-                params: {
-                    r: 'mall/user/coupon',
-                    user_id: getQuery('user_id'),
-                    status: this.status,
-                    date: this.date,
-                    page: this.page,
-                },
-            }).then(e => {
-                this.listLoading = false;
-                if (e.data.code == 0) {
-                    this.form = e.data.data.list;
-                    this.pageCount = e.data.data.pagination.page_count;
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            });
-        },
-    },
-
-    mounted() {
-        this.getList();
-    }
-})
+        mounted() {
+            this.getList();
+        }
+    })
 </script>

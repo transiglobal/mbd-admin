@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -182,14 +183,14 @@ class IndexForm extends Model
             } else {
                 $mchIdList = [];
             }
-            
+
             $data = $this->getShopStatus($mchIdList);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => $data
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -258,7 +259,6 @@ class IndexForm extends Model
                 if ($data['is_open'] == 1) {
                     $data['is_open'] = $sign ? 1 : 2;
                 }
-
             }
         } else {
             // 设置自动开业时间
@@ -276,15 +276,15 @@ class IndexForm extends Model
 
     private function checkTime($time, $timeBetween, $weekList)
     {
-        $dayStr = date('Y-m-d ',time()); // 当天日期
-        $beforeDayStr = date('Y-m-d ',time() - 86000);// 前一天日期
-        $lastDayStr = date('Y-m-d ',time() + 86000);// 后一天日期
+        $dayStr = date('Y-m-d ', time()); // 当天日期
+        $beforeDayStr = date('Y-m-d ', time() - 86000); // 前一天日期
+        $lastDayStr = date('Y-m-d ', time() + 86000); // 后一天日期
 
         $week = date('w'); // 当天星期
         $beforeWeek = date('w', strtotime($beforeDayStr)); // 前一天星期
 
-        $timeBegin = strtotime($dayStr.$timeBetween[0]);
-        $timeEnd = strtotime($dayStr.$timeBetween[1]);
+        $timeBegin = strtotime($dayStr . $timeBetween[0]);
+        $timeEnd = strtotime($dayStr . $timeBetween[1]);
 
         $sign = false;
         // 如果是ture 则表示这两个时间范围是跨天时间
@@ -292,15 +292,15 @@ class IndexForm extends Model
             $list = [];
             if (in_array($beforeWeek, $weekList)) {
                 $list[] = [
-                    'time_begin' => strtotime($beforeDayStr.$timeBetween[0]),
-                    'time_end' => strtotime($dayStr.$timeBetween[1])
+                    'time_begin' => strtotime($beforeDayStr . $timeBetween[0]),
+                    'time_end' => strtotime($dayStr . $timeBetween[1])
                 ];
             }
 
             if (in_array($week, $weekList)) {
                 $list[] = [
-                    'time_begin' => strtotime($dayStr.$timeBetween[0]),
-                    'time_end' => strtotime($lastDayStr.$timeBetween[1])
+                    'time_begin' => strtotime($dayStr . $timeBetween[0]),
+                    'time_end' => strtotime($lastDayStr . $timeBetween[1])
                 ];
             }
 

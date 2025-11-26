@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -61,7 +62,7 @@ abstract class BaseGoodsList extends Model
             if ($this->plugin && !in_array($this->plugin, CommonEcard::getCommon()->getSupportEcard())) {
                 $goodsWarehouseCondition[] = ['!=', 'type', 'ecard'];
             }
-            
+
             // 插件拉取商城商品时 忽略定制商品
             if ($this->plugin) {
                 $goodsWarehouseCondition[] = ['!=', 'type', 'form-goods'];
@@ -258,7 +259,6 @@ abstract class BaseGoodsList extends Model
             $newItem = array_merge($newItem, $this->handleGoodsData($item));
             $newItem['confine_count'] = $item->confine_count;
             $newList[] = $newItem;
-
         }
 
         return $newList;

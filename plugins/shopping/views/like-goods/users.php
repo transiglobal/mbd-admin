@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -21,13 +22,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -45,7 +46,7 @@
     }
 
     .table-body .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -104,11 +105,11 @@
                 <div></div>
                 <div>
                     <el-pagination
-                            v-if="pageCount > 0"
-                            @current-change="pagination"
-                            background
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
+                        v-if="pageCount > 0"
+                        @current-change="pagination"
+                        background
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
                     </el-pagination>
                 </div>
             </div>
@@ -140,34 +141,34 @@
                     </div>
                 </div>
                 <el-table
-                        v-loading="userTableLoading"
-                        ref="multipleTable"
-                        :data="users"
-                        tooltip-effect="dark"
-                        style="width: 100%"
-                        @selection-change="handleSelectionUserChange">
+                    v-loading="userTableLoading"
+                    ref="multipleTable"
+                    :data="users"
+                    tooltip-effect="dark"
+                    style="width: 100%"
+                    @selection-change="handleSelectionUserChange">
                     <el-table-column
-                            type="selection"
-                            width="60">
+                        type="selection"
+                        width="60">
                     </el-table-column>
                     <el-table-column
-                            prop="id"
-                            label="ID"
-                            width="100">
+                        prop="id"
+                        label="ID"
+                        width="100">
                     </el-table-column>
                     <el-table-column
-                            label="头像" width="200">
+                        label="头像" width="200">
                         <template slot-scope="scope">
                             <app-image mode="aspectFill" :src="scope.row.userInfo.avatar"></app-image>
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="nickname"
-                            label="昵称">
+                        prop="nickname"
+                        label="昵称">
                     </el-table-column>
                     <el-table-column
-                            label="操作"
-                            width="120">
+                        label="操作"
+                        width="120">
                         <template slot-scope="scope">
                             <el-button @click="shopping(scope.row.id)" type="text" circle size="small">
                                 <el-tooltip class="item" effect="dark" content="添加" placement="top">
@@ -181,11 +182,11 @@
                     <div></div>
                     <div>
                         <el-pagination
-                                v-if="searchUserPageCount > 0"
-                                @current-change="searchUserPagination"
-                                background
-                                layout="prev, pager, next, jumper"
-                                :page-count="searchUserPageCount">
+                            v-if="searchUserPageCount > 0"
+                            @current-change="searchUserPagination"
+                            background
+                            layout="prev, pager, next, jumper"
+                            :page-count="searchUserPageCount">
                         </el-pagination>
                     </div>
                 </div>
@@ -356,14 +357,14 @@
             handleSelectionChange(val) {
                 let self = this;
                 self.multipleSelection = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.multipleSelection.push(item.user.id);
                 })
             },
             handleSelectionUserChange(val) {
                 let self = this;
                 self.multipleSelectionUser = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.multipleSelectionUser.push(item.id);
                 })
             },
@@ -379,7 +380,7 @@
                         let orderCount = self.multipleSelection.length;
                         let progressItem = (count / orderCount).toFixed(0);
                         self.progressVisible = true;
-                        self.multipleSelection.forEach(function (item) {
+                        self.multipleSelection.forEach(function(item) {
                             request({
                                 params: {
                                     r: 'plugin/shopping/mall/like-goods/destroy-like-user',
@@ -391,7 +392,7 @@
                                 }
                             }).then(e => {
                                 self.listLoading = false;
-                                self.progressSendCount += 1;// 发送总数
+                                self.progressSendCount += 1; // 发送总数
                                 if (e.data.code === 0) {
                                     self.progressCount = self.progressCount + parseInt(progressItem);
                                 } else {
@@ -427,7 +428,7 @@
                         let userCount = self.multipleSelectionUser.length;
                         let progressItem = (count / userCount).toFixed(0);
                         self.progressVisible_2 = true;
-                        self.multipleSelectionUser.forEach(function (item) {
+                        self.multipleSelectionUser.forEach(function(item) {
                             request({
                                 params: {
                                     r: 'plugin/shopping/mall/like-goods/add-like-user',
@@ -439,7 +440,7 @@
                                 }
                             }).then(e => {
                                 self.listLoading = false;
-                                self.progressSendCount_2 += 1;// 发送总数
+                                self.progressSendCount_2 += 1; // 发送总数
                                 if (e.data.code === 0) {
                                     self.progressCount_2 = self.progressCount_2 + parseInt(progressItem);
                                 } else {

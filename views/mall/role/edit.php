@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -17,7 +18,7 @@
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -44,18 +45,18 @@
                         </el-form-item>
                         <el-form-item label="角色权限">
                             <el-tree
-                                    v-loading="treeLoading"
-                                    :data="permissions"
-                                    show-checkbox
-                                    node-key="route"
-                                    :default-checked-keys="defaultCheckedKeys"
-                                    ref="tree"
-                                    :props="defaultProps">
+                                v-loading="treeLoading"
+                                :data="permissions"
+                                show-checkbox
+                                node-key="route"
+                                :default-checked-keys="defaultCheckedKeys"
+                                ref="tree"
+                                :props="defaultProps">
                             </el-tree>
                         </el-form-item>
                     </el-col>
                 </el-row>
-            </el-form>  
+            </el-form>
         </div>
         <el-button :loading="btnLoading" class="button-item" type="primary" @click="store('ruleForm')" size="small">保存</el-button>
     </el-card>
@@ -71,9 +72,11 @@
                 },
                 permissions: [],
                 rules: {
-                    name: [
-                        {required: true, message: '请输入角色名称', trigger: 'change'},
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请输入角色名称',
+                        trigger: 'change'
+                    }, ]
                 },
                 treeLoading: false,
                 btnLoading: false,
@@ -150,7 +153,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -86,7 +87,8 @@ $components = array_merge($diyComponents, $mallComponents);
 
     .diy-module .add-btn.el-button--primary.is-plain {
         color: #409EFF;
-        background: #FFFFFF !important;;
+        background: #FFFFFF !important;
+        ;
         border-color: #b3d8ff;
     }
 
@@ -121,6 +123,7 @@ $components = array_merge($diyComponents, $mallComponents);
         box-shadow: inset -12px 0 10px -10px #555555;
         position: relative;
     }
+
     .diy-module .scroll-right {
         width: 2px;
         position: absolute;
@@ -149,7 +152,8 @@ $components = array_merge($diyComponents, $mallComponents);
         width: 100%;
     }
 
-    .diy-component-edit .el-table .cell, .el-table th div {
+    .diy-component-edit .el-table .cell,
+    .el-table th div {
         text-overflow: clip !important;
     }
 </style>
@@ -158,33 +162,31 @@ $components = array_merge($diyComponents, $mallComponents);
         <div class="diy-component-preview">
             <div class="pane-second" v-if="data.list && data.list.length" style="position: relative">
                 <div class="scroll"
-                     v-if="data.list.length > 1"
-                     :style="{backgroundColor: data.tabBackground}">
+                    v-if="data.list.length > 1"
+                    :style="{backgroundColor: data.tabBackground}">
                     <div flex="dir:left" style="height: 100%;position: relative">
                         <div v-for="(item,index) in value.list" :index="index"
-                             @click="changeTab(index)"
-                             flex="main:center cross:center"
-                             class="scroll-item"
-                             :style="[scrollStyle(index)]">
+                            @click="changeTab(index)"
+                            flex="main:center cross:center"
+                            class="scroll-item"
+                            :style="[scrollStyle(index)]">
                             <div :style="[tabNameFill(index)]">
                                 <div class="tab-name" :style="[tabNameStyle(index)]">{{item.tabName}}</div>
                                 <div v-if="data.tabType === 'line'" class="line"
-                                     :style="{background: current === index ? data.tabColor : 'none'}"
-                                ></div>
+                                    :style="{background: current === index ? data.tabColor : 'none'}"></div>
                             </div>
                         </div>
                         <div v-if="data.list && data.list.length > 4"
-                             style="display: flex;box-grow: 0,width: 20px;height: 100%"></div>
+                            style="display: flex;box-grow: 0,width: 20px;height: 100%"></div>
                     </div>
                 </div>
                 <div v-if="false && data.list.length > 4" :style="{background: data.tabBackground}"
-                     class="scroll-right"></div>
+                    class="scroll-right"></div>
                 <div v-for="(component, index) in data.list[current]['data']" :key="index +'-'+ current">
                     <?php foreach ($components as $component) : ?>
                         <diy-<?= $component ?> v-if="component.id === '<?= $component ?>'"
-                                               :active="false"
-                                               v-model="component.data"
-                        ></diy-<?= $component ?>>
+                            :active="false"
+                            v-model="component.data"></diy-<?= $component ?>>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -201,22 +203,22 @@ $components = array_merge($diyComponents, $mallComponents);
                     <el-form-item label="标签类型">
                         <div flex="dir:left">
                             <div flex="dir:top cross:center main:center"
-                                 style="cursor: pointer;border-radius:3px;height: 100px;width: 100px"
-                                 @click="data.tabType = 'line'"
-                                 :style="{border: `1px solid ${data.tabType == 'line' ? '#409EFF':'#DDDDDD'}`}">
+                                style="cursor: pointer;border-radius:3px;height: 100px;width: 100px"
+                                @click="data.tabType = 'line'"
+                                :style="{border: `1px solid ${data.tabType == 'line' ? '#409EFF':'#DDDDDD'}`}">
                                 <div style="height: 75px" flex="cross:center main:center">
                                     <img src="statics/img/mall/diy/img_tab1.png" alt=""
-                                         style="width: 83px;height: 21px">
+                                        style="width: 83px;height: 21px">
                                 </div>
                                 <div :style="{color: `${data.modeType == 'line' ? '#409EFF':'#666666'}`}">线条标签</div>
                             </div>
                             <div flex="dir:top cross:center main:center"
-                                 style="cursor: pointer;border-radius:3px;margin-left: 16px;height: 100px;width:100px"
-                                 @click="data.tabType = 'filling'"
-                                 :style="{border: `1px solid ${data.tabType == 'filling' ? '#409EFF':'#DDDDDD'}`}">
+                                style="cursor: pointer;border-radius:3px;margin-left: 16px;height: 100px;width:100px"
+                                @click="data.tabType = 'filling'"
+                                :style="{border: `1px solid ${data.tabType == 'filling' ? '#409EFF':'#DDDDDD'}`}">
                                 <div style="height: 75px" flex="cross:center main:center">
                                     <img src="statics/img/mall/diy/img_tab2.png" alt=""
-                                         style="width: 92px;height: 24px">
+                                        style="width: 92px;height: 24px">
                                 </div>
                                 <div :style="{color: `${data.tabType == 'filling' ? '#409EFF':'#666666'}`}">填充标签</div>
                             </div>
@@ -224,53 +226,51 @@ $components = array_merge($diyComponents, $mallComponents);
                     </el-form-item>
                     <el-form-item label="标签颜色">
                         <el-color-picker @change="(row) => {row == null ? data.tabColor = '#FFFFFF' : ''}"
-                                         size="small" v-model="data.tabColor"></el-color-picker>
+                            size="small" v-model="data.tabColor"></el-color-picker>
                         <el-input size="small" style="width: 64px;margin-right: 25px;"
-                                  v-model="data.tabColor"></el-input>
+                            v-model="data.tabColor"></el-input>
                     </el-form-item>
                     <el-form-item label="未选中文字颜色">
                         <el-color-picker @change="(row) => {row == null ? data.textColor = '#FFFFFF' : ''}"
-                                         size="small" v-model="data.textColor"></el-color-picker>
+                            size="small" v-model="data.textColor"></el-color-picker>
                         <el-input size="small" style="width: 64px;margin-right: 25px;"
-                                  v-model="data.textColor"></el-input>
+                            v-model="data.textColor"></el-input>
                     </el-form-item>
                     <el-form-item label="背景颜色">
                         <el-color-picker @change="(row) => {row == null ? data.tabBackground = '#FFFFFF' : ''}"
-                                         size="small" v-model="data.tabBackground"></el-color-picker>
+                            size="small" v-model="data.tabBackground"></el-color-picker>
                         <el-input size="small" style="width: 64px;margin-right: 25px;"
-                                  v-model="data.tabBackground"></el-input>
+                            v-model="data.tabBackground"></el-input>
                     </el-form-item>
 
                     <el-form-item label="自定义模块">
                         <draggable style="width: 355px" flex="dir:top" v-model="data.list" @end="move"
-                                   ref="parentNode" :options="{filter:'.item-drag',preventOnFilter:false}">
+                            ref="parentNode" :options="{filter:'.item-drag',preventOnFilter:false}">
                             <div v-for="(nav,index) in data.list" class="edit-nav-item drag-drop">
                                 <div class="nav-edit-options">
                                     <el-button v-if="data.list.length > 1" @click="navItemDelete(index)"
-                                               type="primary"
-                                               icon="el-icon-delete"
-                                               style="top: -6px;right: -31px;"
-                                    ></el-button>
+                                        type="primary"
+                                        icon="el-icon-delete"
+                                        style="top: -6px;right: -31px;"></el-button>
                                 </div>
                                 <div flex="dir:left box:first cross:center">
                                     <div style="flex-grow: 1;max-width: 100%">
                                         <el-input class="item-drag"
-                                                  v-model="nav.tabName"
-                                                  placeholder="请输入名称，最多输入5个字"
-                                                  size="small"
-                                                  style="margin-bottom: 5px"
-                                                  maxlength="5"
-                                        ></el-input>
+                                            v-model="nav.tabName"
+                                            placeholder="请输入名称，最多输入5个字"
+                                            size="small"
+                                            style="margin-bottom: 5px"
+                                            maxlength="5"></el-input>
                                         <div flex="dir:left cross:center" v-if="nav.id">
                                             <div style="line-height:32px;width:auto;padding:0 10px;color: #666666;font-size: 14px"
-                                                 v-text="formatLabel(nav)" class="t-omit"></div>
+                                                v-text="formatLabel(nav)" class="t-omit"></div>
                                             <el-button @click="edit(index)" style="margin-left: 9px;padding: 0"
-                                                       type="text">修改
+                                                type="text">修改
                                             </el-button>
                                         </div>
                                         <div v-else>
                                             <el-input v-model="nav.url" placeholder="点击选择模块" readonly size="small"
-                                                      disabled>
+                                                disabled>
                                                 <div slot="append" @click="edit(index)">
                                                     <el-button size="small">选择模块</el-button>
                                                 </div>
@@ -281,7 +281,7 @@ $components = array_merge($diyComponents, $mallComponents);
                             </div>
                         </draggable>
                         <el-button v-if="data.list.length < maxNum" class="add-btn" type="primary" @click="addTab"
-                                   size="small" plain>+添加一个模块
+                            size="small" plain>+添加一个模块
                         </el-button>
                         <div style="color: #666666;font-size: 12px;">最多添加{{maxNum}}个,拖拽可改变顺序</div>
                     </el-form-item>
@@ -306,7 +306,7 @@ $components = array_merge($diyComponents, $mallComponents);
                 <el-form size="small" :inline="true" :model="search" @submit.native.prevent>
                     <el-form-item style="margin-bottom: 20px;width: 100%">
                         <el-input @keyup.enter.native="searchModule" placeholder="根据名称搜索" style="width: 100%"
-                                  v-model="search.keyword">
+                            v-model="search.keyword">
                             <template slot="append">
                                 <el-button @click="searchModule" :loading="listLoading">搜索</el-button>
                             </template>
@@ -328,13 +328,13 @@ $components = array_merge($diyComponents, $mallComponents);
                 <!--工具条 批量操作和分页-->
                 <el-col :span="24" class="toolbar">
                     <el-pagination
-                            background
-                            layout="prev, pager, next, jumper"
-                            @current-change="pageChange"
-                            :page-size="pagination.pageSize"
-                            :total="pagination.total_count"
-                            style="text-align: center;margin:15px 0"
-                            v-if="pagination">
+                        background
+                        layout="prev, pager, next, jumper"
+                        @current-change="pageChange"
+                        :page-size="pagination.pageSize"
+                        :total="pagination.total_count"
+                        style="text-align: center;margin:15px 0"
+                        v-if="pagination">
                     </el-pagination>
                 </el-col>
                 <div slot="footer">
@@ -360,7 +360,9 @@ $components = array_merge($diyComponents, $mallComponents);
 
                     list: [],
                 },
-                search: {keyword: ''},
+                search: {
+                    keyword: ''
+                },
                 dialogVisible: false,
                 moduleList: [],
                 pagination: null,
@@ -427,7 +429,9 @@ $components = array_merge($diyComponents, $mallComponents);
                             color = this.data.textColor;
                         }
                     }
-                    return {color};
+                    return {
+                        color
+                    };
                 }
             },
         },
@@ -509,8 +513,7 @@ $components = array_merge($diyComponents, $mallComponents);
                 }
                 this.data.list.splice(
                     this.editForm.editIndex,
-                    this.editForm.editIndex === -1 ? 0 : 1,
-                    {
+                    this.editForm.editIndex === -1 ? 0 : 1, {
                         id: sentinel['id'],
                         name: sentinel['name'],
                         tabName: this.editForm.editIndex === -1 ? '' : this.data.list[this.editForm.editIndex]['tabName'],

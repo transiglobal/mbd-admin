@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -117,7 +118,7 @@ class CashEditForm extends Model
                 throw new \Exception('转账记录不存在');
             }
 
-            if ($mchCash->transfer_status != 0 ) {
+            if ($mchCash->transfer_status != 0) {
                 throw new \Exception('该转账记录已处理，请勿重复操作');
             }
             $extra = \Yii::$app->serializer->decode($mchCash->type_data);
@@ -208,7 +209,6 @@ class CashEditForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '操作成功'
             ];
-
         } catch (\Exception $e) {
             $transaction->rollBack();
             return [
@@ -225,7 +225,8 @@ class CashEditForm extends Model
     /**
      * @param MchCash $mchCash
      */
-    private function sendSuccessTemplate($mchCash) {
+    private function sendSuccessTemplate($mchCash)
+    {
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawSuccessInfo::TPL_NAME)->send([
                 'price' => $mchCash->money,
@@ -243,7 +244,8 @@ class CashEditForm extends Model
      * @param MchCash $mchCash
      * @param $remark
      */
-    private function sendErrorTemplate($mchCash, $remark) {
+    private function sendErrorTemplate($mchCash, $remark)
+    {
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $mchCash->money,

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -49,7 +50,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span></span>
@@ -71,88 +72,88 @@
                     </div>
                     <template v-if="ruleForm.goods_list.length">
                         <div flex="dir:left" class="table-box">
-                        <el-table
-                            max-height="500"
-                            v-loading="listLoading"
-                            :data="ruleForm.goods_list"
-                            ref="multipleTable"
-                            @selection-change="goodsListSelection">
-                            <el-table-column :selectable="selectInit" type="selection" width="55"></el-table-column>
-                            <el-table-column prop="name" label="名称" >
-                                <template slot-scope="scope">
-                                    <div flex="dir:left cross:center">
-                                        <img :src="scope.row.coverImgUrl" class="goods-images">
-                                        <div flex="dir:top">
-                                            <div><app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis></div>
-                                            <template>
-                                                <div v-if="scope.row.price_type == 1" class="price">￥{{scope.row.price}}</div>
-                                                <div v-else-if="scope.row.price_type == 2" class="price">
-                                                    <span>￥{{scope.row.price}} ——</span>
-                                                    <span>{{scope.row.price2}}</span>
-                                                </div>
-                                                <div v-else-if="scope.row.price_type == 3" class="price">
-                                                    <span><del>￥{{scope.row.price}}</del></span>
-                                                    <span>{{scope.row.price2}}</span>
-                                                </div>
-                                            </template>
+                            <el-table
+                                max-height="500"
+                                v-loading="listLoading"
+                                :data="ruleForm.goods_list"
+                                ref="multipleTable"
+                                @selection-change="goodsListSelection">
+                                <el-table-column :selectable="selectInit" type="selection" width="55"></el-table-column>
+                                <el-table-column prop="name" label="名称">
+                                    <template slot-scope="scope">
+                                        <div flex="dir:left cross:center">
+                                            <img :src="scope.row.coverImgUrl" class="goods-images">
+                                            <div flex="dir:top">
+                                                <div><app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis></div>
+                                                <template>
+                                                    <div v-if="scope.row.price_type == 1" class="price">￥{{scope.row.price}}</div>
+                                                    <div v-else-if="scope.row.price_type == 2" class="price">
+                                                        <span>￥{{scope.row.price}} ——</span>
+                                                        <span>{{scope.row.price2}}</span>
+                                                    </div>
+                                                    <div v-else-if="scope.row.price_type == 3" class="price">
+                                                        <span><del>￥{{scope.row.price}}</del></span>
+                                                        <span>{{scope.row.price2}}</span>
+                                                    </div>
+                                                </template>
+                                            </div>
                                         </div>
-                                    </div>
-                                </template>
-                            </el-table-column>
-                            <el-table-column
-                                width="60"
-                                label="操作">
-                                <template slot-scope="scope">
+                                    </template>
+                                </el-table-column>
+                                <el-table-column
+                                    width="60"
+                                    label="操作">
+                                    <template slot-scope="scope">
                                         <el-button v-if="scope.row.goods_id" @click="deleteGoods(scope.$index)" type="text" circle size="mini">
                                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                                 <img src="statics/img/mall/del.png" alt="">
                                             </el-tooltip>
                                         </el-button>
-                                </template>
-                            </el-table-column>
-                        </el-table>
-                    </div>
-                    <div flex="dir:left box:last" style="margin-top: 10px;">
-                        <div><el-button type="primary" size="small" @click="batchDelete()">批量删除</el-button></div>
-                        <div v-if="multipleSelection2.length">已选 {{multipleSelection2.length}}</div>
-                    </div>
+                                    </template>
+                                </el-table-column>
+                            </el-table>
+                        </div>
+                        <div flex="dir:left box:last" style="margin-top: 10px;">
+                            <div><el-button type="primary" size="small" @click="batchDelete()">批量删除</el-button></div>
+                            <div v-if="multipleSelection2.length">已选 {{multipleSelection2.length}}</div>
+                        </div>
                     </template>
                 </el-form-item>
             </el-form>
         </div>
-        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small">    保存
+        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small"> 保存
         </el-button>
 
         <el-dialog title="选择商品" :visible.sync="dialogTableVisible">
-          <el-table
-            v-loading="listLoading"
-            :data="list"
-            ref="multipleTable"
-            @selection-change="handleSelectionChange">
-            <el-table-column type="selection" width="55"></el-table-column>
-            <el-table-column property="goodsId" label="ID" width="150"></el-table-column>
-            <el-table-column property="name" label="名称" >
-                <template slot-scope="scope">
-                    <div flex="dir:left cross:center">
-                        <img :src="scope.row.coverImgUrl" class="goods-images">
-                        <div>{{scope.row.name}}</div>
+            <el-table
+                v-loading="listLoading"
+                :data="list"
+                ref="multipleTable"
+                @selection-change="handleSelectionChange">
+                <el-table-column type="selection" width="55"></el-table-column>
+                <el-table-column property="goodsId" label="ID" width="150"></el-table-column>
+                <el-table-column property="name" label="名称">
+                    <template slot-scope="scope">
+                        <div flex="dir:left cross:center">
+                            <img :src="scope.row.coverImgUrl" class="goods-images">
+                            <div>{{scope.row.name}}</div>
+                        </div>
+                    </template>
+                </el-table-column>
+            </el-table>
+            <div slot="footer" class="dialog-footer">
+                <div flex="dir:left box:last">
+                    <div style="text-align: left;">
+                        <el-pagination
+                            @current-change="pagination"
+                            background
+                            layout="prev, pager, next, jumper"
+                            :page-count="pageCount">
+                        </el-pagination>
                     </div>
-                </template>
-            </el-table-column>
-          </el-table>
-          <div slot="footer" class="dialog-footer">
-            <div flex="dir:left box:last">
-                <div style="text-align: left;">
-                    <el-pagination
-                    @current-change="pagination"
-                    background
-                    layout="prev, pager, next, jumper"
-                    :page-count="pageCount">
-                </el-pagination>
+                    <el-button type="primary" @click="selectGoods()" size="small">选择</el-button>
                 </div>
-                <el-button type="primary" @click="selectGoods()" size="small">选择</el-button>
             </div>
-          </div>
         </el-dialog>
     </el-card>
 </div>
@@ -219,7 +220,7 @@
                     }
                 });
             },
-            getGoodsList(){
+            getGoodsList() {
                 let self = this;
                 request({
                     params: {
@@ -288,7 +289,7 @@
                 }
             },
             deleteGoods(index) {
-                this.ruleForm.goods_list.splice(index,1);
+                this.ruleForm.goods_list.splice(index, 1);
                 this.multipleSelection2 = [];
             },
             batchDelete() {

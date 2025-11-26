@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -204,7 +205,6 @@ class CardForm extends Model
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => '删除失败',
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -250,10 +250,10 @@ class CardForm extends Model
 
         try {
             $card = GoodsCards::findOne([
-                 'mall_id' => \Yii::$app->mall->id,
-                 'id' => $this->id,
-                 'is_delete' => 0,
-             ]);
+                'mall_id' => \Yii::$app->mall->id,
+                'id' => $this->id,
+                'is_delete' => 0,
+            ]);
 
             if (!$card) {
                 throw new \Exception('卡券不存在');
@@ -283,7 +283,7 @@ class CardForm extends Model
                 $query->keyword($this->vip_level, ['d.member_level' => $this->vip_level]);
                 $this->user_id_list = $query->select(['u.id']);
             }
-            if(empty($this->user_id_list)){
+            if (empty($this->user_id_list)) {
                 throw new \Exception('发放用户不能为空');
             }
             $userList = User::find()->where([

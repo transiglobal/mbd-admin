@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -88,7 +89,8 @@ class GoodsForm extends Model
                     [
                         'AND',
                         ['<', 'end_prepayment_at', mysql_timestamp()],
-                        ['>', 'DATE_ADD(`end_prepayment_at`, interval `pay_limit` day)', mysql_timestamp()]],
+                        ['>', 'DATE_ADD(`end_prepayment_at`, interval `pay_limit` day)', mysql_timestamp()]
+                    ],
                     [
                         'AND',
                         ['pay_limit' => -1],
@@ -121,7 +123,7 @@ class GoodsForm extends Model
                         $displayDeposit[] = 0;
                     }
                 }
-                $item['display_deposit'] = min($displayDeposit)."~".max($displayDeposit);
+                $item['display_deposit'] = min($displayDeposit) . "~" . max($displayDeposit);
             }
 
             $item['status'] = (int)$item['status'];
@@ -174,7 +176,7 @@ class GoodsForm extends Model
         $res['advanceGoods'] = $advanceGoods;
         $res['deposit'] = $advanceGoods->deposit;
         $res['swell_deposit'] = $advanceGoods->swell_deposit;
-        $res['ladder_rules'] = json_decode($advanceGoods->ladder_rules,true);
+        $res['ladder_rules'] = json_decode($advanceGoods->ladder_rules, true);
 
         // TODO 待优化 循环查询不太好
         foreach ($res['attr'] as &$item) {

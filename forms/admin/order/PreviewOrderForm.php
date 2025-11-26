@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -106,13 +107,12 @@ class PreviewOrderForm extends Model
 
                 $adminInfo = AdminInfo::findOne(['user_id' => $order->user_id]);
                 $this->setPermission($adminInfo, $order->name, $order->app_name);
-
             } else {
                 $isSuccess = false;
                 switch ($this->pay_type) {
                     case '微信':
                         $instance = AppPayment::getInstance('wechat');
-                        $paymentData= [
+                        $paymentData = [
                             'nonce_str' => md5(uniqid()),
                             'body' => $appManage->display_name,
                             'out_trade_no' => $outTradeNo,
@@ -174,7 +174,7 @@ class PreviewOrderForm extends Model
                             throw new \Exception($res['msg']);
                         }
                         break;
-                    
+
                     default:
                         # code...
                         break;

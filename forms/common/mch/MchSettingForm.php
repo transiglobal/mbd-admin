@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -67,32 +68,32 @@ class MchSettingForm extends Model
 
     private function getDefault()
     {
-//        $cash_type = [
-//        {
-//            label: '自动打款',
-//            value: 'auto'
-//        },
-//        {
-//            label: '微信',
-//            value: 'wx'
-//        },
-//        {
-//            label: '支付宝',
-//            value: 'alipay'
-//        },
-//        {
-//            label: '银行卡',
-//            value: 'bank'
-//        },
-//        {
-//            label: '余额',
-//            value: 'balance'
-//        },
-//    ]
+        //        $cash_type = [
+        //        {
+        //            label: '自动打款',
+        //            value: 'auto'
+        //        },
+        //        {
+        //            label: '微信',
+        //            value: 'wx'
+        //        },
+        //        {
+        //            label: '支付宝',
+        //            value: 'alipay'
+        //        },
+        //        {
+        //            label: '银行卡',
+        //            value: 'bank'
+        //        },
+        //        {
+        //            label: '余额',
+        //            value: 'balance'
+        //        },
+        //    ]
         return [
             'cash_type' => [],
-            'desc' => '',//入驻协议
-            'is_service' => 1,//是否开启客服图标
+            'desc' => '', //入驻协议
+            'is_service' => 1, //是否开启客服图标
             'form_data' => [],
             'is_information' => 0,
             'is_distance' => 0,

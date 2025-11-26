@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -134,7 +135,7 @@ class IndexForm extends Model
             }
             $navbar['navs'] = array_values($navbar['navs']);
             $navbar['navs'] = count($navbar['navs']) > 1 ? $navbar['navs'] : [];
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -250,7 +251,7 @@ class IndexForm extends Model
 
             $remake = $data['remake'];
             $mch = Mch::find()->where(['id' => $this->mch_id])->with('store', 'category', 'mchSetting')->one();
-            
+
             $data = [
                 'name' => $mch->store->name,
                 'mobile' => $mch->mobile,
@@ -314,7 +315,7 @@ class IndexForm extends Model
                                 $isSunday = true;
                             }
                         }
-                        $string = $string ? substr($string,0,strlen($string)-1) : $string;
+                        $string = $string ? substr($string, 0, strlen($string) - 1) : $string;
 
                         if ($isSunday) {
                             $string .= '/' . $array[0];
@@ -326,7 +327,7 @@ class IndexForm extends Model
             } else {
                 $businessHours = '已打烊';
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
 
@@ -347,7 +348,7 @@ class IndexForm extends Model
                     'pic_url' => $poster['qrcode_url']
                 ]
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

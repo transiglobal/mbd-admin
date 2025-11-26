@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -85,7 +86,7 @@ class GoodsForm extends Model
 
             $detail = array_merge([
                 'attr_groups' => [],
-                'goods_warehouse' => (Object)[],
+                'goods_warehouse' => (object)[],
                 'plugin' => [
                     'share_text' => $form->share_text,
                     'share_pic' => $form->share_pic,

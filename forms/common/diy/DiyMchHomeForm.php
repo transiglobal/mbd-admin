@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -23,7 +24,7 @@ class DiyMchHomeForm extends Model
 {
     public function getData($mchId, $user)
     {
-    	$data = [];
+        $data = [];
         $mch = Mch::find()->where(['id' => $mchId])->with('mchSetting', 'store', 'category')->one();
 
         if (!$mch) {
@@ -71,10 +72,9 @@ class DiyMchHomeForm extends Model
                 }
 
                 $qrcodeUrl = $extra[$qrCodeUrl];
-            }catch(\Exception $exception) {
-                
+            } catch (\Exception $exception) {
             }
-        }      
+        }
         $data['mch']['qr_code_url'] =  $qrcodeUrl;
 
         // 商户商品统计
@@ -92,7 +92,7 @@ class DiyMchHomeForm extends Model
         $res = $form->getAll(['order_goods_count']);
         $data['mch']['order_goods_count'] = $res['order_goods_count'];
 
-        $orderIds =Order::find()->andWhere(['mch_id' => $mchId])->select('id');
+        $orderIds = Order::find()->andWhere(['mch_id' => $mchId])->select('id');
         $commentCount = OrderComments::find()->andWhere(['order_id' => $orderIds])->count();
         $data['mch']['comment_count'] = $commentCount;
 

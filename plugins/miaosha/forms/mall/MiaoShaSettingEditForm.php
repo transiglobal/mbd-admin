@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -33,10 +34,34 @@ class MiaoShaSettingEditForm extends Model
     public function rules()
     {
         return [
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'over_time', 'is_coupon', 'is_member_price',
-                'is_integral', 'svip_status', 'is_territorial_limitation', 'is_full_reduce', 'is_offer_price'], 'integer'],
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'over_time', 'is_coupon', 'is_member_price',
-                'is_integral', 'svip_status', 'goods_poster', 'is_territorial_limitation', 'is_full_reduce'], 'required'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'over_time',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'is_territorial_limitation',
+                'is_full_reduce',
+                'is_offer_price'
+            ], 'integer'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'over_time',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'goods_poster',
+                'is_territorial_limitation',
+                'is_full_reduce'
+            ], 'required'],
             [['goods_poster'], 'safe'],
             [['over_time'], 'integer', 'min' => 0, 'max' => 100],
         ];
@@ -90,7 +115,7 @@ class MiaoShaSettingEditForm extends Model
                 'svip_status' => $this->svip_status,
                 'is_full_reduce' => $this->is_full_reduce,
                 'is_territorial_limitation' => $this->is_territorial_limitation,
-				'is_offer_price' => $this->is_offer_price
+                'is_offer_price' => $this->is_offer_price
             ];
             $result = CommonOption::set('miaosha_setting', $array, \Yii::$app->mall->id, Option::GROUP_ADMIN);
             if (!$result) {

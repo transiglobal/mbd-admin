@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  */
 
@@ -142,7 +143,7 @@ class GiftOrderCanceledForm extends Model
      */
     protected function orderCancel()
     {
-        CommonGift::setOrder($this->gift, GiftLog::findOne($this->gift_id), 1,0);
+        CommonGift::setOrder($this->gift, GiftLog::findOne($this->gift_id), 1, 0);
         return $this;
     }
 }

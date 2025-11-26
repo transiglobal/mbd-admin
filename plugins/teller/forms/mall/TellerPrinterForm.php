@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -46,7 +47,7 @@ class TellerPrinterForm extends Model
 
         $list = $query->with('store', 'printer')->all();
 
-        $list = array_map(function($item) {
+        $list = array_map(function ($item) {
             return [
                 'id' => $item->id,
                 'printer_name' => $item->printer ? $item->printer->name : '',
@@ -83,7 +84,7 @@ class TellerPrinterForm extends Model
 
         $list = $query->with('store', 'printer')->all();
 
-        $list = array_map(function($item) {
+        $list = array_map(function ($item) {
             return [
                 'id' => $item->id,
                 'printer_name' => $item->printer ? $item->printer->name : '',
@@ -138,7 +139,7 @@ class TellerPrinterForm extends Model
                     'detail' => $detail,
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -172,7 +173,7 @@ class TellerPrinterForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -207,7 +208,7 @@ class TellerPrinterForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

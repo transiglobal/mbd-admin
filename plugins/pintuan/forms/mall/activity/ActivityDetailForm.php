@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -75,7 +76,7 @@ class ActivityDetailForm extends Model
             $newItem['attr'] = $newGoods['attr'];
             $newItem['shareLevelList'] = $common->getGoodsShare($gItem->id, true);
             if ($gItem->use_attr != 1) {
-               $newItem['member_price'] = $newItem['attr'][0]['member_price'];
+                $newItem['member_price'] = $newItem['attr'][0]['member_price'];
             }
             $groupList[] = $newItem;
             if ($key == 0) {

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -10,7 +10,7 @@ namespace app\plugins\fission\forms\receive\basic;
 
 class Balance extends BaseAbstract implements Base
 {
-    public function exchange(&$message,&$log)
+    public function exchange(&$message, &$log)
     {
         try {
             $balance = floatval($this->rewardLog->real_reward);

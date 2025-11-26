@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -27,7 +28,7 @@ Yii::$app->loadViewComponent('app-rich-text')
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -39,7 +40,7 @@ Yii::$app->loadViewComponent('app-rich-text')
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'mall/mall-member/index'})">会员等级</span></el-breadcrumb-item>
+                        @click="$navigate({r:'mall/mall-member/index'})">会员等级</span></el-breadcrumb-item>
                 <el-breadcrumb-item>会员设置</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -50,11 +51,11 @@ Yii::$app->loadViewComponent('app-rich-text')
                         <el-form-item label="会员等级" prop="level">
                             <el-select style="width: 100%" v-model="ruleForm.level" placeholder="请选择">
                                 <el-option
-                                        v-for="item in options"
-                                        :key="item.level"
-                                        :label="item.name"
-                                        :value="item.level"
-                                        :disabled="item.disabled">
+                                    v-for="item in options"
+                                    :key="item.level"
+                                    :label="item.name"
+                                    :value="item.level"
+                                    :disabled="item.disabled">
                                 </el-option>
                             </el-select>
                         </el-form-item>
@@ -65,7 +66,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                             <template slot='label'>
                                 <span>折扣</span>
                                 <el-tooltip effect="dark" content="请输入0.1~10之间的数字"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -75,9 +76,9 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item label="会员状态" prop="status">
                             <el-switch
-                                    v-model="ruleForm.status"
-                                    active-value="1"
-                                    inactive-value="0">
+                                v-model="ruleForm.status"
+                                active-value="1"
+                                inactive-value="0">
                             </el-switch>
                         </el-form-item>
                         <el-form-item label="会员图标" prop="pic_url">
@@ -98,9 +99,9 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item label="累计金额自动升级">
                             <el-switch
-                                    v-model="ruleForm.auto_update"
-                                    active-value="1"
-                                    inactive-value="0">
+                                v-model="ruleForm.auto_update"
+                                active-value="1"
+                                inactive-value="0">
                             </el-switch>
                         </el-form-item>
                         <el-form-item v-if="ruleForm.auto_update == 1" label="升级条件" prop="money">
@@ -111,9 +112,9 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item label="会员是否可购买">
                             <el-switch
-                                    v-model="ruleForm.is_purchase"
-                                    active-value="1"
-                                    inactive-value="0">
+                                v-model="ruleForm.is_purchase"
+                                active-value="1"
+                                inactive-value="0">
                             </el-switch>
                         </el-form-item>
                         <el-form-item v-if="ruleForm.is_purchase == 1" label="购买价格" prop="price">
@@ -125,26 +126,26 @@ Yii::$app->loadViewComponent('app-rich-text')
                 </el-row>
                 <el-form-item label="会员权益(多条)" prop="rights" style="padding-right: 0">
                     <el-table
-                            style="margin-bottom: 15px;"
-                            v-if="ruleForm.rights.length > 0"
-                            :data="ruleForm.rights"
-                            border
-                            style="width: 100%;">
+                        style="margin-bottom: 15px;"
+                        v-if="ruleForm.rights.length > 0"
+                        :data="ruleForm.rights"
+                        border
+                        style="width: 100%;">
                         <el-table-column
-                                label="权益标题"
-                                width="180">
+                            label="权益标题"
+                            width="180">
                             <template slot-scope="scope">
                                 <el-input v-model="scope.row.title" placeholder="请输入标题"></el-input>
                             </template>
                         </el-table-column>
                         <el-table-column
-                                label="权益图标"
-                                width="180">
+                            label="权益图标"
+                            width="180">
                             <template slot-scope="scope">
                                 <div flex="box:first">
                                     <div flex="cross:center" style="margin-right: 10px;">
                                         <app-attachment :multiple="false" :params="scope.row" :max="1"
-                                                        @selected="rightsPicUrl">
+                                            @selected="rightsPicUrl">
                                             <el-tooltip class="item" effect="dark" content="建议尺寸80*80" placement="top">
                                                 <el-button size="mini">选择图片</el-button>
                                             </el-tooltip>
@@ -157,17 +158,17 @@ Yii::$app->loadViewComponent('app-rich-text')
                             </template>
                         </el-table-column>
                         <el-table-column
-                                label="权益内容" width="600">
+                            label="权益内容" width="600">
                             <template slot-scope="scope">
                                 <el-input type="textarea"
-                                          maxlength="255"
-                                          v-model="scope.row.content"
-                                          placeholder="请输入内容">
+                                    maxlength="255"
+                                    v-model="scope.row.content"
+                                    placeholder="请输入内容">
                                 </el-input>
                             </template>
                         </el-table-column>
                         <el-table-column
-                                label="操作">
+                            label="操作">
                             <template slot-scope="scope">
                                 <el-button size="small" @click="destroyRigths(scope.$index)" type="text" circle>
                                     <el-tooltip class="item" effect="dark" content="删除" placement="top">
@@ -196,7 +197,7 @@ Yii::$app->loadViewComponent('app-rich-text')
         el: '#app',
         data() {
             return {
-                options: [],//会员等级列表
+                options: [], //会员等级列表
                 ruleForm: {
                     pic_url: '',
                     bg_pic_url: '',
@@ -208,40 +209,56 @@ Yii::$app->loadViewComponent('app-rich-text')
                     price: '',
                     rights: [],
                     is_purchase: '1',
-                    auto_update: '1',//累计满金额自动升级
+                    auto_update: '1', //累计满金额自动升级
                     rules: '',
                 },
                 rules: {
-                    level: [
-                        {required: true, message: '请选择会员等级', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '请输入会员名称', trigger: 'change'},
-                    ],
-                    pic_url: [
-                        {required: true, message: '请选择会员图标', trigger: 'change'},
-                    ],
-                    bg_pic_url: [
-                        {required: true, message: '请选择会员背景图', trigger: 'change'},
-                    ],
-                    money: [
-                        {required: true, message: '请输入会员升级条件金额', trigger: 'change'},
-                    ],
-                    discount: [
-                        {required: true, message: '请输入会员折扣', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '请选择会员状态', trigger: 'change'},
-                    ],
-                    price: [
-                        {required: true, message: '请输入会员价格', trigger: 'change'},
-                    ],
-//                    rights: [
-//                        {required: true, message: '请添加会员权益', trigger: 'change'},
-//                    ],
-//                    rules: [
-//                        {required: true, message: '请添加会员规则', trigger: 'change'},
-//                    ],
+                    level: [{
+                        required: true,
+                        message: '请选择会员等级',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '请输入会员名称',
+                        trigger: 'change'
+                    }, ],
+                    pic_url: [{
+                        required: true,
+                        message: '请选择会员图标',
+                        trigger: 'change'
+                    }, ],
+                    bg_pic_url: [{
+                        required: true,
+                        message: '请选择会员背景图',
+                        trigger: 'change'
+                    }, ],
+                    money: [{
+                        required: true,
+                        message: '请输入会员升级条件金额',
+                        trigger: 'change'
+                    }, ],
+                    discount: [{
+                        required: true,
+                        message: '请输入会员折扣',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '请选择会员状态',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请输入会员价格',
+                        trigger: 'change'
+                    }, ],
+                    //                    rights: [
+                    //                        {required: true, message: '请添加会员权益', trigger: 'change'},
+                    //                    ],
+                    //                    rules: [
+                    //                        {required: true, message: '请添加会员规则', trigger: 'change'},
+                    //                    ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -349,7 +366,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                 this.ruleForm.rights.splice(index, 1);
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

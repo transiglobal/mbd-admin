@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -101,8 +102,8 @@ class PtGoodsImporting extends BaseImporting
                 $goods->pieces = 0;
                 $goods->forehead = 0;
                 $goods->freight_id = 0;
-//                $goods->give_integral = '';
-//                $goods->give_integral_type = '';
+                //                $goods->give_integral = '';
+                //                $goods->give_integral_type = '';
                 $goods->forehead_integral = isset($integral['forehead']) && $integral['forehead'] ? $integral['forehead'] : 0;
                 $goods->forehead_integral_type = 1;
                 $goods->accumulative = 0;

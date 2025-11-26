@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -81,21 +81,21 @@ class GoodsForm extends Model
             $goods = $form->getAll();
             $goods['sales'] = $form->goods->sales + $form->goods->virtual_sales;
 
-//            $groupMinMemberPrice = 0;
-//            $groupMaxMemberPrice = 0;
-//
-//            foreach ($goods['attr'] as &$aItem) {
-//                if (!$groupMinMemberPrice) {
-//                    $groupMinMemberPrice = $aItem['price_member'];
-//                    $groupMaxMemberPrice = $aItem['price_member'];
-//                }
-//                $groupMinMemberPrice = min($aItem['price_member'], $groupMinMemberPrice);
-//                $groupMaxMemberPrice = max($aItem['price_member'], $groupMaxMemberPrice);
-//            }
-//            unset($aItem);
-//
-//            $goods['group_min_member_price'] = $groupMinMemberPrice;
-//            $goods['group_max_member_price'] = $groupMaxMemberPrice;
+            //            $groupMinMemberPrice = 0;
+            //            $groupMaxMemberPrice = 0;
+            //
+            //            foreach ($goods['attr'] as &$aItem) {
+            //                if (!$groupMinMemberPrice) {
+            //                    $groupMinMemberPrice = $aItem['price_member'];
+            //                    $groupMaxMemberPrice = $aItem['price_member'];
+            //                }
+            //                $groupMinMemberPrice = min($aItem['price_member'], $groupMinMemberPrice);
+            //                $groupMaxMemberPrice = max($aItem['price_member'], $groupMaxMemberPrice);
+            //            }
+            //            unset($aItem);
+            //
+            //            $goods['group_min_member_price'] = $groupMinMemberPrice;
+            //            $goods['group_max_member_price'] = $groupMaxMemberPrice;
 
             $goods['level_show'] = 0;
             //当前商品活动状态

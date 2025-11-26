@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -101,7 +102,8 @@ class ActivityController extends Controller
         return $this->asJson($res);
     }
 
-    public function actionGroupsOrders() {
+    public function actionGroupsOrders()
+    {
         if (\Yii::$app->request->isAjax) {
             $form = new ActivityGroupOrderForm();
             $form->attributes = \Yii::$app->request->get();

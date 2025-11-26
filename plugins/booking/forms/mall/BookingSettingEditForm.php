@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -36,10 +37,32 @@ class BookingSettingEditForm extends Model
     {
         return [
             [['is_cat'], 'required'],
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_cat', 'is_form', 'is_coupon', 'is_member_price',
-                'is_integral', 'svip_status', 'is_territorial_limitation', 'is_full_reduce'], 'integer'],
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_cat', 'is_form', 'is_coupon',  'is_member_price',
-                'is_integral', 'svip_status'], 'required'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_cat',
+                'is_form',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'is_territorial_limitation',
+                'is_full_reduce'
+            ], 'integer'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_cat',
+                'is_form',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status'
+            ], 'required'],
             [['form_data', 'goods_poster'], 'trim'],
             [['payment_type'], 'safe']
         ];

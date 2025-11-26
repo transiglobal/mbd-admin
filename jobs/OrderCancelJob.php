@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/2/14 9:51
  */
@@ -39,7 +40,7 @@ class OrderCancelJob extends BaseJob implements JobInterface
             return;
         }
         if ($order->cancel_status == 1) {
-            return ;
+            return;
         }
         \Yii::warning('----订单自动取消----');
         $mall = Mall::findOne(['id' => $order->mall_id]);

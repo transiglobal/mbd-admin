@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -97,7 +98,6 @@ class CityServiceMapForm extends Model
             }
 
             return $data;
-
         } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -224,7 +224,7 @@ class CityServiceMapForm extends Model
             $estimateTime = '预计' . $reachTime . '送达';
         } elseif ($deliveryId == 'DADA') {
             // 达达没有预计送达时间
-        }elseif ($deliveryId == 'SS') {
+        } elseif ($deliveryId == 'SS') {
             // 达达没有预计送达时间
         } elseif ($deliveryId == 'CITY') {
             // TODO

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -19,8 +20,8 @@ class Sms
     protected $smsConfig;
     protected $easySms;
 
-    protected $minutes = 1;// 短信发送间隔（分钟）
-    protected static $validityMinutes = 30;// 验证码有效时间（分钟）
+    protected $minutes = 1; // 短信发送间隔（分钟）
+    protected static $validityMinutes = 30; // 验证码有效时间（分钟）
 
     public function __construct($params = [])
     {

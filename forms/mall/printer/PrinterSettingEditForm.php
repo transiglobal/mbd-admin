@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\mall\printer;
 
 use app\core\response\ApiCode;
@@ -84,7 +86,8 @@ class PrinterSettingEditForm extends Model
         $type = $this->type;
         $show_type = $this->show_type;
         $order_send_type = $this->order_send_type;
-        if ($this->validateType($type['order'], $type['pay'], $type['confirm'])
+        if (
+            $this->validateType($type['order'], $type['pay'], $type['confirm'])
             || $this->validateShowType($show_type['attr'], $show_type['goods_no'], $show_type['form_data'])
         ) {
             return [

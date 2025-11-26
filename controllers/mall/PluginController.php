@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/12/17 14:47
  */
@@ -131,9 +132,7 @@ class PluginController extends MallController
         }
     }
 
-    public function actionPay()
-    {
-    }
+    public function actionPay() {}
 
     public function actionDownload($id)
     {
@@ -266,16 +265,16 @@ class PluginController extends MallController
 
     public function actionCheckUpdateList()
     {
-//        $form = new PluginUpdateDataForm();
-//        $result = $form->search();
-//        $list = [];
-//        if ($result['code'] === 0) {
-//            foreach ($result['data']['list'] as $item) {
-//                if ($item['plugin']) {
-//                    $list[] = $item['plugin'];
-//                }
-//            }
-//        }
+        //        $form = new PluginUpdateDataForm();
+        //        $result = $form->search();
+        //        $list = [];
+        //        if ($result['code'] === 0) {
+        //            foreach ($result['data']['list'] as $item) {
+        //                if ($item['plugin']) {
+        //                    $list[] = $item['plugin'];
+        //                }
+        //            }
+        //        }
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => [

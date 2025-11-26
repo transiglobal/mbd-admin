@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -25,7 +25,7 @@ class FacadeAdmin
         $this->validate->hasActivityInfo();
     }
 
-    public function unite($user, $activity_log_id, $reward_id,&$r_reward = null)
+    public function unite($user, $activity_log_id, $reward_id, &$r_reward = null)
     {
         $this->validate->setUser($user);
         $this->validate->hasUser();
@@ -39,7 +39,7 @@ class FacadeAdmin
         $this->validate->hasActivityInfo();
 
         //  $this->validate->testActivityStatus();//活动状态判断
-        $this->validate->testRewardStatus($reward_id,$r_reward);//奖励判断
+        $this->validate->testRewardStatus($reward_id, $r_reward); //奖励判断
     }
 
 

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -10,10 +11,9 @@ Yii::$app->loadViewComponent('app-poster');
 
 <div id="app" v-cloak>
     <app-poster request_url="plugin/bargain/mall/poster/index"
-                submit_url="plugin/bargain/mall/poster/save"
-                :goods_component="goodsComponent"
-                :goods_component_key_tmp="goodsComponentKey"
-    ></app-poster>
+        submit_url="plugin/bargain/mall/poster/save"
+        :goods_component="goodsComponent"
+        :goods_component_key_tmp="goodsComponentKey"></app-poster>
 </div>
 
 <script>
@@ -21,8 +21,7 @@ Yii::$app->loadViewComponent('app-poster');
         el: '#app',
         data() {
             return {
-                goodsComponent: [
-                    {
+                goodsComponent: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',

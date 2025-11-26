@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -76,8 +77,13 @@ class ActivityForm extends Model
             'mall_id' => \Yii::$app->mall->id,
             'is_delete' => 0,
         ])
-            ->with(['groups.members', 'groups.rules', 'groups.rules.scanCards.cards', 'groups.rules.scanCoupons.coupons',
-                'groups.scanMembers'])
+            ->with([
+                'groups.members',
+                'groups.rules',
+                'groups.rules.scanCards.cards',
+                'groups.rules.scanCoupons.coupons',
+                'groups.scanMembers'
+            ])
             ->one();
 
         if (!$activity) {

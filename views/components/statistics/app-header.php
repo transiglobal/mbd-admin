@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -12,7 +13,9 @@
 
 <template id="app-header">
     <div class="app-header" flex="dir:left box:first cross:center">
-        <span><slot></slot></span>
+        <span>
+            <slot></slot>
+        </span>
         <div flex="dir:right">
             <app-new-export-dialog-2
                 text='导出全部'
@@ -38,7 +41,7 @@
             }
         },
         watch: {
-            newSearch: function (newVal) {
+            newSearch: function(newVal) {
                 let self = this;
                 let newSearch = JSON.parse(newVal);
                 self.search = newSearch;

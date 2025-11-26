@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -71,7 +72,7 @@ class ActivityEditForm extends Model
                 $activities->mall_id = \Yii::$app->mall->id;
             }
             $activities->name = $this->name;
-            $activities->start_time = $this->start_time;// TODO 判断日期格式
+            $activities->start_time = $this->start_time; // TODO 判断日期格式
             $activities->end_time = $this->end_time;
             $activities->send_type = $this->send_type;
             $activities->status = $this->status;
@@ -371,11 +372,11 @@ class ActivityEditForm extends Model
             }
 
             if (!isset($newGroup['send_rules']) || !is_array($newGroup['send_rules'])) {
-//                || !$newGroup['send_rules']
+                //                || !$newGroup['send_rules']
                 throw new \Exception($newGroup['name'] . '用户组赠送规则数据不能为空');
             }
             if (!isset($newGroup['preferential_rules']) || !is_array($newGroup['preferential_rules'])) {
-//                || !$newGroup['preferential_rules']
+                //                || !$newGroup['preferential_rules']
                 throw new \Exception($newGroup['name'] . '用户组优惠规则数据不能为空');
             }
             // 将规则数组合并 数据表是同一张

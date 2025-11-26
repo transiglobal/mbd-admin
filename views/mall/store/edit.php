@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -37,11 +38,11 @@ Yii::$app->loadViewComponent('app-rich-text')
 </style>
 <section id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'mall/store/index'})">门店管理</span></el-breadcrumb-item>
+                        @click="$navigate({r:'mall/store/index'})">门店管理</span></el-breadcrumb-item>
                 <el-breadcrumb-item>门店编辑</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -62,7 +63,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                             <template slot='label'>
                                 <span>门店经纬度</span>
                                 <el-tooltip effect="dark" content="纬度 | 经度,可在地图上选择位置"
-                                            placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -70,25 +71,25 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item label="地图">
                             <app-map @map-submit="mapEvent"
-                                     :address="ruleForm.address"
-                                     :lat="ruleForm.latitude"
-                                     :long="ruleForm.longitude">
+                                :address="ruleForm.address"
+                                :lat="ruleForm.latitude"
+                                :long="ruleForm.longitude">
                                 <el-button size="mini">展开地图</el-button>
                             </app-map>
                         </el-form-item>
                         <el-form-item label="门店评分" prop="score">
                             <el-select v-model="ruleForm.score" placeholder="请选择">
                                 <el-option
-                                        v-for="item in scoreOptions"
-                                        :key="item.value"
-                                        :label="item.label"
-                                        :value="item.value">
+                                    v-for="item in scoreOptions"
+                                    :key="item.value"
+                                    :label="item.label"
+                                    :value="item.value">
                                 </el-option>
                             </el-select>
                         </el-form-item>
                         <el-form-item label="是否启用" prop="score">
                             <el-switch :active-value="1" :inactive-value="0"
-                                       v-model="ruleForm.status">
+                                v-model="ruleForm.status">
                             </el-switch>
                         </el-form-item>
                     </el-col>
@@ -96,22 +97,22 @@ Yii::$app->loadViewComponent('app-rich-text')
                         <el-form-item label="门店封面图" prop="cover_url">
                             <app-attachment v-model="ruleForm.cover_url" :multiple="false" :max="1">
                                 <el-tooltip class="item"
-                                            effect="dark"
-                                            content="建议尺寸:150 * 150"
-                                            placement="top">
+                                    effect="dark"
+                                    content="建议尺寸:150 * 150"
+                                    placement="top">
                                     <el-button size="mini">选择图片</el-button>
                                 </el-tooltip>
                             </app-attachment>
                             <app-image mode="aspectFill" width='80px' height='80px'
-                                       :src="ruleForm.cover_url"></app-image>
+                                :src="ruleForm.cover_url"></app-image>
                         </el-form-item>
 
                         <el-form-item label="门店轮播图" prop="pic_url">
                             <app-attachment :max="6" @selected="picUrl" :multiple="true">
                                 <el-tooltip class="item"
-                                            effect="dark"
-                                            content="建议尺寸:750 * 360"
-                                            placement="top">
+                                    effect="dark"
+                                    content="建议尺寸:750 * 360"
+                                    placement="top">
                                     <el-button size="mini">选择图片</el-button>
                                 </el-tooltip>
                             </app-attachment>
@@ -119,46 +120,46 @@ Yii::$app->loadViewComponent('app-rich-text')
                                 <template v-if="ruleForm.pic_url.length">
                                     <draggable v-model="ruleForm.pic_url" flex="warp:warp">
                                         <div style="margin-right: 20px;position: relative;cursor: move;"
-                                             v-for="(item, index) in ruleForm.pic_url"
-                                             :key="item.id">
+                                            v-for="(item, index) in ruleForm.pic_url"
+                                            :key="item.id">
                                             <app-attachment @selected="updatePicUrl" :params="{'currentIndex': index}">
                                                 <app-image mode="aspectFill"
-                                                           width="80px"
-                                                           height='80px'
-                                                           :src="item.pic_url">
+                                                    width="80px"
+                                                    height='80px'
+                                                    :src="item.pic_url">
                                                 </app-image>
                                             </app-attachment>
                                             <el-button class="del-btn"
-                                                       size="mini" type="danger" icon="el-icon-close"
-                                                       @click="delPic(index)"></el-button>
+                                                size="mini" type="danger" icon="el-icon-close"
+                                                @click="delPic(index)"></el-button>
                                         </div>
                                     </draggable>
                                 </template>
                                 <template v-else>
                                     <app-image mode="aspectFill"
-                                               width="80px"
-                                               height='80px'
-                                               :src="ruleForm.default_url">
+                                        width="80px"
+                                        height='80px'
+                                        :src="ruleForm.default_url">
                                     </app-image>
                                 </template>
                             </div>
                         </el-form-item>
                         <el-form-item label="营业时间" prop="start_time">
                             <el-time-select
-                                    :disabled="ruleForm.is_all_day ? true : false"
-                                    placeholder="起始时间"
-                                    v-model="ruleForm.start_time"
-                                    :picker-options="{
+                                :disabled="ruleForm.is_all_day ? true : false"
+                                placeholder="起始时间"
+                                v-model="ruleForm.start_time"
+                                :picker-options="{
       start: '00:00',
       step: '00:15',
       end: '24:00'
     }">
                             </el-time-select>
                             <el-time-select
-                                    :disabled="ruleForm.is_all_day ? true : false"
-                                    placeholder="结束时间"
-                                    v-model="ruleForm.end_time"
-                                    :picker-options="{
+                                :disabled="ruleForm.is_all_day ? true : false"
+                                placeholder="结束时间"
+                                v-model="ruleForm.end_time"
+                                :picker-options="{
       start: '00:00',
       step: '00:15',
       end: '24:00',
@@ -173,7 +174,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                 </el-row>
                 <el-form-item label="门店描述" prop="description">
                     <app-rich-text style="width: 455px" v-model="ruleForm.description"
-                                   :value="ruleForm.description"></app-rich-text>
+                        :value="ruleForm.description"></app-rich-text>
                 </el-form-item>
             </el-form>
         </div>
@@ -201,8 +202,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                     is_all_day: 0,
                     status: 1,
                 },
-                scoreOptions: [
-                    {
+                scoreOptions: [{
                         label: '1分',
                         value: 1
                     },
@@ -224,17 +224,26 @@ Yii::$app->loadViewComponent('app-rich-text')
                     },
                 ],
                 rules: {
-                    name: [
-                        {required: true, message: '请输入门店名称', trigger: 'change'},
-                    ],
-                    mobile: [
-                        {required: true, message: '请输入门店联系方式', trigger: 'change'},
-                    ],
-                    address: [
-                        {required: true, message: '请输入门店地址', trigger: 'change'},
-                    ],
-                    latitude_longitude: [
-                        {required: true, message: '请输入门店经纬度', trigger: 'change'},
+                    name: [{
+                        required: true,
+                        message: '请输入门店名称',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '请输入门店联系方式',
+                        trigger: 'change'
+                    }, ],
+                    address: [{
+                        required: true,
+                        message: '请输入门店地址',
+                        trigger: 'change'
+                    }, ],
+                    latitude_longitude: [{
+                            required: true,
+                            message: '请输入门店经纬度',
+                            trigger: 'change'
+                        },
                         {
                             validator(rule, value, callback, source, options) {
                                 let str = value.split(",");
@@ -246,21 +255,31 @@ Yii::$app->loadViewComponent('app-rich-text')
                             }
                         }
                     ],
-                    business_hours: [
-                        {required: true, message: '请输入门店营业时间', trigger: 'change'},
-                    ],
-                    description: [
-                        {required: true, message: '请输入门店描述', trigger: 'change'},
-                    ],
-                    cover_url: [
-                        {required: true, message: '请添加门店封面图', trigger: 'change'},
-                    ],
-                    pic_url: [
-                        {required: true, message: '请添加门店轮播图', trigger: 'change'},
-                    ],
-                    start_time: [
-                        {required: true, message: '请添加营业时间', trigger: 'change'},
-                    ],
+                    business_hours: [{
+                        required: true,
+                        message: '请输入门店营业时间',
+                        trigger: 'change'
+                    }, ],
+                    description: [{
+                        required: true,
+                        message: '请输入门店描述',
+                        trigger: 'change'
+                    }, ],
+                    cover_url: [{
+                        required: true,
+                        message: '请添加门店封面图',
+                        trigger: 'change'
+                    }, ],
+                    pic_url: [{
+                        required: true,
+                        message: '请添加门店轮播图',
+                        trigger: 'change'
+                    }, ],
+                    start_time: [{
+                        required: true,
+                        message: '请添加营业时间',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -331,7 +350,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                 if (e.length) {
                     let self = this;
                     self.ruleForm.pic_url = [];
-                    e.forEach(function (item, index) {
+                    e.forEach(function(item, index) {
                         self.ruleForm.pic_url.push({
                             id: item.id,
                             pic_url: item.url
@@ -358,7 +377,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                 }
             },
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

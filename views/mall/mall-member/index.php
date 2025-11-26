@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -67,65 +68,65 @@
         <div class="table-body">
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small"
-                          placeholder="请输入会员名称搜索"
-                          v-model="keyword"
-                          clearable
-                          @clear="search">
+                    placeholder="请输入会员名称搜索"
+                    v-model="keyword"
+                    clearable
+                    @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="80">
+                    prop="id"
+                    label="ID"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        prop="level"
-                        label="会员等级"
-                        width="80">
+                    prop="level"
+                    label="会员等级"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        label="会员名称"
-                        width="120">
+                    label="会员名称"
+                    width="120">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="折扣">
+                    label="折扣">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.discount}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="购买价格(元)">
+                    label="购买价格(元)">
                     <template slot-scope="scope">
                         <app-ellipsis v-if="scope.row.is_purchase == 1" :line="1">{{scope.row.price}}</app-ellipsis>
                         <app-ellipsis v-else :line="1">未启用</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="累计金额升级条件(元)">
+                    label="累计金额升级条件(元)">
                     <template slot-scope="scope">
                         <app-ellipsis v-if="scope.row.auto_update == 1" :line="1">{{scope.row.money}}</app-ellipsis>
                         <app-ellipsis v-else :line="1">未启用</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="启用状态"
-                        width="80">
+                    label="启用状态"
+                    width="80">
                     <template slot-scope="scope">
                         <el-switch
-                                active-value="1"
-                                inactive-value="0"
-                                @change="switchStatus(scope.row)"
-                                v-model="scope.row.status">
+                            active-value="1"
+                            inactive-value="0"
+                            @change="switchStatus(scope.row)"
+                            v-model="scope.row.status">
                         </el-switch>
                     </template>
                 </el-table-column>
@@ -269,7 +270,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

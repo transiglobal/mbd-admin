@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -92,9 +93,9 @@ class MsGoodsImporting extends BaseImporting
                     $integral = \Yii::$app->serializer->decode($datum['integral']);
                 }
 
-//                if ($datum['name'] == 'EAFIN\'S 2018原创设计潮牌夹克男TPU花膜特氟龙三防两件套冲锋衣') {
-//                    dd($newAttrGroups);
-//                }
+                //                if ($datum['name'] == 'EAFIN\'S 2018原创设计潮牌夹克男TPU花膜特氟龙三防两件套冲锋衣') {
+                //                    dd($newAttrGroups);
+                //                }
 
                 $goods = new Goods();
                 $goods->mall_id = $this->mall->id;
@@ -109,8 +110,8 @@ class MsGoodsImporting extends BaseImporting
                 $goods->pieces = 0;
                 $goods->forehead = 0;
                 $goods->freight_id = 0;
-//                $goods->give_integral = '';
-//                $goods->give_integral_type = '';
+                //                $goods->give_integral = '';
+                //                $goods->give_integral_type = '';
                 $goods->forehead_integral = isset($integral['forehead']) && $integral['forehead'] ? $integral['forehead'] : 0;
                 $goods->forehead_integral_type = 1;
                 $goods->accumulative = 0;
@@ -127,13 +128,13 @@ class MsGoodsImporting extends BaseImporting
                 }
 
                 $mallGoods = new MallGoods();
-                $mallGoods->mall_id= $this->mall->id;
-                $mallGoods->goods_id= $goods->id;
-                $mallGoods->is_quick_shop= 0;
-                $mallGoods->is_sell_well= 0;
-                $mallGoods->is_negotiable= 0;
-                $mallGoods->created_at= date('Y-m-d H:i:s', $datum['addtime']);
-                $mallGoods->updated_at= date('Y-m-d H:i:s', $datum['addtime']);
+                $mallGoods->mall_id = $this->mall->id;
+                $mallGoods->goods_id = $goods->id;
+                $mallGoods->is_quick_shop = 0;
+                $mallGoods->is_sell_well = 0;
+                $mallGoods->is_negotiable = 0;
+                $mallGoods->created_at = date('Y-m-d H:i:s', $datum['addtime']);
+                $mallGoods->updated_at = date('Y-m-d H:i:s', $datum['addtime']);
                 $res = $mallGoods->save();
                 if (!$res) {
                     throw new \Exception($this->getErrorMsg($mallGoods));
@@ -159,15 +160,15 @@ class MsGoodsImporting extends BaseImporting
                     }
                 }
                 // 商品分类
-//                if (isset(CatImporting::$catIds[$datum['cat_id']])) {
-//                    $goodsCatRelation = new GoodsCatRelation();
-//                    $goodsCatRelation->goods_warehouse_id = $goodsWarehouse->id;
-//                    $goodsCatRelation->cat_id = CatImporting::$catIds[$datum['cat_id']];
-//                    $res = $goodsCatRelation->save();
-//                    if (!$res) {
-//                        throw new \Exception($this->getErrorMsg($goodsCatRelation));
-//                    }
-//                }
+                //                if (isset(CatImporting::$catIds[$datum['cat_id']])) {
+                //                    $goodsCatRelation = new GoodsCatRelation();
+                //                    $goodsCatRelation->goods_warehouse_id = $goodsWarehouse->id;
+                //                    $goodsCatRelation->cat_id = CatImporting::$catIds[$datum['cat_id']];
+                //                    $res = $goodsCatRelation->save();
+                //                    if (!$res) {
+                //                        throw new \Exception($this->getErrorMsg($goodsCatRelation));
+                //                    }
+                //                }
             }
             return true;
         } catch (\Exception $e) {

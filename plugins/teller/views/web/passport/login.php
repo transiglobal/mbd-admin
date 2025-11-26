@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -31,14 +32,15 @@
     }
 
     .logo {
-        display: block; 
+        display: block;
         border-radius: 50%;
         margin: 30px auto 10px;
         height: 78px;
         /* width: 120px; */
     }
 
-    .username, password {
+    .username,
+    password {
         margin-bottom: 20px;
     }
 
@@ -132,7 +134,8 @@
         cursor: pointer;
     }
 
-    .login-btn.el-button--small, .el-button--small.is-round {
+    .login-btn.el-button--small,
+    .el-button--small.is-round {
         margin-top: 20px;
         width: 100%;
         border-radius: 20px;
@@ -166,25 +169,25 @@
             <el-card class="box-card" shadow="always">
                 <img class="logo" :src="setting.logo_url" alt="">
                 <el-form :model="ruleForm" class="login-form" :rules="rules2" ref="ruleForm" label-width="0"
-                         size="small">
+                    size="small">
                     <div class="form-title">{{setting.name}}收银系统</div>
                     <el-form-item prop="username">
                         <el-input @keyup.enter.native="login('ruleForm')" placeholder="请输入用户名"
-                                  v-model="ruleForm.username"></el-input>
+                            v-model="ruleForm.username"></el-input>
                     </el-form-item>
                     <el-form-item prop="password">
                         <el-input @keyup.enter.native="login('ruleForm')" type="password" placeholder="请输入密码"
-                                  v-model="ruleForm.password"></el-input>
+                            v-model="ruleForm.password"></el-input>
                     </el-form-item>
                     <el-form-item prop="pic_captcha">
                         <el-input @keyup.enter.native="login('ruleForm')" placeholder="验证码"
-                                  style="width: 165px"
-                                  v-model="ruleForm.pic_captcha"></el-input>
+                            style="width: 165px"
+                            v-model="ruleForm.pic_captcha"></el-input>
                         <img :src="pic_captcha_src" class="pic-captcha" @click="loadPicCaptcha">
                     </el-form-item>
                     <el-form-item>
                         <el-button class="login-btn" :loading="btnLoading" round type="primary"
-                                   @click="login('ruleForm')">登录
+                            @click="login('ruleForm')">登录
                         </el-button>
                     </el-form-item>
                 </el-form>
@@ -202,15 +205,21 @@
             return {
                 pic_captcha_src: '',
                 rules2: {
-                    username: [
-                        {required: true, message: '请输入用户名', trigger: 'blur'},
-                    ],
-                    password: [
-                        {required: true, message: '请输入密码', trigger: 'blur'},
-                    ],
-                    pic_captcha: [
-                        {required: true, message: '请输入右侧图片上的文字', trigger: 'blur'},
-                    ],
+                    username: [{
+                        required: true,
+                        message: '请输入用户名',
+                        trigger: 'blur'
+                    }, ],
+                    password: [{
+                        required: true,
+                        message: '请输入密码',
+                        trigger: 'blur'
+                    }, ],
+                    pic_captcha: [{
+                        required: true,
+                        message: '请输入右侧图片上的文字',
+                        trigger: 'blur'
+                    }, ],
                 },
                 btnLoading: false,
                 setting: null,
@@ -230,8 +239,7 @@
                         r: 'site/pic-captcha',
                         refresh: true,
                     },
-                }).then(response => {
-                }).catch(response => {
+                }).then(response => {}).catch(response => {
                     if (response.data.url) {
                         this.pic_captcha_src = response.data.url;
                     }
@@ -282,15 +290,15 @@
                     },
                     method: 'get',
                 }).then(e => {
-                    if(e.data.code == 0) {
+                    if (e.data.code == 0) {
                         self.setting = e.data.data;
                         document.title = self.setting.name + `收银系统`;
-                    }else {
-                        if(!getQuery('mall_id')) {
-                            setTimeout(()=>{
-                                window.location.href="javascript:history.go(-1)";
-                            },1000)
-                        }else {
+                    } else {
+                        if (!getQuery('mall_id')) {
+                            setTimeout(() => {
+                                window.location.href = "javascript:history.go(-1)";
+                            }, 1000)
+                        } else {
                             this.$message.error(e.data.msg);
                         }
                     }

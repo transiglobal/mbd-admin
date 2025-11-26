@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -80,7 +81,7 @@ class CommonMchForm extends Model
                 $item['user']['platform_name'] = (PlatformConfig::getInstance())->getPlatformText($user);
                 $item['user']['platform_icon'] = (PlatformConfig::getInstance())->getPlatformIcon($user);
             }
-           return $item;
+            return $item;
         }, $list);
         return [
             'list' => $list,

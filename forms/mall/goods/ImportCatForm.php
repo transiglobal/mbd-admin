@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -106,7 +107,7 @@ class ImportCatForm extends Model
             $maxNum = $this->current_num * $actionNum - 1;
             foreach ($list as $key => $item) {
                 if ($key >= $minNum && $key <= $maxNum) {
-                    try {                        
+                    try {
                         $this->saveCat($item);
                         $successCount += 1;
                     } catch (\Exception $exception) {
@@ -190,18 +191,18 @@ class ImportCatForm extends Model
     function read_csv($file)
     {
         try {
-            setlocale(LC_ALL, 'zh_CN');//linux系统下生效
-            $data = [];//返回的文件数据行
+            setlocale(LC_ALL, 'zh_CN'); //linux系统下生效
+            $data = []; //返回的文件数据行
             if (!is_file($file) && !file_exists($file)) {
                 throw new \Exception('csv文件错误');
             }
 
             $cvs_file = fopen($file, 'r'); //开始读取csv文件数据
-            $i = 0;//记录cvs的行
+            $i = 0; //记录cvs的行
             while ($file_data = fgetcsv($cvs_file)) {
                 $i++;
                 if ($i == 1) {
-                    continue;//过滤表头
+                    continue; //过滤表头
                 }
                 if (count($file_data) != 9) {
                     throw new \Exception('csv文件数据格式错误');

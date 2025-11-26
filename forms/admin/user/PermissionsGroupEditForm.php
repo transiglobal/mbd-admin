@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -63,7 +64,6 @@ class PermissionsGroupEditForm extends Model
                 ])
                     ->andWhere(['!=', 'id', $this->id])
                     ->one();
-
             } else {
                 $group = new AccountPermissionsGroup();
 
@@ -76,7 +76,7 @@ class PermissionsGroupEditForm extends Model
             if ($isExist) {
                 throw new \Exception('权限套餐名称已存在');
             }
-            
+
             $group->name = $this->name;
             $group->permissions = $this->checkPermissions($this->permissions);
             $group->permissions_text = $this->getPermissionsText();

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -79,7 +80,7 @@ class AppOrderForm extends Model
             //         case '2':
             //             $query->andWhere(['is_pay' => 1]);
             //             break;
-                    
+
             //         default:
             //             # code...
             //             break;

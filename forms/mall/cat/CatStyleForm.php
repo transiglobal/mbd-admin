@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -16,7 +17,7 @@ use app\models\Option;
 class CatStyleForm extends Model
 {
     public $cat_style;
-    public $recommend_count;// 即将废弃
+    public $recommend_count; // 即将废弃
     public $cat_goods_count;
     public $cat_goods_cols;
 

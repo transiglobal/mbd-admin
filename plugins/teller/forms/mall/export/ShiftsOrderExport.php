@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -47,8 +48,8 @@ class ShiftsOrderExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        $query->with(['order' => function($query) {
-            $query->select(['id','order_no', 'created_at', 'total_pay_price']);
+        $query->with(['order' => function ($query) {
+            $query->select(['id', 'order_no', 'created_at', 'total_pay_price']);
         }, 'reOrder'])->orderBy(['id' => SORT_DESC]);
 
         $this->exportAction($query);
@@ -72,13 +73,13 @@ class ShiftsOrderExport extends BaseExport
             $newItem['created_at'] = $item->order ? $item->order->created_at : $item->reOrder->created_at;
             $newItem['order_no'] = $item->order ? $item->order->order_no : $item->reOrder->order_no;
             $newItem['order_type'] = TellerOrders::ORDER_TYPE_LIST[$item->order_type];
-            $newItem['pay_type'] = $item->getPayWay($item->pay_type); 
-            
+            $newItem['pay_type'] = $item->getPayWay($item->pay_type);
+
             $totalPayPrice = $item->order ? $item->order->total_pay_price : $item->reOrder->pay_price;
             $newItem['total_pay_price'] = floatval($totalPayPrice);
             $newList[] = $newItem;
         }
-        
+
         $this->dataList = $newList;
     }
 }

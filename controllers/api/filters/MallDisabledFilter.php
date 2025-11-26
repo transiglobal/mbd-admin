@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -28,8 +29,10 @@ class MallDisabledFilter extends ActionFilter
         }
 
         $adminInfo = AdminInfo::findOne(['user_id' => \Yii::$app->mall->user_id]);
-        if (!$adminInfo || (\Yii::$app->mall->expired_at != '0000-00-00 00:00:00' && strtotime(\Yii::$app->mall->expired_at) < time())
-        || ($adminInfo->expired_at != '0000-00-00 00:00:00' && strtotime($adminInfo->expired_at) < time())) {
+        if (
+            !$adminInfo || (\Yii::$app->mall->expired_at != '0000-00-00 00:00:00' && strtotime(\Yii::$app->mall->expired_at) < time())
+            || ($adminInfo->expired_at != '0000-00-00 00:00:00' && strtotime($adminInfo->expired_at) < time())
+        ) {
             \Yii::$app->response->data = [
                 'code' => ApiCode::CODE_STORE_DISABLED,
                 'msg' => '商城已过期。',

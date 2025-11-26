@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -27,7 +28,7 @@ class PickOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
 
         $this->setSupportPayTypes(!empty($setting) ? ($setting['payment_type'] ?? ['online_pay']) : ['online_pay'])
             ->setEnableMemberPrice(false)->setEnableCoupon(false)
-            ->setEnableIntegral(false)//->setEnableVipPrice(true)//为了享受超级会员卡包邮
+            ->setEnableIntegral(false) //->setEnableVipPrice(true)//为了享受超级会员卡包邮
             ->setEnableAddressEnable(!empty($setting) ? ($setting['is_territorial_limitation'] ? true : false) : false);
         return $this;
     }
@@ -113,12 +114,12 @@ class PickOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                     $pickSubPrice = min($goodsItem['total_price'], $pickSubPrice);
                     $goodsItem['total_price'] = price_format($goodsItem['total_price'] - $pickSubPrice);
                     $totalSubPrice += $pickSubPrice;
-//                    $goodsItem['discounts'][] = [
-//                        'name' => $discountName,
-//                        'value' => $pickSubPrice > 0 ?
-//                            ('-' . price_format($pickSubPrice))
-//                            : ('+' . price_format(0 - $pickSubPrice))
-//                    ];
+                    //                    $goodsItem['discounts'][] = [
+                    //                        'name' => $discountName,
+                    //                        'value' => $pickSubPrice > 0 ?
+                    //                            ('-' . price_format($pickSubPrice))
+                    //                            : ('+' . price_format(0 - $pickSubPrice))
+                    //                    ];
                     $mchItem['total_goods_price'] = price_format($mchItem['total_goods_price'] - $pickSubPrice);
                     $goodsItem['pick_discount'] = price_format($pickSubPrice);
                 }
@@ -133,7 +134,7 @@ class PickOrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             $mchItem['pick_discount'] = price_format($mchItem['pick_discount'] + $redundancy_price);
             $mchItem['goods_list'][0]['pick_discount'] = price_format($mchItem['goods_list'][0]['pick_discount'] + $redundancy_price);
             $mchItem['goods_list'][0]['total_price'] = price_format($mchItem['goods_list'][0]['total_price'] - $redundancy_price);
-//            $mchItem['goods_list'][0]['discounts'][0]['value'] = price_format($mchItem['goods_list'][0]['discounts'][0]['value'] - $redundancy_price);
+            //            $mchItem['goods_list'][0]['discounts'][0]['value'] = price_format($mchItem['goods_list'][0]['discounts'][0]['value'] - $redundancy_price);
             $mchItem['goods_list'][0]['goods_attr']['price'] = price_format($mchItem['goods_list'][0]['goods_attr']['price'] - $redundancy_price);
             $mchItem['total_goods_price'] = price_format($mchItem['total_goods_price'] - $redundancy_price);
         }

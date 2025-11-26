@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,9 +15,9 @@ use app\plugins\teller\models\TellerWorkLog;
 class WebWorkLogPrint extends BaseWorkLogPrint
 {
 
-	public function getWorkLog()
+    public function getWorkLog()
     {
-    	$cashier = TellerCashier::find()->andWhere([
+        $cashier = TellerCashier::find()->andWhere([
             'mall_id' => \Yii::$app->mall->id,
             'mch_id' => \Yii::$app->user->identity->mch_id,
             'user_id' => \Yii::$app->user->id
@@ -26,7 +27,7 @@ class WebWorkLogPrint extends BaseWorkLogPrint
             throw new \Exception('收银员不存在');
         }
 
-    	$workLog = TellerWorkLog::find()->andWhere([
+        $workLog = TellerWorkLog::find()->andWhere([
             'mall_id' => $cashier->mall_id,
             'mch_id' => $cashier->mch_id,
             'cashier_id' => $cashier->id,

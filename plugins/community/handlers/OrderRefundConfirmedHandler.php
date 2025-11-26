@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -51,7 +52,7 @@ class OrderRefundConfirmedHandler extends HandlerBase
                     foreach ($profit_data as $profit_datum) {
                         if ($profit_datum['goods_id'] == $orderDetail->goods_id && $profit_datum['attr_id'] == $goods_info['goods_attr']['id']) {
                             $rate = bcdiv($event->order_refund->refund_price, bcmul($profit_datum['total_price'], $profit_datum['num'], 4), 4);
-                            $refund_profit = $profit_datum['profit_price'] > 0 ? bcmul(bcmul($profit_datum['profit_price'], $profit_datum['num'], 4), $rate, 2) : 0;//减去售后商品退款比例利润
+                            $refund_profit = $profit_datum['profit_price'] > 0 ? bcmul(bcmul($profit_datum['profit_price'], $profit_datum['num'], 4), $rate, 2) : 0; //减去售后商品退款比例利润
                             \Yii::error('rate:' . $rate . ' -- refund_profit:' . $refund_profit);
                             $c_order->profit_price -= $refund_profit;
                             if ($c_order->profit_price < 0) {

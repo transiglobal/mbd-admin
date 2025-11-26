@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -41,8 +42,18 @@ class CommonClerkUser extends Model
     {
         return [
             [['keyword'], 'trim'],
-            [['mall_id', 'limit', 'mch_id', 'is_array', 'limit', 'sort',
-                'is_pagination', 'is_user', 'is_mch', 'all_mch'], 'integer'],
+            [[
+                'mall_id',
+                'limit',
+                'mch_id',
+                'is_array',
+                'limit',
+                'sort',
+                'is_pagination',
+                'is_user',
+                'is_mch',
+                'all_mch'
+            ], 'integer'],
             [['limit',], 'default', 'value' => 10],
             [['sort', 'mch_id', 'is_array'], 'default', 'value' => 0],
             [['page', 'is_pagination'], 'default', 'value' => 1],

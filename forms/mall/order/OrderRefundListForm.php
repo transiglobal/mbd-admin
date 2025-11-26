@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -39,7 +40,7 @@ class OrderRefundListForm extends Model
     public $date_end;
     public $keyword_1;
 
-    public $platform;//所属平台
+    public $platform; //所属平台
     public $fields;
     public $flag;
     public $refund_order_id;
@@ -80,7 +81,7 @@ class OrderRefundListForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-        
+
         $query = $this->where();
 
         if ($this->flag == "EXPORT") {
@@ -261,12 +262,18 @@ class OrderRefundListForm extends Model
                     $query->andWhere(['or.order_id' => $order ? $order->id : $order]);
                     break;
                 default:
-                    $query->andWhere(['or', ['like', 'or.order_no', $this->keyword], ['like', 'o.name', $this->keyword],
-                        ['like', 'o.mobile', $this->keyword], ['like', 'u.nickname', $this->keyword], ['like', 'o.order_no', $this->keyword],
+                    $query->andWhere([
+                        'or',
+                        ['like', 'or.order_no', $this->keyword],
+                        ['like', 'o.name', $this->keyword],
+                        ['like', 'o.mobile', $this->keyword],
+                        ['like', 'u.nickname', $this->keyword],
+                        ['like', 'o.order_no', $this->keyword],
                         ['exists', (OrderDetail::find()->alias('od')
                             ->innerJoinWith(['goodsWarehouse gw' => function ($query1) {
                                 $query1->where(['like', 'gw.name', $this->keyword]);
-                            }])->where("o.id = od.order_id"))]]);
+                            }])->where("o.id = od.order_id"))]
+                    ]);
             }
         }
 

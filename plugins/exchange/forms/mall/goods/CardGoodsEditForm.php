@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -36,8 +36,13 @@ class CardGoodsEditForm extends BaseGoodsEdit
     public function rules()
     {
         return array_merge(parent::rules(), [
-            [['name', 'cost_price', 'detail'
-                , 'unit', 'library_id'], 'required'],
+            [[
+                'name',
+                'cost_price',
+                'detail',
+                'unit',
+                'library_id'
+            ], 'required'],
             [['video_url', 'type', 'subtitle', 'keyword'], 'trim'],
             [['video_url', 'type', 'subtitle', 'keyword'], 'string'],
             ['type', 'default', 'value' => 'goods'],

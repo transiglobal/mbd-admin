@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -58,7 +59,7 @@ class LiveForm extends Model
                     'errcode' => 0,
                     'room_info' => [],
                     'total' => 0,
-                ]; 
+                ];
             }
         }
 
@@ -179,7 +180,10 @@ class LiveForm extends Model
         $form = new CommonQrCode();
         $form->appPlatform = APP_PLATFORM_WXAPP;
 
-        $result = $form->getQrCode(['type' => 9, 'room_id' => $this->room_id], 430, 'plugin-private://wx2b03c6e691cd7370/pages/live-player-plugin'
+        $result = $form->getQrCode(
+            ['type' => 9, 'room_id' => $this->room_id],
+            430,
+            'plugin-private://wx2b03c6e691cd7370/pages/live-player-plugin'
         );
 
         return [

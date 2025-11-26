@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -15,11 +16,11 @@
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -45,25 +46,25 @@
                 </el-form-item>
                 <el-form-item label="省市区" prop="address">
                     <el-cascader
-                            :options="district"
-                            :props="props"
-                            v-model="ruleForm.address">
+                        :options="district"
+                        :props="props"
+                        v-model="ruleForm.address">
                     </el-cascader>
                 </el-form-item>
                 <el-form-item label="详细地址" prop="address_detail">
                     <el-input
-                            type="textarea"
-                            :rows="4"
-                            placeholder="请输入详细地址"
-                            v-model="ruleForm.address_detail">
+                        type="textarea"
+                        :rows="4"
+                        placeholder="请输入详细地址"
+                        v-model="ruleForm.address_detail">
                     </el-input>
                 </el-form-item>
                 <el-form-item label="备注" prop="remark">
                     <el-input
-                            type="textarea"
-                            :rows="4"
-                            placeholder="请输入退货备注"
-                            v-model="ruleForm.remark">
+                        type="textarea"
+                        :rows="4"
+                        placeholder="请输入退货备注"
+                        v-model="ruleForm.remark">
                     </el-input>
                 </el-form-item>
             </div>
@@ -87,22 +88,37 @@
                     remark: '',
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入收件人名称', trigger: 'change'},
+                    name: [{
+                        required: true,
+                        message: '请输入收件人名称',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '请输入收件人联系方式',
+                        trigger: 'change'
+                    }, ],
+                    address: [{
+                        required: true,
+                        message: '请选择省市区',
+                        trigger: 'change'
+                    }, ],
+                    address_detail: [{
+                            required: true,
+                            message: '请输入收件人地址',
+                            trigger: 'change'
+                        },
+                        {
+                            max: 255,
+                            message: '超出最大长度',
+                            trigger: 'change'
+                        }
                     ],
-                    mobile: [
-                        {required: true, message: '请输入收件人联系方式', trigger: 'change'},
-                    ],
-                    address: [
-                        {required: true, message: '请选择省市区', trigger: 'change'},
-                    ],
-                    address_detail: [
-                        {required: true, message: '请输入收件人地址', trigger: 'change'},
-                        {max: 255, message: '超出最大长度', trigger: 'change'}
-                    ],
-                    remark: [
-                        {max: 255, message: '超出最大长度', trigger: 'change'},
-                    ],
+                    remark: [{
+                        max: 255,
+                        message: '超出最大长度',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -183,11 +199,10 @@
                     if (e.data.code == 0) {
                         this.district = e.data.data.district;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

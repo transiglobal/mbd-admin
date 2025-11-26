@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-poster');
@@ -70,6 +71,7 @@ Yii::$app->loadViewComponent('app-setting');
         color: #ff4544;
         margin-left: 10px;
     }
+
     .doit {
         position: absolute;
         right: 10px;
@@ -92,6 +94,7 @@ Yii::$app->loadViewComponent('app-setting');
         top: 100%;
         left: 0;
     }
+
     .required-icon .el-form-item__label:before {
         content: '*';
         color: #F56C6C;
@@ -120,8 +123,8 @@ Yii::$app->loadViewComponent('app-setting');
                                     <div flex style="margin-bottom: 8px;">
                                         <app-attachment :multiple="false" :max="1" @selected="topPicUrl">
                                             <el-tooltip effect="dark"
-                                                        content="建议尺寸:750 * 280"
-                                                        placement="top">
+                                                content="建议尺寸:750 * 280"
+                                                placement="top">
                                                 <el-button size="mini">选择图标</el-button>
                                             </el-tooltip>
                                         </app-attachment>
@@ -178,7 +181,7 @@ Yii::$app->loadViewComponent('app-setting');
                 this.form.banner = '';
             },
             async submit(formName) {
-                if(!this.form.banner) {
+                if (!this.form.banner) {
                     this.$message.error('请选择头部banner图');
                     return false;
                 }
@@ -187,7 +190,7 @@ Yii::$app->loadViewComponent('app-setting');
                         this.btnLoading = true;
                         let vip_show_limit = [];
                         let para = JSON.parse(JSON.stringify(this.form));
-                        for(item of this.form.vip_show_limit) {
+                        for (item of this.form.vip_show_limit) {
                             vip_show_limit.push(item.level);
                         }
                         para.vip_show_limit = JSON.stringify(vip_show_limit);
@@ -213,22 +216,22 @@ Yii::$app->loadViewComponent('app-setting');
                 })
             },
             async loadSetting() {
-               try {
-                   this.loading = true;
-                   const e = await request({
-                       params: {
-                           r: 'plugin/wholesale/mall/setting'
-                       },
-                       method: 'get'
-                   });
-                   this.loading = false;
-                   if (e.data.code === 0) {
-                       this.form = e.data.data.setting;
-                   }
-               } catch (e) {
-                   this.loading = false;
-                   throw new Error(e);
-               }
+                try {
+                    this.loading = true;
+                    const e = await request({
+                        params: {
+                            r: 'plugin/wholesale/mall/setting'
+                        },
+                        method: 'get'
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        this.form = e.data.data.setting;
+                    }
+                } catch (e) {
+                    this.loading = false;
+                    throw new Error(e);
+                }
             },
         },
     });

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -94,7 +94,7 @@ class Goods extends BaseAbstract implements Base
         $order->words = '';
 
         $order->is_pay = 1;
-        $order->pay_type = 3;// 支付方式：1.在线支付 2.货到付款 3.余额支付
+        $order->pay_type = 3; // 支付方式：1.在线支付 2.货到付款 3.余额支付
         $order->send_type = 3; //配送方式：0--快递配送 1--到店自提 2--同城配送 3--自动
 
         $order->is_sale = 1;
@@ -174,7 +174,7 @@ class Goods extends BaseAbstract implements Base
     public function handleCreateEvent($order)
     {
         $user = $this->user;
-        $sender = new class ($user) {
+        $sender = new class($user) {
             public $user;
 
             public function __construct($user)

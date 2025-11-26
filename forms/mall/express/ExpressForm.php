@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -42,12 +43,12 @@ class ExpressForm extends Model
         ]);
         if ($this->keyword) {
             $ids = [];
-            foreach($express as $v) {
-                if(strstr($v['name'], (string) $this->keyword)!==false) {
-                    array_push($ids,$v['id']);
+            foreach ($express as $v) {
+                if (strstr($v['name'], (string) $this->keyword) !== false) {
+                    array_push($ids, $v['id']);
                 }
             }
-            $query->andWhere(['or',['in', 'express_id', $ids],['like', 'outlets_name', $this->keyword]]);
+            $query->andWhere(['or', ['in', 'express_id', $ids], ['like', 'outlets_name', $this->keyword]]);
         }
         $list = $query->orderBy('id desc')->page($pagination, $this->page_size)->asArray()->all();
 

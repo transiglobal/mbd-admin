@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -73,9 +74,9 @@ class AdvanceOrderForm extends Model
                 return [
                     'code' => ApiCode::CODE_ERROR,
                     'msg' => '该商品已过付定金阶段',
-//                    'data' => [
-//                        'queue_id' => $queueId
-//                    ]
+                    //                    'data' => [
+                    //                        'queue_id' => $queueId
+                    //                    ]
                 ];
             }
             return (new AdvanceOrderPayForm())->getReturnData($order);

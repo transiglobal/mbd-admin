@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -64,14 +65,14 @@ class WeitaoForm extends Model
 
             $list = $query->orderBy(['sort' => SORT_ASC, 'created_at' => SORT_DESC])->all();
 
-            $newList = array_map(function($item) {
+            $newList = array_map(function ($item) {
                 return [
                     'id' => $item->id,
                     'name' => $item->name,
                     'extra_attributes' => json_decode($item->extra_attributes, true)
                 ];
             }, $list);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -129,7 +130,7 @@ class WeitaoForm extends Model
                 ->page($pagination, 10)
                 ->all();
 
-            $newList = array_map(function($item) {
+            $newList = array_map(function ($item) {
                 $readNumber = $item->read_number + $item->virtual_read_number;
                 $readNumber = $readNumber > 100000 ? '10w+' : $readNumber;
 
@@ -154,7 +155,7 @@ class WeitaoForm extends Model
                     'goods_list' => $this->getGoodsList($item)
                 ];
             }, $list);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -197,7 +198,7 @@ class WeitaoForm extends Model
         }
         $list = $form->search();
 
-        $goodsList = array_map(function($goods) use($form) {
+        $goodsList = array_map(function ($goods) use ($form) {
             return $form->getDiyBack($goods);
         }, $list);
 
@@ -291,7 +292,7 @@ class WeitaoForm extends Model
             ];
 
             $transaction->commit();
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -324,7 +325,7 @@ class WeitaoForm extends Model
                     'pic_url' => $poster['qrcode_url']
                 ]
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

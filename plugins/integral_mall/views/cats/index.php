@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -21,13 +22,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -49,7 +50,7 @@
     }
 
     .table-body .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -91,8 +92,8 @@
     }
 
     .el-dialog {
-        min-width: 400px!important;
-        width: 400px!important;
+        min-width: 400px !important;
+        width: 400px !important;
     }
 </style>
 <div id="app" v-cloak>
@@ -116,13 +117,13 @@
                     <template>
                         温馨提示：商品分类修改至“<el-button type="text" @click="$navigate({r:'mall/cat/index'}, true)">商品管理-分类</el-button>”修改
                     </template>
-                </el-alert>             
+                </el-alert>
             </div>
             <el-table :data="form" border style="width: 100%">
                 <el-table-column prop="cat_id" label="ID" width="80"></el-table-column>
                 <el-table-column label="分类名称">
                     <template slot-scope="scope">
-                            {{scope.row.cats.name}}
+                        {{scope.row.cats.name}}
                     </template>
                 </el-table-column>
                 <el-table-column label="图标">
@@ -142,11 +143,11 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                          autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px" icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text" style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="sortSubmit(scope.row)">
+                                icon="el-icon-success" circle @click="sortSubmit(scope.row)">
                             </el-button>
                         </div>
                     </template>
@@ -184,165 +185,171 @@
     </el-dialog>
 </div>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            //新增
-            dialogSortAdd: false,
-            sortAddForm: {},
-            id: null,
-            sort: 0,
-            keyword: '',
-            sortAddFormRules: {
-                cat_list: [
-                    { required: true, message: '分类ID不能为空', trigger: 'blur' },
-                ],
-            },
-            defaultProps: {
-                children: 'child',
-                label: 'name',
-                value: 'id',
-            },
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                //新增
+                dialogSortAdd: false,
+                sortAddForm: {},
+                id: null,
+                sort: 0,
+                keyword: '',
+                sortAddFormRules: {
+                    cat_list: [{
+                        required: true,
+                        message: '分类ID不能为空',
+                        trigger: 'blur'
+                    }, ],
+                },
+                defaultProps: {
+                    children: 'child',
+                    label: 'name',
+                    value: 'id',
+                },
 
-            //排序
-            dialogSort: false,
-            sortForm: {},
-            sortFormRules: {},
+                //排序
+                dialogSort: false,
+                sortForm: {},
+                sortFormRules: {},
 
-            form: [],
-            cats: {},
-            pageCount: 0,
-            listLoading: false,
-            btnLoading: false,
-        };
-    },
-    methods: {
-        editAdd() {
-            this.dialogSortAdd = true;
+                form: [],
+                cats: {},
+                pageCount: 0,
+                listLoading: false,
+                btnLoading: false,
+            };
         },
+        methods: {
+            editAdd() {
+                this.dialogSortAdd = true;
+            },
 
-        sortAddSubmit() {
-            this.$refs.sortAddForm.validate((valid) => {
-                if (valid) {
-                    let cat_list = this.sortAddForm.cat_list;
-                    let cat_id = cat_list[cat_list.length - 1];
-                    let para = Object.assign(this.sortAddForm, { cat_id: cat_id });
+            sortAddSubmit() {
+                this.$refs.sortAddForm.validate((valid) => {
+                    if (valid) {
+                        let cat_list = this.sortAddForm.cat_list;
+                        let cat_id = cat_list[cat_list.length - 1];
+                        let para = Object.assign(this.sortAddForm, {
+                            cat_id: cat_id
+                        });
 
-                    this.btnLoading = true;
+                        this.btnLoading = true;
+                        request({
+                            params: {
+                                r: 'plugin/integral_mall/mall/cats/edit',
+                            },
+                            method: 'post',
+                            data: para,
+                        }).then(e => {
+                            if (e.data.code === 0) {
+                                location.reload();
+                            } else {
+                                this.$message.error(e.data.msg);
+                            }
+                            this.btnLoading = false;
+                            this.dialogSort = false;
+                        }).catch(e => {
+                            this.btnLoading = false;
+                        });
+                    }
+                });
+            },
+
+            editSort(row) {
+                this.id = row.id;
+                this.sort = row.sort;
+            },
+            // 搜索
+            search() {
+                this.page = 1;
+                this.getList();
+            },
+
+            quit() {
+                this.id = null;
+            },
+
+            sortSubmit(row) {
+                let para = row;
+                para.sort = this.sort;
+                this.btnLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/integral_mall/mall/cats/edit-sort',
+                    },
+                    method: 'post',
+                    data: para,
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.$message({
+                            message: e.data.msg,
+                            type: 'success'
+                        });
+                        this.id = null;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                    this.btnLoading = false;
+                    this.dialogSort = false;
+                }).catch(e => {
+                    this.btnLoading = false;
+                });
+            },
+
+            //删除
+            destroy: function(column) {
+                this.$confirm('确认删除该记录吗?', '提示', {
+                    type: 'warning'
+                }).then(() => {
+                    this.listLoading = true;
                     request({
                         params: {
-                            r: 'plugin/integral_mall/mall/cats/edit',
+                            r: 'plugin/integral_mall/mall/cats/destroy',
                         },
-                        method: 'post',
-                        data: para,
+                        data: {
+                            id: column.id
+                        },
+                        method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {
                             location.reload();
-                        } else {
-                            this.$message.error(e.data.msg);
                         }
-                        this.btnLoading = false;
-                        this.dialogSort = false;
                     }).catch(e => {
-                        this.btnLoading = false;
+                        this.listLoading = false;
                     });
-                }
-            });
-        },
+                });
+            },
 
-        editSort(row) {
-            this.id = row.id;
-            this.sort = row.sort;
-        },
-        // 搜索
-        search() {
-            this.page = 1;
-            this.getList();
-        },
+            pagination(currentPage) {
+                this.page = currentPage;
+                this.getList();
+            },
 
-        quit() {
-            this.id = null;
-        },
-
-        sortSubmit(row) {
-            let para = row;
-            para.sort = this.sort;
-            this.btnLoading = true;
-            request({
-                params: {
-                    r: 'plugin/integral_mall/mall/cats/edit-sort',
-                },
-                method: 'post',
-                data: para,
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.$message({
-                      message: e.data.msg,
-                      type: 'success'
-                    });
-                    this.id = null;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.btnLoading = false;
-                this.dialogSort = false;
-            }).catch(e => {
-                this.btnLoading = false;
-            });
-        },
-
-        //删除
-        destroy: function(column) {
-            this.$confirm('确认删除该记录吗?', '提示', {
-                type: 'warning'
-            }).then(() => {
+            getList() {
                 this.listLoading = true;
                 request({
                     params: {
-                        r: 'plugin/integral_mall/mall/cats/destroy',
+                        r: 'plugin/integral_mall/mall/cats/index',
+                        page: this.page,
+                        keyword: this.keyword,
                     },
-                    data: { id: column.id },
-                    method: 'post'
                 }).then(e => {
                     if (e.data.code === 0) {
-                        location.reload();
+                        this.form = e.data.data.list;
+                        this.cats = e.data.data.cats;
+                        this.pageCount = e.data.data.pagination.page_count;
+                    } else {
+                        this.$message.error(e.data.msg);
                     }
+                    this.listLoading = false;
                 }).catch(e => {
                     this.listLoading = false;
                 });
-            });
+            }
         },
-
-        pagination(currentPage) {
-            this.page = currentPage;
+        mounted: function() {
             this.getList();
-        },
-
-        getList() {
-            this.listLoading = true;
-            request({
-                params: {
-                    r: 'plugin/integral_mall/mall/cats/index',
-                    page: this.page,
-                    keyword: this.keyword,
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.form = e.data.data.list;
-                    this.cats = e.data.data.cats;
-                    this.pageCount = e.data.data.pagination.page_count;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.listLoading = false;
-            }).catch(e => {
-                this.listLoading = false;
-            });
         }
-    },
-    mounted: function() {
-        this.getList();
-    }
-});
+    });
 </script>

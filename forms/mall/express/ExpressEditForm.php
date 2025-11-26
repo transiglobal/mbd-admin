@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -47,13 +48,43 @@ class ExpressEditForm extends Model
         return [
             [['name', 'province', 'city', 'district', 'address'], 'required'],
             [['id', 'express_id', 'is_sms', 'is_goods', 'is_goods_alias', 'kd100_t_height', 'kd100_t_width'], 'integer'],
-            [['template_size', 'customer_account', 'customer_pwd', 'month_code', 'outlets_name', 'outlets_code',
-                'company', 'name', 'tel', 'mobile', 'zip_code', 'province', 'city', 'district',
-                'address', 'goods_alias', 'business_type', 'kd100_business_type', 'kd100_template'], 'string', 'max' => 255],
+            [[
+                'template_size',
+                'customer_account',
+                'customer_pwd',
+                'month_code',
+                'outlets_name',
+                'outlets_code',
+                'company',
+                'name',
+                'tel',
+                'mobile',
+                'zip_code',
+                'province',
+                'city',
+                'district',
+                'address',
+                'goods_alias',
+                'business_type',
+                'kd100_business_type',
+                'kd100_template'
+            ], 'string', 'max' => 255],
             [['goods_alias'], 'default', 'value' => '商品'],
             [['express_id', 'is_sms', 'is_goods'], 'default', 'value' => 0],
-            [['mobile', 'zip_code', 'template_size', 'company', 'customer_account', 'customer_pwd',
-                'month_code', 'outlets_name', 'outlets_code', 'business_type', 'kd100_template', 'kd100_business_type'], 'default', 'value' => ''],
+            [[
+                'mobile',
+                'zip_code',
+                'template_size',
+                'company',
+                'customer_account',
+                'customer_pwd',
+                'month_code',
+                'outlets_name',
+                'outlets_code',
+                'business_type',
+                'kd100_template',
+                'kd100_business_type'
+            ], 'default', 'value' => ''],
             [['mobile'], PhoneNumberValidator::className()],
         ];
     }

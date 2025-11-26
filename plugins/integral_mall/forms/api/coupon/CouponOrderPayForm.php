@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -96,7 +97,7 @@ class CouponOrderPayForm extends OrderPayFormBase
                 'amount' => (float)$order->price,
                 'orderNo' => $order->order_no,
                 'notifyClass' => CouponOrderPayNotify::class,
-                'supportPayTypes' => $paymentType,//选填，支持的支付方式，若不填将支持所有支付方式。
+                'supportPayTypes' => $paymentType, //选填，支持的支付方式，若不填将支持所有支付方式。
             ]);
             $paymentOrders[] = $paymentOrder;
         }

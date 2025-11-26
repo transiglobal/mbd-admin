@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -21,13 +22,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -49,7 +50,7 @@
     }
 
     .table-body .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -104,7 +105,7 @@
                 </el-table-column>
                 <el-table-column prop="price" label="售价"></el-table-column>
                 <el-table-column
-                        label="操作">
+                    label="操作">
                     <template slot-scope="scope">
                         <el-button @click="shopping(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="添加" placement="top">
@@ -117,11 +118,11 @@
             <div flex="box:last cross:center" style="margin-top: 20px;">
                 <div>
                     <el-pagination
-                            v-if="pageCount > 0"
-                            @current-change="pagination"
-                            background
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
+                        v-if="pageCount > 0"
+                        @current-change="pagination"
+                        background
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
                     </el-pagination>
                 </div>
             </div>
@@ -238,7 +239,7 @@
             handleSelectionChange(val) {
                 let self = this;
                 self.multipleSelection = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.multipleSelection.push(item.id);
                 })
             },
@@ -254,7 +255,7 @@
                         let orderCount = self.multipleSelection.length;
                         let progressItem = (count / orderCount).toFixed(0);
                         self.progressVisible = true;
-                        self.multipleSelection.forEach(function (item) {
+                        self.multipleSelection.forEach(function(item) {
                             request({
                                 params: {
                                     r: 'plugin/shopping/mall/like-goods/edit',
@@ -265,7 +266,7 @@
                                 }
                             }).then(e => {
                                 self.listLoading = false;
-                                self.progressSendCount += 1;// 发送总数
+                                self.progressSendCount += 1; // 发送总数
                                 if (e.data.code === 0) {
                                     self.progressCount = self.progressCount + parseInt(progressItem);
                                 } else {

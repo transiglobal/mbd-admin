@@ -1,5 +1,4 @@
-<img src="https://i.loli.net/2018/07/24/5b56e980b155e.png" width="40px" height="40px"> Alipay SDK for PHP
-==========
+# <img src="https://i.loli.net/2018/07/24/5b56e980b155e.png" width="40px" height="40px"> Alipay SDK for PHP
 
 🐜 支付宝开放平台（又称：蚂蚁金服开放平台）**第三方** PHP SDK，基于[官方][OfficialSDK] 3.3.2 版本。
 
@@ -7,17 +6,17 @@
 
 🎉 [百度小程序第三方 PHP SDK](https://github.com/wi1dcard/baidu-mini-program-sdk)。
 
-* **目录**
-  * [为什么不用官方](#为什么不用官方)
-  * [主要目的](#主要目的)
-  * [小试牛刀](#小试牛刀)
-  * [如何使用](#如何使用)
-  * [注意事项](#注意事项)
-  * [实用工具](#实用工具)
-  * [其它资源](#其它资源)
-  * [已知 Issue](#已知-issue)
-  * [感谢](#感谢)
-  * [感想](#感想)
+- **目录**
+  - [为什么不用官方](#为什么不用官方)
+  - [主要目的](#主要目的)
+  - [小试牛刀](#小试牛刀)
+  - [如何使用](#如何使用)
+  - [注意事项](#注意事项)
+  - [实用工具](#实用工具)
+  - [其它资源](#其它资源)
+  - [已知 Issue](#已知-issue)
+  - [感谢](#感谢)
+  - [感想](#感想)
 
 ## 为什么不用官方
 
@@ -63,61 +62,61 @@
 
 1. Composer 安装。
 
-    ```bash
-    composer require wi1dcard/alipay-sdk
-    ```
+   ```bash
+   composer require wi1dcard/alipay-sdk
+   ```
 
-    > Composer 中国镜像近期处于维护状态；若无法安装，建议使用原版 Packagist 或使用 [Laravel-China 镜像](https://wi1dcard.cn/documents/packagist-mirror-in-china/)。
+   > Composer 中国镜像近期处于维护状态；若无法安装，建议使用原版 Packagist 或使用 [Laravel-China 镜像](https://wi1dcard.cn/documents/packagist-mirror-in-china/)。
 
 2. 创建 `AlipayKeyPair` 实例。
 
-    ```php
-    $keyPair = \Alipay\Key\AlipayKeyPair::create(
-        '应用私钥',
-        '支付宝公钥',
-    );
-    ```
+   ```php
+   $keyPair = \Alipay\Key\AlipayKeyPair::create(
+       '应用私钥',
+       '支付宝公钥',
+   );
+   ```
 
-    `AlipayKeyPair` 用于存储应用私钥、支付宝公钥；两份密钥将分别用于与支付宝服务器通信时，生成请求签名、验证响应签名等。
+   `AlipayKeyPair` 用于存储应用私钥、支付宝公钥；两份密钥将分别用于与支付宝服务器通信时，生成请求签名、验证响应签名等。
 
 3. 创建 `AopClient` 实例。
 
-    ```php
-    $aop = new \Alipay\AopClient('APP_ID', $keyPair);
-    ```
+   ```php
+   $aop = new \Alipay\AopClient('APP_ID', $keyPair);
+   ```
 
-    `AopClient` 通常情况会贯穿整条业务，除非你须要在同一套代码内处理多个商户号/小程序，否则只需在初始化阶段创建一次即可。
+   `AopClient` 通常情况会贯穿整条业务，除非你须要在同一套代码内处理多个商户号/小程序，否则只需在初始化阶段创建一次即可。
 
 4. 根据业务需要，创建 `AlipayRequest` 实例。
 
-    ```php
-    $request = (new \Alipay\AlipayRequestFactory)->create('点号连接的API名称', [
-        '请求参数名' => '对应参数值',
-        // ...
-    ]);
-    ```
+   ```php
+   $request = (new \Alipay\AlipayRequestFactory)->create('点号连接的API名称', [
+       '请求参数名' => '对应参数值',
+       // ...
+   ]);
+   ```
 
-    另外，你也可以不使用请求类工厂，就像官方文档那样，手动创建请求类。
+   另外，你也可以不使用请求类工厂，就像官方文档那样，手动创建请求类。
 
-    例如：
+   例如：
 
-    ```php
-    $request = new \Alipay\Request\AlipaySystemOauthTokenRequest();
-    $request->setCode('authcode');
-    ```
+   ```php
+   $request = new \Alipay\Request\AlipaySystemOauthTokenRequest();
+   $request->setCode('authcode');
+   ```
 
 5. 发送请求，获得响应数据。
 
-    ```php
-    $result = $aop->execute($request)->getData();
-    ```
+   ```php
+   $result = $aop->execute($request)->getData();
+   ```
 
-    所有错误（包括但不限于网络通信异常、数据格式异常、支付宝服务器返回的错误）都会被转换为异常，请注意捕捉。
+   所有错误（包括但不限于网络通信异常、数据格式异常、支付宝服务器返回的错误）都会被转换为异常，请注意捕捉。
 
 6. 更多实例，请移步 [`examples`](examples/) 目录。
 
-    最后，官方 SDK 内 `AopClient::pageExecute()` 被分离为 `pageExecuteUrl` 和 `pageExecuteForm`。
-    `AopClient::sdkExecute()` 和 `AopClient::execute()` 方法名保持不变，参数和返回值有所改动。
+   最后，官方 SDK 内 `AopClient::pageExecute()` 被分离为 `pageExecuteUrl` 和 `pageExecuteForm`。
+   `AopClient::sdkExecute()` 和 `AopClient::execute()` 方法名保持不变，参数和返回值有所改动。
 
 ## 注意事项
 
@@ -161,6 +160,6 @@ OpenSSL 在 Win32 平台需要配置 `openssl.cnf` 路径，参见 [OpenSSL 安�
 
 硬广，欢迎关注我们的产品：
 
-[<img src="https://i.loli.net/2018/07/24/5b56dda76b2ba.png" width="30%" height="30%">](http://www.mgy.cn/)
+[<img src="https://i.loli.net/2018/07/24/5b56dda76b2ba.png" width="30%" height="30%">](https://www.transiglobal.com)
 
 [OfficialSDK]: https://docs.open.alipay.com/54/103419/

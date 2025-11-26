@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -31,10 +32,10 @@
                 border
                 style="width: 100%">
                 <el-table-column
-                        width="80"
-                        prop="roomid"
-                        label="房间ID"
-                        width="120">
+                    width="80"
+                    prop="roomid"
+                    label="房间ID"
+                    width="120">
                 </el-table-column>
                 <el-table-column
                     label="房间名"
@@ -53,14 +54,14 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        width="120"
+                    width="120"
                     label="封面图片">
                     <template slot-scope="scope">
                         <img :src="scope.row.cover_img" style="width: 45px;height: 45px">
                     </template>
                 </el-table-column>
                 <el-table-column
-                        width="180"
+                    width="180"
                     label="计划直播时间">
                     <template slot-scope="scope">
                         <div>{{scope.row.start_time}}</div>
@@ -97,16 +98,16 @@
             </el-table>
 
             <el-dialog
-              title="提示"
-              width="20%"
-              class="qr-code"
-              :visible.sync="qrCodeData.dialogVisible">
-              <div v-loading="qrCodeData.loading" flex="cross:center main:center">
-                  <img :src="qrCodeData.qrCodeUrl" style="width: 200px;height: 200px;">
-              </div>
-              <span slot="footer" class="dialog-footer">
-                <el-button size="small" type="primary" @click="qrCodeData.dialogVisible = false">确 定</el-button>
-              </span>
+                title="提示"
+                width="20%"
+                class="qr-code"
+                :visible.sync="qrCodeData.dialogVisible">
+                <div v-loading="qrCodeData.loading" flex="cross:center main:center">
+                    <img :src="qrCodeData.qrCodeUrl" style="width: 200px;height: 200px;">
+                </div>
+                <span slot="footer" class="dialog-footer">
+                    <el-button size="small" type="primary" @click="qrCodeData.dialogVisible = false">确 定</el-button>
+                </span>
             </el-dialog>
 
             <div style="text-align: right;margin: 20px 0;">
@@ -175,7 +176,7 @@
             },
             getQrCode(row) {
                 let self = this;
-                self.qrCodeData.dialogVisible= true;
+                self.qrCodeData.dialogVisible = true;
                 self.qrCodeData.loading = true;
                 request({
                     params: {
@@ -195,7 +196,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

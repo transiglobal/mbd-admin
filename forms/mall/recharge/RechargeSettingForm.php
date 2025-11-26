@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -92,7 +93,7 @@ class RechargeSettingForm extends Model
 
         if (\Yii::$app instanceof \yii\web\Application) {
             $iconUrlPrefix = \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl .
-            '/statics/img/common/';
+                '/statics/img/common/';
 
             $data['bj_pic_url']['url'] = $iconUrlPrefix . 'balance-bg.png';
             $data['bj_pic_defalut'] = $iconUrlPrefix . 'balance-bg.png';

@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
 ?>
 <style>
-    .app-new-export-dialog .el-dialog__body .el-checkbox + .el-checkbox {
+    .app-new-export-dialog .el-dialog__body .el-checkbox+.el-checkbox {
         margin-left: 0;
     }
 
@@ -41,17 +42,17 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
     <div class="app-new-export-dialog" style="display: inline-block">
         <el-button @click="confirm" type="primary" size="small">{{text}}</el-button>
         <el-dialog
-                title="选择导出信息"
-                :visible.sync="dialogVisible"
-                width="50%">
+            title="选择导出信息"
+            :visible.sync="dialogVisible"
+            width="50%">
             <el-form>
                 <div class="modal-body">
                     <el-checkbox class="all-choose" :indeterminate="isIndeterminate" v-model="checkAll"
-                                 @change="exportCheckAll">全选
+                        @change="exportCheckAll">全选
                     </el-checkbox>
                     <el-checkbox-group class="choose-list" v-model="checkedFields" @change="exportCheck">
                         <el-checkbox class="export-checkbox" v-for="item in field_list" :key="item.key"
-                                     :label="item.key">{{item.value}}
+                            :label="item.key">{{item.value}}
                         </el-checkbox>
                     </el-checkbox-group>
                 </div>
@@ -62,17 +63,17 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
         </el-dialog>
 
         <el-dialog
-                :title="title"
-                :visible.sync="progressBarVisible"
-                width="25%">
-                <div class="modal-body">
-                    <el-progress :text-inside="true" :stroke-width="18" :percentage="percentage"></el-progress>
-                </div>
-                <div v-if="percentage == 100 && download_url" flex="dir:right" style="margin-top: 20px;">
-                    <a target="_blank" :href="download_url">
+            :title="title"
+            :visible.sync="progressBarVisible"
+            width="25%">
+            <div class="modal-body">
+                <el-progress :text-inside="true" :stroke-width="18" :percentage="percentage"></el-progress>
+            </div>
+            <div v-if="percentage == 100 && download_url" flex="dir:right" style="margin-top: 20px;">
+                <a target="_blank" :href="download_url">
                     <input οnclick="this.parentNode.click();" type="button" value="点击下载" class="el-button el-button--primary el-button--small">
-                    </a>
-                </div>
+                </a>
+            </div>
         </el-dialog>
     </div>
 </template>
@@ -96,8 +97,8 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
             params: Object,
             action_url: {
                 type: String,
-                default: '<?=$url?>'
-            },//跳转路由
+                default: '<?= $url ?>'
+            }, //跳转路由
         },
         data() {
             return {
@@ -133,10 +134,10 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                 this.isIndeterminate = checkedCount > 0 && checkedCount < this.field_list.length;
             },
             confirm() {
-                if(this.directly) {
+                if (this.directly) {
                     this.checkedFields = this.field_list
                     this.submit();
-                }else {
+                } else {
                     this.dialogVisible = true;
                 }
                 this.$emit('selected');
@@ -178,8 +179,7 @@ $url = Yii::$app->urlManager->createUrl(Yii::$app->controller->route);
                         }
                     }
 
-                }).catch(e => {
-                });
+                }).catch(e => {});
             }
         },
         created() {

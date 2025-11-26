@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $mchId = Yii::$app->user->identity->mch_id;
@@ -94,6 +95,7 @@ $mchId = Yii::$app->user->identity->mch_id;
         -moz-border-radius: 4px;
         border-radius: 4px;
     }
+
     .app-style .tab-box .active {
         background: #409eff;
         color: #FFFFFF;
@@ -103,7 +105,7 @@ $mchId = Yii::$app->user->identity->mch_id;
 <template id="app-style">
     <div class="app-style">
         <el-card v-loading="listLoading" shadow="never" style="border:0"
-                 body-style="background-color: #f3f3f3;padding: 0 0;">
+            body-style="background-color: #f3f3f3;padding: 0 0;">
             <el-form :model="form" :rules="rules" ref="form" label-width="200px" size="small">
                 <el-card shadow="never" style="border:0;">
                     <el-row class="table-body">
@@ -115,22 +117,22 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <div v-if="activeName == 'one'">
                             <div flex="wrap:wrap">
                                 <div v-for="item in catList[0]"
-                                     @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)">
+                                    @mouseenter="enter(item.value)"
+                                    @mouseleave="leave(item.value)">
                                     <div class="image-box" flex="main:center"
-                                         :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
+                                        :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
                                         <div>
                                             <div :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"></div>
                                             <img style="width: 100%;" :src="item.pic_url">
                                         </div>
                                         <app-image class="active"
-                                                   v-if="item.value == form.cat_style"
-                                                   width="80px"
-                                                   height="80px"
-                                                   :src="cat_select">
+                                            v-if="item.value == form.cat_style"
+                                            width="80px"
+                                            height="80px"
+                                            :src="cat_select">
                                         </app-image>
                                         <div v-if="item.value == selectModel" @click="setStyle(item.value)"
-                                             class="text">
+                                            class="text">
                                             启用该样式
                                         </div>
                                     </div>
@@ -140,23 +142,23 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <div v-if="activeName == 'two'">
                             <div flex="wrap:wrap">
                                 <div v-for="item in catList[1]"
-                                     flex="main:center"
-                                     @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)">
+                                    flex="main:center"
+                                    @mouseenter="enter(item.value)"
+                                    @mouseleave="leave(item.value)">
                                     <div class="image-box" flex="main:center"
-                                         :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
+                                        :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
                                         <div>
                                             <div :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"></div>
                                             <img style="width: 100%;" :src="item.pic_url">
                                         </div>
                                         <app-image class="active"
-                                                   v-if="item.value == form.cat_style"
-                                                   width="80px"
-                                                   height="80px"
-                                                   :src="cat_select">
+                                            v-if="item.value == form.cat_style"
+                                            width="80px"
+                                            height="80px"
+                                            :src="cat_select">
                                         </app-image>
                                         <div v-if="item.value == selectModel" @click="setStyle(item.value)"
-                                             class="text">
+                                            class="text">
                                             启用该样式
                                         </div>
                                     </div>
@@ -166,23 +168,23 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <div v-if="activeName == 'three'">
                             <div flex="wrap:wrap">
                                 <div v-for="item in catList[2]"
-                                     flex="main:center"
-                                     @mouseenter="enter(item.value)"
-                                     @mouseleave="leave(item.value)">
+                                    flex="main:center"
+                                    @mouseenter="enter(item.value)"
+                                    @mouseleave="leave(item.value)">
                                     <div class="image-box" flex="main:center"
-                                         :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
+                                        :style="{'border': item.value == form.cat_style ? '1px solid #409eff' : '1px solid #F2F4F5'}">
                                         <div>
                                             <div :class="item.value == selectModel ? 'cat-style-model': 'cat-style-nmodel'"></div>
                                             <img style="width: 100%;" :src="item.pic_url">
                                         </div>
                                         <app-image class="active"
-                                                   v-if="item.value == form.cat_style"
-                                                   width="80px"
-                                                   height="80px"
-                                                   :src="cat_select">
+                                            v-if="item.value == form.cat_style"
+                                            width="80px"
+                                            height="80px"
+                                            :src="cat_select">
                                         </app-image>
                                         <div v-if="item.value == selectModel" @click="setStyle(item.value)"
-                                             class="text">
+                                            class="text">
                                             启用该样式
                                         </div>
                                     </div>
@@ -201,7 +203,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                                 <template slot='label'>
                                     <span>每个分类商品显示总数</span>
                                     <el-tooltip effect="dark" content="每个分类板块显示的商品最大数(0~100)"
-                                                placement="top">
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </template>
@@ -213,13 +215,13 @@ $mchId = Yii::$app->user->identity->mch_id;
                                 <template slot='label'>
                                     <span>商品每行显示数量</span>
                                     <el-tooltip effect="dark" content="默认首页显示"
-                                                placement="top">
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </template>
                                 <el-select v-model="form.cat_goods_cols" placeholder="请选择">
                                     <el-option v-for="item in catGoodsCols" :key="item.value" :label="item.label"
-                                               :value="item.value">
+                                        :value="item.value">
                                     </el-option>
                                 </el-select>
                             </el-form-item>
@@ -240,8 +242,7 @@ $mchId = Yii::$app->user->identity->mch_id;
         data() {
             return {
                 catList: [
-                    [
-                        {
+                    [{
                             value: 3,
                             pic_url: _baseUrl + '/statics/img/mall/cat/one-a.png',
                         },
@@ -258,8 +259,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/one-d.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 2,
                             pic_url: _baseUrl + '/statics/img/mall/cat/two-a.png',
                         },
@@ -276,8 +276,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/two-d.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 6,
                             pic_url: _baseUrl + '/statics/img/mall/cat/three-a.png',
                         },
@@ -292,8 +291,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                     ],
                 ],
                 mchCatList: [
-                    [
-                        {
+                    [{
                             value: 3,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-one-a.png',
                         },
@@ -302,8 +300,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-one-b.png',
                         },
                     ],
-                    [
-                        {
+                    [{
                             value: 2,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-two-a.png',
                         },
@@ -312,8 +309,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-two-c.png',
                         }
                     ],
-                    [
-                        {
+                    [{
                             value: 6,
                             pic_url: _baseUrl + '/statics/img/mall/cat/mch-three-a.png',
                         },
@@ -326,9 +322,9 @@ $mchId = Yii::$app->user->identity->mch_id;
                 cat_select: _baseUrl + '/statics/img/mall/cat/select.png',
                 selectModel: 0,
                 catGoodsCols: [{
-                    label: '1',
-                    value: 1
-                },
+                        label: '1',
+                        value: 1
+                    },
                     {
                         label: '2',
                         value: 2
@@ -346,12 +342,16 @@ $mchId = Yii::$app->user->identity->mch_id;
                 selectSet: 0,
 
                 rules: {
-                    cat_goods_count: [
-                        {required: true, message: '每个分类商品显示总数不能为空', trigger: 'change'},
-                    ],
-                    cat_goods_cols: [
-                        {required: true, message: '商品每行显示数量不能为空', trigger: 'change'},
-                    ]
+                    cat_goods_count: [{
+                        required: true,
+                        message: '每个分类商品显示总数不能为空',
+                        trigger: 'change'
+                    }, ],
+                    cat_goods_cols: [{
+                        required: true,
+                        message: '商品每行显示数量不能为空',
+                        trigger: 'change'
+                    }, ]
                 },
                 is_mch: <?= $mchId > 0 ? 1 : 0 ?>,
             }
@@ -372,8 +372,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                 if (this.form.cat_style == value) {
                     return;
                 }
-                if (this.selectModel == value) {
-                }
+                if (this.selectModel == value) {}
             },
 
             handleClick(name) {

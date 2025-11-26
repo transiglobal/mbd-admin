@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 12:00
  */
@@ -49,11 +50,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/check_in/mall/index/index',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/check_in/mall/index/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/check_in/mall/index/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             [
                 'name' => '自定义设置',
                 'route' => 'plugin/check_in/mall/index/customize',

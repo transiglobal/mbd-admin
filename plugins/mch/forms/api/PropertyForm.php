@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -111,12 +112,12 @@ class PropertyForm extends Model
             'mch_id' => $this->mch_id,
         ]);
 
-//        if (!$this->date) {
-//            return [
-//                'code' => ApiCode::CODE_ERROR,
-//                'msg' => '请传入date参数'
-//            ];
-//        }
+        //        if (!$this->date) {
+        //            return [
+        //                'code' => ApiCode::CODE_ERROR,
+        //                'msg' => '请传入date参数'
+        //            ];
+        //        }
         if ($this->date) {
             $dateArr = $this->getTheMonth($this->date);
             $query->andWhere(['>=', 'created_at', $dateArr[0] . ' 00:00:00']);
@@ -147,12 +148,12 @@ class PropertyForm extends Model
             'is_delete' => 0
         ]);
 
-//        if (!$this->date) {
-//            return [
-//                'code' => ApiCode::CODE_ERROR,
-//                'msg' => '请传入date参数'
-//            ];
-//        }
+        //        if (!$this->date) {
+        //            return [
+        //                'code' => ApiCode::CODE_ERROR,
+        //                'msg' => '请传入date参数'
+        //            ];
+        //        }
         if ($this->date) {
             $dateArr = $this->getTheMonth($this->date);
             $query->andWhere(['>=', 'created_at', $dateArr[0] . ' 00:00:00']);

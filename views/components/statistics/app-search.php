@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-platform');
@@ -72,15 +73,15 @@ Yii::$app->loadViewComponent('app-platform');
         <template v-if="isShowPicker">
             <div>
                 <el-date-picker
-                        size="small"
-                        @change="changeTime"
-                        style="width: 380px;margin-right: 30px;"
-                        v-model="search.time"
-                        type="daterange"
-                        value-format="yyyy-MM-dd"
-                        range-separator="至"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期">
+                    size="small"
+                    @change="changeTime"
+                    style="width: 380px;margin-right: 30px;"
+                    v-model="search.time"
+                    type="daterange"
+                    value-format="yyyy-MM-dd"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期">
                 </el-date-picker>
             </div>
             <div>
@@ -92,12 +93,12 @@ Yii::$app->loadViewComponent('app-platform');
         </template>
         <div v-if="isShowKeyword" class="input-item">
             <el-input
-                    @keyup.enter.native="getList"
-                    @clear="getList"
-                    clearable
-                    size="small"
-                    :placeholder="placeholder"
-                    v-model="search.name">
+                @keyup.enter.native="getList"
+                @clear="getList"
+                clearable
+                size="small"
+                :placeholder="placeholder"
+                v-model="search.name">
                 <el-button slot="append" icon="el-icon-search" @click="getList"></el-button>
             </el-input>
         </div>
@@ -114,13 +115,13 @@ Yii::$app->loadViewComponent('app-platform');
         props: {
             newSearch: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
             dayData: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -196,7 +197,7 @@ Yii::$app->loadViewComponent('app-platform');
                 this.getList();
             },
             getList(type) {
-                this.$emit('search', this.search,type)
+                this.$emit('search', this.search, type)
             },
             // 废弃
             toSearch() {

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -20,7 +21,7 @@ class NewInfoForm extends Model
 {
     public $form_id;
     public $pay_id;
-    public $token;// 下单后查询订单信息
+    public $token; // 下单后查询订单信息
 
     public function rules()
     {
@@ -71,7 +72,7 @@ class NewInfoForm extends Model
                     'list' => $newList
                 ],
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage(),
@@ -128,7 +129,7 @@ class NewInfoForm extends Model
                     'detail' => $data
                 ],
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

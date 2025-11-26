@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/15 11:57
  */
@@ -60,11 +61,11 @@ class MallCreateForm extends Model
                 if ($adminInfo->app_max_count >= 0 && $count >= $adminInfo->app_max_count) {
                     throw new \Exception('超出创建小程序最大数量');
                 }
-                
+
                 $model = new Mall();
                 $model->user_id = \Yii::$app->user->id;
             }
-            
+
             if ($adminInfo->expired_at != '0000-00-00 00:00:00' && strtotime($this->expired_at) > strtotime($adminInfo->expired_at)) {
                 throw new \Exception('商城有效期不能超过' . $adminInfo->expired_at);
             }
@@ -79,7 +80,7 @@ class MallCreateForm extends Model
                 'msg' => '保存成功。',
                 'data' => $model,
             ];
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

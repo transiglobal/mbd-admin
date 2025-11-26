@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -51,10 +52,10 @@
                 <template v-for="(item, index) in list">
                     <div v-if="index == 'middle'" flex="dir:left cross:center">
                         <el-button class="middle" type="text" icon="el-icon-arrow-right" :disabled="true"
-                                   :style="middleStyle()"></el-button>
+                            :style="middleStyle()"></el-button>
                     </div>
                     <el-card class="transfer" shadow="never" v-loading="item.loading" v-else
-                             body-style="height: 100%;padding: 0">
+                        body-style="height: 100%;padding: 0">
                         <div class="cat-header" v-if="item.grandParent">
                             <el-button type="text" @click="next(0, index)" style="margin: 0;">
                                 分类/
@@ -73,16 +74,16 @@
                         <div class="cat-header" v-else>分类</div>
                         <div class="cat-body">
                             <el-input size="small" suffix-icon="el-icon-search" v-model="item.keyword"
-                                      @keyup.enter.native="search(index)"></el-input>
+                                @keyup.enter.native="search(index)"></el-input>
                             <div style="width: 100%;margin-top: 16px;" v-for="cat in item.list"
-                                 flex="dir:left box:first">
+                                flex="dir:left box:first">
                                 <app-ellipsis :line="1">
                                     <el-radio :label="cat.id" v-model="item.selectCat"
-                                              style="max-width: 140px;font-size: 14px;color: #303133">{{cat.name}}
+                                        style="max-width: 140px;font-size: 14px;color: #303133">{{cat.name}}
                                     </el-radio>
                                 </app-ellipsis>
                                 <el-button class="cat-next" type="text" icon="el-icon-arrow-right"
-                                           v-if="cat.child.length > 0" @click="next(cat.id, index)"></el-button>
+                                    v-if="cat.child.length > 0" @click="next(cat.id, index)"></el-button>
                             </div>
                         </div>
                     </el-card>

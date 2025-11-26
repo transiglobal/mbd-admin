@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -54,8 +55,12 @@ class GoodsEditForm extends BaseGoodsEdit
     public function rules()
     {
         return array_merge(parent::rules(), [
-            [['name', 'cost_price', 'detail'
-                , 'unit',], 'required'],
+            [[
+                'name',
+                'cost_price',
+                'detail',
+                'unit',
+            ], 'required'],
             [['is_quick_shop', 'is_sell_well', 'is_negotiable'], 'integer'],
             [['video_url', 'type', 'subtitle', 'keyword'], 'trim'],
             [['video_url', 'type', 'subtitle', 'keyword'], 'string'],
@@ -94,7 +99,7 @@ class GoodsEditForm extends BaseGoodsEdit
 
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-            
+
             $this->setEcard();
             $this->checkData();
 
@@ -293,7 +298,7 @@ class GoodsEditForm extends BaseGoodsEdit
             $data = ArrayHelper::toArray($formGoods);
             $data['customization_data'] = json_decode($data['customization_data'], true);
             $data['date_share_data'] = json_decode($data['date_share_data'], true);
-            unset($data['id']);// 不去除会覆盖商品id
+            unset($data['id']); // 不去除会覆盖商品id
             CommonCustomization::getCommon()->setFormGoods($data, $this->goods->id);
         }
     }
@@ -328,7 +333,7 @@ class GoodsEditForm extends BaseGoodsEdit
 
         // TODO 验证逻辑数据
 
-        return $this->customization_data ? json_encode($this->customization_data): json_encode([]);
+        return $this->customization_data ? json_encode($this->customization_data) : json_encode([]);
     }
 
     protected function setEcard()

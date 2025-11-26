@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -83,8 +84,10 @@ class ModelActiveRecord extends \yii\db\ActiveRecord
                     if ($user->mch_id == 0) {
                         // 会员影响队列时间
                         // 小程序端操作不记录日志
-                        if ($userIdentity->is_super_admin == 0 && $userIdentity->is_admin == 0
-                            && $userIdentity->is_operator == 0) {
+                        if (
+                            $userIdentity->is_super_admin == 0 && $userIdentity->is_admin == 0
+                            && $userIdentity->is_operator == 0
+                        ) {
                             $isSave = false;
                         }
                         // 管理员 新增操作不记录日志

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -110,32 +111,32 @@
                 <el-form-item>
                     <div class="input-item">
                         <el-input size="small" placeholder="请输入搜索内容" v-model="search.keyword" clearable
-                                  @clear='searchList'>
+                            @clear='searchList'>
                             <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                         </el-input>
                     </div>
                 </el-form-item>
             </el-form>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="100">
+                    prop="id"
+                    label="ID"
+                    width="100">
                 </el-table-column>
                 <el-table-column
-                        label="名称">
+                    label="名称">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="排序"
-                        prop="sort"
-                        width="150">
+                    label="排序"
+                    prop="sort"
+                    width="150">
                     <template slot-scope="scope">
                         <div v-if="id != scope.row.id">
                             <el-tooltip class="item" effect="dark" content="排序" placement="top">
@@ -147,33 +148,33 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                      autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                       icon="el-icon-error"
-                                       circle @click="quit()"></el-button>
+                                icon="el-icon-error"
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text"
-                                       style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="store(scope.row)">
+                                style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                icon="el-icon-success" circle @click="store(scope.row)">
                             </el-button>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="是否显示"
-                        width="120">
+                    label="是否显示"
+                    width="120">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchStatus(scope)"
-                                v-model="scope.row.status"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="switchStatus(scope)"
+                            v-model="scope.row.status"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="180">
+                    label="操作"
+                    fixed="right"
+                    width="180">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -208,9 +209,9 @@
                 </el-form-item>
                 <el-form-item label="是否显示" prop="status">
                     <el-switch
-                            v-model="ruleForm.status"
-                            active-value="1"
-                            inactive-value="0">
+                        v-model="ruleForm.status"
+                        active-value="1"
+                        inactive-value="0">
                     </el-switch>
                 </el-form-item>
             </el-form>
@@ -242,15 +243,21 @@
                     status: '1',
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入类目名称', trigger: 'blur'},
-                    ],
-                    sort: [
-                        {required: true, message: '请输入类目排序', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '请选择是否显示', trigger: 'change'},
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入类目名称',
+                        trigger: 'blur'
+                    }, ],
+                    sort: [{
+                        required: true,
+                        message: '请输入类目排序',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '请选择是否显示',
+                        trigger: 'change'
+                    }, ],
                 },
             };
         },
@@ -276,18 +283,18 @@
                     }
                 }).then(e => {
                     self.btnLoading = false;
-                if (e.data.code == 0) {
-                    self.$message.success(e.data.msg);
-                    self.id = null;
-                    self.dialogVisible = false;
-                    self.getList();
-                } else {
+                    if (e.data.code == 0) {
+                        self.$message.success(e.data.msg);
+                        self.id = null;
+                        self.dialogVisible = false;
+                        self.getList();
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
                     self.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                    self.$message.error(e.data.msg);
-                self.btnLoading = false;
-            });
+                    self.btnLoading = false;
+                });
             },
             pagination(currentPage) {
                 let self = this;
@@ -306,12 +313,12 @@
                     method: 'get',
                 }).then(e => {
                     self.listLoading = false;
-                self.list = e.data.data.list;
-                self.pageCount = e.data.data.pagination.page_count;
-            }).
+                    self.list = e.data.data.list;
+                    self.pageCount = e.data.data.pagination.page_count;
+                }).
                 catch(e => {
                     console.log(e);
-            });
+                });
             },
             edit(id) {
                 let self = this;
@@ -325,14 +332,14 @@
                         method: 'get',
                     }).then(e => {
                         self.dialogVisible = true;
-                    if (e.data.code == 0) {
-                        self.ruleForm = e.data.data.detail;
-                    } else {
-                        self.$message.error(e.data.msg);
-                    }
-                }).catch(e => {
+                        if (e.data.code == 0) {
+                            self.ruleForm = e.data.data.detail;
+                        } else {
+                            self.$message.error(e.data.msg);
+                        }
+                    }).catch(e => {
                         console.log(e);
-                });
+                    });
                 } else {
                     self.title = '添加类目';
                     self.dialogVisible = true;
@@ -351,28 +358,28 @@
                     type: 'warning'
                 }).then(() => {
                     self.listLoading = true;
-                request({
-                    params: {
-                        r: 'plugin/mch/mall/common-cat/destroy',
-                    },
-                    method: 'post',
-                    data: {
-                        id: row.id,
-                    }
-                }).then(e => {
-                    self.listLoading = false;
-                if (e.data.code === 0) {
-                    self.list.splice(index, 1);
-                    self.$message.success(e.data.msg);
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                    console.log(e);
-            });
-            }).catch(() => {
+                    request({
+                        params: {
+                            r: 'plugin/mch/mall/common-cat/destroy',
+                        },
+                        method: 'post',
+                        data: {
+                            id: row.id,
+                        }
+                    }).then(e => {
+                        self.listLoading = false;
+                        if (e.data.code === 0) {
+                            self.list.splice(index, 1);
+                            self.$message.success(e.data.msg);
+                        } else {
+                            self.$message.error(e.data.msg);
+                        }
+                    }).catch(e => {
+                        console.log(e);
+                    });
+                }).catch(() => {
                     self.$message.info('已取消删除')
-            });
+                });
             },
             switchStatus(scope) {
                 let self = this;
@@ -387,21 +394,21 @@
                     }
                 }).then(e => {
                     self.listLoading = false;
-                if (e.data.code == 0) {
-                    self.$message.success(e.data.msg);
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {
+                    if (e.data.code == 0) {
+                        self.$message.success(e.data.msg);
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
                     console.log(e);
-            });
+                });
             },
             searchList() {
                 this.page = 1;
                 this.getList();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

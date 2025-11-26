@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -119,8 +120,13 @@ class GoodsForm extends Model
             //预售销量
             $count = AdvanceOrder::find()
                 ->andWhere([
-                    'mall_id' => \Yii::$app->mall->id, 'goods_id' => $item['id'], 'is_delete' => 0, 'is_cancel' => 0,
-                    'is_refund' => 0, 'is_pay' => 1, 'is_recycle' => 0
+                    'mall_id' => \Yii::$app->mall->id,
+                    'goods_id' => $item['id'],
+                    'is_delete' => 0,
+                    'is_cancel' => 0,
+                    'is_refund' => 0,
+                    'is_pay' => 1,
+                    'is_recycle' => 0
                 ])
                 ->sum('goods_num');
             $newList[] = [
@@ -195,8 +201,15 @@ class GoodsForm extends Model
             $goods = $form->getAll();
             //预售销量
             $count = AdvanceOrder::find()
-                ->andWhere(['mall_id' => \Yii::$app->mall->id, 'goods_id' => $form->goods->id,
-                    'is_delete' => 0, 'is_cancel' => 0, 'is_refund' => 0, 'is_pay' => 1, 'is_recycle' => 0])
+                ->andWhere([
+                    'mall_id' => \Yii::$app->mall->id,
+                    'goods_id' => $form->goods->id,
+                    'is_delete' => 0,
+                    'is_cancel' => 0,
+                    'is_refund' => 0,
+                    'is_pay' => 1,
+                    'is_recycle' => 0
+                ])
                 ->sum('goods_num');
             $goods['sales'] = $form->goods->virtual_sales + $count;
 

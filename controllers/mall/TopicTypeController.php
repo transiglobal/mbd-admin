@@ -1,9 +1,10 @@
 <?php
+
 /**
-* link: http://www.mgy.cn/
-* copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
-* author: xay
-*/
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
+ * author: xay
+ */
 
 namespace app\controllers\mall;
 
@@ -34,7 +35,7 @@ class TopicTypeController extends MallController
 
     public function actionSwitchStatus()
     {
-        if(\Yii::$app->request->isPost) {
+        if (\Yii::$app->request->isPost) {
             $form = new TopicTypeForm();
             $form->attributes = \Yii::$app->request->post();
             return $this->asJson($form->switchStatus());

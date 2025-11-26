@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -104,7 +105,10 @@
         margin-top: 5px;
         font-weight: 400;
     }
-    .el-tooltip__popper{max-width: 400px}
+
+    .el-tooltip__popper {
+        max-width: 400px
+    }
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
@@ -119,56 +123,56 @@
 
         <div class="table-body">
             <el-alert
-                    style="margin-bottom:20px;"
-                    type="info"
-                    title="入驻商户PC端登录网址："
-                    :closable="false">
+                style="margin-bottom:20px;"
+                type="info"
+                title="入驻商户PC端登录网址："
+                :closable="false">
                 <template>
                     <span id="target">{{loginRoute}}</span>
                     <el-button v-if="loginRoute" id="copy_btn"
-                               data-clipboard-action="copy"
-                               data-clipboard-target="#target"
-                               size="mini">复制链接
+                        data-clipboard-action="copy"
+                        data-clipboard-target="#target"
+                        size="mini">复制链接
                     </el-button>
                 </template>
             </el-alert>
             <el-form @submit.native.prevent="searchList" size="small" :inline="true" :model="search">
                 <el-form-item>
                     <div class="input-item">
-                        <el-input  @keyup.enter.native="searchList" size="small" placeholder="请输入店铺名/用户名搜索" v-model="search.keyword" clearable
-                                  @clear='searchList'>
+                        <el-input @keyup.enter.native="searchList" size="small" placeholder="请输入店铺名/用户名搜索" v-model="search.keyword" clearable
+                            @clear='searchList'>
                             <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                         </el-input>
                     </div>
                 </el-form-item>
             </el-form>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="60">
+                    prop="id"
+                    label="ID"
+                    width="60">
                 </el-table-column>
                 <el-table-column
-                        :show-overflow-tooltip="true"
-                        label="店铺信息" width="200">
+                    :show-overflow-tooltip="true"
+                    label="店铺信息" width="200">
                     <template slot-scope="scope">
                         <div flex="cross:center">
                             <app-image width="25" height="25" :src="scope.row.store.cover_url"></app-image>
                             <div style="margin-left: 10px;width: 140px;overflow:hidden;text-overflow: ellipsis;">{{scope.row.store.name}}</div>
-<!--                            <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.store.name}}</app-ellipsis>-->
+                            <!--                            <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.store.name}}</app-ellipsis>-->
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="用户" width="200">
+                    label="用户" width="200">
                     <template slot-scope="scope">
                         <div flex="dir:left cross:center" v-if="scope.row.user">
                             <el-tooltip class="item" effect="dark"
-                                        :content="scope.row.user.platform_name" placement="top">
+                                :content="scope.row.user.platform_name" placement="top">
                                 <img height="25px" width="25px" style="margin-right: 10px" :src="scope.row.user.platform_icon" alt="">
                             </el-tooltip>
                             <app-image width="25" height="25" :src="scope.row.user.userInfo.avatar"></app-image>
@@ -177,7 +181,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="联系人" width="200">
+                    label="联系人" width="200">
                     <template slot-scope="scope">
                         <div>
                             <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.realname}}
@@ -188,9 +192,9 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="排序"
-                        prop="sort"
-                        width="300">
+                    label="排序"
+                    prop="sort"
+                    width="300">
                     <template slot-scope="scope">
                         <div v-if="id != scope.row.id">
                             <el-tooltip class="item" effect="dark" content="排序" placement="top">
@@ -202,43 +206,43 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                      autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                       icon="el-icon-error"
-                                       circle @click="quit()"></el-button>
+                                icon="el-icon-error"
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text"
-                                       style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="change(scope.row)">
+                                style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                icon="el-icon-success" circle @click="change(scope.row)">
                             </el-button>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="入驻时间"
-                        prop="review_time"
-                        width="220">
+                    label="入驻时间"
+                    prop="review_time"
+                    width="220">
                 </el-table-column>
                 <el-table-column
-                        label="开业"
-                        width="80">
+                    label="开业"
+                    width="80">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchStatus(scope, 'status')"
-                                v-model="scope.row.status"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="switchStatus(scope, 'status')"
+                            v-model="scope.row.status"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="好店推荐"
-                        width="80">
+                    label="好店推荐"
+                    width="80">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchStatus(scope, 'is_recommend')"
-                                v-model="scope.row.is_recommend"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="switchStatus(scope, 'is_recommend')"
+                            v-model="scope.row.is_recommend"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
@@ -253,7 +257,7 @@
                             </el-tooltip>
                         </el-button>
                         <el-button @click="$navigate({r: 'plugin/mch/mall/mch/mall-setting', mch_id: scope.row.id})"
-                                   type="text" circle size="mini">
+                            type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="设置" placement="top">
                                 <img src="statics/img/plugins/setting.png" alt="">
                             </el-tooltip>
@@ -272,7 +276,7 @@
                 </el-table-column>
             </el-table>
 
-            <div  flex="dir:right" style="margin-top: 20px;">
+            <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
                     hide-on-single-page
                     @current-change="pagination"
@@ -316,9 +320,11 @@
                     password: '',
                 },
                 passwordRules: {
-                    password: [
-                        {required: true, message: '请输入新密码', trigger: 'change'},
-                    ],
+                    password: [{
+                        required: true,
+                        message: '请输入新密码',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 mch_id: 0,
@@ -509,7 +515,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
             this.route();
         }
@@ -518,11 +524,11 @@
     var clipboard = new Clipboard('#copy_btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
 </script>

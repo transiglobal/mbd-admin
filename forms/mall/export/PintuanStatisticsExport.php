@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -53,7 +54,7 @@ class PintuanStatisticsExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        
+
         $fieldsKeyList = [];
         foreach ($this->fieldsList() as $item) {
             $fieldsKeyList[] = $item['key'];
@@ -76,7 +77,7 @@ class PintuanStatisticsExport extends BaseExport
         $arr = [];
 
         foreach ($list as $key => $item) {
-            $arr['success_100']=(($item['all_user'] == 0) ? 0 : (bcdiv($item['success_user'], $item['all_user'], 4) * 100)) . '%';
+            $arr['success_100'] = (($item['all_user'] == 0) ? 0 : (bcdiv($item['success_user'], $item['all_user'], 4) * 100)) . '%';
             $item['all_user'] = intval($item['all_user']);
             $item['success_user'] = intval($item['success_user']);
             $item['pay_user'] = intval($item['pay_user']);

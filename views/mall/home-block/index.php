@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -12,7 +13,7 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -26,13 +27,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -70,31 +71,31 @@
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="150">
+                    prop="id"
+                    label="ID"
+                    width="150">
                 </el-table-column>
                 <el-table-column
-                        label="名称">
+                    label="名称">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="创建日期"
-                        width="450">
+                    label="创建日期"
+                    width="450">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.created_at}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        width="220">
+                    label="操作"
+                    width="220">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" size="small" type="text" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -112,10 +113,10 @@
 
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        layout="prev, pager, next, jumper"
-                        :page-count="pageCount">
+                    @current-change="pagination"
+                    background
+                    layout="prev, pager, next, jumper"
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -206,7 +207,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

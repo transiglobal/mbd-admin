@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -242,7 +243,7 @@ class OrderRefundSubmitForm extends Model
             'is_delete'       => 0,
         ])->all();
 
-        if (($orderRefund && $orderRefund->status !=3) || count($orderRefundList) >= 2) {
+        if (($orderRefund && $orderRefund->status != 3) || count($orderRefundList) >= 2) {
             throw new \Exception('该订单已生成售后订单,无需重复申请');
         }
     }

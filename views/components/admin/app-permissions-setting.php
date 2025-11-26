@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -46,77 +47,77 @@ Yii::$app->loadViewComponent('app-dialog-template');
             :visible.sync="dialogVisible"
             width="50%"
             @click="dialogVisible = false">
-        <div class="window">
-            <el-checkbox class="check-title" :indeterminate="mallIndeterminate" v-model="checkMall"
-                         @change="handleCheckMallChange">基础权限
-            </el-checkbox>
-            <el-checkbox-group class="check-list" v-model="checkedMallPermissions" @change="handleCheckedMallChange">
-                <el-checkbox v-for="item in permissions.mall" :label="item.name" :key="item.id">
-                    {{item.display_name}}
+            <div class="window">
+                <el-checkbox class="check-title" :indeterminate="mallIndeterminate" v-model="checkMall"
+                    @change="handleCheckMallChange">基础权限
                 </el-checkbox>
-            </el-checkbox-group>
-            <el-checkbox class="check-title" :indeterminate="pluginsIndeterminate" v-model="checkPlugins"
-                         @change="handleCheckPluginsChange">插件权限
-            </el-checkbox>
-            <el-checkbox-group class="check-list" v-model="checkedPluginsPermissions"
-                               @change="handleCheckedPluginsChange">
-                <el-checkbox v-for="item in permissions.plugins" :label="item.name" :key="item.id">
-                    {{item.display_name}}
-                </el-checkbox>
-            </el-checkbox-group>
-            <template v-if="storageShow()">
-                <el-checkbox class="check-title" :indeterminate="storageIndeterminate()"
-                             v-model="checkStorage"
-                             @change="storageCheckAll">上传权限
-                </el-checkbox>
-                <el-checkbox-group class="check-list" v-model="secondary_permissions.attachment"
-                                   @change="storageCheck">
-                    <el-checkbox v-for="(item, key) in storage" :label="key" :key="item">
-                        {{item}}
+                <el-checkbox-group class="check-list" v-model="checkedMallPermissions" @change="handleCheckedMallChange">
+                    <el-checkbox v-for="item in permissions.mall" :label="item.name" :key="item.id">
+                        {{item.display_name}}
                     </el-checkbox>
                 </el-checkbox-group>
-            </template>
-            <template v-if="templateShow()">
-                <div class="check-title" style="height: 50px;line-height: 50px">模板权限</div>
-                <div style="padding: 10px 20px;">
-                    <div style="margin-right: 10px;">显示权限</div>
-                    <div flex>
-                        <el-button size="mini" type="text" style="margin-right: 10px;" @click="show = true"
-                                   v-if="secondary_permissions.template.is_all == 0">添加模板</el-button>
-                        <el-checkbox v-model="secondary_permissions.template.is_all"
-                                     true-label="1" false-label="0">全部选择</el-checkbox>
-                    </div>
-                    <div v-if="secondary_permissions.template.is_all == 0">
-                        <el-tag v-for="(item, key) in secondary_permissions.template.list" :key="key"
+                <el-checkbox class="check-title" :indeterminate="pluginsIndeterminate" v-model="checkPlugins"
+                    @change="handleCheckPluginsChange">插件权限
+                </el-checkbox>
+                <el-checkbox-group class="check-list" v-model="checkedPluginsPermissions"
+                    @change="handleCheckedPluginsChange">
+                    <el-checkbox v-for="item in permissions.plugins" :label="item.name" :key="item.id">
+                        {{item.display_name}}
+                    </el-checkbox>
+                </el-checkbox-group>
+                <template v-if="storageShow()">
+                    <el-checkbox class="check-title" :indeterminate="storageIndeterminate()"
+                        v-model="checkStorage"
+                        @change="storageCheckAll">上传权限
+                    </el-checkbox>
+                    <el-checkbox-group class="check-list" v-model="secondary_permissions.attachment"
+                        @change="storageCheck">
+                        <el-checkbox v-for="(item, key) in storage" :label="key" :key="item">
+                            {{item}}
+                        </el-checkbox>
+                    </el-checkbox-group>
+                </template>
+                <template v-if="templateShow()">
+                    <div class="check-title" style="height: 50px;line-height: 50px">模板权限</div>
+                    <div style="padding: 10px 20px;">
+                        <div style="margin-right: 10px;">显示权限</div>
+                        <div flex>
+                            <el-button size="mini" type="text" style="margin-right: 10px;" @click="show = true"
+                                v-if="secondary_permissions.template.is_all == 0">添加模板</el-button>
+                            <el-checkbox v-model="secondary_permissions.template.is_all"
+                                true-label="1" false-label="0">全部选择</el-checkbox>
+                        </div>
+                        <div v-if="secondary_permissions.template.is_all == 0">
+                            <el-tag v-for="(item, key) in secondary_permissions.template.list" :key="key"
                                 closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
                                 @close="templateDel(key)">{{item.name}}
-                        </el-tag>
-                    </div>
-                    <div style="margin-right: 10px;margin-top: 10px;">使用权限</div>
-                    <div flex>
-                        <el-button size="mini" type="text" style="margin-right: 10px;" @click="show_use = true"
-                                   v-if="secondary_permissions.template.use_all == 0">添加模板</el-button>
-                        <el-checkbox v-model="secondary_permissions.template.use_all"
-                                     true-label="1" false-label="0">全部选择</el-checkbox>
-                    </div>
-                    <div v-if="secondary_permissions.template.use_all == 0">
-                        <el-tag v-for="(item, key) in secondary_permissions.template.use_list" :key="key"
+                            </el-tag>
+                        </div>
+                        <div style="margin-right: 10px;margin-top: 10px;">使用权限</div>
+                        <div flex>
+                            <el-button size="mini" type="text" style="margin-right: 10px;" @click="show_use = true"
+                                v-if="secondary_permissions.template.use_all == 0">添加模板</el-button>
+                            <el-checkbox v-model="secondary_permissions.template.use_all"
+                                true-label="1" false-label="0">全部选择</el-checkbox>
+                        </div>
+                        <div v-if="secondary_permissions.template.use_all == 0">
+                            <el-tag v-for="(item, key) in secondary_permissions.template.use_list" :key="key"
                                 closable :disable-transitions="true" style="margin-right: 5px;margin-bottom: 5px"
                                 @close="useTemplateDel(key)">{{item.name}}
-                        </el-tag>
+                            </el-tag>
+                        </div>
                     </div>
-                </div>
-                <app-dialog-template :show="show" @selected="templateSelected" :status="1"
-                                     :selected="templateList"></app-dialog-template>
-                <app-dialog-template :show="show_use" @selected="useTemplateSelected" :status="0"
-                                     :selected="useTemplateList"></app-dialog-template>
-            </template>
-        </div>
-        <span slot="footer" class="dialog-footer">
-            <el-button v-if="cancelShow" size="small" @click="dialogVisible = false">取 消</el-button>
-            <el-button size="small" :loading="btnLoading" type="primary" @click="updatePermission">{{submitText}}</el-button>
-        </span>
-    </el-dialog>
+                    <app-dialog-template :show="show" @selected="templateSelected" :status="1"
+                        :selected="templateList"></app-dialog-template>
+                    <app-dialog-template :show="show_use" @selected="useTemplateSelected" :status="0"
+                        :selected="useTemplateList"></app-dialog-template>
+                </template>
+            </div>
+            <span slot="footer" class="dialog-footer">
+                <el-button v-if="cancelShow" size="small" @click="dialogVisible = false">取 消</el-button>
+                <el-button size="small" :loading="btnLoading" type="primary" @click="updatePermission">{{submitText}}</el-button>
+            </span>
+        </el-dialog>
     </div>
 </template>
 
@@ -154,11 +155,11 @@ Yii::$app->loadViewComponent('app-dialog-template');
                 type: String,
                 default: '添加权限'
             },
-            buttonText:  {
+            buttonText: {
                 type: String,
                 default: '权限管理'
             },
-            submitText:  {
+            submitText: {
                 type: String,
                 default: '保存'
             },
@@ -241,7 +242,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             handleCheckMallChange(val) {
                 let checkedArr = [];
                 if (val) {
-                    this.permissions.mall.forEach(function (item, index) {
+                    this.permissions.mall.forEach(function(item, index) {
                         checkedArr.push(item.name);
                     });
                 }
@@ -251,7 +252,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
             handleCheckPluginsChange(val) {
                 let checkedArr = [];
                 if (val) {
-                    this.permissions.plugins.forEach(function (item, index) {
+                    this.permissions.plugins.forEach(function(item, index) {
                         checkedArr.push(item.name);
                     });
                 }
@@ -295,7 +296,7 @@ Yii::$app->loadViewComponent('app-dialog-template');
                     mall_permissions: self.checkedMallPermissions,
                     plugin_permissions: self.checkedPluginsPermissions,
                     secondary_permissions: self.secondary_permissions,
-                    permissions:self.permissions
+                    permissions: self.permissions
                 });
                 self.permissionText();
 

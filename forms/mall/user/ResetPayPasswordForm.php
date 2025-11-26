@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -20,7 +21,7 @@ class ResetPayPasswordForm extends Model
     public function rules()
     {
         return [
-            [['user_id' ], 'required'],
+            [['user_id'], 'required'],
             [['user_id'], 'integer'],
         ];
     }
@@ -41,7 +42,7 @@ class ResetPayPasswordForm extends Model
         try {
 
             $user = $this->getUser();
-            
+
             if (!$user) {
                 throw new \Exception('会员不存在');
             }
@@ -55,12 +56,12 @@ class ResetPayPasswordForm extends Model
             }
 
             $this->sendSmsToUser($user);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '重置成功',
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

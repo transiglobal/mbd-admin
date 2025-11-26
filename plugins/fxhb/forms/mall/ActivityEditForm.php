@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -50,11 +51,31 @@ class ActivityEditForm extends Model
     public function rules()
     {
         return [
-            [['status', 'type', 'number', 'effective_time', 'open_effective_time',
-                'coupon_type', 'sponsor_num', 'help_num', 'sponsor_count',
-                'sponsor_count_type', 'page', 'id'], 'integer'],
-            [['number', 'effective_time', 'open_effective_time', 'coupon_type',
-                'sponsor_count', 'remark', 'share_title', 'name', 'share_title'], 'required'],
+            [[
+                'status',
+                'type',
+                'number',
+                'effective_time',
+                'open_effective_time',
+                'coupon_type',
+                'sponsor_num',
+                'help_num',
+                'sponsor_count',
+                'sponsor_count_type',
+                'page',
+                'id'
+            ], 'integer'],
+            [[
+                'number',
+                'effective_time',
+                'open_effective_time',
+                'coupon_type',
+                'sponsor_count',
+                'remark',
+                'share_title',
+                'name',
+                'share_title'
+            ], 'required'],
             [['count_price', 'least_price', 'is_home_model'], 'number'],
             [['remark', 'keyword', 'share_title'], 'string'],
             [['remark', 'keyword', 'share_title'], 'trim'],
@@ -103,12 +124,17 @@ class ActivityEditForm extends Model
                     'or',
                     ['between', 'start_time', $startTime, $endTime],
                     ['between', 'end_time', $startTime, $endTime],
-                    ['and',
+                    [
+                        'and',
                         [
-                            '<=', 'start_time', $startTime
+                            '<=',
+                            'start_time',
+                            $startTime
                         ],
                         [
-                            '>=', 'end_time', $endTime
+                            '>=',
+                            'end_time',
+                            $endTime
                         ]
                     ]
                 ])

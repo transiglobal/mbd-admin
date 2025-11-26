@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 Yii::$app->loadViewComponent('order/app-edit-template');
@@ -89,6 +90,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
     .input-item .el-input-group__append .el-button {
         margin: 0;
     }
+
     .text {
         cursor: pointer;
         color: #419EFB;
@@ -102,7 +104,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
                 <div flex="dir:right">
                     <div>
                         <el-button type="primary" size="small"
-                                   @click="openDialog(null, templateVisible = true)">添加模板
+                            @click="openDialog(null, templateVisible = true)">添加模板
                         </el-button>
                     </div>
                 </div>
@@ -119,7 +121,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
                 </el-select>
                 <div class="input-item">
                     <el-input @keyup.enter.native="change" size="small" placeholder="请输入搜索内容" v-model="keyword" clearable
-                              @clear="change">
+                        @clear="change">
                         <el-select size="small" v-model="keyword_name" slot="prepend" class="select">
                             <el-option key="1" label="模板名称" value="title"></el-option>
                             <el-option key="2" label="ID" value="id"></el-option>
@@ -142,7 +144,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
                 <el-table-column label="操作" width="220">
                     <template slot-scope="scope">
                         <el-button size="small" type="text"
-                                   @click="openDialog(scope.row, templateVisible = true)" circle>
+                            @click="openDialog(scope.row, templateVisible = true)" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -157,14 +159,14 @@ Yii::$app->loadViewComponent('order/app-edit-template');
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
         <app-edit-template
-                @close="dialogClose"
-                @submit="dialogSubmit"
-                :is-show="templateVisible"
-                :template="template">
+            @close="dialogClose"
+            @submit="dialogSubmit"
+            :is-show="templateVisible"
+            :template="template">
         </app-edit-template>
     </el-card>
 </div>
@@ -218,7 +220,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
             },
 
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -226,17 +228,18 @@ Yii::$app->loadViewComponent('order/app-edit-template');
                         params: {
                             r: 'mall/order-comment-templates/destroy'
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {
                             this.$message.success(e.data.msg)
                             this.search();
-                        } else  {
+                        } else {
                             this.$message.error(e.data.msg)
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 });
             },
             openDialog(template) {
@@ -249,7 +252,7 @@ Yii::$app->loadViewComponent('order/app-edit-template');
                 this.search();
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.search();
         }
     });

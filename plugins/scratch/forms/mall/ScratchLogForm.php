@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\scratch\forms\mall;
 
 use app\core\response\ApiCode;
@@ -42,20 +44,20 @@ class ScratchLogForm extends Model
         ])
             ->with("coupon")
             ->with("goods.goodsWarehouse")
-        ->joinWith(['user u' => function ($query) {
-            $query->with('userInfo')->where([
-                'AND',
-                ['u.is_delete' => 0],
-                ['like', 'u.nickname', $this->nickname],
-                ['u.mall_id'  => \Yii::$app->mall->id],
-            ]);
-        }])
-        ->andWhere(['not', 'p.status = 0'])
-        ->keyword($this->type, ['p.type' => $this->type])
-        ->page($pagination)
-        ->orderBy('p.id DESC')
-        ->asArray()
-        ->all();
+            ->joinWith(['user u' => function ($query) {
+                $query->with('userInfo')->where([
+                    'AND',
+                    ['u.is_delete' => 0],
+                    ['like', 'u.nickname', $this->nickname],
+                    ['u.mall_id'  => \Yii::$app->mall->id],
+                ]);
+            }])
+            ->andWhere(['not', 'p.status = 0'])
+            ->keyword($this->type, ['p.type' => $this->type])
+            ->page($pagination)
+            ->orderBy('p.id DESC')
+            ->asArray()
+            ->all();
 
         array_walk($list, function (&$item) {
             $item['nickname'] = $item['user']['nickname'];

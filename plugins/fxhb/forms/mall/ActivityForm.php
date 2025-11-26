@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -129,7 +130,7 @@ class ActivityForm extends Model
         $form = new CommonGoodsList();
         $form->relations = ['goodsWarehouse'];
         $form->keyword = $this->keyword;
-        $form->page= $this->page;
+        $form->page = $this->page;
         $list = $form->search();
         $newList = [];
         foreach ($list as $item) {

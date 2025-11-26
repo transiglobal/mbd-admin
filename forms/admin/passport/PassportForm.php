@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -112,9 +113,11 @@ class PassportForm extends Model
                 throw new \Exception('账户异常：账户信息不存在');
             }
 
-            if ($user->identity->is_admin === 1 &&
+            if (
+                $user->identity->is_admin === 1 &&
                 $adminInfo->expired_at !== '0000-00-00 00:00:00' &&
-                time() > strtotime($adminInfo->expired_at)) {
+                time() > strtotime($adminInfo->expired_at)
+            ) {
                 throw new \Exception('账户已过期！请联系管理员');
             }
 

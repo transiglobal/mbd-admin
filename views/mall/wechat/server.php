@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -20,20 +21,25 @@
     .copy-btn {
         margin-left: 20px;
     }
+
     .copy-btn+.el-button {
         margin-left: 5px;
     }
+
     .tip {
         padding-left: 14px;
         margin-bottom: 30px;
     }
+
     .tip span {
         margin-left: 10px;
     }
+
     .text-button {
         color: #3399ff;
         cursor: pointer;
     }
+
     .dialog-text {
         margin-bottom: 20px;
         font-size: 18px;
@@ -52,9 +58,9 @@
                 <span class="text-button" @click="dialogVisible = true">查看引导</span>
             </div>
             <el-form :model="ruleForm"
-                     ref="ruleForm"
-                     label-width="172px"
-                     size="small">
+                ref="ruleForm"
+                label-width="172px"
+                size="small">
                 <el-form-item label="服务器地址(URL)" prop="server">
                     <div flex="dir:left cross:center" style="height: 32px;">
                         <div id="server">{{ruleForm.server}}</div>
@@ -112,11 +118,11 @@
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({
@@ -130,12 +136,12 @@
             };
         },
         methods: {
-            randomWord(length){
+            randomWord(length) {
                 var str = "",
                     arr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
 
-                for(var i=0; i<length; i++){
-                    pos = Math.round(Math.random() * (arr.length-1));
+                for (var i = 0; i < length; i++) {
+                    pos = Math.round(Math.random() * (arr.length - 1));
                     str += arr[pos];
                 }
                 return str;
@@ -179,16 +185,16 @@
                         self.ruleForm.token = e.data.data.token ? e.data.data.token : this.randomWord(32);
                         self.ruleForm.encodingAESKey = e.data.data.encodingAESKey ? e.data.data.encodingAESKey : this.randomWord(43);
                     } else {
-                        if(e.data.msg == '微信公众平台信息尚未配置。') {
+                        if (e.data.msg == '微信公众平台信息尚未配置。') {
                             this.$alert(e.data.msg, '提示', {
                                 confirmButtonText: '确定',
                                 callback: action => {
                                     navigateTo({
-                                        r:'mall/wechat/setting'
+                                        r: 'mall/wechat/setting'
                                     })
                                 }
                             });
-                        }else {
+                        } else {
                             self.$message.error(e.data.msg);
                         }
                     }
@@ -197,7 +203,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

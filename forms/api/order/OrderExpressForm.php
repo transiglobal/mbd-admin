@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -21,7 +22,7 @@ class OrderExpressForm extends Model
     public $mobile; // 手机号，用于顺丰查信息
     public $express;
     public $express_no;
-    public $customer_name;//京东物流特殊要求字段，商家编码
+    public $customer_name; //京东物流特殊要求字段，商家编码
 
     public function rules()
     {

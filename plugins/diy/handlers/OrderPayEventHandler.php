@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -62,13 +63,13 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
             if (!$res) {
                 throw new \Exception((new Model())->getErrorMsg($this->diy_form));
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('支付保存赠送信息异常');
             \Yii::error($exception);
         }
 
         $this->updateDiyOrder();
-        
+
         return $this;
     }
 
@@ -142,13 +143,13 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
     protected function sendSmsToUser()
     {
         $buttonData = $this->extra_attributes ? $this->extra_attributes['button_data'] : [];
-        
+
         (new DiySendForm())->sendSmsToUser($buttonData, $this->user);
 
         return $this;
     }
 
-    public function updateDiyForm() 
+    public function updateDiyForm()
     {
         try {
             \Yii::warning('DiyForm订单状态更新开始');
@@ -171,7 +172,7 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
             if (!$res) {
                 throw new \Exception((new Model())->getErrorMsg($diyForm));
             }
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('diy订单更新异常');
             \Yii::error($exception);
         }
@@ -207,7 +208,7 @@ class OrderPayEventHandler extends OrderPayedHandlerClass
     protected function sendMail()
     {
         (new DiySendForm())->sendMail($this->mall);
-        
+
         return $this;
     }
 

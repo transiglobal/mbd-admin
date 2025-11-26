@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -13,10 +14,10 @@ Yii::$app->loadViewComponent('app-goods-list');
 <div id="app" v-cloak>
 
     <app-goods-list
-            ref="goodsList"
-            goods_url="plugin/wholesale/mall/goods/index"
-            edit_goods_url='plugin/wholesale/mall/goods/edit'
-            :is-show-svip="isVip">
+        ref="goodsList"
+        goods_url="plugin/wholesale/mall/goods/index"
+        edit_goods_url='plugin/wholesale/mall/goods/edit'
+        :is-show-svip="isVip">
     </app-goods-list>
 </div>
 <script>
@@ -33,22 +34,22 @@ Yii::$app->loadViewComponent('app-goods-list');
         },
         methods: {
             async loadSetting() {
-               try {
-                   this.loading = true;
-                   const e = await request({
-                       params: {
-                           r: 'plugin/wholesale/mall/setting'
-                       },
-                       method: 'get'
-                   });
-                   this.loading = false;
-                   if (e.data.code === 0) {
-                       this.isVip = e.data.data.setting.svip_status == 1 ? true : false
-                   }
-               } catch (e) {
-                   this.loading = false;
-                   throw new Error(e);
-               }
+                try {
+                    this.loading = true;
+                    const e = await request({
+                        params: {
+                            r: 'plugin/wholesale/mall/setting'
+                        },
+                        method: 'get'
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        this.isVip = e.data.data.setting.svip_status == 1 ? true : false
+                    }
+                } catch (e) {
+                    this.loading = false;
+                    throw new Error(e);
+                }
             },
         }
     });

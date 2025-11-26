@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -40,44 +41,45 @@
         <el-dialog title="发货" :visible.sync="dialogVisible" width="35%" @close="closeDialog">
             <div class="title-box">
                 <span class="text">选择发货商品</span>
-                <span>(默认全选)</span></div>
+                <span>(默认全选)</span>
+            </div>
             <el-table
-                    ref="multipleTable"
-                    :data="orderDetail"
-                    tooltip-effect="dark"
-                    style="width: 100%"
-                    max-height="250"
-                    @selection-change="handleSelectionChange">
+                ref="multipleTable"
+                :data="orderDetail"
+                tooltip-effect="dark"
+                style="width: 100%"
+                max-height="250"
+                @selection-change="handleSelectionChange">
                 <el-table-column
-                        type="selection"
-                        :selectable="selectInit"
-                        width="55">
+                    type="selection"
+                    :selectable="selectInit"
+                    width="55">
                 </el-table-column>
                 <el-table-column
-                        label="图片"
-                        width="60">
+                    label="图片"
+                    width="60">
                     <template slot-scope="scope">
                         <app-image width="30" height="30" :src="scope.row.goods_info.goods_attr.cover_pic"></app-image>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="名称"
-                        show-overflow-tooltip>
+                    label="名称"
+                    show-overflow-tooltip>
                     <template slot-scope="scope">
                         <el-tag v-if="scope.row.expressRelation && order.sign != 'weekly_buy'" type="success" size="mini">已发货</el-tag>
                         <span>{{scope.row.goods_info.goods_attr.name}}</span>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="goods_info.goods_attr.number"
-                        label="数量"
-                        width="80"
-                        show-overflow-tooltip>
+                    prop="goods_info.goods_attr.number"
+                    label="数量"
+                    width="80"
+                    show-overflow-tooltip>
                 </el-table-column>
                 <el-table-column
-                        label="规格"
-                        width="120"
-                        show-overflow-tooltip>
+                    label="规格"
+                    width="120"
+                    show-overflow-tooltip>
                     <template slot-scope="scope">
                         <span v-for="attrItem in scope.row.goods_info.attr_list">
                             {{attrItem.attr_group_name}}:{{attrItem.attr_name}}
@@ -89,11 +91,11 @@
                 <span class="text">物流信息</span>
             </div>
             <el-form label-width="130px"
-                     @submit.native.prevent="prev"
-                     class="sendForm"
-                     :model="express"
-                     :rules="rules"
-                     ref="sendForm">
+                @submit.native.prevent="prev"
+                class="sendForm"
+                :model="express"
+                :rules="rules"
+                ref="sendForm">
                 <template v-if="order && (order.send_type == 0 || order.send_type == 1)">
                     <el-form-item label="物流选择">
                         <el-radio @change="resetForm('sendForm')" v-model="express.is_express" label="1">快递</el-radio>
@@ -101,23 +103,22 @@
                     </el-form-item>
                     <el-form-item label="快递公司" prop="express" v-if="express.is_express == 1">
                         <el-autocomplete
-                                size="small"
-                                v-model="express.express"
-                                :fetch-suggestions="querySearch"
-                                placeholder="请选择快递公司"
-                        ></el-autocomplete>
+                            size="small"
+                            v-model="express.express"
+                            :fetch-suggestions="querySearch"
+                            placeholder="请选择快递公司"></el-autocomplete>
                     </el-form-item>
                     <el-form-item label="收件人邮编" v-if="express.is_express == 1">
                         <el-input type="number" placeholder="请输入收件人邮编" size="small" v-model="express.code"
-                                  autocomplete="off"></el-input>
+                            autocomplete="off"></el-input>
                     </el-form-item>
                     <el-form-item label="快递单号" prop="express_no" class="express-no" v-if="express.is_express == 1">
                         <el-input placeholder="请输入快递单号" size="small" v-model.trim="express.express_no"
-                                  autocomplete="off">
+                            autocomplete="off">
                             <template v-if="isShowPrint" slot="append">
                                 <div flex="main:center" style="width: 100px">
                                     <el-button :loading="submitLoading" size="small" type="text" class="get-print"
-                                               @click="getPrint(express)">获取面单
+                                        @click="getPrint(express)">获取面单
                                     </el-button>
                                 </div>
                             </template>
@@ -128,16 +129,16 @@
                     <!--售后发货应该用插槽的方式-->
                     <el-form-item v-if="express.is_express == 1 && isRefund" prop="merchant_remark" label="商家留言">
                         <el-input type="textarea" size="small" v-model="express.merchant_remark"
-                                  autocomplete="off"></el-input>
+                            autocomplete="off"></el-input>
                     </el-form-item>
                     <el-form-item v-if="express.is_express == 1 && !isRefund" label="商家留言">
                         <el-input type="textarea" size="small" v-model="express.merchant_remark"
-                                  autocomplete="off">
+                            autocomplete="off">
                         </el-input>
                     </el-form-item>
                     <el-form-item v-if="express.is_express == 2" prop="express_content" label="物流内容">
                         <el-input type="textarea" size="small" v-model="express.express_content"
-                                  autocomplete="off"></el-input>
+                            autocomplete="off"></el-input>
                     </el-form-item>
                 </template>
                 <template v-else>
@@ -149,10 +150,10 @@
                     <el-form-item v-if="city.is_express== 2" label="配送员" prop="city_name">
                         <template v-if="city.list.length > 0">
                             <el-autocomplete @keyup.enter.native="prevD"
-                                         size="small"
-                                         v-model="city.man"
-                                         :fetch-suggestions="searchCity"
-                                         placeholder="请选择配送员">
+                                size="small"
+                                v-model="city.man"
+                                :fetch-suggestions="searchCity"
+                                placeholder="请选择配送员">
                             </el-autocomplete>
                         </template>
                         <template v-else>
@@ -167,11 +168,11 @@
                         <el-form-item label="选择配送" prop="delivery_name">
                             <template v-if="city.city_service_list.length > 0">
                                 <el-autocomplete @keyup.enter.native="prevD"
-                                             size="small"
-                                             v-model="city.city_service"
-                                             :fetch-suggestions="searchCityService"
-                                             @select="handleSelectCityService"
-                                             placeholder="请选择配送名称">
+                                    size="small"
+                                    v-model="city.city_service"
+                                    :fetch-suggestions="searchCityService"
+                                    @select="handleSelectCityService"
+                                    placeholder="请选择配送名称">
                                 </el-autocomplete>
                             </template>
                             <template v-else>
@@ -192,22 +193,22 @@
                     <!-- 第三方配送 -->
                     <template v-if="city.is_express == 1">
                         <el-button v-if="city.is_preview == 0" size="small" type="primary" :loading="sendLoading"
-                               @click="send_order(express,'sendForm')">
+                            @click="send_order(express,'sendForm')">
                             下单
                         </el-button>
                         <el-button v-else size="small" type="primary" :loading="sendLoading"
-                               @click="send_order(express,'sendForm')">
+                            @click="send_order(express,'sendForm')">
                             确认发货
                         </el-button>
                     </template>
                     <template v-else>
                         <!-- 售后发货应该用插槽的方式-->
                         <el-button v-if="isRefund" size="small" type="primary" :loading="sendLoading"
-                               @click="refundSend(express,'sendForm')">
+                            @click="refundSend(express,'sendForm')">
                             确定
                         </el-button>
                         <el-button v-else size="small" type="primary" :loading="sendLoading"
-                                   @click="send_order(express,'sendForm')">
+                            @click="send_order(express,'sendForm')">
                             确定
                         </el-button>
                     </template>
@@ -227,7 +228,7 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -249,7 +250,7 @@
             },
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openExpress()
                     this.getExpressData();
@@ -269,22 +270,36 @@
                 submitLoading: false,
                 adminPrintTemplate: '',
                 rules: {
-                    express: [
-                        {required: true, message: '快递公司不能为空', trigger: 'change'},
+                    express: [{
+                        required: true,
+                        message: '快递公司不能为空',
+                        trigger: 'change'
+                    }, ],
+                    express_no: [{
+                            required: true,
+                            message: '快递单号不能为空',
+                            trigger: 'change'
+                        },
+                        {
+                            pattern: /^[0-9a-zA-Z\-]+$/,
+                            message: '仅支持数字与英文字母'
+                        }
                     ],
-                    express_no: [
-                        {required: true, message: '快递单号不能为空', trigger: 'change'},
-                        {pattern: /^[0-9a-zA-Z\-]+$/, message: '仅支持数字与英文字母'}
-                    ],
-                    merchant_remark: [
-                        {required: true, message: '商家留言不能为空', trigger: 'change'},
-                    ],
-                    customer_name: [
-                        {required: true, message: '商家编码不能为空', trigger: 'change'},
-                    ],
-                    express_content: [
-                        {required: true, message: '物流内容不能为空', trigger: 'change'},
-                    ],
+                    merchant_remark: [{
+                        required: true,
+                        message: '商家留言不能为空',
+                        trigger: 'change'
+                    }, ],
+                    customer_name: [{
+                        required: true,
+                        message: '商家编码不能为空',
+                        trigger: 'change'
+                    }, ],
+                    express_content: [{
+                        required: true,
+                        message: '物流内容不能为空',
+                        trigger: 'change'
+                    }, ],
                     // city_name: [
                     //     {required: true, message: '请选择配送员', trigger: 'change'},
                     // ],
@@ -299,8 +314,8 @@
                 city: {
                     list: [],
                     man: null,
-                    is_express: 2,// 2.商家配送|1.第三方配送
-                    city_service_list:[],
+                    is_express: 2, // 2.商家配送|1.第三方配送
+                    city_service_list: [],
                     city_service: null,
                     is_preview: 0,
                     fee: 0,
@@ -328,7 +343,7 @@
             expressSend() {
                 let self = this;
                 if (self.send_type === 'change') {
-                    self.order.detailExpress.forEach(function (item) {
+                    self.order.detailExpress.forEach(function(item) {
                         if (item.id == self.expressId) {
                             self.express = {
                                 is_express: item.send_type,
@@ -368,13 +383,13 @@
                     }
                 });
             },
-            getExpressId: function (newVal) {
+            getExpressId: function(newVal) {
                 let self = this;
                 if (self.expressId > 0 && self.order.sign != 'weekly_buy') {
                     self.orderDetail = [];
-                    self.order.detailExpress.forEach(function (item) {
+                    self.order.detailExpress.forEach(function(item) {
                         if (item.id == self.expressId) {
-                            item.expressRelation.forEach(function (item2) {
+                            item.expressRelation.forEach(function(item2) {
                                 self.orderDetail.push(item2.orderDetail)
                             })
                         }
@@ -404,7 +419,7 @@
                     return false;
                 }
                 e.order_detail_id = res;
-                if(this.order.sign == 'weekly_buy' && this.order.plugin_data.extra.weekly_buy.now_express) {
+                if (this.order.sign == 'weekly_buy' && this.order.plugin_data.extra.weekly_buy.now_express) {
                     e.week_number = this.order.plugin_data.extra.weekly_buy.now_express.week_number;
                 }
                 self.$refs[formName].validate((valid) => {
@@ -418,7 +433,7 @@
                     }
                 });
             },
-            expressSendSubmit(e){
+            expressSendSubmit(e) {
                 let self = this;
                 if (self.express.is_express == 1) {
                     // 电子面单ID
@@ -485,7 +500,7 @@
             getOrderDetailId() {
                 // 选中的订单商品
                 let orderDetailId = [];
-                this.multipleSelection.forEach(function (item) {
+                this.multipleSelection.forEach(function(item) {
                     orderDetailId.push(item.id)
                 });
                 return orderDetailId;
@@ -566,7 +581,10 @@
                             message: '获取成功',
                             type: 'success'
                         });
-                        let {LogisticCode, imgBase64} = e.data.data.Order;
+                        let {
+                            LogisticCode,
+                            imgBase64
+                        } = e.data.data.Order;
                         this.adminPrintTemplate = imgBase64 || e.data.data.PrintTemplate;
                         this.express.express_no = LogisticCode;
                         this.expressSingle = e.data.data.express_single;
@@ -576,8 +594,7 @@
                             type: 'warning'
                         });
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             handleSelectionChange(val) {
                 this.multipleSelection = val;
@@ -638,8 +655,7 @@
                                 type: 'warning'
                             });
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 }
             },
             // 售后发货方法 end
@@ -649,7 +665,7 @@
                 self.city.order_id = self.order.id;
                 if (self.sendType === 'change') {
                     let sign = true;
-                    self.order.detailExpress.forEach(function (item) {
+                    self.order.detailExpress.forEach(function(item) {
                         if (item.id == self.expressId) {
                             sign = false;
                             self.city.is_express = parseInt(item.send_type);
@@ -716,7 +732,7 @@
                 }) : deliveryman;
                 cb(results);
             },
-            handleSelectCityService(e){
+            handleSelectCityService(e) {
                 this.city.is_preview = 0;
             },
             citySendSubmit(e) {
@@ -731,7 +747,7 @@
                     is_preview: this.city.is_preview ? 0 : 1,
                     delivery_no: this.city.delivery_no,
                 };
-                if(e.week_number) {
+                if (e.week_number) {
                     para.week_number = e.week_number
                 }
                 request({

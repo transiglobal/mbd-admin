@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -19,7 +20,7 @@ use yii\helpers\ArrayHelper;
 
 class CustomizationOrderSubmitForm extends OrderSubmitForm
 {
-	private $date = []; // 规格日期
+    private $date = []; // 规格日期
     private $dateList = []; // 需要计算的日期
     private $goods;
     private $appCustomization = [];
@@ -39,7 +40,7 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
         $num = 0;
         $goodsAttrId = 0;
         $goodsId = 0;
-        $goodsNumber = 0;// 购买商品的数量
+        $goodsNumber = 0; // 购买商品的数量
         foreach ($this->form_data['list'] as $item) {
             foreach ($item['goods_list'] as $gItem) {
                 if ($num > 1) {
@@ -129,7 +130,7 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
             $key = 'GOODS_FORM_' . \Yii::$app->user->id;
             $customization = json_decode(\Yii::$app->redis->get($key), true);
             if (!$customization) {
-                throw new OrderException('请返回上一页重新提交'); 
+                throw new OrderException('请返回上一页重新提交');
             }
             $this->appCustomization = $customization['form_data'];
 
@@ -137,7 +138,7 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
                 $priceData['godos_unit_price'] * $goodsNumber,
                 $priceData['godos_unit_price'],
                 $goodsNumber,
-                $this->appCustomization, 
+                $this->appCustomization,
                 $this->dbCustomization
             );
 
@@ -146,14 +147,14 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
                 $priceData['godos_unit_member_price'] * $goodsNumber,
                 $priceData['godos_unit_member_price'],
                 $goodsNumber,
-                $this->appCustomization, 
+                $this->appCustomization,
                 $this->dbCustomization
             );
             $this->memberPriceCalcData = $memberPriceCalcData;
             $this->goodsTotalPrice = $calcData['total_price'];
             $this->goodsMemberTotalPrice = $memberPriceCalcData['total_price'];
         }
-        
+
         return $this;
     }
 
@@ -210,7 +211,7 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
                     }
                 }
                 $discountName = '会员价优惠';
-            } elseif ($this->goods->is_level &&$member && $member->discount) {
+            } elseif ($this->goods->is_level && $member && $member->discount) {
                 if (!($member->discount >= 0.1 && $member->discount <= 10)) {
                     throw new OrderException('会员折扣率不合法，会员折扣率必须在1折~10折。');
                 }
@@ -253,7 +254,7 @@ class CustomizationOrderSubmitForm extends OrderSubmitForm
             ];
             $mchItem['goods_list'][0]['member_discount'] = price_format($memberDiscount);
         }
-        
+
         return $mchItem;
     }
 

@@ -2,7 +2,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author xay
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-show-link');
 ?>
@@ -11,7 +11,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
         height: 500px;
     }
 
-    .app-banner-scrollbar > .el-scrollbar__wrap {
+    .app-banner-scrollbar>.el-scrollbar__wrap {
         overflow: scroll;
         overflow-x: auto;
         overflow-y: auto;
@@ -91,9 +91,9 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
     }
 
     .app-banner-item-image .app-banner-dialog-btn {
-        position:absolute;
-        bottom:80px;
-        right:20px;
+        position: absolute;
+        bottom: 80px;
+        right: 20px;
         padding: 0;
         display: none;
     }
@@ -105,6 +105,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
     .app-banner-item-image.checked .status {
         display: block;
     }
+
     .app-banner-form-button {
         background: #FFFFFF;
     }
@@ -169,7 +170,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
 <template id="app-banner">
     <div class="app-banner">
         <el-dialog title="选择轮播图" :visible.sync="dialogVisible" @opened="dialogOpened" :close-on-click-modal="false"
-                   width="718px" append-to-body style="z-index: 999;">
+            width="718px" append-to-body style="z-index: 999;">
             <!-- 轮播图编辑 -->
             <el-dialog title="轮播图编辑" :visible.sync="bannerVisible" append-to-body>
                 <el-form :model="bannerForm" label-width="100px" :rules="bannerFormRules" ref="bannerForm" size="mini">
@@ -177,49 +178,49 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                         <el-input size="small" v-model="bannerForm.title" autocomplete="off"></el-input>
                     </el-form-item>
                     <el-form-item label="跳转链接" prop="page_url">
-<!--                        <el-input size="small" v-model="bannerForm.page_url" class="input-with-select" autocomplete="off">-->
-                            <app-pick-link @selected="selectPageUrl" :show-customer="false" :link="link">
-<!--                                <el-button size="mini">选择链接</el-button>-->
-                            </app-pick-link>
-<!--                        </el-input>-->
+                        <!--                        <el-input size="small" v-model="bannerForm.page_url" class="input-with-select" autocomplete="off">-->
+                        <app-pick-link @selected="selectPageUrl" :show-customer="false" :link="link">
+                            <!--                                <el-button size="mini">选择链接</el-button>-->
+                        </app-pick-link>
+                        <!--                        </el-input>-->
                     </el-form-item>
 
                     <el-form-item label="图片" prop="pic_url">
                         <app-attachment title="选择图片" @selected="singlePicUrl">
                             <el-tooltip v-if="url == 'plugin/step/mall/banner/index'" class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 190"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 190"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                             <el-tooltip v-else-if="url == 'plugin/pintuan/mall/banner/index'" class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 230"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 230"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                             <el-tooltip v-else-if="url == 'plugin/bargain/mall/index/banner-store'" class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 280"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 280"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                             <el-tooltip v-else-if="url == 'plugin/lottery/mall/banner/index'" class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 280"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 280"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                             <el-tooltip v-else-if="url == 'plugin/integral_mall/mall/banner/index'" class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 190"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 190"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                             <el-tooltip v-else class="item"
-                                        effect="dark"
-                                        content="建议尺寸:750 * 350"
-                                        placement="top">
+                                effect="dark"
+                                content="建议尺寸:750 * 350"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
@@ -247,7 +248,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                         <div style="color: #C0C4CC;font-size: 16px">添加轮播图</div>
                     </div>
                     <div v-for="(item, index) in banners" :key="index"
-                         :class="'app-banner-item-image'+((item.checked)?' checked':'')" @click="pickerChange(item)">
+                        :class="'app-banner-item-image'+((item.checked)?' checked':'')" @click="pickerChange(item)">
                         <img class="app-attachment-img" :src="item.pic_url" style="width: 100%;height: 150px;">
                         <div style="padding:15px;font-size:12px;height: 63px">
                             <div class="app-banner-text" flex="dir:left cross:center">
@@ -257,7 +258,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                             <div class="app-banner-text" flex="dir:left cross:center">
                                 <div style="flex-grow: 0; flex-shrink: 0">路径：</div>
                                 <app-show-link :link="item.link ? item.link : {url: item.page_url}"
-                                               :is-border="false" :is-padding="false"></app-show-link>
+                                    :is-border="false" :is-padding="false"></app-show-link>
                             </div>
                         </div>
                         <el-button v-if="showEditBlock" style="right:75px;" class="app-banner-dialog-btn" size="small" circle type="text" @click.stop="selectItem(item)">
@@ -291,10 +292,10 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
             </div>
             <div class="text item">
                 <el-form label-width="20px" size="small" class="demo-ruleForm">
-                    <div class="app-banner-form-body">                   
-                    <el-form-item>
+                    <div class="app-banner-form-body">
+                        <el-form-item>
                             <div class="app-banner-list" style="float: left;">
-                                <el-card  class="app-banner-list-item" :body-style="{ padding: '0px' }" shadow="never" style="text-align: center;">
+                                <el-card class="app-banner-list-item" :body-style="{ padding: '0px' }" shadow="never" style="text-align: center;">
                                     <div @click="dialogVisible = !dialogVisible">
                                         <i class="el-icon-plus app-banner-add-icon"></i>
                                         <div style="color: #C0C4CC;font-size: 16px">添加轮播图</div>
@@ -320,7 +321,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                                             <div class="app-banner-text" flex="dir:left cross:center">
                                                 <div style="flex-grow: 0; flex-shrink: 0">路径：</div>
                                                 <app-show-link :link="item.link ? item.link : {url: item.page_url}"
-                                                               :is-border="false" :is-padding="false"></app-show-link>
+                                                    :is-border="false" :is-padding="false"></app-show-link>
                                             </div>
                                         </div>
                                     </el-card>
@@ -361,15 +362,21 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                 bannerLoading: false,
                 bannerVisible: false,
                 bannerFormRules: {
-                    title: [
-                        {min: 1, max: 30, message: "标题长度在1-30个字符内"},
-                    ],
-                    sort: [
-                        {required: false, pattern: /^[1-9]\d{0,8}$/, message: '排序必须在9位正整数内'}
-                    ],
-                    pic_url: [
-                        {required: true, message: '图片不能为空', trigger: ['blur', 'change']},
-                    ]
+                    title: [{
+                        min: 1,
+                        max: 30,
+                        message: "标题长度在1-30个字符内"
+                    }, ],
+                    sort: [{
+                        required: false,
+                        pattern: /^[1-9]\d{0,8}$/,
+                        message: '排序必须在9位正整数内'
+                    }],
+                    pic_url: [{
+                        required: true,
+                        message: '图片不能为空',
+                        trigger: ['blur', 'change']
+                    }, ]
                 },
                 page: 1,
                 dialogVisible: false,
@@ -396,7 +403,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
             },
             selectPageUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.bannerForm.page_url = item.new_link_url;
                     self.bannerForm.open_type = item.open_type;
                     self.bannerForm.params = item.params ? item.params : [];
@@ -422,9 +429,9 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
 
             bannerDestroy(row) {
                 let para;
-                if(row.id > -1) {
+                if (row.id > -1) {
                     para = [row.id];
-                }else {
+                } else {
                     para = this.checkedAttachments.map((item, index, arr) => {
                         return item['id']
                     });
@@ -454,15 +461,14 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                         } else {
                             this.$message.error(e.data.msg);
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 });
             },
-            listFormat(para){
+            listFormat(para) {
                 let newList = [];
                 let oldList = JSON.parse(JSON.stringify(this.list));
                 oldList.forEach(v => {
-                    if(para.indexOf(v.id) === -1)
+                    if (para.indexOf(v.id) === -1)
                         newList.push(v);
                 })
                 this.list = newList;
@@ -485,8 +491,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                                 this.loadList({});
                             } else {
                                 this.$message.error(e.data.msg);
-                            }
-                            ;
+                            };
                             this.bannerLoading = false;
                         }).catch(e => {
                             this.bannerLoading = false;
@@ -533,8 +538,7 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                         this.banners = e.data.data.list;
                     } else {
                         this.$message.error(e.data.msg);
-                    }
-                    ;
+                    };
                     this.loading = false;
                 }).catch();
             },
@@ -542,10 +546,10 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
             editItem(item) {
                 let that = this;
                 this.dialogVisible = true;
-                setTimeout(function(){
+                setTimeout(function() {
                     resize();
                     that.bannerVisible = true;
-                },0)             
+                }, 0)
             },
 
             selectItem(item) {
@@ -604,16 +608,15 @@ Yii::$app->loadViewComponent('pick-link/app-show-link');
                     method: 'post'
                 }).then(e => {
                     if (e.data.code === 0) {
-                        if(number == 1) {
+                        if (number == 1) {
                             this.$message.success('删除成功');
-                        }else {
+                        } else {
                             this.$message.success(e.data.msg);
                         }
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
         },
         computed: {

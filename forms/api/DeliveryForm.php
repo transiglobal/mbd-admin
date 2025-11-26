@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -87,7 +88,7 @@ class DeliveryForm extends Model
     {
         $query = CityService::find()->where([
             'mall_id' => \Yii::$app->mall->id,
-            'platform' => 'wxapp',// 需要根据订单所属平台
+            'platform' => 'wxapp', // 需要根据订单所属平台
             'is_delete' => 0,
             'status' => 1
         ]);

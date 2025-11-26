@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -13,7 +14,7 @@
         overflow: hidden;
     }
 
-    .app-style-multi-map > div {
+    .app-style-multi-map>div {
         flex-wrap: wrap;
     }
 
@@ -21,7 +22,10 @@
         display: block;
     }
 
-    .app-style-multi-map .goods-one, .goods-two, .goods-three, .goods-four {
+    .app-style-multi-map .goods-one,
+    .goods-two,
+    .goods-three,
+    .goods-four {
         height: 100%;
         width: 100%;
         position: relative;

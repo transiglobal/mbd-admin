@@ -3,157 +3,157 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/8 18:12
  */
 ?>
 <style>
-.el-tabs__header {
-    padding: 0 20px;
-    height: 56px;
-    line-height: 56px;
-    background-color: #fff;
-    margin-bottom: 0;
-}
+    .el-tabs__header {
+        padding: 0 20px;
+        height: 56px;
+        line-height: 56px;
+        background-color: #fff;
+        margin-bottom: 0;
+    }
 
-.title {
-    margin-top: 10px;
-    padding: 18px 20px;
-    border-top: 1px solid #F3F3F3;
-    border-bottom: 1px solid #F3F3F3;
-    background-color: #fff;
-}
+    .title {
+        margin-top: 10px;
+        padding: 18px 20px;
+        border-top: 1px solid #F3F3F3;
+        border-bottom: 1px solid #F3F3F3;
+        background-color: #fff;
+    }
 
-.form-body {
-    background-color: #fff;
-    padding: 20px 50% 20px 0;
-}
+    .form-body {
+        background-color: #fff;
+        padding: 20px 50% 20px 0;
+    }
 
-.button-item {
-    margin-top: 12px;
-    padding: 9px 25px;
-}
+    .button-item {
+        margin-top: 12px;
+        padding: 9px 25px;
+    }
 
-.form-body .item {
-    width: 300px;
-    margin-bottom: 50px;
-    margin-right: 25px;
-}
+    .form-body .item {
+        width: 300px;
+        margin-bottom: 50px;
+        margin-right: 25px;
+    }
 
-.item-img {
-    height: 550px;
-    padding: 25px 10px;
-    border-radius: 30px;
-    border: 1px solid #CCCCCC;
-    background-color: #fff;
-    position: relative;
-}
+    .item-img {
+        height: 550px;
+        padding: 25px 10px;
+        border-radius: 30px;
+        border: 1px solid #CCCCCC;
+        background-color: #fff;
+        position: relative;
+    }
 
-.item-img .btn-left,
-.btn-right {
-    width: 40px;
-    height: 40px;
-    background: rgba(204, 204, 204, .5);
-    position: absolute;
-    border-radius: 50%;
-    top: 50%;
-    cursor: pointer;
-    background-repeat: no-repeat;
-    background-size: 70% 30%;
-    background-position: 50% 50%;
-    background-image: url("statics/img/mall/line_price_arrow.png");
-}
+    .item-img .btn-left,
+    .btn-right {
+        width: 40px;
+        height: 40px;
+        background: rgba(204, 204, 204, .5);
+        position: absolute;
+        border-radius: 50%;
+        top: 50%;
+        cursor: pointer;
+        background-repeat: no-repeat;
+        background-size: 70% 30%;
+        background-position: 50% 50%;
+        background-image: url("statics/img/mall/line_price_arrow.png");
+    }
 
-.item-img .btn-left {
-    left: -20px;
-}
+    .item-img .btn-left {
+        left: -20px;
+    }
 
-.item-img .btn-right {
-    right: -20px;
-    transform: rotate(180deg);
-}
+    .item-img .btn-right {
+        right: -20px;
+        transform: rotate(180deg);
+    }
 
-.item .el-form-item {
-    width: 300px;
-    margin: 20px auto;
-}
+    .item .el-form-item {
+        width: 300px;
+        margin: 20px auto;
+    }
 
-.left-setting-menu {
-    width: 260px;
-}
+    .left-setting-menu {
+        width: 260px;
+    }
 
-.left-setting-menu .el-form-item {
-    height: 60px;
-    padding-left: 20px;
-    display: flex;
-    align-items: center;
-    margin-bottom: 0;
-    cursor: pointer;
-}
+    .left-setting-menu .el-form-item {
+        height: 60px;
+        padding-left: 20px;
+        display: flex;
+        align-items: center;
+        margin-bottom: 0;
+        cursor: pointer;
+    }
 
-.left-setting-menu .el-form-item .el-form-item__label {
-    cursor: pointer;
-}
+    .left-setting-menu .el-form-item .el-form-item__label {
+        cursor: pointer;
+    }
 
-.left-setting-menu .el-form-item.active {
-    background-color: #F3F5F6;
-    border-top-left-radius: 10px;
-    width: 105%;
-    border-bottom-left-radius: 10px;
-}
+    .left-setting-menu .el-form-item.active {
+        background-color: #F3F5F6;
+        border-top-left-radius: 10px;
+        width: 105%;
+        border-bottom-left-radius: 10px;
+    }
 
-.left-setting-menu .el-form-item .el-form-item__content {
-    margin-left: 0 !important
-}
+    .left-setting-menu .el-form-item .el-form-item__content {
+        margin-left: 0 !important
+    }
 
-.no-radius {
-    border-top-left-radius: 0 !important;
-}
+    .no-radius {
+        border-top-left-radius: 0 !important;
+    }
 
-.del-btn {
-    position: absolute;
-    right: -8px;
-    top: -8px;
-    padding: 4px 4px;
-}
+    .del-btn {
+        position: absolute;
+        right: -8px;
+        top: -8px;
+        padding: 4px 4px;
+    }
 
-.reset {
-    position: absolute;
-    top: 3px;
-    left: 90px;
-}
+    .reset {
+        position: absolute;
+        top: 3px;
+        left: 90px;
+    }
 
-.app-tip {
-    position: absolute;
-    right: 24px;
-    top: 16px;
-    height: 72px;
-    line-height: 72px;
-    max-width: calc(100% - 78px);
-}
+    .app-tip {
+        position: absolute;
+        right: 24px;
+        top: 16px;
+        height: 72px;
+        line-height: 72px;
+        max-width: calc(100% - 78px);
+    }
 
-.app-tip:before {
-    content: ' ';
-    width: 0;
-    height: 0;
-    border-color: inherit;
-    position: absolute;
-    top: -32px;
-    right: 100px;
-    border-width: 16px;
-    border-style: solid;
-}
+    .app-tip:before {
+        content: ' ';
+        width: 0;
+        height: 0;
+        border-color: inherit;
+        position: absolute;
+        top: -32px;
+        right: 100px;
+        border-width: 16px;
+        border-style: solid;
+    }
 
-.tip-content {
-    display: block;
-    white-space: nowrap;
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin: 0 28px;
-    font-size: 28px;
-}
+    .tip-content {
+        display: block;
+        white-space: nowrap;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0 28px;
+        font-size: 28px;
+    }
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="loading" style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;">
@@ -1110,503 +1110,503 @@
 </div>
 
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        let noPay = (rule, value, callback) => {
-            let reg = /^[1-9]\d*$/;
-            if (!reg.test(this.ruleForm.setting.over_time) && this.ruleForm.setting.over_time != 0) {
-                callback(new Error('未支付订单超时时间必须为整数'))
-            } else if (this.ruleForm.setting.over_time > 100) {
-                callback(new Error('未支付订单超时时间不能大于100'))
-            } else {
-                callback()
-            }
-        };
-        let after_sale = (rule, value, callback) => {
-            let reg = /^[1-9]\d*$/;
-            if (!reg.test(this.ruleForm.setting.after_sale_time) && this.ruleForm.setting.after_sale_time !=
-                0) {
-                callback(new Error('售后时间时间必须为整数'))
-            } else if (this.ruleForm.setting.after_sale_time > 30) {
-                callback(new Error('售后时间不能大于30天'))
-            } else {
-                callback()
-            }
-        };
-        let delivery = (rule, value, callback) => {
-            let reg = /^[1-9]\d*$/;
-            if (!reg.test(this.ruleForm.setting.delivery_time) && this.ruleForm.setting.delivery_time !=
-                0) {
-                callback(new Error('收货时间必须为整数'))
-            } else if (this.ruleForm.setting.delivery_time > 30) {
-                callback(new Error('收货时间不能大于30天'))
-            } else {
-                callback()
-            }
-        };
-        let integral = (rule, value, callback) => {
-            let reg = /^[1-9]\d*$/;
-            if (!reg.test(this.ruleForm.setting.member_integral) && this.ruleForm.setting.member_integral !=
-                0) {
-                callback(new Error('用户积分必须为整数'))
-            } else {
-                callback()
-            }
-        };
-        let purchase = (rule, value, callback) => {
-            if (this.ruleForm.setting.purchase_num > 50 || this.ruleForm.setting.purchase_num < 0) {
-                callback(new Error('轮播订单数范围为0-50'))
-            } else {
-                callback()
-            }
-        };
-        let contactTel = (rule, value, callback) => {
-            let reg =
-                /(^1\d{10}$)|(^$)|(^([0-9]{3,4}-)?\d{7,8}$)|(^400[0-9]{7}$)|(^800[0-9]{7}$)|(^(400)-(\d{3})-(\d{4})(.)(\d{1,4})$)|(^(400)-(\d{3})-(\d{4}$))/;
-            if (!reg.test(this.ruleForm.setting.contact_tel)) {
-                callback(new Error('请填写有效的联系电话或手机'))
-            } else {
-                callback()
-            }
-        };
-        return {
-            wechatVisible: false,
-            wechatForm: {
-                qrcode_url: '',
-                name: '',
-            },
-            wechatRules: {
-                qrcode_url: [{
-                    required: true,
-                    message: '图片不能为空',
-                    trigger: 'blur'
-                }, ]
-            },
-            index: -1,
-            loading: false,
-            submitLoading: false,
-            mall: null,
-            is_svip: false,
-            active_setting: 'is_show_cart',
-            activeName: 'first',
-            secondActiveName: 'first',
-            checkList: [],
-            ruleForm: {
-                name: '',
-                setting: {
-                    payment_type: [],
-                    send_type: [],
-                    good_negotiable: [],
-                    video_number_template_list: [],
-                    quick_customize_link: null,
-                    latitude_longitude: '',
-                    latitude: '',
-                    longitude: ''
+    const app = new Vue({
+        el: '#app',
+        data() {
+            let noPay = (rule, value, callback) => {
+                let reg = /^[1-9]\d*$/;
+                if (!reg.test(this.ruleForm.setting.over_time) && this.ruleForm.setting.over_time != 0) {
+                    callback(new Error('未支付订单超时时间必须为整数'))
+                } else if (this.ruleForm.setting.over_time > 100) {
+                    callback(new Error('未支付订单超时时间不能大于100'))
+                } else {
+                    callback()
+                }
+            };
+            let after_sale = (rule, value, callback) => {
+                let reg = /^[1-9]\d*$/;
+                if (!reg.test(this.ruleForm.setting.after_sale_time) && this.ruleForm.setting.after_sale_time !=
+                    0) {
+                    callback(new Error('售后时间时间必须为整数'))
+                } else if (this.ruleForm.setting.after_sale_time > 30) {
+                    callback(new Error('售后时间不能大于30天'))
+                } else {
+                    callback()
+                }
+            };
+            let delivery = (rule, value, callback) => {
+                let reg = /^[1-9]\d*$/;
+                if (!reg.test(this.ruleForm.setting.delivery_time) && this.ruleForm.setting.delivery_time !=
+                    0) {
+                    callback(new Error('收货时间必须为整数'))
+                } else if (this.ruleForm.setting.delivery_time > 30) {
+                    callback(new Error('收货时间不能大于30天'))
+                } else {
+                    callback()
+                }
+            };
+            let integral = (rule, value, callback) => {
+                let reg = /^[1-9]\d*$/;
+                if (!reg.test(this.ruleForm.setting.member_integral) && this.ruleForm.setting.member_integral !=
+                    0) {
+                    callback(new Error('用户积分必须为整数'))
+                } else {
+                    callback()
+                }
+            };
+            let purchase = (rule, value, callback) => {
+                if (this.ruleForm.setting.purchase_num > 50 || this.ruleForm.setting.purchase_num < 0) {
+                    callback(new Error('轮播订单数范围为0-50'))
+                } else {
+                    callback()
+                }
+            };
+            let contactTel = (rule, value, callback) => {
+                let reg =
+                    /(^1\d{10}$)|(^$)|(^([0-9]{3,4}-)?\d{7,8}$)|(^400[0-9]{7}$)|(^800[0-9]{7}$)|(^(400)-(\d{3})-(\d{4})(.)(\d{1,4})$)|(^(400)-(\d{3})-(\d{4}$))/;
+                if (!reg.test(this.ruleForm.setting.contact_tel)) {
+                    callback(new Error('请填写有效的联系电话或手机'))
+                } else {
+                    callback()
+                }
+            };
+            return {
+                wechatVisible: false,
+                wechatForm: {
+                    qrcode_url: '',
+                    name: '',
                 },
-                recharge: {},
-                permission: []
-            },
-            rules: {
-                name: [{
+                wechatRules: {
+                    qrcode_url: [{
                         required: true,
-                        message: '请填写商城名称。'
+                        message: '图片不能为空',
+                        trigger: 'blur'
+                    }, ]
+                },
+                index: -1,
+                loading: false,
+                submitLoading: false,
+                mall: null,
+                is_svip: false,
+                active_setting: 'is_show_cart',
+                activeName: 'first',
+                secondActiveName: 'first',
+                checkList: [],
+                ruleForm: {
+                    name: '',
+                    setting: {
+                        payment_type: [],
+                        send_type: [],
+                        good_negotiable: [],
+                        video_number_template_list: [],
+                        quick_customize_link: null,
+                        latitude_longitude: '',
+                        latitude: '',
+                        longitude: ''
+                    },
+                    recharge: {},
+                    permission: []
+                },
+                rules: {
+                    name: [{
+                            required: true,
+                            message: '请填写商城名称。'
+                        },
+                        {
+                            max: 64,
+                            message: '最多64个字。'
+                        },
+                    ],
+                    contact_tel: [{
+                        validator: contactTel,
+                        trigger: 'change'
+                    }, ],
+                    over_time: [{
+                        validator: noPay,
+                        trigger: 'blur'
+                    }],
+                    delivery_time: [{
+                        validator: delivery,
+                        trigger: 'blur'
+                    }],
+                    after_sale_time: [{
+                        validator: after_sale,
+                        trigger: 'blur'
+                    }],
+                    member_integral: [{
+                        validator: integral,
+                        trigger: 'blur'
+                    }],
+                    purchase_num: [{
+                        validator: purchase,
+                        trigger: 'blur'
+                    }],
+                    latitude_longitude: [{
+                        message: '经纬度',
+                        trigger: 'change'
+                    }, ],
+                },
+                catGoodsCols: [{
+                        label: '1',
+                        value: 1
                     },
                     {
-                        max: 64,
-                        message: '最多64个字。'
+                        label: '2',
+                        value: 2
+                    },
+                    {
+                        label: '3',
+                        value: 3
                     },
                 ],
-                contact_tel: [{
-                    validator: contactTel,
-                    trigger: 'change'
-                }, ],
-                over_time: [{
-                    validator: noPay,
-                    trigger: 'blur'
-                }],
-                delivery_time: [{
-                    validator: delivery,
-                    trigger: 'blur'
-                }],
-                after_sale_time: [{
-                    validator: after_sale,
-                    trigger: 'blur'
-                }],
-                member_integral: [{
-                    validator: integral,
-                    trigger: 'blur'
-                }],
-                purchase_num: [{
-                    validator: purchase,
-                    trigger: 'blur'
-                }],
-                latitude_longitude: [{
-                    message: '经纬度',
-                    trigger: 'change'
-                }, ],
-            },
-            catGoodsCols: [{
-                    label: '1',
-                    value: 1
+                predefineColors: [
+                    '#000',
+                    '#fff',
+                    '#888',
+                    '#ff4544'
+                ],
+                send_type_dialogVisible: false,
+                send_type_item: {
+                    item: {},
+                    index: 0
                 },
-                {
-                    label: '2',
-                    value: 2
-                },
-                {
-                    label: '3',
-                    value: 3
-                },
-            ],
-            predefineColors: [
-                '#000',
-                '#fff',
-                '#888',
-                '#ff4544'
-            ],
-            send_type_dialogVisible: false,
-            send_type_item: {
-                item: {},
-                index: 0
-            },
-            goods_line_price: 0,
+                goods_line_price: 0,
 
-        };
-    },
-    created() {
-        this.loadData();
-        this.getSvip();
-    },
-    methods: {
-        editWechat(item, index) {
-            this.index = index;
-            this.wechatForm = Object.assign({}, item);
-            this.wechatVisible = true;
-        },
-        picClose(index) {
-            this.ruleForm.setting.customer_service_list.splice(index, 1);
-        },
-
-        wechatSelect(e) {
-            if (e.length) {
-                this.wechatForm.qrcode_url = e[0].url;
-            }
-        },
-
-        wechatClose() {
-            this.wechatForm.qrcode_url = '';
-        },
-        wechatSubmit() {
-            this.$refs.wechatForm.validate((valid) => {
-                if (valid) {
-                    if (this.index === -1) {
-                        this.ruleForm.setting.customer_service_list.push(Object.assign({}, this
-                            .wechatForm));
-                    } else {
-                        this.ruleForm.setting.customer_service_list.splice(this.index, 1, this
-                            .wechatForm);
-                    }
-                    this.wechatVisible = false;
-                }
-            });
-        },
-
-        addWechat() {
-            this.index = -1;
-            this.wechatForm = {
-                qrcode_url: '',
-                name: '',
             };
-            this.wechatVisible = true
         },
-        addTime() {
-            let para = {
-                value: ['', '']
-            }
-            this.ruleForm.setting.time_list.push(para)
+        created() {
+            this.loadData();
+            this.getSvip();
         },
+        methods: {
+            editWechat(item, index) {
+                this.index = index;
+                this.wechatForm = Object.assign({}, item);
+                this.wechatVisible = true;
+            },
+            picClose(index) {
+                this.ruleForm.setting.customer_service_list.splice(index, 1);
+            },
 
-        getTime(i) {
-            if (this.ruleForm.setting.time_list[i].value[0] == '' && this.ruleForm.setting.time_list[i].value[
-                    1] == '') {
-                this.ruleForm.setting.time_list[i].value = [new Date(2020, 10, 10, 8, 0), new Date(2020, 10, 10,
-                    23, 0)];
-            }
-        },
-
-        deleteTime(index) {
-            this.ruleForm.setting.time_list.splice(index, 1)
-        },
-
-        chooseSetting(setting) {
-            this.active_setting = setting;
-        },
-
-        loadData() {
-            this.loading = true;
-            request({
-                params: {
-                    r: 'mall/index/setting',
-                },
-            }).then(e => {
-                this.loading = false;
-                if (e.data.code === 0) {
-                    //确保setting保持双向绑定
-                    let setting = this.ruleForm.setting;
-                    Object.assign(this.ruleForm, e.data.data.detail);
-                    Object.assign(setting, e.data.data.detail.setting);
-                    this.ruleForm.setting = setting;
-                    this.ruleForm.setting.latitude_longitude = setting.latitude + ',' + setting
-                        .longitude;
-                    this.initMap();
-                } else {
-                    this.$message.error(e.data.msg);
+            wechatSelect(e) {
+                if (e.length) {
+                    this.wechatForm.qrcode_url = e[0].url;
                 }
-            }).catch(e => {});
-        },
-        getSvip() {
-            request({
-                params: {
-                    r: 'mall/mall-member/vip-card-permission',
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.is_svip = true;
-                } else {
-                    this.is_svip = false;
-                }
-            })
-        },
-        submit(formName) {
-            if (this.ruleForm.setting.open_type == 2) {
-                if (this.ruleForm.setting.week_list.length == 0) {
-                    this.$message.error('请选择营业时间');
-                    return false
-                } else {
-                    for (let item of this.ruleForm.setting.time_list) {
-                        if (item.value.length != 2 || !item.value[0] || !item.value[1]) {
-                            this.$message.error('时间段填写有误');
-                            return false
-                        }
-                    }
-                }
-            }
-            this.$refs[formName].validate((valid, mes) => {
-                if (valid) {
-                    this.submitLoading = true;
-                    request({
-                        params: {
-                            r: 'mall/index/setting',
-                        },
-                        method: 'post',
-                        data: {
-                            ruleForm: JSON.stringify(this.ruleForm)
-                        },
-                    }).then(e => {
-                        this.submitLoading = false;
-                        if (e.data.code === 0) {
-                            this.$message.success(e.data.msg);
+            },
+
+            wechatClose() {
+                this.wechatForm.qrcode_url = '';
+            },
+            wechatSubmit() {
+                this.$refs.wechatForm.validate((valid) => {
+                    if (valid) {
+                        if (this.index === -1) {
+                            this.ruleForm.setting.customer_service_list.push(Object.assign({}, this
+                                .wechatForm));
                         } else {
-                            this.$message.error(e.data.msg);
+                            this.ruleForm.setting.customer_service_list.splice(this.index, 1, this
+                                .wechatForm);
                         }
-                    }).catch(e => {});
-                } else {
-                    //test
-                    this.$message.error(Object.values(mes).shift().shift().message);
-                }
-            });
-        },
-        handleClick(tab, event) {
-            console.log(tab, event);
-        },
-        secondHandleClick(tab, event) {
-            if (tab.name == 'first') {
-                this.active_setting = 'is_show_cart';
-            } else if (tab.name == 'second') {
-                this.active_setting = 'is_underline_price';
-            } else if (tab.name == 'third') {
-                this.active_setting = 'is_must_login';
-            }
-        },
-        //
-        mallLogoPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.mall_logo_pic = e[0].url;
-            }
-        },
-        sharePic(e) {
-            if (e.length) {
-                this.ruleForm.setting.share_pic = e[0].url;
-            }
-        },
-        removeMallLoGoPic() {
-            this.ruleForm.setting.mall_logo_pic = '';
-        },
-        removeSharePic() {
-            this.ruleForm.setting.share_pic = '';
-        },
-        //客服图标
-        customerServicesPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.customer_services_pic = e[0].url;
-            }
-        },
-        //拨号图标
-        dialPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.dial_pic = e[0].url;
-            }
-        },
-        //客服外链图标
-        webServicePic(e) {
-            if (e.length) {
-                this.ruleForm.setting.web_service_pic = e[0].url;
-            }
-        },
-        //快捷导航图标(展开)
-        quickNavigationOpenedPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.quick_navigation_opened_pic = e[0].url;
-            }
-        },
-        //快捷导航图标(收起)
-        quickNavigationClosedPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.quick_navigation_closed_pic = e[0].url;
-            }
-        },
-        //客服外链图标
-        smallAppPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.small_app_pic = e[0].url;
-            }
-        },
-        //一键导航图标
-        quickMapPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.quick_map_pic = e[0].url;
-            }
-        },
-        quickHomePic(e) {
-            if (e.length) {
-                this.ruleForm.setting.quick_home_pic = e[0].url;
-            }
-        },
-        sellOutPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.sell_out_pic = e[0].url;
-                this.ruleForm.setting.is_use_stock = '0'
-            }
-        },
-        sellOutOtherPic(e) {
-            if (e.length) {
-                this.ruleForm.setting.sell_out_other_pic = e[0].url;
-                this.ruleForm.setting.is_use_stock = '0'
-            }
-        },
-        //地图确定事件
-        mapEvent(e) {
-            let self = this;
-            self.ruleForm.setting.latitude_longitude = e.lat + ',' + e.long;
-            self.ruleForm.setting.longitude = e.long;
-            self.ruleForm.setting.latitude = e.lat;
-            self.ruleForm.setting.quick_map_address = e.address;
-        },
+                        this.wechatVisible = false;
+                    }
+                });
+            },
 
-        selectQuickCustomize(e) {
-            e.map((item, index) => {
-                this.ruleForm.setting.quick_customize_link_url = item.new_link_url;
-                this.ruleForm.setting.quick_customize_open_type = item.open_type;
-                this.ruleForm.setting.quick_customize_new_params = item.params;
-                this.ruleForm.setting.quick_customize_link = item;
-            });
-        },
-        quickCustomizePic(e) {
-            if (e.length) {
-                this.ruleForm.setting.quick_customize_pic = e[0].url;
-                this.ruleForm.setting.is_quick_customize = '0';
-            }
-        },
-        resetImg(type) {
-            const host = "<?php echo \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . "/" ?>";
-            if (type == 'quick_navigation_opened_pic') {
-                this.ruleForm.setting.quick_navigation_opened_pic = host +
-                    'statics/img/mall/quick_navigation_opened_pic.png';
-            } else if (type == 'quick_navigation_closed_pic') {
-                this.ruleForm.setting.quick_navigation_closed_pic = host +
-                    'statics/img/mall/quick_navigation_closed_pic.png';
-            } else if (type == 'small_app_pic') {
-                this.ruleForm.setting.small_app_pic = host + 'statics/img/mall/small_app_pic.png';
-            } else if (type == 'quick_map_pic') {
-                this.ruleForm.setting.quick_map_pic = host + 'statics/img/mall/quick_map_pic.png';
-            } else if (type == 'web_service_pic') {
-                this.ruleForm.setting.web_service_pic = host + 'statics/img/mall/web_service_pic.png';
-            } else if (type == 'dial_pic') {
-                this.ruleForm.setting.dial_pic = host + 'statics/img/mall/dial_pic.png';
-            } else if (type == 'quick_home_pic') {
-                this.ruleForm.setting.quick_home_pic = host + 'statics/img/mall/quick_home_pic.png';
-            } else if (type == 'customer_services_pic') {
-                this.ruleForm.setting.customer_services_pic = host +
-                    'statics/img/mall/customer_services_pic.png';
-            } else if (type == 'quick_customize') {
-                this.ruleForm.setting.quick_customize_pic = '';
-            } else if (type == 'mall_logo_pic') {
-                this.ruleForm.setting.mall_logo_pic = host + 'statics/img/mall/poster-big-shop.png';
-            }
-        },
-
-        set_send_type(data, index) {
-            this.send_type_dialogVisible = true;
-            this.send_type_item = {
-                item: JSON.parse(JSON.stringify(data)),
-                index: index
-            };
-        },
-
-        sureSendType() {
-            this.send_type_dialogVisible = false;
-            this.ruleForm.setting.send_type_desc[this.send_type_item.index].modify = this.send_type_item.item
-                .modify;
-        },
-
-        btnClick(data) {
-            this.goods_line_price += data;
-        },
-    },
-    computed: {
-        appTip() {
-            let setting = this.ruleForm.setting;
-            return `background-color:${setting.add_app_bg_color};` +
-                `opacity:${setting.add_app_bg_transparency / 100};` +
-                `border-radius:${setting.add_app_bg_radius}px;` +
-                `border-color: transparent transparent ${setting.add_app_bg_color} transparent;` +
-                `color:${setting.add_app_text_color}`;
-        },
-        send_type_list() {
-            let list = [];
-            for (let i in this.ruleForm.setting.send_type) {
-                if (this.ruleForm.setting.send_type[i] == 'express') {
-                    list.push('快递配送');
-                }
-                if (this.ruleForm.setting.send_type[i] == 'offline') {
-                    list.push('到店自提');
-                }
-                if (this.ruleForm.setting.send_type[i] == 'city') {
-                    list.push('同城配送');
-                }
-            }
-            return list;
-        },
-        link() {
-            if (this.ruleForm.setting.quick_customize_link) {
-                return this.ruleForm.setting.quick_customize_link;
-            } else {
-                return {
-                    url: this.ruleForm.setting.quick_customize_link_url
+            addWechat() {
+                this.index = -1;
+                this.wechatForm = {
+                    qrcode_url: '',
+                    name: '',
                 };
+                this.wechatVisible = true
+            },
+            addTime() {
+                let para = {
+                    value: ['', '']
+                }
+                this.ruleForm.setting.time_list.push(para)
+            },
+
+            getTime(i) {
+                if (this.ruleForm.setting.time_list[i].value[0] == '' && this.ruleForm.setting.time_list[i].value[
+                        1] == '') {
+                    this.ruleForm.setting.time_list[i].value = [new Date(2020, 10, 10, 8, 0), new Date(2020, 10, 10,
+                        23, 0)];
+                }
+            },
+
+            deleteTime(index) {
+                this.ruleForm.setting.time_list.splice(index, 1)
+            },
+
+            chooseSetting(setting) {
+                this.active_setting = setting;
+            },
+
+            loadData() {
+                this.loading = true;
+                request({
+                    params: {
+                        r: 'mall/index/setting',
+                    },
+                }).then(e => {
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        //确保setting保持双向绑定
+                        let setting = this.ruleForm.setting;
+                        Object.assign(this.ruleForm, e.data.data.detail);
+                        Object.assign(setting, e.data.data.detail.setting);
+                        this.ruleForm.setting = setting;
+                        this.ruleForm.setting.latitude_longitude = setting.latitude + ',' + setting
+                            .longitude;
+                        this.initMap();
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+            getSvip() {
+                request({
+                    params: {
+                        r: 'mall/mall-member/vip-card-permission',
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.is_svip = true;
+                    } else {
+                        this.is_svip = false;
+                    }
+                })
+            },
+            submit(formName) {
+                if (this.ruleForm.setting.open_type == 2) {
+                    if (this.ruleForm.setting.week_list.length == 0) {
+                        this.$message.error('请选择营业时间');
+                        return false
+                    } else {
+                        for (let item of this.ruleForm.setting.time_list) {
+                            if (item.value.length != 2 || !item.value[0] || !item.value[1]) {
+                                this.$message.error('时间段填写有误');
+                                return false
+                            }
+                        }
+                    }
+                }
+                this.$refs[formName].validate((valid, mes) => {
+                    if (valid) {
+                        this.submitLoading = true;
+                        request({
+                            params: {
+                                r: 'mall/index/setting',
+                            },
+                            method: 'post',
+                            data: {
+                                ruleForm: JSON.stringify(this.ruleForm)
+                            },
+                        }).then(e => {
+                            this.submitLoading = false;
+                            if (e.data.code === 0) {
+                                this.$message.success(e.data.msg);
+                            } else {
+                                this.$message.error(e.data.msg);
+                            }
+                        }).catch(e => {});
+                    } else {
+                        //test
+                        this.$message.error(Object.values(mes).shift().shift().message);
+                    }
+                });
+            },
+            handleClick(tab, event) {
+                console.log(tab, event);
+            },
+            secondHandleClick(tab, event) {
+                if (tab.name == 'first') {
+                    this.active_setting = 'is_show_cart';
+                } else if (tab.name == 'second') {
+                    this.active_setting = 'is_underline_price';
+                } else if (tab.name == 'third') {
+                    this.active_setting = 'is_must_login';
+                }
+            },
+            //
+            mallLogoPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.mall_logo_pic = e[0].url;
+                }
+            },
+            sharePic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.share_pic = e[0].url;
+                }
+            },
+            removeMallLoGoPic() {
+                this.ruleForm.setting.mall_logo_pic = '';
+            },
+            removeSharePic() {
+                this.ruleForm.setting.share_pic = '';
+            },
+            //客服图标
+            customerServicesPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.customer_services_pic = e[0].url;
+                }
+            },
+            //拨号图标
+            dialPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.dial_pic = e[0].url;
+                }
+            },
+            //客服外链图标
+            webServicePic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.web_service_pic = e[0].url;
+                }
+            },
+            //快捷导航图标(展开)
+            quickNavigationOpenedPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.quick_navigation_opened_pic = e[0].url;
+                }
+            },
+            //快捷导航图标(收起)
+            quickNavigationClosedPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.quick_navigation_closed_pic = e[0].url;
+                }
+            },
+            //客服外链图标
+            smallAppPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.small_app_pic = e[0].url;
+                }
+            },
+            //一键导航图标
+            quickMapPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.quick_map_pic = e[0].url;
+                }
+            },
+            quickHomePic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.quick_home_pic = e[0].url;
+                }
+            },
+            sellOutPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.sell_out_pic = e[0].url;
+                    this.ruleForm.setting.is_use_stock = '0'
+                }
+            },
+            sellOutOtherPic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.sell_out_other_pic = e[0].url;
+                    this.ruleForm.setting.is_use_stock = '0'
+                }
+            },
+            //地图确定事件
+            mapEvent(e) {
+                let self = this;
+                self.ruleForm.setting.latitude_longitude = e.lat + ',' + e.long;
+                self.ruleForm.setting.longitude = e.long;
+                self.ruleForm.setting.latitude = e.lat;
+                self.ruleForm.setting.quick_map_address = e.address;
+            },
+
+            selectQuickCustomize(e) {
+                e.map((item, index) => {
+                    this.ruleForm.setting.quick_customize_link_url = item.new_link_url;
+                    this.ruleForm.setting.quick_customize_open_type = item.open_type;
+                    this.ruleForm.setting.quick_customize_new_params = item.params;
+                    this.ruleForm.setting.quick_customize_link = item;
+                });
+            },
+            quickCustomizePic(e) {
+                if (e.length) {
+                    this.ruleForm.setting.quick_customize_pic = e[0].url;
+                    this.ruleForm.setting.is_quick_customize = '0';
+                }
+            },
+            resetImg(type) {
+                const host = "<?php echo \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . "/" ?>";
+                if (type == 'quick_navigation_opened_pic') {
+                    this.ruleForm.setting.quick_navigation_opened_pic = host +
+                        'statics/img/mall/quick_navigation_opened_pic.png';
+                } else if (type == 'quick_navigation_closed_pic') {
+                    this.ruleForm.setting.quick_navigation_closed_pic = host +
+                        'statics/img/mall/quick_navigation_closed_pic.png';
+                } else if (type == 'small_app_pic') {
+                    this.ruleForm.setting.small_app_pic = host + 'statics/img/mall/small_app_pic.png';
+                } else if (type == 'quick_map_pic') {
+                    this.ruleForm.setting.quick_map_pic = host + 'statics/img/mall/quick_map_pic.png';
+                } else if (type == 'web_service_pic') {
+                    this.ruleForm.setting.web_service_pic = host + 'statics/img/mall/web_service_pic.png';
+                } else if (type == 'dial_pic') {
+                    this.ruleForm.setting.dial_pic = host + 'statics/img/mall/dial_pic.png';
+                } else if (type == 'quick_home_pic') {
+                    this.ruleForm.setting.quick_home_pic = host + 'statics/img/mall/quick_home_pic.png';
+                } else if (type == 'customer_services_pic') {
+                    this.ruleForm.setting.customer_services_pic = host +
+                        'statics/img/mall/customer_services_pic.png';
+                } else if (type == 'quick_customize') {
+                    this.ruleForm.setting.quick_customize_pic = '';
+                } else if (type == 'mall_logo_pic') {
+                    this.ruleForm.setting.mall_logo_pic = host + 'statics/img/mall/poster-big-shop.png';
+                }
+            },
+
+            set_send_type(data, index) {
+                this.send_type_dialogVisible = true;
+                this.send_type_item = {
+                    item: JSON.parse(JSON.stringify(data)),
+                    index: index
+                };
+            },
+
+            sureSendType() {
+                this.send_type_dialogVisible = false;
+                this.ruleForm.setting.send_type_desc[this.send_type_item.index].modify = this.send_type_item.item
+                    .modify;
+            },
+
+            btnClick(data) {
+                this.goods_line_price += data;
+            },
+        },
+        computed: {
+            appTip() {
+                let setting = this.ruleForm.setting;
+                return `background-color:${setting.add_app_bg_color};` +
+                    `opacity:${setting.add_app_bg_transparency / 100};` +
+                    `border-radius:${setting.add_app_bg_radius}px;` +
+                    `border-color: transparent transparent ${setting.add_app_bg_color} transparent;` +
+                    `color:${setting.add_app_text_color}`;
+            },
+            send_type_list() {
+                let list = [];
+                for (let i in this.ruleForm.setting.send_type) {
+                    if (this.ruleForm.setting.send_type[i] == 'express') {
+                        list.push('快递配送');
+                    }
+                    if (this.ruleForm.setting.send_type[i] == 'offline') {
+                        list.push('到店自提');
+                    }
+                    if (this.ruleForm.setting.send_type[i] == 'city') {
+                        list.push('同城配送');
+                    }
+                }
+                return list;
+            },
+            link() {
+                if (this.ruleForm.setting.quick_customize_link) {
+                    return this.ruleForm.setting.quick_customize_link;
+                } else {
+                    return {
+                        url: this.ruleForm.setting.quick_customize_link_url
+                    };
+                }
             }
-        }
-    },
-});
+        },
+    });
 </script>

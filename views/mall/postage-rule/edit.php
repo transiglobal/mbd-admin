@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @link:http://www.mgy.cn/
- * @copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * @link:https://www.transiglobal.com
+ * @copyright: Copyright (c) 2018 云南传米科技有限公司
  *
  * Created by PhpStorm.
  * User: 风哀伤
@@ -21,7 +22,7 @@
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -37,7 +38,7 @@
             </el-breadcrumb>
         </div>
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px"
-                 class="demo-ruleForm" position-label="right">
+            class="demo-ruleForm" position-label="right">
             <div class="form-body">
                 <el-form-item label="规则名称" prop="name">
                     <el-input size="small" style="width: 650px" v-model="ruleForm.name"></el-input>
@@ -48,7 +49,7 @@
                 </el-form-item>
                 <el-form-item label="运费规则" prop="detail" required>
                     <el-card shadow="never" style="margin-bottom: 12px;width: 650px" v-if="ruleForm.detail"
-                             v-for="(item, index) in ruleForm.detail" :key="item.id">
+                        v-for="(item, index) in ruleForm.detail" :key="item.id">
                         <div flex="dir:left box:last">
                             <div>
                                 <div>
@@ -81,14 +82,14 @@
                     <el-button type="text" @click="openDistrict"><i class="el-icon-plus">新增规则</i></el-button>
                 </el-form-item>
             </div>
-                <el-form-item class="form-button">
-                    <el-button sizi="mini" class="button-item" :loading="submitLoading" type="primary" @click="onSubmit('ruleForm')">
-                        保存
-                    </el-button>
-                    <el-button sizi="mini" class="button-item" @click="Cancel">
-                        取消
-                    </el-button>
-                </el-form-item>
+            <el-form-item class="form-button">
+                <el-button sizi="mini" class="button-item" :loading="submitLoading" type="primary" @click="onSubmit('ruleForm')">
+                    保存
+                </el-button>
+                <el-button sizi="mini" class="button-item" @click="Cancel">
+                    取消
+                </el-button>
+            </el-form-item>
         </el-form>
     </el-card>
     <el-dialog :title="title" :visible.sync="dialogVisible" width="50%">
@@ -154,19 +155,15 @@
                 },
                 submitLoading: false,
                 rules: {
-                    name: [
-                        {
-                            required: true,
-                            message: '请输入规则名称',
-                            trigger: 'blur'
-                        }
-                    ],
-                    detail: [
-                        {
-                            required: true,
-                            message: '请输入运费规则'
-                        }
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请输入规则名称',
+                        trigger: 'blur'
+                    }],
+                    detail: [{
+                        required: true,
+                        message: '请输入运费规则'
+                    }]
                 },
                 listLoading: false,
                 dialogVisible: false,
@@ -180,8 +177,7 @@
                     list: []
                 },
                 detailRules: {
-                    first: [
-                        {
+                    first: [{
                             validator: min_number,
                             trigger: 'blur'
                         },
@@ -192,8 +188,7 @@
                             required: true
                         }
                     ],
-                    firstPrice: [
-                        {
+                    firstPrice: [{
                             validator: min_number,
                             trigger: 'blur'
                         },
@@ -204,8 +199,7 @@
                             required: true
                         }
                     ],
-                    second: [
-                        {
+                    second: [{
                             validator: min_number,
                             trigger: 'blur'
                         },
@@ -216,8 +210,7 @@
                             required: true
                         }
                     ],
-                    secondPrice: [
-                        {
+                    secondPrice: [{
                             validator: min_number,
                             trigger: 'blur'
                         },
@@ -228,18 +221,16 @@
                             required: true
                         }
                     ],
-                    list: [
-                        {
-                            type: 'array',
-                            message: '请选择地区',
-                            trigger: 'blur',
-                            required: true
-                        }
-                    ]
+                    list: [{
+                        type: 'array',
+                        message: '请选择地区',
+                        trigger: 'blur',
+                        required: true
+                    }]
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail(getQuery('id'));
             } else {
@@ -261,7 +252,7 @@
             }
         },
         methods: {
-            Cancel(){
+            Cancel() {
                 window.history.go(-1)
             },
 

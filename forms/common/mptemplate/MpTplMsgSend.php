@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\common\mptemplate;
 
 use app\forms\common\mptemplate\tplmsg\MpTemplateMsgData;
@@ -28,16 +30,16 @@ class MpTplMsgSend extends Model
         $templateMsg = $mpModel->getInfo($this);
         $templateMsg['mall'] = \Yii::$app->mall;
         $templateMsg['token'] = $token;
-//        if(!$templateMsg['app_id']) {
-//            throw new \Exception('AppID不能为空');
-//        }
-//        if(!$templateMsg['app_secret']) {
-//            throw new \Exception('AppSecret不能为空');
-//        }
-        if(!$templateMsg['admin_open_list']) {
+        //        if(!$templateMsg['app_id']) {
+        //            throw new \Exception('AppID不能为空');
+        //        }
+        //        if(!$templateMsg['app_secret']) {
+        //            throw new \Exception('AppSecret不能为空');
+        //        }
+        if (!$templateMsg['admin_open_list']) {
             throw new \Exception('管理员不能为空');
         }
-        if(!$templateMsg['templateId']) {
+        if (!$templateMsg['templateId']) {
             throw new \Exception('模板不能为空');
         }
 

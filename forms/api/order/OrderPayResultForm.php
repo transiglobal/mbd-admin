@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/2/15 15:55
  */
@@ -116,7 +117,7 @@ class OrderPayResultForm extends Model
                     'data' => $data['rubik_data']
                 ]
             ]));
-            
+
             foreach ($extra as $key => $value) {
                 if ($value['id'] == 'rubik') {
                     $rubik = $value['data'];
@@ -124,7 +125,7 @@ class OrderPayResultForm extends Model
             }
         }
 
-        
+
 
 
         return [

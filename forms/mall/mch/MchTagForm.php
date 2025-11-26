@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -62,7 +63,7 @@ class MchTagForm extends Model
                 $newItem['extra_attributes'] = json_decode($item->extra_attributes, true);
                 $newList[] = $newItem;
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功',
@@ -115,7 +116,7 @@ class MchTagForm extends Model
             if (!$res) {
                 throw new \Exception($this->getErrorMsg($mchTag));
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '删除成功'

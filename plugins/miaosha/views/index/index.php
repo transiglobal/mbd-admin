@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-poster');
@@ -31,7 +32,6 @@ Yii::$app->loadViewComponent('app-setting');
     .button-item {
         padding: 9px 25px;
     }
-
 </style>
 
 <div id="app" v-cloak>
@@ -46,23 +46,22 @@ Yii::$app->loadViewComponent('app-setting');
                             <template slot='label'>
                                 <span>未支付订单取消时间</span>
                                 <el-tooltip effect="dark" content="注意：时间设置为0则表示不开启自动删除未支付订单功能，不能大于100"
-                                            placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
                             <el-input style="width: 420px;" type="text"
-                                      maxlength="8"
-                                      oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                      v-model.number="form.over_time" autocomplete="off">
+                                maxlength="8"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                v-model.number="form.over_time" autocomplete="off">
                                 <template slot="append">分</template>
                             </el-input>
                         </el-form-item>
                     </el-card>
                 </el-tab-pane>
                 <el-button
-                        style="margin-bottom: 150px;"
-                        :loading="btnLoading" class="button-item" type="primary" @click="submit('form')" size="small"
-                >保存
+                    style="margin-bottom: 150px;"
+                    :loading="btnLoading" class="button-item" type="primary" @click="submit('form')" size="small">保存
                 </el-button>
             </el-tabs>
         </el-form>
@@ -96,8 +95,7 @@ Yii::$app->loadViewComponent('app-setting');
                     is_offer_price: 1,
                 },
                 activeName: 'first',
-                goodsComponent: [
-                    {
+                goodsComponent: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -153,9 +151,10 @@ Yii::$app->loadViewComponent('app-setting');
                     },
                 ],
                 rules: {
-                    over_time: [
-                        {validator: noPay, trigger: 'blur'}
-                    ],
+                    over_time: [{
+                        validator: noPay,
+                        trigger: 'blur'
+                    }],
                 }
             };
         },
@@ -189,22 +188,22 @@ Yii::$app->loadViewComponent('app-setting');
                 })
             },
             async loadSetting() {
-               try {
-                   this.loading = true;
-                   const e = await request({
-                       params: {
-                           r: 'plugin/miaosha/mall/index'
-                       },
-                       method: 'get'
-                   });
-                   this.loading = false;
-                   if (e.data.code === 0) {
-                       this.form = e.data.data.detail;
-                   }
-               } catch (e) {
-                   this.loading = false;
-                   throw new Error(e);
-               }
+                try {
+                    this.loading = true;
+                    const e = await request({
+                        params: {
+                            r: 'plugin/miaosha/mall/index'
+                        },
+                        method: 'get'
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        this.form = e.data.data.detail;
+                    }
+                } catch (e) {
+                    this.loading = false;
+                    throw new Error(e);
+                }
             },
         },
     });

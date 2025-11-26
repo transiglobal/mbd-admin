@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -37,9 +37,9 @@ class ExchangeFactory
     private $activityModel;
 
     public $invite_user_id; //参与活动
-    public $activity_id;//参与活动
-    public $activity_log_id;//兑换
-    public $reward_id;//兑换
+    public $activity_id; //参与活动
+    public $activity_log_id; //兑换
+    public $reward_id; //兑换
     public $is_open; //参加活动
 
     public function __construct($config = [])
@@ -100,7 +100,8 @@ class ExchangeFactory
                         'activity_id' => $activity->id,
                         'is_delete' => 0,
                     ])->one();
-                    if ($invite
+                    if (
+                        $invite
                         && !empty($activityData = \yii\helpers\BaseJson::decode($invite->activity))
                         && $activity['end_time'] > date('Y-m-d H:i:s')
                         && $activity['start_time'] <= date('Y-m-d H:i:s')

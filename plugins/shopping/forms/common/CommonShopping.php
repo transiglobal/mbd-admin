@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -93,7 +94,7 @@ class CommonShopping extends Model
 
             $this->sendRequest(
                 "https://api.weixin.qq.com/mall/importorder?action=add-order&access_token=" .
-                \Yii::$app->wechat->getAccessToken(),
+                    \Yii::$app->wechat->getAccessToken(),
                 $postData
             );
 
@@ -163,7 +164,7 @@ class CommonShopping extends Model
                                 "district" => $district,
                                 "express_package_info_list" => [
                                     [
-                                        "express_company_id" => '',// 快递公司ID
+                                        "express_company_id" => '', // 快递公司ID
                                         "express_company_name" => $this->order->express,
                                         "express_code" => $this->order->express_no,
                                         "ship_time" => strtotime($this->order->send_time),
@@ -188,7 +189,7 @@ class CommonShopping extends Model
 
             $this->sendRequest(
                 "https://api.weixin.qq.com/mall/importorder?action=update-order&access_token=" .
-                \Yii::$app->wechat->getAccessToken(),
+                    \Yii::$app->wechat->getAccessToken(),
                 $postData
             );
         } catch (\Exception $e) {
@@ -283,7 +284,7 @@ class CommonShopping extends Model
 
             $this->sendRequest(
                 "https://api.weixin.qq.com/mall/addshoppinglist?access_token=" .
-                \Yii::$app->wechat->getAccessToken(),
+                    \Yii::$app->wechat->getAccessToken(),
                 $postData
             );
 
@@ -304,7 +305,8 @@ class CommonShopping extends Model
             }
 
             $shoppingLikeUsers = ShoppingLikeUsers::find()->where([
-                'user_id' => $cart['user_id'], 'like_id' => $shoppingLikes->id
+                'user_id' => $cart['user_id'],
+                'like_id' => $shoppingLikes->id
             ])->one();
             if (!$shoppingLikeUsers) {
                 $shoppingLikeUsers = new ShoppingLikeUsers();
@@ -352,7 +354,7 @@ class CommonShopping extends Model
 
                 $this->sendRequest(
                     "https://api.weixin.qq.com/mall/deleteshoppinglist?access_token=" .
-                    \Yii::$app->wechat->getAccessToken(),
+                        \Yii::$app->wechat->getAccessToken(),
                     $postData
                 );
 
@@ -368,7 +370,8 @@ class CommonShopping extends Model
 
                 /** @var ShoppingLikeUsers $shoppingLikeUsers */
                 $shoppingLikeUsers = ShoppingLikeUsers::find()->where([
-                    'like_id' => $shoppingLikes->id, 'user_id' => $cart['user_id']
+                    'like_id' => $shoppingLikes->id,
+                    'user_id' => $cart['user_id']
                 ])->one();
                 if ($shoppingLikeUsers) {
                     $shoppingLikeUsers->is_delete = 1;
@@ -458,12 +461,13 @@ class CommonShopping extends Model
 
             $this->sendRequest(
                 "https://api.weixin.qq.com/mall/addshoppinglist?access_token=" .
-                \Yii::$app->wechat->getAccessToken(),
+                    \Yii::$app->wechat->getAccessToken(),
                 $postData
             );
 
             $shoppingLikeUsers = ShoppingLikeUsers::find()->where([
-                'user_id' => $userId, 'like_id' => $shoppingLikes->id
+                'user_id' => $userId,
+                'like_id' => $shoppingLikes->id
             ])->one();
             if (!$shoppingLikeUsers) {
                 $shoppingLikeUsers = new ShoppingLikeUsers();
@@ -524,7 +528,7 @@ class CommonShopping extends Model
 
             $this->sendRequest(
                 "https://api.weixin.qq.com/mall/deleteshoppinglist?access_token=" .
-                \Yii::$app->wechat->getAccessToken(),
+                    \Yii::$app->wechat->getAccessToken(),
                 $postData
             );
 
@@ -539,7 +543,8 @@ class CommonShopping extends Model
 
             /** @var ShoppingLikeUsers $shoppingLikeUsers */
             $shoppingLikeUsers = ShoppingLikeUsers::find()->where([
-                'like_id' => $shoppingLikes->id, 'user_id' => $this->user->id
+                'like_id' => $shoppingLikes->id,
+                'user_id' => $this->user->id
             ])->one();
             if ($shoppingLikeUsers) {
                 $shoppingLikeUsers->is_delete = 1;
@@ -804,7 +809,7 @@ class CommonShopping extends Model
 
     private function getOrderStatus()
     {
-        $status = 3;// 支付完成
+        $status = 3; // 支付完成
         if ($this->order->is_send == 1) {
             $status = 4;
         }

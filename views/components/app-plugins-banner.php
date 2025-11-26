@@ -2,7 +2,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author xay
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  */
 ?>
 <style>
@@ -10,7 +10,7 @@
         height: 500px;
     }
 
-    .app-banner-scrollbar > .el-scrollbar__wrap {
+    .app-banner-scrollbar>.el-scrollbar__wrap {
         overflow: scroll;
         overflow-x: auto;
         overflow-y: auto;
@@ -90,9 +90,9 @@
     }
 
     .app-banner-item-image .app-banner-dialog-btn {
-        position:absolute;
-        bottom:80px;
-        right:20px;
+        position: absolute;
+        bottom: 80px;
+        right: 20px;
         padding: 0;
         display: none;
     }
@@ -104,6 +104,7 @@
     .app-banner-item-image.checked .status {
         display: block;
     }
+
     .app-banner-form-button {
         background: #FFFFFF;
     }
@@ -169,7 +170,7 @@
 <template id="app-plugins-banner">
     <div class="app-banner">
         <el-dialog title="选择轮播图" :visible.sync="dialogVisible" @opened="dialogOpened" :close-on-click-modal="false"
-                   width="718px" append-to-body style="z-index: 999;">
+            width="718px" append-to-body style="z-index: 999;">
             <!-- 轮播图编辑 -->
             <el-dialog title="轮播图编辑" :visible.sync="bannerVisible" append-to-body>
                 <el-form :model="bannerForm" label-width="100px" :rules="bannerFormRules" ref="bannerForm" size="mini">
@@ -183,10 +184,10 @@
 
                     <el-form-item label="图片" prop="pic_url">
                         <app-attachment title="选择图片" @selected="singlePicUrl">
-                            <el-tooltip  class="item"
-                                        effect="dark"
-                                        :content="pic_size"
-                                        placement="top">
+                            <el-tooltip class="item"
+                                effect="dark"
+                                :content="pic_size"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
@@ -214,7 +215,7 @@
                         <div style="color: #C0C4CC;font-size: 16px">添加轮播图</div>
                     </div>
                     <div v-for="(item, index) in banners" :key="index"
-                         :class="'app-banner-item-image'+((item.checked)?' checked':'')" @click="pickerChange(item)">
+                        :class="'app-banner-item-image'+((item.checked)?' checked':'')" @click="pickerChange(item)">
                         <img class="app-attachment-img" :src="item.pic_url" style="width: 100%;height: 150px;">
                         <div style="padding:15px;font-size:12px;height: 63px">
                             <div class="app-banner-text" flex="dir:left cross:center">
@@ -224,7 +225,7 @@
                             <div class="app-banner-text" flex="dir:left cross:center">
                                 <div style="flex-grow: 0; flex-shrink: 0">路径：</div>
                                 <app-show-link :link="item.link ? item.link : {url: item.page_url}"
-                                               :is-border="false" :is-padding="false"></app-show-link>
+                                    :is-border="false" :is-padding="false"></app-show-link>
                             </div>
                         </div>
                         <el-button v-if="showEditBlock" style="right:75px;" class="app-banner-dialog-btn" size="small" circle type="text" @click.stop="selectItem(item)">
@@ -250,7 +251,7 @@
             </div>
         </el-dialog>
         <el-card shadow="never" style="border:0" :body-style="title ? `background-color: #f3f3f3;padding: 10px 0 0;`:`background-color: #f3f3f3;padding: 0 0;`" v-loading="listLoading">
-            <div  slot="header" class="clearfix">
+            <div slot="header" class="clearfix">
                 <span>轮播图管理</span>
                 <div style="float: right;margin-top: -5px">
                     <el-button type="primary" @click="editItem" size="small">编辑</el-button>
@@ -261,7 +262,7 @@
                     <div class="app-banner-form-body">
                         <el-form-item>
                             <div class="app-banner-list" style="float: left;">
-                                <el-card  class="app-banner-list-item" :body-style="{ padding: '0px' }" shadow="never" style="text-align: center;">
+                                <el-card class="app-banner-list-item" :body-style="{ padding: '0px' }" shadow="never" style="text-align: center;">
                                     <div @click="dialogVisible = !dialogVisible">
                                         <i class="el-icon-plus app-banner-add-icon"></i>
                                         <div style="color: #C0C4CC;font-size: 16px">添加轮播图</div>
@@ -287,7 +288,7 @@
                                             <div class="app-banner-text" flex="dir:left cross:center">
                                                 <div style="flex-grow: 0; flex-shrink: 0">路径：</div>
                                                 <app-show-link :link="item.link ? item.link : {url: item.page_url}"
-                                                               :is-border="false" :is-padding="false"></app-show-link>
+                                                    :is-border="false" :is-padding="false"></app-show-link>
                                             </div>
                                         </div>
                                     </el-card>
@@ -325,15 +326,21 @@
                 bannerLoading: false,
                 bannerVisible: false,
                 bannerFormRules: {
-                    title: [
-                        {min: 1, max: 30, message: "标题长度在1-30个字符内"},
-                    ],
-                    sort: [
-                        {required: false, pattern: /^[1-9]\d{0,8}$/, message: '排序必须在9位正整数内'}
-                    ],
-                    pic_url: [
-                        {required: true, message: '图片不能为空', trigger: ['blur', 'change']},
-                    ]
+                    title: [{
+                        min: 1,
+                        max: 30,
+                        message: "标题长度在1-30个字符内"
+                    }, ],
+                    sort: [{
+                        required: false,
+                        pattern: /^[1-9]\d{0,8}$/,
+                        message: '排序必须在9位正整数内'
+                    }],
+                    pic_url: [{
+                        required: true,
+                        message: '图片不能为空',
+                        trigger: ['blur', 'change']
+                    }, ]
                 },
                 page: 1,
                 dialogVisible: false,
@@ -354,7 +361,7 @@
             },
             selectPageUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.bannerForm.page_url = item.new_link_url;
                     self.bannerForm.open_type = item.open_type;
                     self.bannerForm.params = item.params ? item.params : [];
@@ -379,9 +386,9 @@
 
             bannerDestroy(row) {
                 let para;
-                if(row.id > -1) {
+                if (row.id > -1) {
                     para = [row.id];
-                }else {
+                } else {
                     para = this.checkedAttachments.map((item, index, arr) => {
                         return item['id']
                     });
@@ -410,15 +417,14 @@
                         } else {
                             this.$message.error(e.data.msg);
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 });
             },
-            listFormat(para){
+            listFormat(para) {
                 let newList = [];
                 let oldList = JSON.parse(JSON.stringify(this.list));
                 oldList.forEach(v => {
-                    if(v.id.indexOf(para) === -1)
+                    if (v.id.indexOf(para) === -1)
                         newList.push(v);
                 });
                 this.list = newList;
@@ -496,10 +502,10 @@
             editItem() {
                 let that = this;
                 this.dialogVisible = true;
-                setTimeout(function(){
+                setTimeout(function() {
                     resize();
                     that.bannerVisible = true;
-                },0)
+                }, 0)
             },
 
             selectItem(item) {

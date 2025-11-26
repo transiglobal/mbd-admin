@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -97,7 +98,7 @@
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>拼团广告</span>
@@ -110,27 +111,27 @@
                 </el-form-item>
                 <el-form-item label="样式选择">
                     <div @click="selectStyle(item)" v-for="item in style_1" class="block-box"
-                         :class="item.id == currentStyleId ? 'active' : ''">
+                        :class="item.id == currentStyleId ? 'active' : ''">
                         <img src="statics/img/mall/cat/select.png" class="inuse" v-if="item.id == currentStyleId"
-                             alt="">
+                            alt="">
                         <img :src="item.bg_url">
                         <div class="open-css">
                             <el-button type="primary">启用该样式</el-button>
                         </div>
                     </div>
                     <div @click="selectStyle(item)" v-for="item in style_2" class="block-box"
-                         :class="item.id == currentStyleId ? 'active' : ''">
+                        :class="item.id == currentStyleId ? 'active' : ''">
                         <img src="statics/img/mall/cat/select.png" class="inuse" v-if="item.id == currentStyleId"
-                             alt="">
+                            alt="">
                         <img :src="item.bg_url">
                         <div class="open-css">
                             <el-button type="primary">启用该样式</el-button>
                         </div>
                     </div>
                     <div @click="selectStyle(item)" v-for="item in style_3" class="block-box"
-                         :class="item.id == currentStyleId ? 'active' : ''">
+                        :class="item.id == currentStyleId ? 'active' : ''">
                         <img src="statics/img/mall/cat/select.png" class="inuse" v-if="item.id == currentStyleId"
-                             alt="">
+                            alt="">
                         <img :src="item.bg_url">
                         <div class="open-css">
                             <el-button type="primary">启用该样式</el-button>
@@ -140,17 +141,17 @@
                 <el-form-item label="板块设置">
                     <template v-if="ruleForm.advertisement.list.length > 0">
                         <el-row v-for="(item,index) in ruleForm.advertisement.list"
-                                :key="index"
-                                style="margin-bottom: 15px;">
+                            :key="index"
+                            style="margin-bottom: 15px;">
                             <el-col :span="2" style="min-width: 100px">
                                 <el-tooltip class="item" effect="dark" :content="'建议尺寸:'+item.size" placement="top">
                                     <app-attachment :multiple="false" :max="1" :params="{'index':index}"
-                                                    @selected="picUrl">
+                                        @selected="picUrl">
                                         <el-button size="mini">选择文件</el-button>
                                     </app-attachment>
                                 </el-tooltip>
                                 <app-image width="80px" height="80px" mode="aspectFill" style="margin-top: 10px"
-                                           :src="item.pic_url"></app-image>
+                                    :src="item.pic_url"></app-image>
                             </el-col>
                             <el-col :span="10">
                                 <div flex="box:last">
@@ -168,8 +169,8 @@
                 </el-form-item>
             </el-form>
         </div>
-<!--        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small">保存-->
-<!--        </el-button>-->
+        <!--        <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')" size="small">保存-->
+        <!--        </el-button>-->
     </el-card>
 </div>
 <script>
@@ -187,8 +188,7 @@
                     is_advertisement: 0,
                 },
                 currentStyleId: 0,
-                style_1: [
-                    {
+                style_1: [{
                         id: 1,
                         bg_url: 'statics/img/mall/home_block/1-1.png',
                         type: 1,
@@ -213,8 +213,7 @@
                         num: 4
                     },
                 ],
-                style_2: [
-                    {
+                style_2: [{
                         id: 5,
                         bg_url: 'statics/img/mall/home_block/2-1.png',
                         type: 2,
@@ -233,18 +232,18 @@
                         num: 4
                     },
                 ],
-                style_3: [
-                    {
-                        id: 8,
-                        bg_url: 'statics/img/mall/home_block/3-1.png',
-                        type: 3,
-                        num: 4
-                    }
-                ],
+                style_3: [{
+                    id: 8,
+                    bg_url: 'statics/img/mall/home_block/3-1.png',
+                    type: 3,
+                    num: 4
+                }],
                 rules: {
-                    type: [
-                        {required: true, message: '请选择样式', trigger: 'change'},
-                    ],
+                    type: [{
+                        required: true,
+                        message: '请选择样式',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -297,17 +296,17 @@
                     self.cardLoading = false;
                     self.is_show = true;
                     if (e.data.code == 0) {
-                        if(e.data.data.advertisement.list) {                
+                        if (e.data.data.advertisement.list) {
                             self.ruleForm.advertisement.list = e.data.data.advertisement.list;
                             self.ruleForm.advertisement.type = e.data.data.advertisement.type;
                             self.type = e.data.data.advertisement.type;
                             self.currentStyleId = e.data.data.advertisement.current_style_id;
-                            for(let i in self.ruleForm.advertisement.list) {
-                                self.ruleForm.advertisement.list[i].size = self.ruleForm.advertisement.list[i].height.replace('rpx','') + '*' + self.ruleForm.advertisement.list[i].width.replace('rpx','');
+                            for (let i in self.ruleForm.advertisement.list) {
+                                self.ruleForm.advertisement.list[i].size = self.ruleForm.advertisement.list[i].height.replace('rpx', '') + '*' + self.ruleForm.advertisement.list[i].width.replace('rpx', '');
                             }
                         }
                         self.ruleForm.is_advertisement = e.data.data.is_advertisement;
-//                        self.setCurrentStyleId();
+                        //                        self.setCurrentStyleId();
                     } else {
                         self.$message.error(e.data.msg);
                     }
@@ -317,9 +316,9 @@
             },
             setCurrentStyleId() {
                 let self = this;
-                if(self.type == 1) {
+                if (self.type == 1) {
                     self.currentStyleId = self.ruleForm.advertisement.list.length;
-                }else if (self.type == 2) {
+                } else if (self.type == 2) {
                     self.currentStyleId = self.ruleForm.advertisement.list.length + 3;
                 }
             },
@@ -332,7 +331,7 @@
             // 选择链接
             selectLinkUrl(e, params) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.ruleForm.advertisement.list[params.index].link_url = item.new_link_url;
                     self.ruleForm.advertisement.list[params.index].open_type = item.open_type;
                 });
@@ -360,8 +359,8 @@
                         })
                     }
                 }
-                for(let i in this.ruleForm.advertisement.list) {
-                    switch(e.id) {
+                for (let i in this.ruleForm.advertisement.list) {
+                    switch (e.id) {
                         case 1:
                             this.ruleForm.advertisement.list[i].size = '750*360';
                             break;
@@ -396,7 +395,7 @@
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -287,7 +288,7 @@ class PosterForm extends Model
                     'color' => '#FF4544',
                     'file_type' => 'text',
                     'text' => '￥',
-//                    'font_path' => \Yii::$app->basePath . '/web/statics/font/hanyicuyuanti.ttf',
+                    //                    'font_path' => \Yii::$app->basePath . '/web/statics/font/hanyicuyuanti.ttf',
                 ],
                 'text_6' => [
                     'is_show' => '1',
@@ -327,7 +328,7 @@ class PosterForm extends Model
                     'color' => '#FF4544',
                     'file_type' => 'text',
                     'text' => '￥',
-//                    'font_path' => \Yii::$app->basePath . '/web/statics/font/hanyicuyuanti.ttf',
+                    //                    'font_path' => \Yii::$app->basePath . '/web/statics/font/hanyicuyuanti.ttf',
                 ],
                 'text_9' => [
                     'is_show' => '1',

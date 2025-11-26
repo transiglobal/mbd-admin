@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -235,7 +236,8 @@ class GoodsForm extends Model
             // 数据表结构需优化 秒杀日期 时间应该存一块 例如：2020-02-02 02:00:00
             if ($activity) {
                 $goodsIds = Goods::find()->andWhere(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'status' => 1, 'sign' => (new Plugin())->getName()])->select('id');
-                $list = MiaoshaGoods::find()->andWhere(['activity_id' => $activity->id, 'goods_id' => $goodsIds])->orderBy("CASE
+                $list = MiaoshaGoods::find()->andWhere(['activity_id' => $activity->id, 'goods_id' => $goodsIds])->orderBy(
+                    "CASE
                     WHEN `open_date` = '" . date('Y-m-d') . "' THEN
                         1
                     WHEN `open_date` > '" . date('Y-m-d') . "' THEN

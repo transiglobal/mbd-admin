@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-goods-list');
@@ -11,24 +12,23 @@ Yii::$app->loadViewComponent('app-goods-list');
 </style>
 <div id="app" v-cloak>
     <app-goods-list
-            @get-all-checked="getAllChecked"
-            ref="goodsList"
-            goods_url="plugin/pintuan/mall/goods/index"
-            edit_goods_url='plugin/pintuan/mall/goods/edit'
-            edit_goods_status_url="plugin/pintuan/mall/goods/switch-status"
-            batch_update_status_url="plugin/pintuan/mall/goods/batch-update-status"
-            :status_change_text="statusChangeText"
-            :action-witch="200"
-            :batch-list="batchList">
+        @get-all-checked="getAllChecked"
+        ref="goodsList"
+        goods_url="plugin/pintuan/mall/goods/index"
+        edit_goods_url='plugin/pintuan/mall/goods/edit'
+        edit_goods_status_url="plugin/pintuan/mall/goods/switch-status"
+        batch_update_status_url="plugin/pintuan/mall/goods/batch-update-status"
+        :status_change_text="statusChangeText"
+        :action-witch="200"
+        :batch-list="batchList">
 
         <template slot="batch" slot-scope="item">
             <div v-if="item.item === 'hotSell'">
                 <el-form-item label="是否加入热销">
                     <el-switch @change="batchHostSell"
-                               v-model="batchList[0].params.status"
-                               :active-value="1"
-                               :inactive-value="0"
-                    ></el-switch>
+                        v-model="batchList[0].params.status"
+                        :active-value="1"
+                        :inactive-value="0"></el-switch>
                 </el-form-item>
             </div>
         </template>
@@ -37,10 +37,10 @@ Yii::$app->loadViewComponent('app-goods-list');
             <el-table-column label="是否热销">
                 <template slot-scope="scope">
                     <el-switch
-                            :active-value="1"
-                            :inactive-value="0"
-                            @change="switchSellWell(scope.row)"
-                            v-model="scope.row.is_sell_well">
+                        :active-value="1"
+                        :inactive-value="0"
+                        @change="switchSellWell(scope.row)"
+                        v-model="scope.row.is_sell_well">
                     </el-switch>
                 </template>
             </el-table-column>
@@ -50,7 +50,7 @@ Yii::$app->loadViewComponent('app-goods-list');
             <el-table-column width="80" label="拼团组">
                 <template slot-scope="scope">
                     <el-tag style="margin-right: 3px" type="danger" size="mini" v-for="item in scope.row.groups"
-                            :key="item.id">
+                        :key="item.id">
                         {{item.people_num}}
                     </el-tag>
                 </template>
@@ -73,17 +73,15 @@ Yii::$app->loadViewComponent('app-goods-list');
         data() {
             return {
                 statusChangeText: '拼团商品至少需要添加一个拼团组,商品才可上架',
-                batchList: [
-                    {
-                        name: '热销',
-                        key: 'hotSell',
-                        url: 'plugin/pintuan/mall/goods/batch-update-hot-sell',
-                        content: '批量移除热销,是否继续',
-                        params: {
-                            status: 0
-                        }
-                    },
-                ],
+                batchList: [{
+                    name: '热销',
+                    key: 'hotSell',
+                    url: 'plugin/pintuan/mall/goods/batch-update-hot-sell',
+                    content: '批量移除热销,是否继续',
+                    params: {
+                        status: 0
+                    }
+                }, ],
                 isAllChecked: false,
             };
         },
@@ -117,7 +115,7 @@ Yii::$app->loadViewComponent('app-goods-list');
                 });
             },
             batchHostSell() {
-                let isAllChecked= this.isAllChecked;
+                let isAllChecked = this.isAllChecked;
                 this.batchList[0].content = isAllChecked ? '警告: 批量设置所有商品' + (this.batchList[0].params.status ? '加入' : '移除') + '热销,是否继续' : '批量' + (this.batchList[0].params.status ? '加入' : '移除') + '热销,是否继续'
             },
             getAllChecked(isAllChecked) {
@@ -125,7 +123,6 @@ Yii::$app->loadViewComponent('app-goods-list');
                 this.isAllChecked = isAllChecked;
             }
         },
-        mounted() {
-        }
+        mounted() {}
     });
 </script>

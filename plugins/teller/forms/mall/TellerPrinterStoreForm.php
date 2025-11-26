@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\teller\forms\mall;
 
 use app\core\response\ApiCode;
@@ -81,8 +83,7 @@ class TellerPrinterStoreForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -104,7 +105,7 @@ class TellerPrinterStoreForm extends Model
             'id' => $this->store_id,
             'is_delete' => 0
         ])->one();
-        
+
         if (!$store) {
             throw new \Exception('门店不存在');
         }

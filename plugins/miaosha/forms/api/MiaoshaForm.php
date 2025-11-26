@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -165,7 +166,7 @@ class MiaoshaForm extends Model
             ->asArray()
             ->all();
 
-        $type = 1;// 区分是今日秒杀还是下一场次的秒杀
+        $type = 1; // 区分是今日秒杀还是下一场次的秒杀
         $startTime = 0;
         if (!$list) {
             $type = 2;

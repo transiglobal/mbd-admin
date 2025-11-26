@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -123,7 +124,10 @@ class RoleUserForm extends Model
 
         try {
             $user = User::find()->alias('u')->where([
-                'u.id' => $this->id, 'u.mall_id' => \Yii::$app->mall->id, 'u.is_delete' => 0])
+                'u.id' => $this->id,
+                'u.mall_id' => \Yii::$app->mall->id,
+                'u.is_delete' => 0
+            ])
                 ->joinWith(['identity' => function ($query) {
                     $query->andWhere(['is_operator' => 1]);
                 }])->one();

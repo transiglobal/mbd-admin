@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -45,7 +46,7 @@ class BaseCityServiceList extends BaseCityService
             'mall_id' => \Yii::$app->mall->id,
             'platform' => $this->platform,
             'is_delete' => 0,
-            'plugin' => 'mall' 
+            'plugin' => 'mall'
         ]);
 
         $list = $query->keyword($this->keyword, ['like', 'name', $this->keyword])

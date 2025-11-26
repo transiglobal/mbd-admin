@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -11,7 +12,7 @@
 
 <template id="app-add-ecard">
     <div class="app-add-ecard">
-        <el-dialog width="1100px"  title="选择卡密" :visible.sync="dialogVisible">
+        <el-dialog width="1100px" title="选择卡密" :visible.sync="dialogVisible">
             <div style="margin-bottom: 25px;">
                 <el-input @change="search" @clear="search" v-model="keyword" placeholder="根据名称搜索" autocomplete="off" clearable>
                     <template slot="append">
@@ -21,18 +22,16 @@
             </div>
             <template>
                 <el-table
-                        :data="list"
-                        height="500"
-                        border
-                        v-loading="tableLoading"
-                        style="width: 100%">
+                    :data="list"
+                    height="500"
+                    border
+                    v-loading="tableLoading"
+                    style="width: 100%">
                     <el-table-column
-                        width="50"
-                    >
+                        width="50">
                         <template slot-scope="scope">
                             <el-radio :label="scope.row.id"
-                                v-model="ecard_id"
-                            >&nbsp;</el-radio>
+                                v-model="ecard_id">&nbsp;</el-radio>
                         </template>
                     </el-table-column>
                     <el-table-column
@@ -43,11 +42,11 @@
             </template>
             <div slot="footer" class="dialog-footer" flex="main:justify">
                 <el-pagination
-                        @current-change="pagination"
-                        background
-                        :current-page="current_page"
-                        layout="prev, pager, next"
-                        :page-count="page_count">
+                    @current-change="pagination"
+                    background
+                    :current-page="current_page"
+                    layout="prev, pager, next"
+                    :page-count="page_count">
                 </el-pagination>
                 <el-button type="primary" size="small" @click="save">确 定</el-button>
             </div>
@@ -65,7 +64,7 @@
             },
             newCats: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return []
                 }
             },

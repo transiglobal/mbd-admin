@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -502,7 +503,6 @@ class OrderForm extends Model
                     'express_data' => $data,
                 ],
             ];
-
         } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -531,7 +531,6 @@ class OrderForm extends Model
                 'msg' => '请求成功',
                 'data' => $data,
             ];
-
         } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,

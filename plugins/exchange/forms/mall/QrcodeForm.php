@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -34,7 +34,7 @@ class QrcodeForm extends Model
 
     public function getUrl($params, $size = 240, $page = 'plugins/exchange/index/index')
     {
-     //   created_at=2020-11-10 10:36:02&token=e9cda4561f96e357cbe995a593a7d346&library_id=9&qr_code_id=1741
+        //   created_at=2020-11-10 10:36:02&token=e9cda4561f96e357cbe995a593a7d346&library_id=9&qr_code_id=1741
 
         $qrocde = new CommonQrCode();
         $qrocde->appPlatform = APP_PLATFORM_WXAPP;
@@ -64,7 +64,7 @@ class QrcodeForm extends Model
             } else {
                 $downUrl = $this->getUrl(['code' => $this->code]);
                 $this->tempList[$this->code] = $downUrl;
-                \Yii::$app->cache->set($key, $this->tempList, 2419200);//存缓存
+                \Yii::$app->cache->set($key, $this->tempList, 2419200); //存缓存
             }
             return $downUrl . '?v=' . time();
         } catch (\Exception $e) {
@@ -89,12 +89,11 @@ class QrcodeForm extends Model
                 );
                 $url = parse_url($code['file_path'])['path'];
                 $url = '/zjhj_mall_v4/web/temp/8160113861561f089a75107fc84fd96c.jpg';
-
-            }catch(\Exception $e){
+            } catch (\Exception $e) {
                 dd($e);
             }
 
-     //       return $url;
+            //       return $url;
         }
     }
 }

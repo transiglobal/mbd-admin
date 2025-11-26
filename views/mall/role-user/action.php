@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -100,53 +101,53 @@
                 <el-form-item>
                     <div class="input-item">
                         <el-input @keyup.enter.native="search" size="small" placeholder="请输入用户昵称" v-model="keyword"
-                                  clearable @clear="search">
+                            clearable @clear="search">
                             <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                         </el-input>
                     </div>
                 </el-form-item>
             </el-form>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        fixed
-                        prop="id"
-                        label="ID"
-                        width="80">
+                    fixed
+                    prop="id"
+                    label="ID"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        prop="user.username"
-                        label="账号">
+                    prop="user.username"
+                    label="账号">
                 </el-table-column>
                 <el-table-column
-                        prop="user.nickname"
-                        label="用户名">
+                    prop="user.nickname"
+                    label="用户名">
                 </el-table-column>
                 <el-table-column
-                        prop="model"
-                        width="220"
-                        label="数据表">
+                    prop="model"
+                    width="220"
+                    label="数据表">
                 </el-table-column>
                 <el-table-column
-                        prop="model_id"
-                        label="表记录ID">
+                    prop="model_id"
+                    label="表记录ID">
                 </el-table-column>
                 <el-table-column
-                        prop="remark"
-                        label="备注">
+                    prop="remark"
+                    label="备注">
                 </el-table-column>
                 <el-table-column
-                        prop="created_at"
-                        label="添加日期"
-                        width="220">
+                    prop="created_at"
+                    label="添加日期"
+                    width="220">
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="120">
+                    label="操作"
+                    fixed="right"
+                    width="120">
                     <template slot-scope="scope">
                         <el-button type="text" @click="edit(scope.row.id)" size="mini" circle>
                             <el-tooltip class="item" effect="dark" content="详情" placement="top">
@@ -184,7 +185,7 @@
             };
         },
         methods: {
-            search: function () {
+            search: function() {
                 this.getList();
             },
             pagination(currentPage) {
@@ -217,7 +218,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

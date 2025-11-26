@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -88,7 +89,7 @@ class ActivityGroupOrderForm extends Model
                 'pintuan_order_id' => $this->id,
                 'is_delete' => 0,
                 'robot_id' => 0,
-                'cancel_status' => 0,// 去除超出拼团总人数的订单
+                'cancel_status' => 0, // 去除超出拼团总人数的订单
             ]);
             /** @var BaseActiveQuery $query */
             $query = $this->setKeyword($query);

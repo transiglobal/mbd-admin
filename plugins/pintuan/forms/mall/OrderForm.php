@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -19,8 +20,10 @@ class OrderForm extends BaseOrderForm
     {
         foreach ($list as &$item) {
             if ($item['orderRelation']['pintuanOrder']) {
-                if ($item['orderRelation']['pintuanOrder']['status'] == 1 ||
-                    $item['orderRelation']['pintuanOrder']['status'] == 3) {
+                if (
+                    $item['orderRelation']['pintuanOrder']['status'] == 1 ||
+                    $item['orderRelation']['pintuanOrder']['status'] == 3
+                ) {
                     $item['is_send_show'] = 0;
                     $item['is_cancel_show'] = 0;
                     $item['is_clerk_show'] = 0;

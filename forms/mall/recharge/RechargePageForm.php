@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -31,8 +32,16 @@ class RechargePageForm extends Model
         return [
             [['recharge_btn_radius', 'is_lottery_open'], 'integer'],
             [['recharge_btn_radius', 'is_lottery_open'], 'default', 'value' => 0],
-            [['balance_title', 'recharge_amount_title', 'recharge_explanation_title', 'recharge_btn_title', 'recharge_btn_background',
-                'recharge_btn_color', 'lottery_type', 'lottery_icon_url'], 'string'],
+            [[
+                'balance_title',
+                'recharge_amount_title',
+                'recharge_explanation_title',
+                'recharge_btn_title',
+                'recharge_btn_background',
+                'recharge_btn_color',
+                'lottery_type',
+                'lottery_icon_url'
+            ], 'string'],
             [['balance_title', 'recharge_amount_title', 'recharge_explanation_title', 'recharge_btn_title', 'recharge_btn_background', 'recharge_btn_color'], 'default', 'value' => ''],
         ];
     }
@@ -65,25 +74,27 @@ class RechargePageForm extends Model
     {
         $setting = $this->getSetting();
         $select_list = [];
-        foreach ([[
-            'label' => '九宫格抽奖',
-            'value' => 'pond',
-        ], [
-            'label' => '刮刮卡',
-            'value' => 'scratch',
-        ]] as $plugin) {
+        foreach (
+            [[
+                'label' => '九宫格抽奖',
+                'value' => 'pond',
+            ], [
+                'label' => '刮刮卡',
+                'value' => 'scratch',
+            ]] as $plugin
+        ) {
             $this->getPermission($plugin['value']) && array_push($select_list, $plugin);
         }
         empty($setting['lottery_type']) && count($select_list) === 1 && $setting['lottery_type'] = $select_list[0]['value'];
         empty($select_list) && $setting['is_lottery_open'] = -1;
-        return [$setting,$select_list];
-//        return [
-//            'code' => ApiCode::CODE_SUCCESS,
-//            'data' => [
-//                'setting' => $setting,
-//                'select_list' => $select_list
-//            ],
-//        ];
+        return [$setting, $select_list];
+        //        return [
+        //            'code' => ApiCode::CODE_SUCCESS,
+        //            'data' => [
+        //                'setting' => $setting,
+        //                'select_list' => $select_list
+        //            ],
+        //        ];
     }
 
     public function getSetting()

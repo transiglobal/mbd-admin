@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -63,10 +64,8 @@ class RechargeForm extends Model
                         $newCoupon['content'] .= implode('、', $goodsWarehouseList) . '使用';
                     } elseif ($coupon->appoint_type == 4) {
                         $newCoupon['content'] = '仅限当面付使用';
-
                     } elseif ($coupon->appoint_type == 4) {
                         $newCoupon['content'] = '仅限兑换中心使用';
-
                     } else {
                         $newCoupon['content'] = '全场通用';
                     }

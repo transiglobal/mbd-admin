@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -26,7 +27,7 @@ class StepUserForm extends Model
     {
         return [
             [['page', 'type', 'is_remind', 'status'], 'integer'],
-            [['status'], 'in', 'range' => [1,2]],
+            [['status'], 'in', 'range' => [1, 2]],
             [['limit'], 'default', 'value' => 10],
             [['page'], 'default', 'value' => 1]
         ];
@@ -87,7 +88,7 @@ class StepUserForm extends Model
             ];
         }
     }
-    
+
     public function inviteList()
     {
         if (!$this->validate()) {
@@ -103,11 +104,11 @@ class StepUserForm extends Model
             ])->with('user.userInfo');
 
             $invite_list = $query->orderBy('created_at desc')
-                    ->page($pagination, 15)
-                    ->asArray()
-                    ->all();
+                ->page($pagination, 15)
+                ->asArray()
+                ->all();
 
-            $now_count = $query->andWhere(['>','created_at',date("Y-m-d")])->count();
+            $now_count = $query->andWhere(['>', 'created_at', date("Y-m-d")])->count();
 
             foreach ($invite_list as &$v) {
                 $v['nickname'] = $v['user']['nickname'];
@@ -185,7 +186,7 @@ class StepUserForm extends Model
             }
             unset($v);
 
-            $stepUser['raking'] = $query->andWhere(['>=','step_currency',$stepUser['step_currency']])->count();
+            $stepUser['raking'] = $query->andWhere(['>=', 'step_currency', $stepUser['step_currency']])->count();
             $stepUser['nickname'] = $stepUser['user']['nickname'];
             $stepUser['avatar'] = $stepUser['user']['userInfo']['avatar'];
 
@@ -216,8 +217,8 @@ class StepUserForm extends Model
                 $end_at = date("Y-m-d", strtotime("+1 day"));
             }
             if ($this->status == 2) {
-                $begin_at = date("Y-m-d H:i:s", mktime(0, 0, 0, date("m"), date("d")-date("w")+1, date("Y")));
-                $end_at = date("Y-m-d H:i:s", mktime(23, 59, 59, date("m"), date("d")-date("w")+7, date("Y")));
+                $begin_at = date("Y-m-d H:i:s", mktime(0, 0, 0, date("m"), date("d") - date("w") + 1, date("Y")));
+                $end_at = date("Y-m-d H:i:s", mktime(23, 59, 59, date("m"), date("d") - date("w") + 7, date("Y")));
             }
 
             $query = StepDaily::find()->where([

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -39,14 +40,14 @@
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" v-loading="cardLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span v-if="is_audit == 1" style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/mch/mall/mch/edit'})">入驻审核</span>
+                        @click="$navigate({r:'plugin/mch/mall/mch/edit'})">入驻审核</span>
                     <span v-if="is_audit == 0" style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/mch/mall/mch/index'})">商户列表</span>
+                        @click="$navigate({r:'plugin/mch/mall/mch/index'})">商户列表</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item v-if="is_audit == 1">审核</el-breadcrumb-item>
                 <el-breadcrumb-item v-if="is_audit == 0">添加商户</el-breadcrumb-item>
@@ -70,7 +71,7 @@
                             </el-form-item>
                             <el-form-item label="商户账号" prop="username">
                                 <el-input :disabled="isNewEdit ? false : true"
-                                          v-model="ruleForm.username">
+                                    v-model="ruleForm.username">
                                 </el-input>
                             </el-form-item>
                             <el-form-item v-if="!ruleForm.id" label="商户密码" prop="password">
@@ -88,43 +89,43 @@
                             <el-form-item label="所售类目" prop="mch_common_cat_id">
                                 <el-select v-model="ruleForm.mch_common_cat_id" placeholder="请选择">
                                     <el-option
-                                            v-for="item in commonCats"
-                                            :key="item.id"
-                                            :label="item.name"
-                                            :value="item.id">
+                                        v-for="item in commonCats"
+                                        :key="item.id"
+                                        :label="item.name"
+                                        :value="item.id">
                                     </el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="是否开业" prop="status">
                                 <el-switch
-                                        v-model="ruleForm.status"
-                                        active-value="1"
-                                        inactive-value="0">
+                                    v-model="ruleForm.status"
+                                    active-value="1"
+                                    inactive-value="0">
                                 </el-switch>
                             </el-form-item>
                             <el-form-item label="好店推荐" prop="is_recommend">
                                 <el-switch
-                                        v-model="ruleForm.is_recommend"
-                                        active-value="1"
-                                        inactive-value="0">
+                                    v-model="ruleForm.is_recommend"
+                                    active-value="1"
+                                    inactive-value="0">
                                 </el-switch>
                             </el-form-item>
                             <el-form-item label="手续费(千分之)" prop="transfer_rate">
                                 <label slot="label">手续费(千分之)
                                     <el-tooltip class="item" effect="dark"
-                                                content="商户每笔订单交易金额扣除的手续费，请填写0~1000范围的整数"
-                                                placement="top">
+                                        content="商户每笔订单交易金额扣除的手续费，请填写0~1000范围的整数"
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </label>
                                 <el-input min="0" max="1000" type="number"
-                                          v-model.number="ruleForm.transfer_rate"></el-input>
+                                    v-model.number="ruleForm.transfer_rate"></el-input>
                             </el-form-item>
                             <el-form-item label="排序" prop="sort">
                                 <label slot="label">排序
                                     <el-tooltip class="item" effect="dark"
-                                                content="升序，数字越小排的越靠前"
-                                                placement="top">
+                                        content="升序，数字越小排的越靠前"
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </label>
@@ -143,9 +144,9 @@
                             <el-form-item label="店铺Logo" prop="logo">
                                 <app-attachment :multiple="false" :max="1" v-model="ruleForm.logo">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:240 * 240"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:240 * 240"
+                                        placement="top">
                                         <el-button size="mini">选择文件</el-button>
                                     </el-tooltip>
                                 </app-attachment>
@@ -155,21 +156,21 @@
                             <el-form-item label="店铺背景图" prop="bg_pic_url">
                                 <app-attachment :multiple="false" :max="1" @selected="picUrl">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:750 * 200"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:750 * 200"
+                                        placement="top">
                                         <el-button size="mini">选择文件</el-button>
                                     </el-tooltip>
                                 </app-attachment>
                                 <app-image mode="aspectFill" width='80px' height='80px'
-                                           :src="ruleForm.bg_pic_url && ruleForm.bg_pic_url.length ? ruleForm.bg_pic_url[0].pic_url : ''">
+                                    :src="ruleForm.bg_pic_url && ruleForm.bg_pic_url.length ? ruleForm.bg_pic_url[0].pic_url : ''">
                                 </app-image>
                             </el-form-item>
                             <el-form-item label="省市区" prop="district">
                                 <el-cascader
-                                        :options="district"
-                                        :props="props"
-                                        v-model="ruleForm.district">
+                                    :options="district"
+                                    :props="props"
+                                    v-model="ruleForm.district">
                                 </el-cascader>
                             </el-form-item>
                             <el-form-item label="店铺地址" prop="address">
@@ -182,7 +183,7 @@
                     </el-card>
 
                     <el-card v-if="is_audit == 1 && ruleForm.form_data.length > 0" shadow="never"
-                             style="margin-bottom: 20px">
+                        style="margin-bottom: 20px">
                         <div slot="header">
                             <span>自定义审核资料</span>
                         </div>
@@ -213,10 +214,10 @@
                                         <div flex="dir:left">
                                             <div v-for="imgItem in item.value" @click="dialogImgShow(imgItem)">
                                                 <app-image style="margin-right: 10px;"
-                                                           mode="aspectFill"
-                                                           width="100px"
-                                                           height='100px'
-                                                           :src="imgItem">
+                                                    mode="aspectFill"
+                                                    width="100px"
+                                                    height='100px'
+                                                    :src="imgItem">
                                                 </app-image>
                                             </div>
                                         </div>
@@ -224,9 +225,9 @@
                                     <template v-else>
                                         <div @click="dialogImgShow(item.value)">
                                             <app-image mode="aspectFill"
-                                                       width="100px"
-                                                       height='100px'
-                                                       :src="item.value">
+                                                width="100px"
+                                                height='100px'
+                                                :src="item.value">
                                             </app-image>
                                         </div>
                                     </template>
@@ -270,33 +271,33 @@
         <el-dialog title="用户列表" :visible.sync="dialogUsersVisible">
             <template>
                 <el-input clearable style="width: 260px;margin-bottom: 20px;" size="small" :disabled="ruleForm.is_all"
-                          v-model="ruleForm.keyword"
-                          @keyup.enter.native="getUsers"
-                          @clear="getUsers"
-                          placeholder="输入用户ID、昵称搜索">
+                    v-model="ruleForm.keyword"
+                    @keyup.enter.native="getUsers"
+                    @clear="getUsers"
+                    placeholder="输入用户ID、昵称搜索">
                     <template slot="append">
                         <el-button size="small" @click="getUsers">搜索</el-button>
                     </template>
                 </el-input>
                 <el-table
-                        v-loading="tableLoading"
-                        :data="users"
-                        tooltip-effect="dark"
-                        style="width: 100%">
+                    v-loading="tableLoading"
+                    :data="users"
+                    tooltip-effect="dark"
+                    style="width: 100%">
                     <el-table-column
-                            prop="id"
-                            label="ID"
-                            width="80">
+                        prop="id"
+                        label="ID"
+                        width="80">
                     </el-table-column>
                     <el-table-column
-                            label="头像">
+                        label="头像">
                         <template slot-scope="scope">
                             <app-image mode="aspectFill" :src="scope.row.avatar"></app-image>
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="nickname"
-                            label="昵称">
+                        prop="nickname"
+                        label="昵称">
                         <template slot-scope="scope">
                             <div flex="dir:left">
                                 <img width="24px" height="24px" :src="scope.row.platform_icon" alt="">
@@ -305,8 +306,8 @@
                         </template>
                     </el-table-column>
                     <el-table-column
-                            label="操作"
-                            width="120">
+                        label="操作"
+                        width="120">
                         <template slot-scope="scope">
                             <el-button @click="selectUser(scope.row)" type="primary" plain size="mini">添加</el-button>
                         </template>
@@ -348,52 +349,82 @@
                     form_data: [],
                 },
                 rules: {
-                    username: [
-                        {required: true, message: '商户账号', trigger: 'change'},
-                    ],
-                    password: [
-                        {required: true, message: '商户密码', trigger: 'change'},
-                    ],
-                    realname: [
-                        {required: true, message: '联系人', trigger: 'change'},
-                    ],
-                    mobile: [
-                        {required: true, message: '联系人电话', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '店铺名称', trigger: 'change'},
-                    ],
-                    logo: [
-                        {required: true, message: '店铺Logo', trigger: 'change'},
-                    ],
+                    username: [{
+                        required: true,
+                        message: '商户账号',
+                        trigger: 'change'
+                    }, ],
+                    password: [{
+                        required: true,
+                        message: '商户密码',
+                        trigger: 'change'
+                    }, ],
+                    realname: [{
+                        required: true,
+                        message: '联系人',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '联系人电话',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '店铺名称',
+                        trigger: 'change'
+                    }, ],
+                    logo: [{
+                        required: true,
+                        message: '店铺Logo',
+                        trigger: 'change'
+                    }, ],
                     bg_pic_url: [],
-                    address: [
-                        {required: true, message: '店铺详细地址', trigger: 'change'},
-                    ],
-                    district: [
-                        {required: true, message: '店铺省市区', trigger: 'change'},
-                    ],
-                    transfer_rate: [
-                        {required: true, message: '店铺手续费', trigger: 'change'},
-                    ],
-                    sort: [
-                        {required: true, message: '店铺排序', trigger: 'change'},
-                    ],
-                    service_mobile: [
-                        {required: true, message: '客服电话', trigger: 'change'},
-                    ],
-                    mch_common_cat_id: [
-                        {required: true, message: '所售类目', trigger: 'change'},
-                    ],
-                    is_recommend: [
-                        {required: true, message: '好店推荐', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '是否开业', trigger: 'change'},
-                    ],
-                    review_status: [
-                        {required: true, message: '审核状态', trigger: 'change'},
-                    ],
+                    address: [{
+                        required: true,
+                        message: '店铺详细地址',
+                        trigger: 'change'
+                    }, ],
+                    district: [{
+                        required: true,
+                        message: '店铺省市区',
+                        trigger: 'change'
+                    }, ],
+                    transfer_rate: [{
+                        required: true,
+                        message: '店铺手续费',
+                        trigger: 'change'
+                    }, ],
+                    sort: [{
+                        required: true,
+                        message: '店铺排序',
+                        trigger: 'change'
+                    }, ],
+                    service_mobile: [{
+                        required: true,
+                        message: '客服电话',
+                        trigger: 'change'
+                    }, ],
+                    mch_common_cat_id: [{
+                        required: true,
+                        message: '所售类目',
+                        trigger: 'change'
+                    }, ],
+                    is_recommend: [{
+                        required: true,
+                        message: '好店推荐',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '是否开业',
+                        trigger: 'change'
+                    }, ],
+                    review_status: [{
+                        required: true,
+                        message: '审核状态',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 tableLoading: false,
@@ -407,9 +438,9 @@
                 },
                 dialogUsersVisible: false,
                 users: [],
-                nickname: '',//用户展示的用户名
+                nickname: '', //用户展示的用户名
                 is_review: 0,
-                is_audit: 0,//审核状态是否显示,添加商户时不显示
+                is_audit: 0, //审核状态是否显示,添加商户时不显示
                 navigateToUrl: 'plugin/mch/mall/mch/index',
                 isNewEdit: 1,
                 dialogImg: false,
@@ -430,8 +461,7 @@
                         this.ruleForm = e.data.data.detail;
                         this.nickname = this.ruleForm.user.nickname;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             store(formName) {
                 this.$refs[formName].validate((valid) => {
@@ -477,8 +507,7 @@
                     if (e.data.code == 0) {
                         this.commonCats = e.data.data.list;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             addShareTitle() {
                 let self = this;
@@ -499,8 +528,7 @@
                     this.ruleForm.help_num = this.isHelpNum ? -1 : 0
                 } else if (type === 3) {
                     this.ruleForm.sponsor_count = this.isSponsorCount ? -1 : 0
-                } else {
-                }
+                } else {}
             },
             getUsers() {
                 let self = this;
@@ -539,7 +567,7 @@
                 if (e.length) {
                     let self = this;
                     self.ruleForm.bg_pic_url = [];
-                    e.forEach(function (item, index) {
+                    e.forEach(function(item, index) {
                         self.ruleForm.bg_pic_url.push({
                             id: item.id,
                             pic_url: item.url
@@ -558,20 +586,23 @@
                     if (e.data.code == 0) {
                         this.district = e.data.data.district;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             dialogImgShow(imgUrl) {
                 this.dialogImg = true;
                 this.click_img = imgUrl;
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('is_review')) {
                 this.is_review = getQuery('is_review');
                 this.navigateToUrl = 'plugin/mch/mall/mch/review';
             } else {
-                this.rules.bg_pic_url.push({required: true, message: '店铺背景图', trigger: 'change'})
+                this.rules.bg_pic_url.push({
+                    required: true,
+                    message: '店铺背景图',
+                    trigger: 'change'
+                })
             }
             if (getQuery('id')) {
                 this.getDetail();

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -48,7 +49,7 @@ class MemberForm extends Model
                 'u.mch_id' => 0,
                 'u.is_delete' => 0
             ])
-                ->joinWith(['userInfo', 'identity AS i' => function($query) {
+                ->joinWith(['userInfo', 'identity AS i' => function ($query) {
                     $query->andWhere([
                         'i.is_operator' => 0,
                     ]);
@@ -68,7 +69,7 @@ class MemberForm extends Model
             $isPlugins = isset($permissionFlip['vip_card']) ? true : false;
 
             $platformConfig = new PlatformConfig();
-            $list = array_map(function($user) use($isPlugins, $platformConfig){
+            $list = array_map(function ($user) use ($isPlugins, $platformConfig) {
                 $isVip = false;
                 $discount = null;
                 if ($isPlugins) {
@@ -103,7 +104,7 @@ class MemberForm extends Model
                     'platform' => $platformConfig->getPlatformIcon($user)
                 ];
             }, $users);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -112,7 +113,7 @@ class MemberForm extends Model
                     'pagination' => $pagination,
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

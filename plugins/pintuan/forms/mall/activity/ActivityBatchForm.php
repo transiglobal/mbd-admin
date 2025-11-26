@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -86,10 +87,10 @@ class ActivityBatchForm extends Model
 
         $sign = (new Plugin())->getName();
         $where = [
-                'mall_id' => \Yii::$app->mall->id,
-                'sign' => $sign,
-                'id' => $batchIds,
-            ];
+            'mall_id' => \Yii::$app->mall->id,
+            'sign' => $sign,
+            'id' => $batchIds,
+        ];
 
         $res = Goods::updateAll([
             'status' => $this->activity_status

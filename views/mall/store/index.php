@@ -1,13 +1,14 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
 <style>
     .set-el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -22,13 +23,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -71,45 +72,45 @@
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="100">
+                    prop="id"
+                    label="ID"
+                    width="100">
                 </el-table-column>
                 <el-table-column
-                        label="门店名称">
+                    label="门店名称">
                     <template slot-scope="scope">
                         <app-ellipsis :height="44" :line="2">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="封面图"
-                        width="80">
+                    label="封面图"
+                    width="80">
                     <template slot-scope="scope">
                         <app-image mode="aspectFill" :src="scope.row.cover_url"></app-image>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="联系方式"
-                        width="120">
+                    label="联系方式"
+                    width="120">
                     <template slot-scope="scope">
                         <app-ellipsis :height="44" :line="1">{{scope.row.mobile}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="门店地址"
-                        width="220">
+                    label="门店地址"
+                    width="220">
                     <template slot-scope="scope">
                         <app-ellipsis :height="44" :line="2">{{scope.row.address}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="经纬度"
-                        width="220">
+                    label="经纬度"
+                    width="220">
                     <template slot-scope="scope">
                         <app-ellipsis :height="44" :line="1">{{scope.row.latitude_longitude}}</app-ellipsis>
                     </template>
@@ -117,24 +118,24 @@
                 <el-table-column label="默认门店" width="120">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="isDefault(scope)"
-                                v-model="scope.row.is_default"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="isDefault(scope)"
+                            v-model="scope.row.is_default"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column prop="status" label="是否启用" width="120">
                     <template slot-scope="scope">
                         <el-switch active-value="1" inactive-value="0" @change="switchStatus(scope.row)"
-                                   v-model="scope.row.status">
+                            v-model="scope.row.status">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="220" fixed="right">
+                    label="操作"
+                    fixed="right"
+                    width="220" fixed="right">
                     <template slot-scope="scope">
                         <el-button type="text" class="set-el-button" size="mini" circle @click="edit(scope.row.id)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -288,7 +289,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

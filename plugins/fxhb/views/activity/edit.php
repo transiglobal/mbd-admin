@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -27,14 +28,14 @@
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/fxhb/mall/activity/index'})">红包活动列表</span>
+                        @click="$navigate({r:'plugin/fxhb/mall/activity/index'})">红包活动列表</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>活动编辑</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <div class="form-body">
             <el-form v-loading="loading" :model="ruleForm" :rules="rules" ref="ruleForm" label-width="160px"
-                     size="small">
+                size="small">
                 <el-row>
                     <el-card shadow="never">
                         <div slot="header">
@@ -52,12 +53,12 @@
                             </el-form-item>
                             <el-form-item label="活动时间" prop="start_end_time">
                                 <el-date-picker
-                                        v-model="ruleForm.start_end_time"
-                                        type="daterange"
-                                        value-format="yyyy-MM-dd"
-                                        range-separator="至"
-                                        start-placeholder="开始日期"
-                                        end-placeholder="结束日期">
+                                    v-model="ruleForm.start_end_time"
+                                    type="daterange"
+                                    value-format="yyyy-MM-dd"
+                                    range-separator="至"
+                                    start-placeholder="开始日期"
+                                    end-placeholder="结束日期">
                                 </el-date-picker>
                             </el-form-item>
                             <el-form-item label="首页弹框状态" prop="type">
@@ -67,9 +68,9 @@
                             <el-form-item label="活动首页弹框图片" prop="pic_url">
                                 <app-attachment :multiple="false" :max="1" v-model="ruleForm.pic_url">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:650 * 700"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:650 * 700"
+                                        placement="top">
                                         <el-button size="mini">选择文件</el-button>
                                     </el-tooltip>
                                 </app-attachment>
@@ -78,16 +79,16 @@
                             </el-form-item>
                             <el-form-item label="活动分享标题" prop="share_title">
                                 <el-input style="width: 220px"
-                                          v-model="ruleForm.share_title"
-                                          placeholder="请输入标题">
+                                    v-model="ruleForm.share_title"
+                                    placeholder="请输入标题">
                                 </el-input>
                             </el-form-item>
                             <el-form-item label="活动分享图片" prop="share_pic_url">
                                 <app-attachment :multiple="false" :max="1" v-model="ruleForm.share_pic_url">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:420 * 336"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:420 * 336"
+                                        placement="top">
                                         <el-button size="mini">选择文件</el-button>
                                     </el-tooltip>
                                 </app-attachment>
@@ -104,19 +105,19 @@
                             <el-form-item label="用户可发起活动次数" prop="sponsor_num">
                                 <div flex="dir:left">
                                     <el-input :disabled="isSponsorNum"
-                                              type="number"
-                                              v-model.number="ruleForm.sponsor_num">
+                                        type="number"
+                                        v-model.number="ruleForm.sponsor_num">
                                     </el-input>
                                     <el-checkbox style="margin-left: 20px" @change="itemChecked(1)"
-                                                 v-model="isSponsorNum">无限制
+                                        v-model="isSponsorNum">无限制
                                     </el-checkbox>
                                 </div>
                             </el-form-item>
                             <el-form-item label="用户可帮拆次数" prop="help_num">
                                 <div flex="dir:left">
                                     <el-input :disabled="isHelpNum"
-                                              type="number"
-                                              v-model.number="ruleForm.help_num">
+                                        type="number"
+                                        v-model.number="ruleForm.help_num">
                                     </el-input>
                                     <el-checkbox style="margin-left: 20px" @change="itemChecked(2)" v-model="isHelpNum">
                                         无限制
@@ -126,11 +127,11 @@
                             <el-form-item label="活动可发红包总次数" prop="sponsor_count">
                                 <div flex="dir:left">
                                     <el-input :disabled="isSponsorCount"
-                                              type="number"
-                                              v-model.number="ruleForm.sponsor_count">
+                                        type="number"
+                                        v-model.number="ruleForm.sponsor_count">
                                     </el-input>
                                     <el-checkbox style="margin-left: 20px" @change="itemChecked(3)"
-                                                 v-model="isSponsorCount">无限制
+                                        v-model="isSponsorCount">无限制
                                     </el-checkbox>
                                 </div>
                             </el-form-item>
@@ -149,8 +150,8 @@
                             </el-form-item>
                             <el-form-item label="拆包人数" prop="number">
                                 <el-input type="number"
-                                          oninput="this.value = this.value.match(/^[1-9][0-9]{0,2}/g)"
-                                          v-model.number="ruleForm.number"></el-input>
+                                    oninput="this.value = this.value.match(/^[1-9][0-9]{0,2}/g)"
+                                    v-model.number="ruleForm.number"></el-input>
                             </el-form-item>
                             <el-form-item label="红包总金额" prop="count_price">
                                 <el-input type="number" v-model.number="ruleForm.count_price"></el-input>
@@ -170,11 +171,11 @@
                             </el-form-item>
                             <el-form-item label="指定商品类别或商品" prop="coupon_type">
                                 <el-radio v-model="ruleForm.coupon_type" @click.native="catsListVisible = true"
-                                          label="1">
+                                    label="1">
                                     指定商品类别
                                 </el-radio>
                                 <el-radio v-model="ruleForm.coupon_type" @click.native="goodsListVisible = true"
-                                          label="2">
+                                    label="2">
                                     指定商品
                                 </el-radio>
                                 <el-radio v-model="ruleForm.coupon_type" label="3">全场通用</el-radio>
@@ -194,7 +195,7 @@
                 <el-form>
                     <el-form-item>
                         <el-input size="small" v-model="keyword" autocomplete="off" placeholder="商品名称"
-                                  style="width: 40%"></el-input>
+                            style="width: 40%"></el-input>
                         <el-button :loading="dialogBtnLoading" size="small" @click="pageChange(1)">
                             查找商品
                         </el-button>
@@ -203,7 +204,7 @@
                 </el-form>
                 <!--待添加的商品 -->
                 <el-table v-loading="dialogLoading" :data="goods_list" @selection-change="selsChange"
-                          style="width: 100%">
+                    style="width: 100%">
                     <el-table-column :selectable="selection" type="selection" width="55"></el-table-column>
                     <el-table-column prop="id" label="ID" width="80"></el-table-column>
                     <el-table-column prop="cover_pic" label="商品图" width="180">
@@ -219,8 +220,8 @@
                     <el-table-column label="操作">
                         <template slot-scope="scope">
                             <el-button v-if="ruleForm.goods_id_list.indexOf(scope.row.id) == -1"
-                                       plain size="mini"
-                                       type="primary" @click="goodsAdd(scope.$index, scope.row.id)">添加
+                                plain size="mini"
+                                type="primary" @click="goodsAdd(scope.$index, scope.row.id)">添加
                             </el-button>
                             <el-button v-else plain size="mini" type="primary" disabled>已添加</el-button>
                         </template>
@@ -228,11 +229,11 @@
                 </el-table>
                 <div slot="footer" class="dialog-footer">
                     <el-pagination
-                            v-if="pagination"
-                            background
-                            @current-change="pageChange"
-                            layout="prev, pager, next, jumper"
-                            :total="pagination.total_count">
+                        v-if="pagination"
+                        background
+                        @current-change="pageChange"
+                        layout="prev, pager, next, jumper"
+                        :total="pagination.total_count">
                     </el-pagination>
                 </div>
             </el-dialog>
@@ -262,17 +263,16 @@
         <!--指定商品分类-->
         <el-dialog title="已指定商品类别" :visible.sync="catsListVisible" width="35%">
             <el-tree
-                    style="margin-left:30px"
-                    :indent="40"
-                    :data="cats"
-                    show-checkbox
-                    default-expand-all
-                    :default-checked-keys="ruleForm.cat_id_list"
-                    node-key="id"
-                    ref="tree"
-                    highlight-current
-                    :props="defaultProps"
-            ></el-tree>
+                style="margin-left:30px"
+                :indent="40"
+                :data="cats"
+                show-checkbox
+                default-expand-all
+                :default-checked-keys="ruleForm.cat_id_list"
+                node-key="id"
+                ref="tree"
+                highlight-current
+                :props="defaultProps"></el-tree>
             <div slot="footer" class="dialog-footer">
                 <el-button plain type="submit" @click="catsListVisible = false">取消</el-button>
                 <el-button plain type="primary" @click="catsAdd">确定</el-button>
@@ -323,57 +323,91 @@
                     name: ''
                 },
                 rules: {
-                    type: [
-                        {required: true, message: '请选择红包分配方式', trigger: 'change'},
-                    ],
-                    number: [
-                        {required: true, message: '请填写拆包人数', trigger: 'change'},
-                    ],
-                    count_price: [
-                        {required: true, message: '请填写红包总金额', trigger: 'change'},
-                    ],
-                    least_price: [
-                        {required: true, message: '请填写代金券最低消费金额', trigger: 'change'},
-                    ],
-                    effective_time: [
-                        {required: true, message: '请填写代金券有效期', trigger: 'change'},
-                    ],
-                    open_effective_time: [
-                        {required: true, message: '请填写拆包活动有效期', trigger: 'change'},
-                    ],
-                    coupon_type: [
-                        {required: true, message: '请选择代金券使用场景', trigger: 'change'},
-                    ],
-                    sponsor_num: [
-                        {required: true, message: '请填写用户可必起的活动次数', trigger: 'change'},
-                    ],
-                    help_num: [
-                        {required: true, message: '请填写用户可帮拆次数', trigger: 'change'},
-                    ],
-                    sponsor_count: [
-                        {required: true, message: '请填写活动发红包总次数', trigger: 'change'},
-                    ],
-                    sponsor_count_type: [
-                        {required: true, message: '请选择活动次数扣除方式', trigger: 'change'},
-                    ],
-                    start_end_time: [
-                        {required: true, message: '请选择活动时间', trigger: 'change'},
-                    ],
-                    remark: [
-                        {required: true, message: '请填写活动规则', trigger: 'change'},
-                    ],
-                    pic_url: [
-                        {required: true, message: '请选择活动图片', trigger: 'change'},
-                    ],
-                    share_title: [
-                        {required: true, message: '请添加活动分享标题', trigger: 'change'},
-                    ],
-                    share_pic_url: [
-                        {required: true, message: '请选择首页活动封面图片', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '请输入活动名称', trigger: 'change'},
-                    ],
+                    type: [{
+                        required: true,
+                        message: '请选择红包分配方式',
+                        trigger: 'change'
+                    }, ],
+                    number: [{
+                        required: true,
+                        message: '请填写拆包人数',
+                        trigger: 'change'
+                    }, ],
+                    count_price: [{
+                        required: true,
+                        message: '请填写红包总金额',
+                        trigger: 'change'
+                    }, ],
+                    least_price: [{
+                        required: true,
+                        message: '请填写代金券最低消费金额',
+                        trigger: 'change'
+                    }, ],
+                    effective_time: [{
+                        required: true,
+                        message: '请填写代金券有效期',
+                        trigger: 'change'
+                    }, ],
+                    open_effective_time: [{
+                        required: true,
+                        message: '请填写拆包活动有效期',
+                        trigger: 'change'
+                    }, ],
+                    coupon_type: [{
+                        required: true,
+                        message: '请选择代金券使用场景',
+                        trigger: 'change'
+                    }, ],
+                    sponsor_num: [{
+                        required: true,
+                        message: '请填写用户可必起的活动次数',
+                        trigger: 'change'
+                    }, ],
+                    help_num: [{
+                        required: true,
+                        message: '请填写用户可帮拆次数',
+                        trigger: 'change'
+                    }, ],
+                    sponsor_count: [{
+                        required: true,
+                        message: '请填写活动发红包总次数',
+                        trigger: 'change'
+                    }, ],
+                    sponsor_count_type: [{
+                        required: true,
+                        message: '请选择活动次数扣除方式',
+                        trigger: 'change'
+                    }, ],
+                    start_end_time: [{
+                        required: true,
+                        message: '请选择活动时间',
+                        trigger: 'change'
+                    }, ],
+                    remark: [{
+                        required: true,
+                        message: '请填写活动规则',
+                        trigger: 'change'
+                    }, ],
+                    pic_url: [{
+                        required: true,
+                        message: '请选择活动图片',
+                        trigger: 'change'
+                    }, ],
+                    share_title: [{
+                        required: true,
+                        message: '请添加活动分享标题',
+                        trigger: 'change'
+                    }, ],
+                    share_pic_url: [{
+                        required: true,
+                        message: '请选择首页活动封面图片',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '请输入活动名称',
+                        trigger: 'change'
+                    }, ],
                 },
                 loading: false,
                 btnLoading: false,
@@ -405,8 +439,7 @@
                         this.isHelpNum = this.ruleForm.help_num == -1;
                         this.isSponsorCount = this.ruleForm.sponsor_count == -1;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             store(formName) {
                 this.$refs[formName].validate((valid) => {
@@ -541,8 +574,7 @@
                     if (e.data.code == 0) {
                         this.cats = e.data.data.cats;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             addShareTitle() {
                 let self = this;
@@ -563,8 +595,7 @@
                     this.ruleForm.help_num = this.isHelpNum ? -1 : 0
                 } else if (type === 3) {
                     this.ruleForm.sponsor_count = this.isSponsorCount ? -1 : 0
-                } else {
-                }
+                } else {}
             },
 
             getPermsssions() {
@@ -577,7 +608,7 @@
                 }).then(e => {
                     if (e.data.code == 0) {
                         self.isScanCodePayShow = 0;
-                        e.data.data.permissions.forEach(function (item) {
+                        e.data.data.permissions.forEach(function(item) {
                             if (item == 'scan_code_pay') {
                                 self.isScanCodePayShow = 1;
                             }
@@ -597,7 +628,7 @@
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

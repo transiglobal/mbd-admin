@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -105,7 +106,7 @@ class CardEditForm extends Model
             $card->use_type = $this->use_type;
             $card->is_allow_send = $this->is_allow_send;
             $res = $card->save();
-            
+
             if ($this->use_type == 1 && is_array($this->store_ids)) {
                 $newList = [];
                 foreach ($this->store_ids as $storeId) {
@@ -117,7 +118,9 @@ class CardEditForm extends Model
                 }
 
                 \Yii::$app->db->createCommand()->batchInsert(GoodsCardStoreRelation::tableName(), [
-                    'mall_id', 'card_id', 'store_id'
+                    'mall_id',
+                    'card_id',
+                    'store_id'
                 ], $newList)->execute();
             }
 

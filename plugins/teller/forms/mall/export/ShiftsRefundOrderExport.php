@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -66,11 +67,11 @@ class ShiftsRefundOrderExport extends BaseExport
             $newItem['number'] = $number;
             $newItem['created_at'] = $item->created_at;
             $newItem['order_no'] = $item->order_no;
-            $newItem['refund_type'] = $tellerOrder->getPayWay($item->order->paymentOrder->pay_type); 
+            $newItem['refund_type'] = $tellerOrder->getPayWay($item->order->paymentOrder->pay_type);
             $newItem['refund_price'] = (float)$item->reality_refund_price;
             $newList[] = $newItem;
         }
-        
+
         $this->dataList = $newList;
     }
 }

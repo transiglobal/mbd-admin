@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -50,10 +51,7 @@ class ApiDataController extends ApiController
         return $newArr;
     }
 
-    public function actionTest()
-    {
-
-    }
+    public function actionTest() {}
 
     public function updateBusiness()
     {

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -57,8 +58,21 @@ abstract class MchEditFormBase extends Model
     {
         return [
             [['mch_common_cat_id', 'address', 'username', 'mobile', 'service_mobile', 'realname', 'name'], 'required'],
-            [['user_id', 'mch_common_cat_id', 'transfer_rate', 'sort', 'id', 'status', 'is_recommend',
-                'province_id', 'city_id', 'district_id', 'is_open', 'open_type', 'is_auto_open'], 'integer'],
+            [[
+                'user_id',
+                'mch_common_cat_id',
+                'transfer_rate',
+                'sort',
+                'id',
+                'status',
+                'is_recommend',
+                'province_id',
+                'city_id',
+                'district_id',
+                'is_open',
+                'open_type',
+                'is_auto_open'
+            ], 'integer'],
             [['mobile', 'logo', 'service_mobile', 'password', 'auto_open_time'], 'string', 'max' => 255],
             [['realname', 'wechat', 'name', 'username', 'password'], 'string', 'max' => 65],
             [['bg_pic_url', 'week_list', 'time_list'], 'safe']
@@ -210,7 +224,7 @@ abstract class MchEditFormBase extends Model
         $sendType = Compatible::getInstance()->sendType($mchSetting->send_type);
         try {
             $sendType = \Yii::$app->serializer->encode($sendType);
-        }catch (\Exception $exception) {
+        } catch (\Exception $exception) {
             $sendType = \Yii::$app->serializer->encode([]);
         }
         $mchSetting->send_type = $sendType;

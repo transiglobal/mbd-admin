@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -33,8 +34,17 @@ class GoodsEditForm extends Model
     {
         return [
             [['goods_name', 'pic_url', 'page_url', 'price_type'], 'required'],
-            [['goods_name', 'pic_url', 'page_url', 'price_type', 'price', 'price1', 'price2', 'price3',
-                'price4'], 'string'],
+            [[
+                'goods_name',
+                'pic_url',
+                'page_url',
+                'price_type',
+                'price',
+                'price1',
+                'price2',
+                'price3',
+                'price4'
+            ], 'string'],
             [['goods_id'], 'integer'],
         ];
     }

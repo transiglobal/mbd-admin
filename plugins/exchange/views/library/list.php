@@ -1,8 +1,8 @@
-
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,7 +14,7 @@
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -29,13 +29,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -67,6 +67,7 @@
     .time-box {
         margin: 0 15px;
     }
+
     .el-message-box__status+.el-message-box__message::after {
         content: '删除后，会禁用当前可用的兑换码，请慎重操作!';
         color: #ff4544;
@@ -88,15 +89,15 @@
             <div flex="wrap:wrap cross:center" style="margin-bottom: 15px;">
                 <div>创建时间</div>
                 <el-date-picker
-                        class="time-box"
-                        size="small"
-                        @change="search"
-                        v-model="created_at"
-                        type="datetimerange"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        range-separator="至"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期">
+                    class="time-box"
+                    size="small"
+                    @change="search"
+                    v-model="created_at"
+                    type="datetimerange"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期">
                 </el-date-picker>
                 <div class="item-box" flex="dir:left cross:center">
                     <div class="label">奖励品类型</div>
@@ -111,11 +112,11 @@
                     </el-input>
                 </div>
             </div>
-            <el-tabs v-model="activeName" @tab-click="search" >
+            <el-tabs v-model="activeName" @tab-click="search">
                 <el-tab-pane label="全部" name="0"></el-tab-pane>
                 <el-tab-pane label="回收站" name="1"></el-tab-pane>
             </el-tabs>
-            <el-table class="table-info" :header-cell-style="{'height':'80px'}"  height="580" :data="list" border style="width: 100%" v-loading="listLoading">
+            <el-table class="table-info" :header-cell-style="{'height':'80px'}" height="580" :data="list" border style="width: 100%" v-loading="listLoading">
                 <el-table-column prop="name" label="兑换码库名称" width="320"></el-table-column>
                 <el-table-column prop="rewards_text" label="奖励品类型" width="180">
                 </el-table-column>
@@ -129,7 +130,7 @@
                 <el-table-column prop="record_num" label="已兑换数量" width="180">
                 </el-table-column>
                 <el-table-column prop="created_at" label="创建时间" wdith="220"></el-table-column>
-                <el-table-column label="操作" fixed="right" >
+                <el-table-column label="操作" fixed="right">
                     <template slot-scope="scope">
                         <el-button v-if="activeName == '0'" circle size="mini" type="text" @click="edit(scope.row)">
                             <el-tooltip effect="dark" style="margin-right: 20px" content="兑换码管理" placement="top">
@@ -162,11 +163,11 @@
             <div flex="main:right cross:center" style="margin-top: 20px;">
                 <div v-if="pagination.page_count > 0">
                     <el-pagination
-                            @current-change="changePage"
-                            background
-                            :current-page="pagination.current_page"
-                            layout="prev, pager, next, jumper"
-                            :page-count="pagination.page_count">
+                        @current-change="changePage"
+                        background
+                        :current-page="pagination.current_page"
+                        layout="prev, pager, next, jumper"
+                        :page-count="pagination.page_count">
                     </el-pagination>
                 </div>
             </div>
@@ -271,10 +272,8 @@
                             });
                             this.getList();
                         }
-                    }).catch(e => {
-                    });
-                }).catch(() => {
-                });
+                    }).catch(e => {});
+                }).catch(() => {});
             },
             search() {
                 this.list = [];
@@ -286,7 +285,7 @@
                         is_recycle: this.activeName,
                         name: this.keyword,
                         created_at: this.created_at,
-                        rewards_s: this.rewards_s == 0? [] :[this.rewards_s]
+                        rewards_s: this.rewards_s == 0 ? [] : [this.rewards_s]
                     },
                 }).then(e => {
                     if (e.data.code === 0) {
@@ -315,7 +314,7 @@
                         page: this.page,
                         is_recycle: this.activeName,
                         created_at: this.created_at,
-                        rewards_s: this.rewards_s == 0? [] :[this.rewards_s]
+                        rewards_s: this.rewards_s == 0 ? [] : [this.rewards_s]
                     },
                 }).then(e => {
                     if (e.data.code === 0) {
@@ -331,7 +330,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

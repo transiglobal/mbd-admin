@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -49,7 +50,7 @@ class GoodsController extends Controller
     // TODO 不再使用 即将废弃
     public function actionEditSort()
     {
-        if(\Yii::$app->request->isPost) {
+        if (\Yii::$app->request->isPost) {
             $form = new GoodsForm();
             $form->attributes = \Yii::$app->request->post();
             return $this->asJson($form->editSort());

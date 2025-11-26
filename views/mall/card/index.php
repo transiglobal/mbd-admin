@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -9,8 +10,9 @@
     .text-color {
         color: red;
     }
+
     .set-el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -36,13 +38,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -81,7 +83,7 @@
             </div>
             <el-table v-loading="listLoading" :data="list" border style="width: 100%">
                 <el-table-column prop="id" label="ID" width="60"></el-table-column>
-                <el-table-column label="卡券名称" >
+                <el-table-column label="卡券名称">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
@@ -95,7 +97,7 @@
                 <el-table-column label="有效期" width="320">
                     <template slot-scope="scope">
                         <div v-if="scope.row.expire_type == 1">发放之日起<span
-                                    class="text-color">{{scope.row.expire_day}}</span>天内
+                                class="text-color">{{scope.row.expire_day}}</span>天内
                         </div>
                         <div v-else>
                             <span class="text-color">{{scope.row.begin_time}}</span>
@@ -106,10 +108,10 @@
                 <el-table-column prop="is_allow_send" label="是否允许转赠" width="130">
                     <template slot-scope="scope">
                         <el-switch
-                                :active-value="1"
-                                :inactive-value="0"
-                                @change="switchSend(scope.row)"
-                                v-model="scope.row.is_allow_send">
+                            :active-value="1"
+                            :inactive-value="0"
+                            @change="switchSend(scope.row)"
+                            v-model="scope.row.is_allow_send">
                         </el-switch>
                     </template>
                 </el-table-column>
@@ -118,7 +120,7 @@
                 <el-table-column label="操作" width="180">
                     <template slot-scope="scope">
                         <el-button class="set-el-button" size="mini" type="text" circle
-                                   @click="handleSend(scope.$index, scope.row,list.id)">
+                            @click="handleSend(scope.$index, scope.row,list.id)">
                             <el-tooltip class="item" effect="dark" content="发放卡券" placement="top">
                                 <img src="statics/img/mall/send.png" alt="">
                             </el-tooltip>
@@ -138,7 +140,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount">
+                    :page-count="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -231,7 +233,10 @@
             },
             // 优惠券发放页面
             handleSend: function(row, column) {
-                navigateTo({ r: 'mall/card/send', id: column.id });
+                navigateTo({
+                    r: 'mall/card/send',
+                    id: column.id
+                });
             },
             // 是否允许转赠
             switchSend(row) {
@@ -255,7 +260,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/16 10:46
  */
@@ -21,7 +22,7 @@ use app\plugins\teller\forms\common\CommonTellerSetting;
 class TellerPayment extends Payment
 {
     public $user_id;
-    public $auth_code;//付款码
+    public $auth_code; //付款码
 
     public $balance_type;
     public $pay_password; // 支付密码
@@ -63,7 +64,7 @@ class TellerPayment extends Payment
                 ];
             }
             throw new PaymentException('支付类型异常');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $error = explode(',', $exception->getMessage());
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -111,7 +112,7 @@ class TellerPayment extends Payment
                             if (time() - strtotime($parameter->created_at) > 300) {
                                 throw new \Exception('付款码已失效');
                             }
-                            
+
                             $this->payBuyBalance($id, $this->pay_code, ['is_need_pay_password' => $this->is_need_pay_password]);
                             break;
                         default:

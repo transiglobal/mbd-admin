@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -149,7 +150,6 @@ class MchForm extends Model
 
             $count = Favorite::find()->andWhere(['favorite_mch_id' => $item['id'], 'is_delete' => 0])->count();
             $item['favorite_num'] = $count;
-
         }
         unset($item);
 
@@ -212,13 +212,13 @@ class MchForm extends Model
             $longitude2 = $detail->store && $detail->store->longitude ? $detail->store->longitude : 0;
             if ($latitude1 && $longitude1 && $latitude2 && $longitude2) {
                 $distance = $this->getDistance($latitude1, $longitude1, $latitude2, $longitude2);
-            }else {
+            } else {
                 $distance = '';
             }
             $newDetail['distance'] = $distance ? round($distance, 2) . 'km' : '';
 
             $data = json_decode($detail->store->extra_attributes, true);
-            
+
             $newDetail['is_open'] = $data['is_open'] ? (int)$data['is_open'] : 1;
             $newDetail['open_type'] = $data['open_type'] ? (int)$data['open_type'] : 1;
             $newDetail['week_list'] = $data['week_list'] ?: [];
@@ -416,7 +416,7 @@ class MchForm extends Model
     {
 
         // 将角度转为狐度
-        $radLat1 = deg2rad($lat1);// deg2rad()函数将角度转换为弧度
+        $radLat1 = deg2rad($lat1); // deg2rad()函数将角度转换为弧度
         $radLat2 = deg2rad($lat2);
         $radLng1 = deg2rad($lng1);
         $radLng2 = deg2rad($lng2);
@@ -427,6 +427,5 @@ class MchForm extends Model
         $s = 2 * asin(sqrt(sin($a / 2) ** 2 + cos($radLat1) * cos($radLat2) * sin($b / 2) ** 2)) * 6378.137;
 
         return $s;
-
     }
 }

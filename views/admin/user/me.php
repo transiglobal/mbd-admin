@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/5 10:39
  */
@@ -44,25 +45,25 @@
         </el-row>
     </el-card>
     <el-dialog title="修改手机号" :visible.sync="changeMobile" width="30%">
-      <el-form :model='newList' :rules="rules" size="small" ref="form" label-width='100px'>
-          <!-- <el-form-item :label="check ? '新手机号':'手机号'" prop="mobile"> -->
-          <el-form-item label="新手机号" prop="mobile">
-              <!-- <div v-if="check"> -->
-                  <el-input type="number" style="width: 90%" v-model="newList.mobile" placeholder="填写新的手机号码"></el-input>
-              <!-- </div> -->
-              <!-- <div v-else>{{userinfo.mobile}}</div> -->
-          </el-form-item>
-          <el-form-item label="验证码" prop="code">
+        <el-form :model='newList' :rules="rules" size="small" ref="form" label-width='100px'>
+            <!-- <el-form-item :label="check ? '新手机号':'手机号'" prop="mobile"> -->
+            <el-form-item label="新手机号" prop="mobile">
+                <!-- <div v-if="check"> -->
+                <el-input type="number" style="width: 90%" v-model="newList.mobile" placeholder="填写新的手机号码"></el-input>
+                <!-- </div> -->
+                <!-- <div v-else>{{userinfo.mobile}}</div> -->
+            </el-form-item>
+            <el-form-item label="验证码" prop="code">
                 <el-input type="number" v-model="newList.code" style="width: 58%" placeholder="填写收到的验证码"></el-input>
                 <el-button v-if="beGet" type="info" disabled style="margin-left: 2%">{{sec}}s后重新获取</el-button>
                 <el-button type="primary" v-else style="margin-left: 2%" @click="getCode">获取验证码</el-button>
-          </el-form-item>
-      </el-form>
-      <span slot="footer" class="dialog-footer">
-        <el-button size="small" @click="changeMobile = false;check = false">取 消</el-button>
-        <el-button size="small" type="primary" :loading="btnloading" @click="change('form')">确 定</el-button>
-        <!-- <el-button size="small" type="primary" v-else @click="checkCode">下一步</el-button> -->
-      </span>
+            </el-form-item>
+        </el-form>
+        <span slot="footer" class="dialog-footer">
+            <el-button size="small" @click="changeMobile = false;check = false">取 消</el-button>
+            <el-button size="small" type="primary" :loading="btnloading" @click="change('form')">确 定</el-button>
+            <!-- <el-button size="small" type="primary" v-else @click="checkCode">下一步</el-button> -->
+        </span>
     </el-dialog>
 
 </div>
@@ -99,143 +100,147 @@
 </style>
 
 <script>
-new Vue({
-    el: '#app',
-    data() {
-        var checkPhone = (rule, value, callback) => {
-            if (!value) {
-                return callback(new Error('手机号不能为空'));
-            } else {
-                const reg = /^.{11}$/
-                if (reg.test(value)) {
-                    callback();
+    new Vue({
+        el: '#app',
+        data() {
+            var checkPhone = (rule, value, callback) => {
+                if (!value) {
+                    return callback(new Error('手机号不能为空'));
                 } else {
-                    return callback(new Error('请输入正确的手机号'));
+                    const reg = /^.{11}$/
+                    if (reg.test(value)) {
+                        callback();
+                    } else {
+                        return callback(new Error('请输入正确的手机号'));
+                    }
                 }
-            }
-        };
-        return {
-            newList: {     
-                mobile: '',
-                code: '',
-            },
-            changeMobile: false,
-            sec: 60,
-            check: false,
-            beGet: false,
-            btnloading: false,
-            user: _baseUrl + '/statics/img/admin/user.png',
-            mobile: _baseUrl + '/statics/img/admin/mobile.png',
-            number: _baseUrl + '/statics/img/admin/number.png',
-            end_time: _baseUrl + '/statics/img/admin/end_time.png',
-            userinfo: {},
-            rules: {
-                mobile: [
-                    {required: true, validator: checkPhone, trigger: 'blur'},
-                ],
-                code: [
-                    {required: true, message: '验证码不能为空', trigger: 'blur'},
-                ]
-            },
-        };
-    },
-    created() {
-        let self = this;
-        self.btnLoading = true;
-        request({
-            params: {
-                r: 'admin/user/user'
-            },
-            method: 'get',
-            data: {}
-        }).then(e => {
-            self.btnLoading = false;
-            self.userinfo = e.data.data.user;
-            if (e.data.data.admin_info.expired_at === '0000-00-00 00:00:00') {
-                self.userinfo.expired_at = '永久';
-            } else {
-                self.userinfo.expired_at = e.data.data.admin_info.expired_at.slice(0,10) + '到期'
-            }
-        }).catch(e => {
-            console.log(e);
-        });
-    },
-    methods: {
-        getCode() {
-            let self = this;
-            if (!self.newList.mobile) {
-                self.$message.error('请先填写手机号');
-                return
-            }
-            // if(this.check) {
-            //     mobile = this.newMobile;
-            // }else {
-            //     mobile = this.userinfo.mobile;
-            // }
-            self.$request({
-                params: {
-                    r: 'admin/passport/sms-captcha'
+            };
+            return {
+                newList: {
+                    mobile: '',
+                    code: '',
                 },
-                method: 'post',
-                data: {
-                    mobile: self.newList.mobile
-                }
+                changeMobile: false,
+                sec: 60,
+                check: false,
+                beGet: false,
+                btnloading: false,
+                user: _baseUrl + '/statics/img/admin/user.png',
+                mobile: _baseUrl + '/statics/img/admin/mobile.png',
+                number: _baseUrl + '/statics/img/admin/number.png',
+                end_time: _baseUrl + '/statics/img/admin/end_time.png',
+                userinfo: {},
+                rules: {
+                    mobile: [{
+                        required: true,
+                        validator: checkPhone,
+                        trigger: 'blur'
+                    }, ],
+                    code: [{
+                        required: true,
+                        message: '验证码不能为空',
+                        trigger: 'blur'
+                    }, ]
+                },
+            };
+        },
+        created() {
+            let self = this;
+            self.btnLoading = true;
+            request({
+                params: {
+                    r: 'admin/user/user'
+                },
+                method: 'get',
+                data: {}
             }).then(e => {
-                if (e.data.code === 0) {
-                    self.$message.success(e.data.msg);
-                    self.beGet = true;
-                    const timer = setInterval(() => {
-                        if (self.sec <= 0) {
-                            self.beGet = false;
-                            clearInterval(timer);
-                            return;
-                        }
-                        self.sec = this.sec - 1;
-                    }, 1000);
+                self.btnLoading = false;
+                self.userinfo = e.data.data.user;
+                if (e.data.data.admin_info.expired_at === '0000-00-00 00:00:00') {
+                    self.userinfo.expired_at = '永久';
                 } else {
-                    self.$message.error(e.data.msg);
+                    self.userinfo.expired_at = e.data.data.admin_info.expired_at.slice(0, 10) + '到期'
                 }
             }).catch(e => {
                 console.log(e);
             });
         },
-        change(formName) {
-            let self = this;
-            self.$refs[formName].validate((valid) => {
-                if (valid) {
-                    this.btnloading = true;
-                    request({
-                        params: {
-                            r: 'admin/user/update-mobile',
-                        },
-                        data: {
-                            mobile: this.newList.mobile,
-                            captcha: this.newList.code
-                        },
-                        method: 'post',
-                    }).then(e => {
-                        self.btnloading = false;
-                        if(e.data.code == 0) {
-                            self.$message.success(e.data.msg);
-                            self.changeMobile = false;
-                            setTimeout(function(){
-                                location.reload();
-                            },300)
-                        }else {
-                            self.$message.error(e.data.msg);
-                        }
-                    }).catch(e => {
-                        self.btnloading = false;
-                    });
+        methods: {
+            getCode() {
+                let self = this;
+                if (!self.newList.mobile) {
+                    self.$message.error('请先填写手机号');
+                    return
                 }
-            })
-        }
-        // checkCode() {
-        //     this.check = true;
-        //     this.code = '';
-        //     this.beGet = false;
-        //     this.sec = 60;
-        // }
-    },
-});
+                // if(this.check) {
+                //     mobile = this.newMobile;
+                // }else {
+                //     mobile = this.userinfo.mobile;
+                // }
+                self.$request({
+                    params: {
+                        r: 'admin/passport/sms-captcha'
+                    },
+                    method: 'post',
+                    data: {
+                        mobile: self.newList.mobile
+                    }
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        self.$message.success(e.data.msg);
+                        self.beGet = true;
+                        const timer = setInterval(() => {
+                            if (self.sec <= 0) {
+                                self.beGet = false;
+                                clearInterval(timer);
+                                return;
+                            }
+                            self.sec = this.sec - 1;
+                        }, 1000);
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    console.log(e);
+                });
+            },
+            change(formName) {
+                let self = this;
+                self.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        this.btnloading = true;
+                        request({
+                            params: {
+                                r: 'admin/user/update-mobile',
+                            },
+                            data: {
+                                mobile: this.newList.mobile,
+                                captcha: this.newList.code
+                            },
+                            method: 'post',
+                        }).then(e => {
+                            self.btnloading = false;
+                            if (e.data.code == 0) {
+                                self.$message.success(e.data.msg);
+                                self.changeMobile = false;
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 300)
+                            } else {
+                                self.$message.error(e.data.msg);
+                            }
+                        }).catch(e => {
+                            self.btnloading = false;
+                        });
+                    }
+                })
+            }
+            // checkCode() {
+            //     this.check = true;
+            //     this.code = '';
+            //     this.beGet = false;
+            //     this.sec = 60;
+            // }
+        },
+    });
 </script>

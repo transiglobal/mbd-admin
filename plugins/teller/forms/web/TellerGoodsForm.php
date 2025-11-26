@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -55,10 +56,10 @@ class TellerGoodsForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => [
-                    'goods'=> $res,
+                    'goods' => $res,
                 ],
             ];
-        }catch(\Exception $exception) {            
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -78,7 +79,7 @@ class TellerGoodsForm extends Model
         if (!$user) {
             throw new \Exception('用户不存在');
         }
-        
+
         $form = new CommonGoodsDetail();
         $form->user = $user;
         $form->mall = \Yii::$app->mall;
@@ -97,10 +98,27 @@ class TellerGoodsForm extends Model
         $form->setIsTemplateList(false);
 
         $res = $form->getAll([
-            'attr', 'goods_num', 'goods_no', 'goods_weight', 'attr_group', 'option', 'services',
-            'cards', 'price_min', 'price_max', 'pic_url', 'share', 'sales', 'favorite', 'goods_marketing',
-            'goods_marketing_award', 'vip_card_appoint', 'goods_coupon_center', 'goods_activity',
-            'guarantee_title', 'guarantee_pic'
+            'attr',
+            'goods_num',
+            'goods_no',
+            'goods_weight',
+            'attr_group',
+            'option',
+            'services',
+            'cards',
+            'price_min',
+            'price_max',
+            'pic_url',
+            'share',
+            'sales',
+            'favorite',
+            'goods_marketing',
+            'goods_marketing_award',
+            'vip_card_appoint',
+            'goods_coupon_center',
+            'goods_activity',
+            'guarantee_title',
+            'guarantee_pic'
         ]);
         $res = array_merge($res, [
             'is_quick_shop' => $mallGoods->is_quick_shop,
@@ -176,10 +194,10 @@ class TellerGoodsForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => [
-                    'goods'=> $newList,
+                    'goods' => $newList,
                 ],
             ];
-        }catch(\Exception $exception) {            
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

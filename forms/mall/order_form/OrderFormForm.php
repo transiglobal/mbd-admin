@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -78,7 +79,9 @@ class OrderFormForm extends Model
             return $this->getErrorResponse();
         }
         $list = Form::find()->where([
-            'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'mch_id' => \Yii::$app->getMchId(),
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id,
+            'mch_id' => \Yii::$app->getMchId(),
         ])->keyword($this->keyword, ['like', 'name', $this->keyword])
             ->page($pagination, 20, $this->page)
             ->select('id,status,name,is_default,is_delete')->all();

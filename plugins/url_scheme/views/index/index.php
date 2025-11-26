@@ -1,8 +1,8 @@
-
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -13,7 +13,7 @@
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -28,13 +28,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -54,9 +54,11 @@
     .input-item .el-input-group__append .el-button {
         margin: 0;
     }
+
     .el-form-item__content .el-input-group {
         vertical-align: middle;
     }
+
     .rules {
         padding: 20px;
         background-color: #F4F4F5;
@@ -113,7 +115,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        :page-size="pagination.pageSize" hide-on-single-page background @current-change="pageChange" layout="prev, pager, next, jumper" :total="pagination.total_count">
+                    :page-size="pagination.pageSize" hide-on-single-page background @current-change="pageChange" layout="prev, pager, next, jumper" :total="pagination.total_count">
                 </el-pagination>
             </div>
         </div>
@@ -141,7 +143,7 @@
                         <el-input size="small" type="number" style="width: 160px;margin-right: 10px;" v-model="addForm.expire_time">
                             <template slot="append">天</template>
                         </el-input>
-                        <div v-if="addForm.is_expire == 1" style="font-size: 12px;color: #909399;position: absolute;bottom: -25px;left: 0;">0<失效时间≤365</div>
+                        <div v-if="addForm.is_expire == 1" style="font-size: 12px;color: #909399;position: absolute;bottom: -25px;left: 0;">0<失效时间≤365< /div>
                     </span>
                     <span>后失效</span>
                 </el-radio>
@@ -158,11 +160,11 @@
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({
@@ -170,15 +172,21 @@
         data() {
             return {
                 addFormRules: {
-                    name: [
-                        { required: true, message: '链接名称不得为空', trigger: 'blur' }
-                    ],
-                    link: [
-                        { required: true, message: '小程序链接不得为空', trigger: 'blur' }
-                    ],
-                    is_expire: [
-                        { required: true, message: '请选择失效时间', trigger: 'blur' }
-                    ],
+                    name: [{
+                        required: true,
+                        message: '链接名称不得为空',
+                        trigger: 'blur'
+                    }],
+                    link: [{
+                        required: true,
+                        message: '小程序链接不得为空',
+                        trigger: 'blur'
+                    }],
+                    is_expire: [{
+                        required: true,
+                        message: '请选择失效时间',
+                        trigger: 'blur'
+                    }],
                 },
                 addForm: {
                     name: '',
@@ -201,7 +209,7 @@
         methods: {
             selectAdvertUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.addForm.link = item;
                 })
             },
@@ -236,7 +244,7 @@
             addSubmit() {
                 this.$refs.addForm.validate((valid) => {
                     if (valid) {
-                        if(this.addForm.is_expire == 1 && !(this.addForm.expire_time > 0 && this.addForm.expire_time < 366)) {
+                        if (this.addForm.is_expire == 1 && !(this.addForm.expire_time > 0 && this.addForm.expire_time < 366)) {
                             this.$message.error('请填写正确的失效时间');
                             return false;
                         }
@@ -262,7 +270,7 @@
             toggleDialog() {
                 this.dialogAdd = !this.dialogAdd;
                 this.addForm.expire_time = '';
-                if(this.$refs.addForm) {
+                if (this.$refs.addForm) {
                     this.$refs.addForm.resetFields();
                 }
             },
@@ -289,7 +297,7 @@
                 });
             },
         },
-        created: function () {
+        created: function() {
             this.getList();
         }
     });

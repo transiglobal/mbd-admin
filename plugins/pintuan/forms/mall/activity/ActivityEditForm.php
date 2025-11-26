@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -35,8 +36,13 @@ class ActivityEditForm extends BaseGoodsEdit
     public function rules()
     {
         return array_merge(parent::rules(), [
-            [['is_alone_buy', 'is_sell_well', 'start_time',
-                'is_auto_add_robot', 'add_robot_time'], 'required'],
+            [[
+                'is_alone_buy',
+                'is_sell_well',
+                'start_time',
+                'is_auto_add_robot',
+                'add_robot_time'
+            ], 'required'],
             [['is_auto_add_robot', 'add_robot_time'], 'integer'],
             [['group_list'], 'safe'],
             [['end_time'], 'string'],
@@ -119,7 +125,8 @@ class ActivityEditForm extends BaseGoodsEdit
         }
     }
 
-    private function deleteGoods() {
+    private function deleteGoods()
+    {
         // 先将拼团组全部删除
         if ($this->id) {
             /** @var PintuanGoods $pintuanGoods */
@@ -247,7 +254,8 @@ class ActivityEditForm extends BaseGoodsEdit
         }
     }
 
-    private function checkData() {
+    private function checkData()
+    {
         $startTime = strtotime($this->start_time);
         $endTime = strtotime($this->end_time);
         if ($this->end_time && $startTime > $endTime) {
@@ -263,7 +271,8 @@ class ActivityEditForm extends BaseGoodsEdit
         }
     }
 
-    protected function getGoodsData($common) {
+    protected function getGoodsData($common)
+    {
         if (!$this->isAddGroups) {
             return parent::getGoodsData($common);
         }

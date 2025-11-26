@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -45,7 +46,7 @@ class GiftStatisticsExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query;
-        
+
         $fieldsKeyList = [];
         foreach ($this->fieldsList() as $item) {
             $fieldsKeyList[] = $item['key'];
@@ -71,8 +72,8 @@ class GiftStatisticsExport extends BaseExport
             $goods_info = json_decode($item['goods_info'], true);
             $item['attr'] = $goods_info['attr_list'][0]['attr_group_name'] . ':' . $goods_info['attr_list'][0]['attr_name'];
             $item['convert_num'] = GiftOrder::find()
-                    ->andWhere(['goods_id' => $item['goods_id'], 'goods_attr_id' => $item['goods_attr_id']])
-                    ->sum('num') ?? '0';
+                ->andWhere(['goods_id' => $item['goods_id'], 'goods_attr_id' => $item['goods_attr_id']])
+                ->sum('num') ?? '0';
             $arr = array_merge($arr, $item);
 
 

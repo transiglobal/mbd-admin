@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 Yii::$app->loadViewComponent('poster/app-style-one');
@@ -26,8 +27,8 @@ Yii::$app->loadViewComponent('poster/app-style-four');
         width: 750px;
         height: 1334px;
         zoom: 0.5;
-        -moz-transform:scale(0.5);
-        -moz-transform-origin:top left;
+        -moz-transform: scale(0.5);
+        -moz-transform-origin: top left;
         overflow: hidden;
     }
 
@@ -52,7 +53,7 @@ Yii::$app->loadViewComponent('poster/app-style-four');
         border: 1px solid #409eff;
     }
 
-    .poster-style-box > img {
+    .poster-style-box>img {
         height: 200px;
         width: 150px;
     }
@@ -121,38 +122,38 @@ Yii::$app->loadViewComponent('poster/app-style-four');
                         <el-form-item label="海报样式" prop="poster_style">
                             <el-checkbox-group v-model="value.poster_style" style="max-width: 500px">
                                 <div @click="changeStyle(`1`)"
-                                     :class="[`poster-style-box`, `${value.poster_style.indexOf(`1`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${value.poster_style.indexOf(`1`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="1">样式一</el-checkbox>
-                                    <img src="statics/img/mall/poster/admin/1.png" alt=""/>
+                                    <img src="statics/img/mall/poster/admin/1.png" alt="" />
                                 </div>
                                 <div @click="changeStyle(`2`)"
-                                     :class="[`poster-style-box`, `${value.poster_style.indexOf(`2`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${value.poster_style.indexOf(`2`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="2">样式二</el-checkbox>
-                                    <img src="statics/img/mall/poster/admin/2.png" alt=""/>
+                                    <img src="statics/img/mall/poster/admin/2.png" alt="" />
                                 </div>
                                 <div @click="changeStyle(`3`)"
-                                     :class="[`poster-style-box`, `${value.poster_style.indexOf(`3`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${value.poster_style.indexOf(`3`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="3">样式三</el-checkbox>
-                                    <img src="statics/img/mall/poster/admin/3.png" alt=""/>
+                                    <img src="statics/img/mall/poster/admin/3.png" alt="" />
                                 </div>
                                 <div @click="changeStyle(`4`)"
-                                     :class="[`poster-style-box`, `${value.poster_style.indexOf(`4`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${value.poster_style.indexOf(`4`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="4">样式四</el-checkbox>
-                                    <img src="statics/img/mall/poster/admin/4.png" alt=""/>
+                                    <img src="statics/img/mall/poster/admin/4.png" alt="" />
                                 </div>
                             </el-checkbox-group>
                         </el-form-item>
                         <el-form-item label="商品图数量" prop="image_style">
                             <el-checkbox-group v-model="value.image_style" style="width: 450px">
                                 <div @click="changePic(`1`)"
-                                     :class="[`poster-pic-box`, `${value.image_style.indexOf(`1`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${value.image_style.indexOf(`1`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="1">一张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width: 100%"></div>
                                     </div>
                                 </div>
                                 <div @click="changePic(`2`)"
-                                     :class="[`poster-pic-box`, `${value.image_style.indexOf(`2`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${value.image_style.indexOf(`2`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="2">二张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:100%;border-bottom: 1px solid #b8b8b8"></div>
@@ -160,7 +161,7 @@ Yii::$app->loadViewComponent('poster/app-style-four');
                                     </div>
                                 </div>
                                 <div @click="changePic(`3`)"
-                                     :class="[`poster-pic-box`, `${value.image_style.indexOf(`3`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${value.image_style.indexOf(`3`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="3">三张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:100%;border-bottom: 1px solid #b8b8b8"></div>
@@ -169,7 +170,7 @@ Yii::$app->loadViewComponent('poster/app-style-four');
                                     </div>
                                 </div>
                                 <div @click="changePic(`4`)"
-                                     :class="[`poster-pic-box`, `${value.image_style.indexOf(`4`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${value.image_style.indexOf(`4`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="4">四张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:50%;border-right: 1px solid #b8b8b8;border-bottom: 1px solid #b8b8b8"></div>
@@ -179,7 +180,7 @@ Yii::$app->loadViewComponent('poster/app-style-four');
                                     </div>
                                 </div>
                                 <div @click="changePic(`5`)"
-                                     :class="[`poster-pic-box`, `${value.image_style.indexOf(`5`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${value.image_style.indexOf(`5`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="5">五张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:50%;border-right: 1px solid #b8b8b8;border-bottom:1px solid #b8b8b8"></div>
@@ -211,26 +212,26 @@ Yii::$app->loadViewComponent('poster/app-style-four');
         data() {
             return {
                 rules: {
-                    poster_style: [
-                        {
-                            required: true, type: 'array', validator: (rule, value, callback) => {
-                                if (this.value.poster_style instanceof Array && this.value.poster_style.length > 0) {
-                                    callback();
-                                }
-                                callback('至少选择一个海报样式');
+                    poster_style: [{
+                        required: true,
+                        type: 'array',
+                        validator: (rule, value, callback) => {
+                            if (this.value.poster_style instanceof Array && this.value.poster_style.length > 0) {
+                                callback();
                             }
+                            callback('至少选择一个海报样式');
                         }
-                    ],
-                    image_style: [
-                        {
-                            required: true, type: 'array', validator: (rule, value, callback) => {
-                                if (this.value.image_style instanceof Array && this.value.image_style.length > 0) {
-                                    callback();
-                                }
-                                callback('至少选择一个商品图数量');
+                    }],
+                    image_style: [{
+                        required: true,
+                        type: 'array',
+                        validator: (rule, value, callback) => {
+                            if (this.value.image_style instanceof Array && this.value.image_style.length > 0) {
+                                callback();
                             }
+                            callback('至少选择一个商品图数量');
                         }
-                    ],
+                    }],
                 },
                 show_typesetting: 1,
                 show_style: 1,

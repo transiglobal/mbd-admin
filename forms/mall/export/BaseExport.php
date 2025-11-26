@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -72,7 +73,7 @@ abstract class BaseExport extends Model
     protected function getPlatform($user)
     {
         $value = (new PlatformConfig())->getPlatformText($user);
-        
+
         return $value;
     }
 
@@ -98,10 +99,10 @@ abstract class BaseExport extends Model
         try {
             // 关闭日志存储
             ModelActiveRecord::$log = false;
-            
+
             // 获取数据总数
             $query2 = clone $query;
-            $count =$query2->count();
+            $count = $query2->count();
 
             $fieldsNameList = $this->getFields();
 
@@ -142,13 +143,13 @@ abstract class BaseExport extends Model
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 
             $coreFile->status = 2;
             $coreFile->save();
-        }catch(\Error $exception) {
+        } catch (\Error $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
         }
@@ -171,7 +172,8 @@ abstract class BaseExport extends Model
     }
 
     // 删除文件夹
-    public function deleteDir($path) {
+    public function deleteDir($path)
+    {
 
         if (is_dir($path)) {
             //扫描一个目录内的所有目录和文件并返回数组
@@ -181,7 +183,7 @@ abstract class BaseExport extends Model
                 //排除目录中的当前目录(.)和上一级目录(..)
                 if ($dir != '.' && $dir != '..') {
                     //如果是目录则递归子目录，继续操作
-                    $sonDir = $path.'/'.$dir;
+                    $sonDir = $path . '/' . $dir;
                     if (is_dir($sonDir)) {
                         //目录内的子目录和文件删除后删除空目录
                         @rmdir($sonDir);

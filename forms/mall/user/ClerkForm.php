@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -155,7 +156,9 @@ class ClerkForm extends Model
 
         if ($this->keyword) {
             $userIds = User::find()->where([
-                'like', 'nickname', $this->keyword,
+                'like',
+                'nickname',
+                $this->keyword,
             ])->andWhere(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0])->select('id');
             $query->andWhere(['c.user_id' => $userIds]);
         }

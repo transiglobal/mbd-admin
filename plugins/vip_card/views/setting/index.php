@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-rich-text');
@@ -16,11 +17,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
     }
 
     .el-tabs__nav.is-top {
-        transform: translateX(25px)!important;
+        transform: translateX(25px) !important;
     }
 
     .middle-card .el-tabs__nav.is-top {
-        transform: translateX(0)!important;
+        transform: translateX(0) !important;
     }
 
     .form-body {
@@ -63,7 +64,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
 
     .red {
         display: inline-block;
-        padding:0 25px;
+        padding: 0 25px;
         color: #ff4544;
     }
 
@@ -144,7 +145,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         left: 0;
     }
 
-    .el-card, .el-tabs__content {
+    .el-card,
+    .el-tabs__content {
         overflow: visible;
     }
 
@@ -178,10 +180,12 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         width: 375px;
         height: 461.5px;
     }
+
     .mobile .mobile-web-bottom {
         width: 375px;
         height: 145.5px;
     }
+
     .mobile .svip-place {
         height: 60px;
         width: 375px;
@@ -207,19 +211,19 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
     }
 
     .user-label .el-form-item__label {
-        width: 4.5rem!important;
+        width: 4.5rem !important;
     }
 
     .user-label>.el-form-item__label {
-        width: 6rem!important;
+        width: 6rem !important;
     }
 
     .user-label .el-form-item__content {
-        margin-left: 4.5rem!important;
+        margin-left: 4.5rem !important;
     }
 
     .user-label>.el-form-item__content {
-        margin-left: 7rem!important;
+        margin-left: 7rem !important;
     }
 
     .buy-user-info {
@@ -278,7 +282,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
     }
 
     .buy-user-info .buy-btn.default {
-        background: linear-gradient(to right,#fbdec7,#f3bf95);
+        background: linear-gradient(to right, #fbdec7, #f3bf95);
     }
 
     .color-picker {
@@ -301,7 +305,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         margin-left: -1px;
     }
 
-    .active-middle img,.middle-item img {
+    .active-middle img,
+    .middle-item img {
         margin-bottom: 10px
     }
 
@@ -389,7 +394,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         z-index: 5;
     }
 
-    .mobile-title div{
+    .mobile-title div {
         margin: 0 10px;
         font-size: 16px;
     }
@@ -426,7 +431,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         margin-bottom: 3px;
     }
 
-    .mobile-right img{
+    .mobile-right img {
         width: 315px;
         height: 80px;
         border-radius: 7.5px;
@@ -434,7 +439,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
 
     .mobile-vip-list {
         overflow-y: hidden;
-        flex-wrap:  wrap;
+        flex-wrap: wrap;
     }
 
     .mobile-vip-list .mobile-vip-item {
@@ -633,12 +638,12 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     <div class="form-body">
                         <el-form-item label="SVIP会员卡开关" prop="is_scan_code_pay">
                             <el-switch v-model="detail.is_vip_card" :active-value="1"
-                                       :inactive-value="0"></el-switch>
+                                :inactive-value="0"></el-switch>
                             <div class="tip">注意：关闭后不影响已购买的用户</div>
                         </el-form-item>
                         <el-form-item label="是否开启短信提醒" prop="is_sms">
                             <el-switch v-model="form.is_sms" :active-value="1"
-                                       :inactive-value="0"></el-switch>
+                                :inactive-value="0"></el-switch>
                             <div class="red">注：必须在“
                                 <el-button type="text" @click="$navigate({r:'mall/sms/setting'}, true)">
                                     系统管理=>短信通知
@@ -648,7 +653,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         </el-form-item>
                         <el-form-item label="是否开启邮件提醒" prop="is_mail">
                             <el-switch v-model="detail.is_mail" :active-value="1"
-                                       :inactive-value="0"></el-switch>
+                                :inactive-value="0"></el-switch>
                             <div class="red">注：必须在“
                                 <el-button type="text" @click="$navigate({r:'mall/index/mail'}, true)">
                                     系统管理=>邮件通知
@@ -659,8 +664,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         <el-form-item label="支付方式" prop="payment_type">
                             <label slot="label">支付方式
                                 <el-tooltip class="item" effect="dark"
-                                            content="默认支持线上支付；若两个都不勾选，则视为勾选线上支付"
-                                            placement="top">
+                                    content="默认支持线上支付；若两个都不勾选，则视为勾选线上支付"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -685,7 +690,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         <el-row>
                             <el-form-item label="是否开启分销" prop="is_share">
                                 <el-switch v-model="detail.is_share" :active-value="1"
-                                           :inactive-value="0"></el-switch>
+                                    :inactive-value="0"></el-switch>
                                 <div class="red">注：必须在“
                                     <el-button type="text" @click="$navigate({r:'mall/share/basic'}, true)">
                                         分销中心=>基础设置
@@ -696,14 +701,14 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                             <template v-if="detail.is_share">
                                 <el-form-item label="购买成为分销商" prop="is_buy_become_share">
                                     <el-switch v-model="detail.is_buy_become_share" :active-value="1"
-                                               :inactive-value="0"></el-switch>
+                                        :inactive-value="0"></el-switch>
                                 </el-form-item>
                                 <el-form-item label="分销佣金类型" prop="share_type">
                                     <el-radio v-model="detail.share_type" :label="2">固定金额</el-radio>
                                     <el-radio v-model="detail.share_type" :label="1">百分比</el-radio>
                                 </el-form-item>
                                 <app-goods-share v-model="detail" :share_type="detail.share_type" :attr_setting_type="0"></app-goods-share>
-<!--                                 <el-col :xl="20" :lg="16">
+                                <!--                                 <el-col :xl="20" :lg="16">
                                     <el-form-item label="分销佣金">
                                     </el-form-item>
                                 </el-col> -->
@@ -750,7 +755,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                 <div class="mobile-head-card" :style="{'background-color': form.card_bg}">
                                     <img :src="head_card" class="card-bg" alt="">
                                     <img class="card-bottom" src="statics/img/app/vip_card/card-bottom.png" alt="">
-                                    <div class="card-name"  :style="{'color': form.card_color}">{{detail.name}}</div>
+                                    <div class="card-name" :style="{'color': form.card_color}">{{detail.name}}</div>
                                 </div>
                                 <div style="height: 85px;position: relative;background-color: #f7f7f7;"></div>
                                 <div v-for="(item,index) in form.sort">
@@ -859,9 +864,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                             </app-attachment>
                                                             <div style="margin: 10px 0;position: relative;width: 80px;">
                                                                 <app-image width="80px"
-                                                                           height="80px"
-                                                                           mode="aspectFill"
-                                                                           :src="buy_bg">
+                                                                    height="80px"
+                                                                    mode="aspectFill"
+                                                                    :src="buy_bg">
                                                                 </app-image>
                                                                 <el-button v-if="buy_bg != ''" class="del-btn" @click="resetImg(1,'buy')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                             </div>
@@ -900,9 +905,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                             </app-attachment>
                                                             <div style="margin: 10px 0;position: relative;width: 80px;">
                                                                 <app-image width="80px"
-                                                                           height="80px"
-                                                                           mode="aspectFill"
-                                                                           :src="renew_bg">
+                                                                    height="80px"
+                                                                    mode="aspectFill"
+                                                                    :src="renew_bg">
                                                                 </app-image>
                                                                 <el-button v-if="renew_bg != ''" class="del-btn" @click="resetImg(1,'renew')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                             </div>
@@ -938,9 +943,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     </app-attachment>
                                                     <div style="margin: 10px 0;position: relative;width: 80px;">
                                                         <app-image width="80px"
-                                                                   height="80px"
-                                                                   mode="aspectFill"
-                                                                   :src="head_card">
+                                                            height="80px"
+                                                            mode="aspectFill"
+                                                            :src="head_card">
                                                         </app-image>
                                                         <el-button v-if="head_card != ''" class="del-btn" @click="resetImg(1,'head')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                     </div>
@@ -1044,9 +1049,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     </app-attachment>
                                                     <div style="margin: 10px 0;position: relative;width: 80px;">
                                                         <app-image width="80px"
-                                                                   height="80px"
-                                                                   mode="aspectFill"
-                                                                   :src="integral_icon">
+                                                            height="80px"
+                                                            mode="aspectFill"
+                                                            :src="integral_icon">
                                                         </app-image>
                                                         <el-button v-if="integral_icon != ''" class="del-btn" @click="resetImg(1,'integral')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                     </div>
@@ -1062,9 +1067,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     </app-attachment>
                                                     <div style="margin: 10px 0;position: relative;width: 80px;">
                                                         <app-image width="80px"
-                                                                   height="80px"
-                                                                   mode="aspectFill"
-                                                                   :src="balance_icon">
+                                                            height="80px"
+                                                            mode="aspectFill"
+                                                            :src="balance_icon">
                                                         </app-image>
                                                         <el-button v-if="balance_icon != ''" class="del-btn" @click="resetImg(1,'balance')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                     </div>
@@ -1080,9 +1085,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     </app-attachment>
                                                     <div style="margin: 10px 0;position: relative;width: 80px;">
                                                         <app-image width="80px"
-                                                                   height="80px"
-                                                                   mode="aspectFill"
-                                                                   :src="coupon_icon">
+                                                            height="80px"
+                                                            mode="aspectFill"
+                                                            :src="coupon_icon">
                                                         </app-image>
                                                         <el-button v-if="coupon_icon != ''" class="del-btn" @click="resetImg(1,'coupon')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                     </div>
@@ -1098,9 +1103,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     </app-attachment>
                                                     <div style="margin: 10px 0;position: relative;width: 80px;">
                                                         <app-image width="80px"
-                                                                   height="80px"
-                                                                   mode="aspectFill"
-                                                                   :src="card_icon">
+                                                            height="80px"
+                                                            mode="aspectFill"
+                                                            :src="card_icon">
                                                         </app-image>
                                                         <el-button v-if="card_icon != ''" class="del-btn" @click="resetImg(1,'card')" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                                     </div>
@@ -1114,7 +1119,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                     <el-form-item label="样式">
                                                         <div flex="dir:left" style="flex-wrap: wrap;">
                                                             <div :class="activeStyle == index ? 'block active':'block'" v-for="(item, index) in style_list"
-                                                                 @click="selectStyle(index)">
+                                                                @click="selectStyle(index)">
                                                                 <div class="rubik-list">
                                                                     <img :src="item.icon" style="width: 150px;height: 72px;">
                                                                 </div>
@@ -1131,7 +1136,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                                                                     <el-button size="mini">选择图片</el-button>
                                                                 </app-attachment>
                                                                 <app-gallery v-if="form.rubik.list[chooseIndex].pic" :multiple="false" width="100px" height="100px"
-                                                                             :url="form.rubik.list[chooseIndex].pic"></app-gallery>
+                                                                    :url="form.rubik.list[chooseIndex].pic"></app-gallery>
                                                             </el-form-item>
                                                             <el-form-item label="选择链接">
                                                                 <app-pick-link title="选择链接" @selected="selectLink">
@@ -1186,12 +1191,12 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         <el-row>
                             <el-form-item label="表单状态">
                                 <el-switch
-                                        v-model="detail.is_order_form"
-                                        :active-value="1"
-                                        :inactive-value="0">
+                                    v-model="detail.is_order_form"
+                                    :active-value="1"
+                                    :inactive-value="0">
                                 </el-switch>
                             </el-form-item>
-                            <el-form-item v-if="detail.is_order_form"  label="表单设置" prop="selectedOptions">
+                            <el-form-item v-if="detail.is_order_form" label="表单设置" prop="selectedOptions">
                                 <app-form :value.sync="detail.order_form"></app-form>
                             </el-form-item>
                         </el-row>
@@ -1237,18 +1242,51 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     vip_number: 4,
                     vip_line: 2,
                     is_vip_scroll: 0,
-                    vip_icon_list: [[
-                        {img: 'statics/img/app/vip_card/icon1.png', name: '全场包邮'},
-                        {img: 'statics/img/app/vip_card/icon2.png', name: '专属折扣'},
-                        {img: 'statics/img/app/vip_card/icon3.png', name: '大额积分'},
-                        {img: 'statics/img/app/vip_card/icon4.png', name: '余额红包'},
-                        {img: 'statics/img/app/vip_card/icon5.png', name: '海量优惠券'},
-                        {img: 'statics/img/app/vip_card/icon6.png', name: '获赠卡券'},
-                        {img: 'statics/img/app/vip_card/icon7.png', name: '敬请期待'}
-                    ]],
-                    right_list: [
-                        {img: 'statics/img/app/vip_card/off.png', big: '专属折扣',big_color: '#fff',small:'省上加省',small_color: '#fff'},
-                        {img: 'statics/img/app/vip_card/free-shipping.png', big: '全场包邮',big_color: '#fff',small:'畅享购物',small_color: '#fff'},
+                    vip_icon_list: [
+                        [{
+                                img: 'statics/img/app/vip_card/icon1.png',
+                                name: '全场包邮'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon2.png',
+                                name: '专属折扣'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon3.png',
+                                name: '大额积分'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon4.png',
+                                name: '余额红包'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon5.png',
+                                name: '海量优惠券'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon6.png',
+                                name: '获赠卡券'
+                            },
+                            {
+                                img: 'statics/img/app/vip_card/icon7.png',
+                                name: '敬请期待'
+                            }
+                        ]
+                    ],
+                    right_list: [{
+                            img: 'statics/img/app/vip_card/off.png',
+                            big: '专属折扣',
+                            big_color: '#fff',
+                            small: '省上加省',
+                            small_color: '#fff'
+                        },
+                        {
+                            img: 'statics/img/app/vip_card/free-shipping.png',
+                            big: '全场包邮',
+                            big_color: '#fff',
+                            small: '畅享购物',
+                            small_color: '#fff'
+                        },
                     ],
                     rubik: {
                         height: 180,
@@ -1258,7 +1296,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     bottom_style_2: '#F3BE94',
                     bottom_btn_style_1: '#F3BE94',
                     bottom_btn_style_2: '#342E25',
-                    sort: ['member','right','gift'],
+                    sort: ['member', 'right', 'gift'],
                     head_card: 'statics/img/app/vip_card/default-card.png',
                     buy_bg: 'statics/img/app/vip_card/buy_bg.png',
                     renew_bg: 'statics/img/app/vip_card/buy_bg.png',
@@ -1268,27 +1306,23 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     balance_icon: 'statics/img/app/vip_card/balance.png',
                 },
                 chooseIndex: null,
-                style_list: [
-                    {
+                style_list: [{
                         name: '1张图',
                         height: 180,
-                        list: [
-                            {
-                                w: 375,
-                                h: 180,
-                                x: 0,
-                                y: 0,
-                                pic: '',
-                                url: ''
-                            },
-                        ],
+                        list: [{
+                            w: 375,
+                            h: 180,
+                            x: 0,
+                            y: 0,
+                            pic: '',
+                            url: ''
+                        }, ],
                         icon: 'statics/img/plugins/rubik-0.png',
                     },
                     {
                         name: '2张图',
                         height: 180,
-                        list: [
-                            {
+                        list: [{
                                 w: 150,
                                 h: 180,
                                 x: 0,
@@ -1310,8 +1344,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '3张图',
                         height: 180,
-                        list: [
-                            {
+                        list: [{
                                 w: 150,
                                 h: 180,
                                 x: 0,
@@ -1341,8 +1374,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '4张图',
                         height: 180,
-                        list: [
-                            {
+                        list: [{
                                 w: 150,
                                 h: 180,
                                 x: 0,
@@ -1380,8 +1412,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '2张图平分',
                         height: 120,
-                        list: [
-                            {
+                        list: [{
                                 w: 187.5,
                                 h: 120,
                                 x: 0,
@@ -1403,8 +1434,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '3张图平分',
                         height: 120,
-                        list: [
-                            {
+                        list: [{
                                 w: 125,
                                 h: 120,
                                 x: 0,
@@ -1434,8 +1464,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '4张图左右平分',
                         height: 188,
-                        list: [
-                            {
+                        list: [{
                                 w: 96,
                                 h: 188,
                                 x: 0,
@@ -1473,8 +1502,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     {
                         name: '4张图上下平分',
                         height: 200,
-                        list: [
-                            {
+                        list: [{
                                 w: 187.5,
                                 h: 93,
                                 x: 0,
@@ -1538,15 +1566,15 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 icon_width: 351,
                 activeRubik: null,
                 formStatus: 1,
-                ruleForm:{
+                ruleForm: {
                     value: {}
                 }
             };
         },
         methods: {
             resetSetting() {
-                if(this.activeName == 'third') {
-                    if(this.activePage == 'enter') {
+                if (this.activeName == 'third') {
+                    if (this.activePage == 'enter') {
                         this.form.buy_big_color = '#D0B8A5';
                         this.form.buy_small_color = '#C09878';
                         this.form.buy_btn_color = '#5A4D40';
@@ -1557,45 +1585,78 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         this.form.renew_text_color = '#D0B8A5';
                         this.form.renew_btn_bg_color = '';
                         this.form.renew_text = 'SVIP会员优享9.5折，全场包邮';
-                        this.resetImg(2,'buy');
-                        this.resetImg(2,'renew');
-                    }else if(this.activePage == 'head') {
+                        this.resetImg(2, 'buy');
+                        this.resetImg(2, 'renew');
+                    } else if (this.activePage == 'head') {
                         this.form.card_bg = '#000';
                         this.form.card_color = '#000';
-                        this.resetImg(2,'head');
-                    }else if(this.activePage == 'middle') {
-                        if(this.activeMiddle == 1) {
+                        this.resetImg(2, 'head');
+                    } else if (this.activePage == 'middle') {
+                        if (this.activeMiddle == 1) {
                             this.form.vip_bg = '#fff';
                             this.form.vip_color = '#000';
                             this.form.vip_number = 4;
                             this.form.vip_line = 2;
                             this.form.is_vip_scroll = 0;
-                            this.form.vip_icon_list = [[
-                                {img: 'statics/img/app/vip_card/icon1.png', name: '全场包邮'},
-                                {img: 'statics/img/app/vip_card/icon2.png', name: '专属折扣'},
-                                {img: 'statics/img/app/vip_card/icon3.png', name: '大额积分'},
-                                {img: 'statics/img/app/vip_card/icon4.png', name: '余额红包'},
-                                {img: 'statics/img/app/vip_card/icon5.png', name: '海量优惠券'},
-                                {img: 'statics/img/app/vip_card/icon6.png', name: '获赠卡券'},
-                                {img: 'statics/img/app/vip_card/icon7.png', name: '敬请期待'}
-                            ]];
-                        }else if (this.activeMiddle == 2) {
-                            this.form.right_list = [
-                                {img: 'statics/img/app/vip_card/off.png', big: '专属折扣',big_color: '#fff',small:'省上加省',small_color: '#fff'},
-                                {img: 'statics/img/app/vip_card/free-shipping.png', big: '全场包邮',big_color: '#fff',small:'畅享购物',small_color: '#fff'},
+                            this.form.vip_icon_list = [
+                                [{
+                                        img: 'statics/img/app/vip_card/icon1.png',
+                                        name: '全场包邮'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon2.png',
+                                        name: '专属折扣'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon3.png',
+                                        name: '大额积分'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon4.png',
+                                        name: '余额红包'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon5.png',
+                                        name: '海量优惠券'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon6.png',
+                                        name: '获赠卡券'
+                                    },
+                                    {
+                                        img: 'statics/img/app/vip_card/icon7.png',
+                                        name: '敬请期待'
+                                    }
+                                ]
+                            ];
+                        } else if (this.activeMiddle == 2) {
+                            this.form.right_list = [{
+                                    img: 'statics/img/app/vip_card/off.png',
+                                    big: '专属折扣',
+                                    big_color: '#fff',
+                                    small: '省上加省',
+                                    small_color: '#fff'
+                                },
+                                {
+                                    img: 'statics/img/app/vip_card/free-shipping.png',
+                                    big: '全场包邮',
+                                    big_color: '#fff',
+                                    small: '畅享购物',
+                                    small_color: '#fff'
+                                },
                             ]
-                        }else if (this.activeMiddle == 3) {
-                            this.resetImg(2,'integral');
-                            this.resetImg(2,'balance');
-                            this.resetImg(2,'coupon');
-                            this.resetImg(2,'card');
-                        }else if (this.activeMiddle == 4) {
+                        } else if (this.activeMiddle == 3) {
+                            this.resetImg(2, 'integral');
+                            this.resetImg(2, 'balance');
+                            this.resetImg(2, 'coupon');
+                            this.resetImg(2, 'card');
+                        } else if (this.activeMiddle == 4) {
                             this.form.rubik = {
                                 height: 180,
                                 list: []
                             }
                         }
-                    }else if(this.activePage == 'bottom') {
+                    } else if (this.activePage == 'bottom') {
                         this.form.bottom_style_1 = '#342E25';
                         this.form.bottom_style_2 = '#F3BE94';
                         this.form.bottom_btn_style_1 = '#F3BE94';
@@ -1611,26 +1672,26 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 this.middleName = 'upload'
             },
             toRemove(index) {
-                this.form.sort.splice(index,1);
+                this.form.sort.splice(index, 1);
                 this.activeMiddle = null;
             },
 
-            toUp(index,item) {
+            toUp(index, item) {
                 let sort = this.form.sort;
                 let inactive = this.form.sort[index - 1];
                 this.form.sort[index - 1] = item;
                 this.form.sort[index] = inactive;
-                Vue.set(this.form.sort,[index - 1],item)
-                Vue.set(this.form.sort,[index],inactive)
+                Vue.set(this.form.sort, [index - 1], item)
+                Vue.set(this.form.sort, [index], inactive)
             },
 
-            toDown(index,item) {
+            toDown(index, item) {
                 let sort = this.form.sort;
                 let inactive = this.form.sort[index + 1];
                 this.form.sort[index + 1] = item;
                 this.form.sort[index] = inactive;
-                Vue.set(this.form.sort,[index + 1],item)
-                Vue.set(this.form.sort,[index],inactive)
+                Vue.set(this.form.sort, [index + 1], item)
+                Vue.set(this.form.sort, [index], inactive)
             },
 
             selectLink(e) {
@@ -1644,11 +1705,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
             },
 
             changeVipNumber(e) {
-                if(e == 3) {
+                if (e == 3) {
                     this.vip_icon_width = 117
-                }else if(e == 4) {
+                } else if (e == 4) {
                     this.vip_icon_width = 87.5
-                }else if(e == 5) {
+                } else if (e == 5) {
                     this.vip_icon_width = 70
                 }
                 this.openScroll(this.is_vip_scroll);
@@ -1658,27 +1719,29 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 let that = this;
                 that.is_vip_scroll = e;
                 that.form.is_vip_scroll = e;
-                let vip_icon_list = [[]];
+                let vip_icon_list = [
+                    []
+                ];
                 that.vipHeight = +that.form.vip_line * 80 + 'px';
                 let num = 1;
                 let number = 0;
-                for(let i in that.form.vip_icon_list) {
-                    for(let index in that.form.vip_icon_list[i]) {
+                for (let i in that.form.vip_icon_list) {
+                    for (let index in that.form.vip_icon_list[i]) {
                         vip_icon_list[0].push(that.form.vip_icon_list[i][index])
                     }
                 }
                 that.form.vip_icon_list = vip_icon_list;
-                if(that.is_vip_scroll) {
+                if (that.is_vip_scroll) {
                     vip_icon_list = [];
                     num = Math.ceil(that.form.vip_icon_list[0].length / (that.form.vip_number * that.form.vip_line));
                     let proportion = +that.form.vip_number * +that.form.vip_line;
-                    for(let i=0;i<that.form.vip_icon_list[0].length;i++){
-                        if(i % proportion == 0 && i != 0){
-                            vip_icon_list.push(that.form.vip_icon_list[0].slice(number,i));
+                    for (let i = 0; i < that.form.vip_icon_list[0].length; i++) {
+                        if (i % proportion == 0 && i != 0) {
+                            vip_icon_list.push(that.form.vip_icon_list[0].slice(number, i));
                             number = i;
                         }
-                        if((i+1)==that.form.vip_icon_list[0].length){
-                            vip_icon_list.push(that.form.vip_icon_list[0].slice(number,(i+1)));
+                        if ((i + 1) == that.form.vip_icon_list[0].length) {
+                            vip_icon_list.push(that.form.vip_icon_list[0].slice(number, (i + 1)));
                         }
                     }
                 }
@@ -1697,17 +1760,23 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
             },
 
             addIcon() {
-                this.form.vip_icon_list[this.form.vip_icon_list.length - 1].push({img: '', name: ''})
+                this.form.vip_icon_list[this.form.vip_icon_list.length - 1].push({
+                    img: '',
+                    name: ''
+                })
             },
 
             addRight() {
-                this.form.right_list.push({img: '', name: ''})
+                this.form.right_list.push({
+                    img: '',
+                    name: ''
+                })
             },
-            deleteAd(index,idx) {
-                this.form.vip_icon_list[idx].splice(index,1)
+            deleteAd(index, idx) {
+                this.form.vip_icon_list[idx].splice(index, 1)
             },
             deleteRight(index) {
-                this.form.right_list.splice(index,1)
+                this.form.right_list.splice(index, 1)
             },
             // 选择中间样式
             chooseMiddle(res) {
@@ -1715,38 +1784,38 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 this.activeMiddle = res;
                 let partotop = document.getElementById('body').offsetTop;
                 let distance;
-                if(res == 1) {
-                    if(this.form.sort.indexOf('member') == -1) {
+                if (res == 1) {
+                    if (this.form.sort.indexOf('member') == -1) {
                         this.form.sort.push('member');
                         distance = 2000;
-                    }else {
+                    } else {
                         distance = document.getElementById('member').offsetTop;
                     }
-                } else if (res == 2){
-                    if(this.form.sort.indexOf('right') == -1) {
+                } else if (res == 2) {
+                    if (this.form.sort.indexOf('right') == -1) {
                         this.form.sort.push('right')
                         distance = 2000;
-                    }else {
+                    } else {
                         distance = document.getElementById('right').offsetTop;
                     }
-                } else if (res == 3){
-                    if(this.form.sort.indexOf('gift') == -1) {
+                } else if (res == 3) {
+                    if (this.form.sort.indexOf('gift') == -1) {
                         this.form.sort.push('gift')
                         distance = 2000;
-                    }else {
+                    } else {
                         distance = document.getElementById('gift').offsetTop;
                     }
-                } else if (res == 4){
-                    if(this.form.sort.indexOf('rubik') == -1) {
+                } else if (res == 4) {
+                    if (this.form.sort.indexOf('rubik') == -1) {
                         this.form.sort.push('rubik')
                         distance = 2000;
-                    }else {
+                    } else {
                         distance = document.getElementById('rubik').offsetTop;
                     }
                 }
                 setTimeout(v => {
-                    document.getElementById('body').scrollTop=distance - partotop - 70;
-                },300)
+                    document.getElementById('body').scrollTop = distance - partotop - 70;
+                }, 300)
             },
 
             headPicUrl(e) {
@@ -1799,8 +1868,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 }).then(e => {
                     self.cardLoading = false;
                     if (e.data.code == 0) {
-                        let shareArr = [
-                            {
+                        let shareArr = [{
                                 label: '一级分销',
                                 value: 'share_commission_first'
                             },
@@ -1823,85 +1891,85 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     console.log(e);
                 });
             },
-            resetImg(res,position) {
-                switch(position) {
-                     case 'buy':
-                        if(res == 2) {
+            resetImg(res, position) {
+                switch (position) {
+                    case 'buy':
+                        if (res == 2) {
                             this.buy_bg = 'statics/img/app/vip_card/buy_bg.png';
                             this.form.buy_bg = 'statics/img/app/vip_card/buy_bg.png';
-                        }else {
+                        } else {
                             this.buy_bg = '';
                             this.form.buy_bg = '';
                         }
                         break;
-                     case 'renew':
-                        if(res == 2) {
+                    case 'renew':
+                        if (res == 2) {
                             this.renew_bg = 'statics/img/app/vip_card/buy_bg.png';
                             this.form.renew_bg = 'statics/img/app/vip_card/buy_bg.png';
-                        }else {
+                        } else {
                             this.renew_bg = '';
                             this.form.renew_bg = '';
                         }
                         break;
-                     case 'head':
-                        if(res == 2) {
+                    case 'head':
+                        if (res == 2) {
                             this.head_card = 'statics/img/app/vip_card/default-card.png';
                             this.form.head_card = 'statics/img/app/vip_card/default-card.png';
-                        }else {
+                        } else {
                             this.head_card = '';
                             this.form.head_card = '';
                         }
                         break;
-                     case 'card':
-                        if(res == 2) {
+                    case 'card':
+                        if (res == 2) {
                             this.card_icon = 'statics/img/app/vip_card/card.png';
                             this.form.card_icon = 'statics/img/app/vip_card/card.png';
-                        }else {
+                        } else {
                             this.card_icon = '';
                             this.form.card_icon = '';
                         }
                         break;
-                     case 'coupon':
-                        if(res == 2) {
+                    case 'coupon':
+                        if (res == 2) {
                             this.coupon_icon = 'statics/img/app/vip_card/coupon.png';
                             this.form.coupon_icon = 'statics/img/app/vip_card/coupon.png';
-                        }else {
+                        } else {
                             this.coupon_icon = '';
                             this.form.coupon_icon = '';
                         }
                         break;
-                     case 'balance':
-                        if(res == 2) {
+                    case 'balance':
+                        if (res == 2) {
                             this.balance_icon = 'statics/img/app/vip_card/balance.png';
                             this.form.balance_icon = 'statics/img/app/vip_card/balance.png';
-                        }else {
+                        } else {
                             this.balance_icon = '';
                             this.form.balance_icon = '';
                         }
                         break;
-                     case 'integral':
-                        if(res == 2) {
+                    case 'integral':
+                        if (res == 2) {
                             this.integral_icon = 'statics/img/app/vip_card/integral.png';
                             this.form.integral_icon = 'statics/img/app/vip_card/integral.png';
-                        }else {
+                        } else {
                             this.integral_icon = '';
                             this.form.integral_icon = '';
                         }
                         break;
-                     case 'freeShipping':
-                        if(res == 2) {
+                    case 'freeShipping':
+                        if (res == 2) {
                             this.freeShipping_bg = 'statics/img/app/vip_card/free-shipping.png';
                             this.form.freeShipping_bg = 'statics/img/app/vip_card/free-shipping.png';
-                        }else {
+                        } else {
                             this.freeShipping_bg = '';
                             this.form.freeShipping_bg = '';
                         }
                         break;
-                     case 'off':
-                        if(res == 2) {
+                    case 'off':
+                        if (res == 2) {
                             this.off_bg = 'statics/img/app/vip_card/off.png';
                             this.form.off_bg = 'statics/img/app/vip_card/off.png';
-                        }else {
+                        } else {
                             this.off_bg = '';
                             this.form.off_bg = '';
                         }
@@ -1941,7 +2009,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     that.loading = false;
                     if (e.data.code === 0) {
                         that.detail = e.data.data.setting;
-                        if(that.detail.form != "") {
+                        if (that.detail.form != "") {
                             that.form = e.data.data.setting.form;
                             that.head_card = e.data.data.setting.form.head_card
                             that.buy_bg = e.data.data.setting.form.buy_bg
@@ -1957,16 +2025,16 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         that.vipHeight = +that.form.vip_line * 80 + 'px';
                         that.is_vip_scroll = that.form.is_vip_scroll;
                         that.icon_width = 351 * that.form.vip_icon_list.length;
-                        if(that.form.vip_number == 3) {
+                        if (that.form.vip_number == 3) {
                             this.vip_icon_width = 117
-                        }else if(that.form.vip_number == 4) {
+                        } else if (that.form.vip_number == 4) {
                             this.vip_icon_width = 87.5
-                        }else if(that.form.vip_number == 5) {
+                        } else if (that.form.vip_number == 5) {
                             this.vip_icon_width = 70
                         }
                         let permissions = e.data.data.permissions;
                         let sign = false;
-                        permissions.forEach(function (item, index) {
+                        permissions.forEach(function(item, index) {
                             if (item == 'share') {
                                 sign = true;
                             }

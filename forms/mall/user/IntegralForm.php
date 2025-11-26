@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -66,7 +67,7 @@ class IntegralForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '处理成功'
             ];
-        }catch(\Exception $e) {
+        } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage(),

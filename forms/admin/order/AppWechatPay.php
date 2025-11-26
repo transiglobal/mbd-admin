@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -15,9 +16,9 @@ use luweiss\Wechat\WechatPay;
 
 class AppWechatPay implements PaymentInterface
 {
-	public function getService()
-	{
-		$setting = (new PaySettingForm())->getOption();
+    public function getService()
+    {
+        $setting = (new PaySettingForm())->getOption();
 
         $config = [];
         if ($setting['wechat_cert_pem'] && $setting['wechat_key_pem']) {
@@ -29,8 +30,8 @@ class AppWechatPay implements PaymentInterface
             'mchId' => $setting['wechat_mchid'],
             'key' => $setting['wechat_key'],
         ], $config));
-	}
-    
+    }
+
 
     /**
      * @param $config

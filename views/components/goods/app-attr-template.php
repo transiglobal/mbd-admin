@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -77,15 +78,15 @@
                     <el-scrollbar class="tpl-scrollbar">
                         <el-checkbox-group v-model="parentValue">
                             <div class="tpl-checkbox"
-                                 v-for="(group,index) in templateList" :key="index"
-                                 :class="{'active': group.only === tplActiveBg[0]}"
-                                 @click="tplActiveBg[0] = group.only">
+                                v-for="(group,index) in templateList" :key="index"
+                                :class="{'active': group.only === tplActiveBg[0]}"
+                                @click="tplActiveBg[0] = group.only">
                                 <el-checkbox class="tpl-item"
-                                             :label="group.only"
-                                             :disabled="group.disabled"
-                                             :indeterminate="false"
-                                             @change="groupChange(group)"
-                                             name="type">
+                                    :label="group.only"
+                                    :disabled="group.disabled"
+                                    :indeterminate="false"
+                                    @change="groupChange(group)"
+                                    name="type">
                                     {{group.label}}
                                 </el-checkbox>
                             </div>
@@ -98,17 +99,17 @@
                     <el-scrollbar class="tpl-scrollbar">
                         <span v-for="(group,index) in templateList" :key="index">
                             <div v-if="group.only == tplActiveBg[0]"
-                                 class="tpl-checkbox"
-                                 v-for="(item,index) in group.children" :key="index"
-                                 :class="{'active': item.only === tplActiveBg[1]}"
-                                 @click="tplActiveBg[1] = item.only">
+                                class="tpl-checkbox"
+                                v-for="(item,index) in group.children" :key="index"
+                                :class="{'active': item.only === tplActiveBg[1]}"
+                                @click="tplActiveBg[1] = item.only">
                                 <el-checkbox-group v-model="childrenValue">
                                     <el-checkbox class="tpl-item"
-                                                 :label="item.only"
-                                                 :disabled="group.disabled"
-                                                 :indeterminate="false"
-                                                 @change="itemChange(group)"
-                                                 name="type">
+                                        :label="item.only"
+                                        :disabled="group.disabled"
+                                        :indeterminate="false"
+                                        @change="itemChange(group)"
+                                        name="type">
                                         {{item.label}}
                                     </el-checkbox>
                                 </el-checkbox-group>
@@ -133,7 +134,7 @@
         props: {
             value: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -291,10 +292,17 @@
                 self.$msgbox({
                     title: '提示',
                     confirmButtonText: '我知道了',
-                    message: h('p', {style: 'color:#666666;font-size:14px'}, [
+                    message: h('p', {
+                        style: 'color:#666666;font-size:14px'
+                    }, [
                         h('p', null, '暂无规格模板数据'),
                         h('span', null, '请先至'),
-                        h('span', {on: {click: navTemplate}, style: 'color:#3399ff;cursor:pointer'}, '商品管理-规格模板'),
+                        h('span', {
+                            on: {
+                                click: navTemplate
+                            },
+                            style: 'color:#3399ff;cursor:pointer'
+                        }, '商品管理-规格模板'),
                         h('span', null, '中添加'),
                     ]),
                     type: 'warning'

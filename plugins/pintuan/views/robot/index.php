@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -56,7 +57,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="listLoading">
+        v-loading="listLoading">
         <div slot="header">
             <div>
                 <span>机器人设置</span>
@@ -99,7 +100,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -107,14 +108,14 @@
     <el-dialog :title="dialogForm.id ? '编辑机器人' : '添加机器人' " :visible.sync="dialogRobotAdd" width="30%">
         <el-form :model="dialogForm" label-width="80px" :rules="dialogFormRules" ref="dialogForm" @submit.native.prevent>
             <el-form-item label="用户昵称" prop="nickname" size="small">
-                <el-input  v-model="dialogForm.nickname" @keyup.enter.native="stop"></el-input>
+                <el-input v-model="dialogForm.nickname" @keyup.enter.native="stop"></el-input>
             </el-form-item>
             <el-form-item label="用户头像" prop="avatar">
                 <app-attachment :multiple="false" :max="1" v-model="dialogForm.avatar">
                     <el-tooltip class="item"
-                                effect="dark"
-                                content="建议尺寸:240 * 240"
-                                placement="top">
+                        effect="dark"
+                        content="建议尺寸:240 * 240"
+                        placement="top">
                         <el-button size="mini">选择文件</el-button>
                     </el-tooltip>
                 </app-attachment>
@@ -137,12 +138,16 @@
                 dialogRobotAdd: false,
                 dialogForm: {},
                 dialogFormRules: {
-                    avatar: [
-                        {required: true, message: '用户头像', trigger: 'change'},
-                    ],
-                    nickname: [
-                        {required: true, message: '用户昵称', trigger: 'change'},
-                    ],
+                    avatar: [{
+                        required: true,
+                        message: '用户头像',
+                        trigger: 'change'
+                    }, ],
+                    nickname: [{
+                        required: true,
+                        message: '用户昵称',
+                        trigger: 'change'
+                    }, ],
                 },
                 //排序
                 keyword: '',
@@ -184,7 +189,7 @@
             },
 
             edit(row) {
-                let data  = JSON.parse(JSON.stringify(row));
+                let data = JSON.parse(JSON.stringify(row));
                 this.dialogForm = data;
                 this.dialogRobotAdd = true;
             },
@@ -194,7 +199,7 @@
             },
 
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该机器人吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -203,7 +208,9 @@
                         params: {
                             r: 'plugin/pintuan/mall/robot/destroy',
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         if (e.data.code === 0) {
@@ -241,7 +248,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

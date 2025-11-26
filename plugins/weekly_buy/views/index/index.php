@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-poster');
@@ -67,7 +68,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         text-align: center;
         line-height: 22px;
         border-radius: 11px 0 0 11px;
-        background-color: rgba(0,0,0,.7);
+        background-color: rgba(0, 0, 0, .7);
         color: #fff;
         font-size: 12px;
         z-index: 10;
@@ -82,6 +83,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #ff4544;
         margin-left: 10px;
     }
+
     .doit {
         position: absolute;
         right: 10px;
@@ -104,6 +106,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         top: 100%;
         left: 0;
     }
+
     .required-icon .el-form-item__label:before {
         content: '*';
         color: #F56C6C;
@@ -145,8 +148,8 @@ Yii::$app->loadViewComponent('app-rich-text');
                                             <div flex style="margin-bottom: 8px;">
                                                 <app-attachment :multiple="false" :max="1" @selected="topPicUrl">
                                                     <el-tooltip effect="dark"
-                                                                content="建议尺寸:750 * 280"
-                                                                placement="top">
+                                                        content="建议尺寸:750 * 280"
+                                                        placement="top">
                                                         <el-button size="mini">选择图标</el-button>
                                                     </el-tooltip>
                                                 </app-attachment>
@@ -204,7 +207,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                 this.form.banner = '';
             },
             async submit(formName) {
-                if(!this.form.banner) {
+                if (!this.form.banner) {
                     this.$message.error('请选择头部banner图');
                     return false;
                 }
@@ -213,7 +216,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                         this.btnLoading = true;
                         let vip_show_limit = [];
                         let para = JSON.parse(JSON.stringify(this.form));
-                        for(item of this.form.vip_show_limit) {
+                        for (item of this.form.vip_show_limit) {
                             vip_show_limit.push(item.level);
                         }
                         para.vip_show_limit = JSON.stringify(vip_show_limit);
@@ -239,23 +242,23 @@ Yii::$app->loadViewComponent('app-rich-text');
                 })
             },
             async loadSetting() {
-               try {
-                   this.loading = true;
-                   const e = await request({
-                       params: {
-                           r: 'plugin/weekly_buy/mall/index/index'
-                       },
-                       method: 'get'
-                   });
-                   this.loading = false;
-                   if (e.data.code === 0) {
-                       this.form = e.data.data;
-                       this.form.banner = this.form.banner ? this.form.banner : this.form.default_banner;
-                   }
-               } catch (e) {
-                   this.loading = false;
-                   throw new Error(e);
-               }
+                try {
+                    this.loading = true;
+                    const e = await request({
+                        params: {
+                            r: 'plugin/weekly_buy/mall/index/index'
+                        },
+                        method: 'get'
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {
+                        this.form = e.data.data;
+                        this.form.banner = this.form.banner ? this.form.banner : this.form.default_banner;
+                    }
+                } catch (e) {
+                    this.loading = false;
+                    throw new Error(e);
+                }
             },
         },
     });

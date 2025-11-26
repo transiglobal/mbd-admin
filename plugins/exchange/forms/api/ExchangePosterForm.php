@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -98,7 +98,6 @@ class ExchangePosterForm extends GrafikaOption
                     $option['desc']['text'] = str_replace("长按识别小程序二维码", "长按识别二维码领取", $option['desc']['text']);
                     $option['desc']['left'] = 455;
                 };
-
             }
             $option['qr_code']['file_path'] = self::qrcode($option, [
                 ['code' => $this->code, 'user_id' => \Yii::$app->user->id],

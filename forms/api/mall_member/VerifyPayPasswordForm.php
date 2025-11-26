@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -40,7 +41,7 @@ class VerifyPayPasswordForm extends Model
             $this->checkData();
 
             $user = $this->getUser();
-            
+
             if (!$user) {
                 throw new \Exception('会员不存在');
             }
@@ -51,15 +52,15 @@ class VerifyPayPasswordForm extends Model
                 throw new \Exception('用户未设置支付密码');
             }
 
-            if (!\Yii::$app->getSecurity()->validatePassword($this->pay_password, $userInfo->pay_password)){
+            if (!\Yii::$app->getSecurity()->validatePassword($this->pay_password, $userInfo->pay_password)) {
                 throw new \Exception('支付密码错误');
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '验证通过',
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

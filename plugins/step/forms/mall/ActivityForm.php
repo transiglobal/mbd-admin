@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -38,8 +39,9 @@ class ActivityForm extends Model
         $query = StepActivity::find()->alias('a')->where([
             'a.mall_id' => \Yii::$app->mall->id,
             'a.is_delete' => 0,
-        ])->leftJoin(['ag' => StepActivityLog::find()
-            ->where([]),
+        ])->leftJoin([
+            'ag' => StepActivityLog::find()
+                ->where([]),
         ], 'ag.activity_id = a.id');
 
         $query->keyword($this->keyword, ['like', 'title', $this->keyword]);
@@ -67,15 +69,15 @@ class ActivityForm extends Model
                 return $item;
             }
             if ($item['type'] == 0 && $begin_at < $_SERVER['REQUEST_TIME'] && $item['status'] == 1) {
-                $item['activity_status'] = 'start_y';//进行中-状态开启
+                $item['activity_status'] = 'start_y'; //进行中-状态开启
                 return $item;
             }
             if ($item['type'] == 0 && $begin_at < $_SERVER['REQUEST_TIME'] && $item['status'] == 0) {
-                $item['activity_status'] = 'start_n';//进行中-状态关闭
+                $item['activity_status'] = 'start_n'; //进行中-状态关闭
                 return $item;
             }
             if ($item['type'] == 0 && $begin_at > $_SERVER['REQUEST_TIME']) {
-                $item['activity_status'] = 'no_start';//未开始
+                $item['activity_status'] = 'no_start'; //未开始
                 return $item;
             }
         }, $list);
@@ -177,7 +179,7 @@ class ActivityForm extends Model
             ->orderBy('status Asc, id DESC')
             ->asArray()
             ->all();
-        foreach($list as $k => $v) {
+        foreach ($list as $k => $v) {
             $list[$k]['nickname'] = $v['step']['user']['nickname'];
             $list[$k]['avatar'] = $v['step']['user']['userInfo']['avatar'];
             $list[$k]['platform_text'] = PlatformConfig::getInstance()->getPlatformText(User::findOne($v['step']['user']['id']));
@@ -266,13 +268,13 @@ class ActivityForm extends Model
             return false;
         }
 
-//        $tplMsg->method = 'activityRefundMsg';
-//        $tplMsg->params = [
-//            'activity_name' => '步数挑战',
-//            'name' => $name,
-//            'remark' => '很抱歉，活动被解散',
-//            'page' => 'plugins / step / index / index',
-//        ];
+        //        $tplMsg->method = 'activityRefundMsg';
+        //        $tplMsg->params = [
+        //            'activity_name' => '步数挑战',
+        //            'name' => $name,
+        //            'remark' => '很抱歉，活动被解散',
+        //            'page' => 'plugins / step / index / index',
+        //        ];
 
         /* @var StepUser $stepUser */
         foreach ($stepUser as $item) {

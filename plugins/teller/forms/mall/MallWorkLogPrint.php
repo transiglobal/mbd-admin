@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -13,7 +14,7 @@ use app\plugins\teller\models\TellerWorkLog;
 
 class MallWorkLogPrint extends BaseWorkLogPrint
 {
-	public $work_log_id;
+    public $work_log_id;
     public $print_id;
 
     public function rules()
@@ -26,15 +27,15 @@ class MallWorkLogPrint extends BaseWorkLogPrint
 
     public function attributeLabels()
     {
-    	return [
-    		'work_log_id' => '交班记录ID',
+        return [
+            'work_log_id' => '交班记录ID',
             'print_id' => '打印机ID',
-    	];
+        ];
     }
 
-	public function getWorkLog()
+    public function getWorkLog()
     {
-    	if (!$this->validate()) {
+        if (!$this->validate()) {
             return $this->getErrorResponse();
         }
 

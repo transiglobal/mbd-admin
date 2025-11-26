@@ -3,7 +3,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  */
 
@@ -55,9 +55,9 @@ class GiftOpenJob extends BaseObject implements JobInterface
             if (empty($gift_log_info)) {
                 throw new \Exception('礼物不存在');
             }
-//            if ($gift_log_info->user_id == \Yii::$app->user->id) {
-//                throw new \Exception('自己不能领取自己的礼物');
-//            }
+            //            if ($gift_log_info->user_id == \Yii::$app->user->id) {
+            //                throw new \Exception('自己不能领取自己的礼物');
+            //            }
             //参与抽礼物
             $user_order_model = new GiftUserOrder();
             $user_order_model->mall_id = $this->mall->id;

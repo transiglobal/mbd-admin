@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -74,7 +75,11 @@ class CommonLotteryGoods extends Model
         /* @var Lottery[] $lotteryList */
         $lotteryList = Lottery::find()->with('goods.goodsWarehouse')
             ->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'goods_id' => $goodsId, 'status' => 1, 'type' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'goods_id' => $goodsId,
+                'status' => 1,
+                'type' => 0
             ])->andWhere(['>', 'end_at', mysql_timestamp()])->page($pagination)->all();
         $common = new CommonGoodsList();
         $newList = [];

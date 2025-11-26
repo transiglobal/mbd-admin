@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/16 11:21
  */
@@ -78,7 +79,7 @@ class OrderPayNotify extends PaymentNotify
             $event->sender = $this;
             \Yii::$app->trigger(Order::EVENT_PAYED, $event);
             return true;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
             return false;
         }

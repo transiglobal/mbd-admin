@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -51,7 +52,7 @@ class CommonStepGoods extends Model
             $stepAttr = self::getAttr($item['goods_id'], $item['id']);
             $item['step_currency'] = $stepAttr['currency'] ?? 0;
             $item['extra'] = [
-                'value'=> $stepAttr['currency'] ?? 0,
+                'value' => $stepAttr['currency'] ?? 0,
                 'name' => CommonStep::getSetting()['currency_name'],
             ];
             array_push($price, $item['price']);

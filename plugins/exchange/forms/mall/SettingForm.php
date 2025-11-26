@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -49,14 +49,43 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['is_share', 'payment_type', 'is_coupon', 'svip_status', 'is_member_price', 'is_rules',
-                'is_anti_brush', 'anti_brush_minute', 'exchange_error',
-                'freeze_hour', 'is_limit', 'limit_user_num', 'is_to_exchange',
-                'is_to_gift', 'limit_user_success_num', 'limit_user_type'], 'required'],
+            [[
+                'is_share',
+                'payment_type',
+                'is_coupon',
+                'svip_status',
+                'is_member_price',
+                'is_rules',
+                'is_anti_brush',
+                'anti_brush_minute',
+                'exchange_error',
+                'freeze_hour',
+                'is_limit',
+                'limit_user_num',
+                'is_to_exchange',
+                'is_to_gift',
+                'limit_user_success_num',
+                'limit_user_type'
+            ], 'required'],
             [['payment_type', 'poster'], 'trim'],
-            [['is_share', 'is_coupon', 'svip_status', 'is_member_price', 'is_integral', 'is_rules',
-                'is_anti_brush', 'anti_brush_minute', 'exchange_error','freeze_hour', 'is_limit',
-                'limit_user_num', 'is_to_exchange', 'is_to_gift', 'is_full_reduce', 'limit_user_success_num'], 'integer'],
+            [[
+                'is_share',
+                'is_coupon',
+                'svip_status',
+                'is_member_price',
+                'is_integral',
+                'is_rules',
+                'is_anti_brush',
+                'anti_brush_minute',
+                'exchange_error',
+                'freeze_hour',
+                'is_limit',
+                'limit_user_num',
+                'is_to_exchange',
+                'is_to_gift',
+                'is_full_reduce',
+                'limit_user_success_num'
+            ], 'integer'],
             [['rules', 'to_exchange_pic', 'to_gift_pic', 'limit_user_type'], 'string'],
         ];
     }

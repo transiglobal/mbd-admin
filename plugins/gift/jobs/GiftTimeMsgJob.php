@@ -3,7 +3,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  */
 
@@ -76,7 +76,7 @@ class GiftTimeMsgJob extends BaseObject implements JobInterface
 
                 $this->sendTemplateFromUser($form_data);
                 $this->sendTemplateToUser($to_data);
-                
+
                 if ($setting['is_sms'] == 1) {
                     \Yii::error('发送短信通知');
                     CommonGift::sendSms($item['giftLog']['user']['mobile'], 'gift');

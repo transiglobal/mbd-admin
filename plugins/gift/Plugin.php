@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2019 云南蘑菇云科技
  * @author jack_guo
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019年10月11日 14:15:22
  */
@@ -51,11 +52,11 @@ class Plugin extends \app\plugins\Plugin
                     ],
                 ]
             ],
-//            [
-//                'name' => '商品分类',
-//                'route' => 'plugin/gift/mall/goods/categories',
-//                'icon' => 'el-icon-star-on'
-//            ],
+            //            [
+            //                'name' => '商品分类',
+            //                'route' => 'plugin/gift/mall/goods/categories',
+            //                'icon' => 'el-icon-star-on'
+            //            ],
             [
                 'name' => '礼物记录',
                 'route' => 'plugin/gift/mall/record/tribute',
@@ -72,11 +73,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/gift/mall/record/receive',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/gift/mall/setting/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/gift/mall/setting/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             $this->getStatisticsMenus(false)
         ];
     }

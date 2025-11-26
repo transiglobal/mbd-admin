@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -54,12 +55,12 @@ class AdUserCouponForm extends Model
             foreach ($newData as $item) {
                 switch ($item['award_type']) {
                     case 1:
-                        $this->checkUser($this->template_id,$item['award_limit_type'],$item['award_limit']);
-                        $this->setIntegral($this->template_id,$item['award_num'], $success);
+                        $this->checkUser($this->template_id, $item['award_limit_type'], $item['award_limit']);
+                        $this->setIntegral($this->template_id, $item['award_num'], $success);
                         break;
                     case 2:
-                        $this->checkUser($this->template_id,$item['award_limit_type'],$item['award_limit']);
-                        $this->setUserCoupon($this->template_id,$item['award_coupons'], $success);
+                        $this->checkUser($this->template_id, $item['award_limit_type'], $item['award_limit']);
+                        $this->setUserCoupon($this->template_id, $item['award_coupons'], $success);
                         break;
                     default:
                         break;
@@ -88,9 +89,9 @@ class AdUserCouponForm extends Model
      * @param $award_limit
      * @throws \Exception
      */
-    protected function checkUser(int $template_id,$award_limit_type,$award_limit)
+    protected function checkUser(int $template_id, $award_limit_type, $award_limit)
     {
-        if(empty($award_limit_type)){
+        if (empty($award_limit_type)) {
             return;
         }
         $query = DiyAdLog::find()->where([
@@ -101,7 +102,7 @@ class AdUserCouponForm extends Model
         ]);
         $award_limit_type == 2 && $query->andWhere("to_days(created_at) = to_days(now())");
 
-        if($award_limit <= $query->count()) {
+        if ($award_limit <= $query->count()) {
             throw new \Exception('奖励领取已达上限');
         }
     }
@@ -110,7 +111,8 @@ class AdUserCouponForm extends Model
      * 储存日志
      * @param int $template_id
      */
-    private function saveLog(int $template_id){
+    private function saveLog(int $template_id)
+    {
         $model = new DiyAdLog();
         $model->mall_id = \Yii::$app->mall->id;
         $model->user_id = \Yii::$app->user->id;
@@ -123,7 +125,7 @@ class AdUserCouponForm extends Model
      * @param $num
      * @param $success
      */
-    protected function setIntegral($template_id,$num, &$success)
+    protected function setIntegral($template_id, $num, &$success)
     {
         try {
             $t = \Yii::$app->db->beginTransaction();
@@ -154,7 +156,7 @@ class AdUserCouponForm extends Model
      * @param $success
      * @throws \yii\db\Exception
      */
-    protected function setUserCoupon($template_id,$newData, &$success)
+    protected function setUserCoupon($template_id, $newData, &$success)
     {
         //program 1
         $commonCoupon = new CommonCoupon();

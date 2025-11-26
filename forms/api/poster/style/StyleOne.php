@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -39,15 +40,18 @@ class StyleOne extends StyleGrafika implements BaseStyle
         $u_width = $nameSize[2] - $nameSize[0];
         $padding = 24 + 24;
 
-        $this->getRectangle($u_width + $padding
-            , 54
-            , 160 - 24
-            , 119
-            , '#f1f1f1'
-            , [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]);
+        $this->getRectangle(
+            $u_width + $padding,
+            54,
+            160 - 24,
+            119,
+            '#f1f1f1',
+            [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]
+        );
 
-        array_push($this->poster_arr
-            , $userArr
+        array_push(
+            $this->poster_arr,
+            $userArr
         );
         return $this;
     }
@@ -62,19 +66,21 @@ class StyleOne extends StyleGrafika implements BaseStyle
         $limit = 2;
         $goodsName['text'] = self::autowrap($goodsName['font'], 0, $this->font_path, $goodsName['text'], $maxWidth, $limit);
 
-        array_push($this->poster_arr
-            , $goodsBg
-            , $goodsName
-            , $this->setText($this->defaultText['mark_one_text'], 24 + 28, 1168, 28, '#999999')
+        array_push(
+            $this->poster_arr,
+            $goodsBg,
+            $goodsName,
+            $this->setText($this->defaultText['mark_one_text'], 24 + 28, 1168, 28, '#999999')
         );
         return $this;
     }
 
     protected function getDrawing(): StyleOne
     {
-        array_push($this->poster_arr
-            , $this->setImage(self::head($this), 90, 90, 24, 96)
-            , $this->setImage($this->takeQrcode($this), 230, 230, 750 - 24 - 28 - 230, 225 + 702 + 28)
+        array_push(
+            $this->poster_arr,
+            $this->setImage(self::head($this), 90, 90, 24, 96),
+            $this->setImage($this->takeQrcode($this), 230, 230, 750 - 24 - 28 - 230, 225 + 702 + 28)
         );
         return $this;
     }

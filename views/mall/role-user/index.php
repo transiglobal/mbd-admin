@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -20,13 +21,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -48,7 +49,7 @@
     }
 
     .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -100,16 +101,16 @@
         </div>
         <div class="table-body">
             <el-alert
-                    style="margin-bottom:20px;"
-                    type="info"
-                    title="员工登录入口链接："
-                    :closable="false">
+                style="margin-bottom:20px;"
+                type="info"
+                title="员工登录入口链接："
+                :closable="false">
                 <template>
                     <span id="target">{{loginRoute}}</span>
                     <el-button id="copy_btn"
-                               data-clipboard-action="copy"
-                               data-clipboard-target="#target"
-                               size="mini">复制链接
+                        data-clipboard-action="copy"
+                        data-clipboard-target="#target"
+                        size="mini">复制链接
                     </el-button>
                 </template>
             </el-alert>
@@ -123,33 +124,33 @@
                 </el-form-item>
             </el-form>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        fixed
-                        prop="id"
-                        label="ID"
-                        width="80">
+                    fixed
+                    prop="id"
+                    label="ID"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        prop="nickname"
-                        label="昵称">
+                    prop="nickname"
+                    label="昵称">
                 </el-table-column>
                 <el-table-column
-                        prop="username"
-                        label="用户名">
+                    prop="username"
+                    label="用户名">
                 </el-table-column>
                 <el-table-column
-                        prop="created_at"
-                        label="添加日期"
-                        width="220">
+                    prop="created_at"
+                    label="添加日期"
+                    width="220">
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="260">
+                    label="操作"
+                    fixed="right"
+                    width="260">
                     <template slot-scope="scope">
                         <el-button type="text" @click="edit(scope.row.id)" size="mini" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -276,7 +277,9 @@
                     inputPattern: /\S+/,
                     inputErrorMessage: '请输入新密码',
                     inputType: 'password',
-                }).then(({value}) => {
+                }).then(({
+                    value
+                }) => {
                     request({
                         params: {
                             r: 'mall/role-user/edit-password',
@@ -321,7 +324,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
             this.route();
         }
@@ -330,11 +333,11 @@
     var clipboard = new Clipboard('#copy_btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
 </script>

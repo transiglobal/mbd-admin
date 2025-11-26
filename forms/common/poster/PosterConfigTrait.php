@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -15,11 +16,12 @@ trait PosterConfigTrait
 {
     public function getAll(): array
     {
-        return array_merge($this->getGoods()
-            , $this->getUser()
-            , $this->getQrcode()
-            , $this->getExtra()
-            , $this->getPlugin()
+        return array_merge(
+            $this->getGoods(),
+            $this->getUser(),
+            $this->getQrcode(),
+            $this->getExtra(),
+            $this->getPlugin()
         );
     }
 
@@ -130,7 +132,7 @@ trait PosterConfigTrait
                     $data[$key] = $item . 'rpx';
                 }
             }
-            if($key === 'font') {
+            if ($key === 'font') {
                 $data['font-size']  = $data[$key];
                 unset($data['font']);
             }

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -26,8 +27,10 @@
         overflow: auto;
     }
 
-    .show-box::-webkit-scrollbar { /*滚动条整体样式*/
-        width: 1px; /*高宽分别对应横竖滚动条的尺寸*/
+    .show-box::-webkit-scrollbar {
+        /*滚动条整体样式*/
+        width: 1px;
+        /*高宽分别对应横竖滚动条的尺寸*/
     }
 
     .module-box {
@@ -137,7 +140,7 @@
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>首页布局设置</span>
@@ -153,24 +156,24 @@
                         <draggable v-model="list" id="box" :options="{group:'people'}">
                             <div v-for="(item, index) in list" style="position: relative;cursor: move;">
                                 <img :style="{'width': '100%','height': ''+ item.height +''}"
-                                     :src="modules[item.key].bg_url">
+                                    :src="modules[item.key].bg_url">
                                 <div v-if="item.name" class="module-name">{{item.name}}</div>
                                 <el-tooltip effect="dark" content="删除" placement="top">
                                     <img style="height: 20px;width: 20px;" @click="moduleDestroy(index)"
-                                         :src="icon_destroy" class="module-icon">
+                                        :src="icon_destroy" class="module-icon">
                                 </el-tooltip>
                                 <el-tooltip effect="dark" content="编辑" placement="top">
                                     <img style="height: 20px;width: 20px;" @click="openDialogForm(item, index)"
-                                         v-if="item.key === 'video'"
-                                         :src="icon_edit"
-                                         class="module-icon module-icon-edit">
+                                        v-if="item.key === 'video'"
+                                        :src="icon_edit"
+                                        class="module-icon module-icon-edit">
                                 </el-tooltip>
                             </div>
                         </draggable>
                     </div>
                 </div>
                 <el-card shadow="never" body-style="padding: 0"
-                         style="height: 100%;position: relative;width: 100%;overflow: visible;margin-bottom: 70px">
+                    style="height: 100%;position: relative;width: 100%;overflow: visible;margin-bottom: 70px">
                     <el-tabs v-model="activeName">
                         <template v-for="item in option">
                             <el-tab-pane :label="item.name" :name="item.key">
@@ -179,7 +182,7 @@
                                         <div class="name-box" flex="main:center cross:center">{{item.name}}</div>
                                         <div flex="dir:left box:mean" class="edit-box">
                                             <div @click="moduleAdd(item,'add')" flex="main:center cross:center"
-                                                 class="edit-box">
+                                                class="edit-box">
                                                 <div style="height: 33px;width: 33px;border-radius: 50%;background-color: #EEF9F1;color: #80C269;
                                             text-align: center;line-height: 33px;">
                                                     <el-tooltip :disabled="dialogFormVisible" effect="dark" content="添加" placement="top">
@@ -209,7 +212,7 @@
 
 
         <el-dialog class="edit" title="编辑" :visible.sync="dialogFormVisible"
-                   :class="dialogForm.key === 'notice' ? 'dialog-width' : ''" :before-close="formClose">
+            :class="dialogForm.key === 'notice' ? 'dialog-width' : ''" :before-close="formClose">
             <el-form @submit.native.prevent :model="dialogForm" :rules="dialogRule" ref="dialogForm" label-width="150px" size="small">
                 <template v-if="dialogForm.key === 'notice'">
                     <el-form-item label-width="120px" label="公告名称" prop="notice_name">
@@ -220,20 +223,20 @@
                     </el-form-item>
                     <el-form-item label-width="120px" label="公告背景色" prop="notice_bg_color">
                         <el-color-picker
-                                @active-change="noticeBgColorChange"
-                                style="margin-left: 20px;"
-                                color-format="rgb"
-                                v-model="dialogForm.notice_bg_color"
-                                :predefine="predefineColors">
+                            @active-change="noticeBgColorChange"
+                            style="margin-left: 20px;"
+                            color-format="rgb"
+                            v-model="dialogForm.notice_bg_color"
+                            :predefine="predefineColors">
                         </el-color-picker>
                     </el-form-item>
                     <el-form-item label-width="120px" label="公告文字颜色" prop="notice_text_color">
                         <el-color-picker
-                                @active-change="noticeTextColorChange"
-                                style="margin-left: 20px;"
-                                color-format="rgb"
-                                v-model="dialogForm.notice_text_color"
-                                :predefine="predefineColors">
+                            @active-change="noticeTextColorChange"
+                            style="margin-left: 20px;"
+                            color-format="rgb"
+                            v-model="dialogForm.notice_text_color"
+                            :predefine="predefineColors">
                         </el-color-picker>
                     </el-form-item>
                     <el-form-item label-width="120px" label="图标" prop="notice_url">
@@ -243,9 +246,9 @@
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.notice_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.notice_url">
                         </app-image>
                     </el-form-item>
                 </template>
@@ -254,39 +257,39 @@
                     <el-form-item label-width="120px" label="专题显示数量" prop="topic_num">
                         <el-select v-model="dialogForm.topic_num" placeholder="请选择">
                             <el-option
-                                    v-for="item in topicOptions"
-                                    :key="item.value"
-                                    :label="item.label"
-                                    :value="item.value">
+                                v-for="item in topicOptions"
+                                :key="item.value"
+                                :label="item.label"
+                                :value="item.value">
                             </el-option>
                         </el-select>
                     </el-form-item>
                     <el-form-item label-width="120px" v-if="dialogForm.topic_num == 1" label="图标(1个专题)" prop="topic_url">
                         <app-attachment :multiple="false" :max="1" @selected="topicUrl">
                             <el-tooltip effect="dark"
-                                        content="建议尺寸104*32"
-                                        placement="top">
+                                content="建议尺寸104*32"
+                                placement="top">
                                 <el-button size="mini">选择文件</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.topic_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.topic_url">
                         </app-image>
                     </el-form-item>
                     <el-form-item label-width="120px" v-if="dialogForm.topic_num == 2" label="图标(2个专题)" prop="topic_url_2">
                         <app-attachment :multiple="false" :max="1" @selected="topicUrl_2">
                             <el-tooltip effect="dark"
-                                        content="'建议尺寸104*50"
-                                        placement="top">
+                                content="'建议尺寸104*50"
+                                placement="top">
                                 <el-button size="mini">选择文件</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.topic_url_2">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.topic_url_2">
                         </app-image>
                     </el-form-item>
                     <el-form-item label-width="120px" label="专题标签" prop="label_url">
@@ -296,9 +299,9 @@
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.label_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.label_url">
                         </app-image>
                     </el-form-item>
 
@@ -312,9 +315,9 @@
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.coupon_not_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.coupon_not_url">
                         </app-image>
                     </el-form-item>
                     <el-form-item label="已领取图" prop="coupon_url">
@@ -324,9 +327,9 @@
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.coupon_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.coupon_url">
                         </app-image>
                     </el-form-item>
                 </template>
@@ -336,7 +339,7 @@
                             <template slot="append">
                                 <app-attachment :multiple="false" :max="1" type="video" @selected="videoUrl">
                                     <el-tooltip class="item" effect="dark" placement="top">
-                                        <div slot="content">支持格式mp4;支持编码H.264;<br/>视频大小不能超过50 M</div>
+                                        <div slot="content">支持格式mp4;支持编码H.264;<br />视频大小不能超过50 M</div>
                                         <el-button size="mini">选择文件</el-button>
                                     </el-tooltip>
                                 </app-attachment>
@@ -353,9 +356,9 @@
                             </el-tooltip>
                         </app-attachment>
                         <app-image width="80px"
-                                   height="80px"
-                                   mode="aspectFill"
-                                   :src="dialogForm.video_pic_url">
+                            height="80px"
+                            mode="aspectFill"
+                            :src="dialogForm.video_pic_url">
                         </app-image>
                     </el-form-item>
                 </template>
@@ -394,7 +397,8 @@
             let min_number = (rule, value, callback) => {
                 if (value > 20) {
                     callback(new Error('商品数不得大于20'));
-                } if (value < 1) {
+                }
+                if (value < 1) {
                     callback(new Error('商品数需大于0'));
                 } else {
                     callback();
@@ -413,46 +417,76 @@
 
                 dialogForm: {},
                 dialogRule: {
-                    goods_num: [
-                        {required: true, message: '请输入商品数', trigger: 'change'},
-                        { validator: min_number, trigger: 'change' },
+                    goods_num: [{
+                            required: true,
+                            message: '请输入商品数',
+                            trigger: 'change'
+                        },
+                        {
+                            validator: min_number,
+                            trigger: 'change'
+                        },
                     ],
-                    notice_name: [
-                        {required: true, message: '请输入公告名称', trigger: 'change'},
-                    ],
-                    notice_url: [
-                        {required: true, message: '请选择公告图片', trigger: 'change'},
-                    ],
-                    notice_content: [
-                        {required: true, message: '请选择公告内容', trigger: 'change'},
-                    ],
-                    notice_text_color: [
-                        {required: true, message: '请选择文字颜色', trigger: 'change'},
-                    ],
-                    notice_bg_color: [
-                        {required: true, message: '请选择背景颜色', trigger: 'change'},
-                    ],
-                    topic_url: [
-                        {required: true, message: '请选择专题图标', trigger: 'change'},
-                    ],
-                    topic_url_2: [
-                        {required: true, message: '请选择专题图标', trigger: 'change'},
-                    ],
-                    label_url: [
-                        {required: true, message: '请选择专题标签', trigger: 'change'},
-                    ],
-                    coupon_not_url: [
-                        {required: true, message: '请选择未领取图', trigger: 'change'},
-                    ],
-                    coupon_url: [
-                        {required: true, message: '请选择已领取图标', trigger: 'change'},
-                    ],
-                    video_url: [
-                        {required: true, message: '请选择视频文件', trigger: 'change'},
-                    ],
-                    video_pic_url: [
-                        {required: true, message: '请选择视频封面图片', trigger: 'change'},
-                    ],
+                    notice_name: [{
+                        required: true,
+                        message: '请输入公告名称',
+                        trigger: 'change'
+                    }, ],
+                    notice_url: [{
+                        required: true,
+                        message: '请选择公告图片',
+                        trigger: 'change'
+                    }, ],
+                    notice_content: [{
+                        required: true,
+                        message: '请选择公告内容',
+                        trigger: 'change'
+                    }, ],
+                    notice_text_color: [{
+                        required: true,
+                        message: '请选择文字颜色',
+                        trigger: 'change'
+                    }, ],
+                    notice_bg_color: [{
+                        required: true,
+                        message: '请选择背景颜色',
+                        trigger: 'change'
+                    }, ],
+                    topic_url: [{
+                        required: true,
+                        message: '请选择专题图标',
+                        trigger: 'change'
+                    }, ],
+                    topic_url_2: [{
+                        required: true,
+                        message: '请选择专题图标',
+                        trigger: 'change'
+                    }, ],
+                    label_url: [{
+                        required: true,
+                        message: '请选择专题标签',
+                        trigger: 'change'
+                    }, ],
+                    coupon_not_url: [{
+                        required: true,
+                        message: '请选择未领取图',
+                        trigger: 'change'
+                    }, ],
+                    coupon_url: [{
+                        required: true,
+                        message: '请选择已领取图标',
+                        trigger: 'change'
+                    }, ],
+                    video_url: [{
+                        required: true,
+                        message: '请选择视频文件',
+                        trigger: 'change'
+                    }, ],
+                    video_pic_url: [{
+                        required: true,
+                        message: '请选择视频封面图片',
+                        trigger: 'change'
+                    }, ],
                 },
                 dialogFormVisible: false,
                 dialogFormType: '',
@@ -495,8 +529,7 @@
                     '#ff4544'
                 ],
 
-                topicOptions: [
-                    {
+                topicOptions: [{
                         label: '1个',
                         value: '1',
                     },
@@ -547,18 +580,18 @@
                     self.cardLoading = false;
                     if (e.data.code == 0) {
                         let data = e.data.data.detail;
-                        data.forEach(function (item, index) {
+                        data.forEach(function(item, index) {
                             self.moduleAdd(item);
-                            if(item.key != 'video') {
-                                for(let list of self.option) {
-                                    for(let index in list.list) {
-                                        if(list.list[index].key == item.key && (item.is_edit == 1 || list.name == '插件')) {
-                                            if(list.name == '插件' && list.list[index].key != 'mch') {
+                            if (item.key != 'video') {
+                                for (let list of self.option) {
+                                    for (let index in list.list) {
+                                        if (list.list[index].key == item.key && (item.is_edit == 1 || list.name == '插件')) {
+                                            if (list.name == '插件' && list.list[index].key != 'mch') {
                                                 item.is_edit = 1;
                                                 item.goods_num = !item.goods_num ? 10 : item.goods_num;
                                                 item.style = !item.style ? '1' : item.style;
                                             }
-                                            list.list.splice(index,1,item);
+                                            list.list.splice(index, 1, item);
                                         }
                                     }
                                 }
@@ -653,7 +686,7 @@
                     return;
                 }
                 if (obj) {
-                    setTimeout(function () {
+                    setTimeout(function() {
                         let div = document.getElementsByClassName('show-box')[0];
                         div.scrollTop = div.scrollHeight;
                     }, 500)
@@ -666,22 +699,22 @@
             openDialogForm(item, index) {
                 let self = this;
                 console.log(item)
-                if(index > -1) {
+                if (index > -1) {
                     self.dialogFormVisible = true;
                     self.listIndex = index;
                     self.dialogForm = JSON.parse(JSON.stringify(item));
-                }else {
+                } else {
                     let idx = -1;
-                    for(let index in self.list) {
-                        if(self.list[index].key == item.key) {
+                    for (let index in self.list) {
+                        if (self.list[index].key == item.key) {
                             idx = index;
                             break;
                         }
                     }
                     self.dialogFormVisible = true;
-                    if(idx > 0) {
+                    if (idx > 0) {
                         self.dialogForm = JSON.parse(JSON.stringify(self.list[idx]));
-                    }else {
+                    } else {
                         self.dialogForm = JSON.parse(JSON.stringify(item));
                     }
                 }
@@ -693,30 +726,30 @@
                     if (valid) {
                         let obj = {};
                         obj = JSON.parse(JSON.stringify(self.dialogForm));
-                        if(obj.key != 'video') {
-                            for(let item of self.option) {
-                                if(this.activeName == item.key) {
-                                    for(let idx in item.list) {
-                                        if(item.list[idx].key == obj.key) {
+                        if (obj.key != 'video') {
+                            for (let item of self.option) {
+                                if (this.activeName == item.key) {
+                                    for (let idx in item.list) {
+                                        if (item.list[idx].key == obj.key) {
                                             obj.edited = true;
-                                            item.list.splice(idx,1,obj);
+                                            item.list.splice(idx, 1, obj);
                                         }
                                     }
                                 }
                             }
-                            for(let index in self.list) {
-                                if(self.list[index].key == obj.key) {
-                                    self.list.splice(index,1,obj);
+                            for (let index in self.list) {
+                                if (self.list[index].key == obj.key) {
+                                    self.list.splice(index, 1, obj);
                                 }
                             }
-                        }else {
+                        } else {
                             self.list[self.listIndex] = obj;
                         }
                         self.dialogFormVisible = false;
                         self.listIndex = -1;
                         self.dialogForm = {};
                         if (obj) {
-                            setTimeout(function () {
+                            setTimeout(function() {
                                 let div = document.getElementsByClassName('show-box')[0];
                                 div.scrollTop = div.scrollHeight;
                                 self.$refs.dialogForm.clearValidate();
@@ -736,7 +769,7 @@
                 this.dialogForm.notice_text_color = e;
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getOption();
         }
     });

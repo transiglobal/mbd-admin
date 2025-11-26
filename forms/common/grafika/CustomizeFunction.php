@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -25,7 +26,7 @@ trait CustomizeFunction
         $code_path = self::saveTempImage($code['file_path']);
         if ($option['qr_code']['type'] == 1) {
             $margin = in_array(\Yii::$app->appPlatform, [APP_PLATFORM_WECHAT, APP_PLATFORM_MOBILE]) ? 30 : 10;
-            if($params[1] == 375){
+            if ($params[1] == 375) {
                 $margin = 50;
             }
             $code_path = self::wechatCode($code_path, $model->temp_path, $margin);

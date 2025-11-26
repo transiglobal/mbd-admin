@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -41,8 +42,14 @@ class MchEditForm extends Model
         return [
             [['mch_common_cat_id', 'address',], 'required'],
             [['mch_common_cat_id', 'id', 'is_open', 'open_type', 'is_auto_open'], 'integer'],
-            [['mobile', 'logo', 'latitude_longitude',
-                'description', 'scope', 'service_mobile'], 'string', 'max' => 255],
+            [[
+                'mobile',
+                'logo',
+                'latitude_longitude',
+                'description',
+                'scope',
+                'service_mobile'
+            ], 'string', 'max' => 255],
             [['realname', 'wechat', 'name', 'auto_open_time'], 'string', 'max' => 65],
             [['bg_pic_url', 'week_list', 'time_list'], 'safe']
         ];
@@ -137,7 +144,7 @@ class MchEditForm extends Model
         if ($this->is_open == 1 && $this->open_type == 2 && empty($this->week_list)) {
             throw new \Exception('请选择营业星期');
         }
-            
+
         if ($this->latitude_longitude) {
             $arr = explode(',', $this->latitude_longitude);
             if (count($arr) != 2) {

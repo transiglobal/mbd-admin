@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-setting-index');
@@ -21,6 +22,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         top: 3px;
         left: 90px;
     }
+
     .mobile-box {
         width: 400px;
         height: 740px;
@@ -33,6 +35,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         float: left;
         margin-right: 1rem;
     }
+
     .mobile-box .show-box {
         height: 606px;
         width: 375px;
@@ -40,8 +43,10 @@ require __DIR__ . '/template/dothing/plugin.php';
         font-size: 12px;
     }
 
-    .show-box::-webkit-scrollbar { /*滚动条整体样式*/
-        width: 1px; /*高宽分别对应横竖滚动条的尺寸*/
+    .show-box::-webkit-scrollbar {
+        /*滚动条整体样式*/
+        width: 1px;
+        /*高宽分别对应横竖滚动条的尺寸*/
     }
 
     .new-mobile-box {
@@ -52,12 +57,16 @@ require __DIR__ . '/template/dothing/plugin.php';
         margin-right: 10px;
     }
 
-    .new-mobile-box::-webkit-scrollbar { /*滚动条整体样式*/
-        width: 1px; /*高宽分别对应横竖滚动条的尺寸*/
+    .new-mobile-box::-webkit-scrollbar {
+        /*滚动条整体样式*/
+        width: 1px;
+        /*高宽分别对应横竖滚动条的尺寸*/
     }
 
-    .show-box::-webkit-scrollbar { /*滚动条整体样式*/
-        width: 1px; /*高宽分别对应横竖滚动条的尺寸*/
+    .show-box::-webkit-scrollbar {
+        /*滚动条整体样式*/
+        width: 1px;
+        /*高宽分别对应横竖滚动条的尺寸*/
     }
 
     .order-box {
@@ -151,7 +160,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         padding: 0 8px 8px;
     }
 
-    .account-box > div {
+    .account-box>div {
         background-color: #fff;
         border-radius: 4px;
         padding: 8px 0;
@@ -165,7 +174,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         margin-bottom: 8px;
     }
 
-    .order-bar-box > div {
+    .order-bar-box>div {
         background-color: #fff;
         border-radius: 8px;
         height: 100%;
@@ -177,7 +186,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         padding: 0 8px;
     }
 
-    .mobile-menus-box > div {
+    .mobile-menus-box>div {
         background-color: #fff;
         border-radius: 8px;
         height: 100%;
@@ -304,9 +313,9 @@ require __DIR__ . '/template/dothing/plugin.php';
         height: 24px;
         width: 24px;
     }
-    .address-text {
 
-    }
+    .address-text {}
+
     .mobile-framework {
         position: relative;
         width: 375px;
@@ -359,6 +368,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         -moz-transform-origin: top left;
         font-size: 28px;
     }
+
     .mobile-framework .diy-component-preview {
         del-cursor: pointer;
         position: relative;
@@ -367,6 +377,7 @@ require __DIR__ . '/template/dothing/plugin.php';
         -moz-transform-origin: top left;
         font-size: 28px;
     }
+
     @-moz-document url-prefix() {
         .mobile-framework .diy-component-preview {
             cursor: pointer;
@@ -379,6 +390,7 @@ require __DIR__ . '/template/dothing/plugin.php';
             margin-bottom: auto;
         }
     }
+
     .table-body .el-table__body-wrapper {
         overflow: auto;
     }
@@ -386,16 +398,15 @@ require __DIR__ . '/template/dothing/plugin.php';
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span v-if="id == 0 && !newCreate">用户中心设置</span>
                 <el-breadcrumb v-else separator="/">
                     <el-breadcrumb-item>
                         <span
-                                style="color: #409EFF;cursor: pointer"
-                                @click="$navigate({r:'mall/user-center/setting'})"
-                        >用户中心设置</span>
+                            style="color: #409EFF;cursor: pointer"
+                            @click="$navigate({r:'mall/user-center/setting'})">用户中心设置</span>
                     </el-breadcrumb-item>
                     <el-breadcrumb-item>{{id > 0 ? '编辑':'新增'}}</el-breadcrumb-item>
                 </el-breadcrumb>
@@ -410,46 +421,46 @@ require __DIR__ . '/template/dothing/plugin.php';
                     <div class="show-box">
                         <div class="top-box">
                             <div :style="{'background-image':'url('+ruleForm.top_pic_url+')'}"
-                                 class="topic-style top-style-1"
-                                 flex="dir:left main:justify cross:center" v-if="ruleForm.top_style == 1">
+                                class="topic-style top-style-1"
+                                flex="dir:left main:justify cross:center" v-if="ruleForm.top_style == 1">
                                 <div flex="cross:center">
                                     <div class="head"></div>
                                     <span style="margin-left: 10px;"
-                                          :style="{color: ruleForm.user_name_color}">用户昵称</span>
+                                        :style="{color: ruleForm.user_name_color}">用户昵称</span>
                                 </div>
                                 <div flex="dir:left cross:center" class="address" v-if="ruleForm.address.status == 1"
-                                     :style="{background: ruleForm.address.bg_color}"
+                                    :style="{background: ruleForm.address.bg_color}"
                                     style="padding: 4.5px 5px;border-radius:25px 0 0 25px;">
                                     <div class="address-icon" :style="{backgroundImage: `url(${ruleForm.address.pic_url})`}"></div>
                                     <div class="address-text" style="margin:0 6px"
-                                         :style="{color: ruleForm.address.text_color}">收货地址</div>
+                                        :style="{color: ruleForm.address.text_color}">收货地址</div>
                                 </div>
                             </div>
 
                             <div :style="{'background-image':'url('+ruleForm.top_pic_url+')'}"
-                                 class="topic-style top-style-2"
-                                 flex="main:center cross:center dir:top"
-                                 v-if="ruleForm.top_style == 2">
+                                class="topic-style top-style-2"
+                                flex="main:center cross:center dir:top"
+                                v-if="ruleForm.top_style == 2">
                                 <div class="head"></div>
                                 <span :style="{color: ruleForm.user_name_color}">用户昵称</span>
                             </div>
 
                             <div :style="{'background-image':'url('+ruleForm.top_pic_url+')'}"
-                                 class="topic-style top-style-3"
-                                 flex="main:center cross:center"
-                                 v-if="ruleForm.top_style == 3">
+                                class="topic-style top-style-3"
+                                flex="main:center cross:center"
+                                v-if="ruleForm.top_style == 3">
                                 <div class="center-box"
-                                     :style="{'background-image': 'url('+ruleForm.style_bg_pic_url+')'}"
-                                     style="background-size: 100%;background-repeat:no-repeat;background-position: center"
-                                     flex="dir:left cross:center">
+                                    :style="{'background-image': 'url('+ruleForm.style_bg_pic_url+')'}"
+                                    style="background-size: 100%;background-repeat:no-repeat;background-position: center"
+                                    flex="dir:left cross:center">
                                     <div class="head"></div>
                                     <span style="margin-left: 10px;"
-                                          :style="{color: ruleForm.user_name_color}">用户昵称</span>
+                                        :style="{color: ruleForm.user_name_color}">用户昵称</span>
                                     <div style="margin-left: auto" v-if="ruleForm.address.status == 1">
                                         <div flex="dir:top cross:center" class="address">
                                             <div class="address-icon" :style="{backgroundImage: `url(${ruleForm.address.pic_url})`}"></div>
                                             <div class="address-text" style="margin-top: 3px"
-                                                 :style="{color: ruleForm.address.text_color}">收货地址</div>
+                                                :style="{color: ruleForm.address.text_color}">收货地址</div>
                                         </div>
                                     </div>
                                 </div>
@@ -458,7 +469,7 @@ require __DIR__ . '/template/dothing/plugin.php';
                         <div v-if="ruleForm.is_foot_bar_status == 1" class="foot-box" flex="main:center cross:center">
                             <div flex="main:center" class="foot-box-item" v-for="item in ruleForm.foot_bar">
                                 <app-image style="margin-top: 33px;" width="20px" height="20px" mode="aspectFill"
-                                           :src="item.icon_url"></app-image>
+                                    :src="item.icon_url"></app-image>
                                 <div class="foot-box-info">
                                     <div class="foot-box-num">0</div>
                                     <div>{{item.name}}</div>
@@ -470,14 +481,14 @@ require __DIR__ . '/template/dothing/plugin.php';
                             <div flex="dir:left box:mean">
                                 <!-- 积分 -->
                                 <div style="padding: 5px 0;border-right: 1px solid #e2e2e2;"
-                                     flex="main:center cross:center dir:top">
+                                    flex="main:center cross:center dir:top">
                                     <div style="color: #ffbb43;">0</div>
                                     <app-ellipsis style="margin-top: 5px;" :line="1">
                                         <app-image style="display: inline-block"
-                                                   width="10px"
-                                                   height="10px"
-                                                   mode="aspectFill"
-                                                   :src="ruleForm.account_bar && ruleForm.account_bar.integral ? ruleForm.account_bar.integral.icon : ''">
+                                            width="10px"
+                                            height="10px"
+                                            mode="aspectFill"
+                                            :src="ruleForm.account_bar && ruleForm.account_bar.integral ? ruleForm.account_bar.integral.icon : ''">
                                         </app-image>
                                         {{ruleForm.account_bar && ruleForm.account_bar.integral ?
                                         ruleForm.account_bar.integral.text : '积分'}}
@@ -485,14 +496,14 @@ require __DIR__ . '/template/dothing/plugin.php';
                                 </div>
                                 <!-- 余额 -->
                                 <div style="padding: 5px 0;border-right: 1px solid #e2e2e2;"
-                                     flex="main:center cross:center dir:top">
+                                    flex="main:center cross:center dir:top">
                                     <div style="color: #ffbb43;">0</div>
                                     <app-ellipsis style="margin-top: 5px;" :line="1">
                                         <app-image style="display: inline-block"
-                                                   width="10px"
-                                                   height="10px"
-                                                   mode="aspectFill"
-                                                   :src="ruleForm.account_bar && ruleForm.account_bar.balance ? ruleForm.account_bar.balance.icon : ''">
+                                            width="10px"
+                                            height="10px"
+                                            mode="aspectFill"
+                                            :src="ruleForm.account_bar && ruleForm.account_bar.balance ? ruleForm.account_bar.balance.icon : ''">
                                         </app-image>
                                         {{ruleForm.account_bar && ruleForm.account_bar.balance ?
                                         ruleForm.account_bar.balance.text : '余额'}}
@@ -500,14 +511,14 @@ require __DIR__ . '/template/dothing/plugin.php';
                                 </div>
                                 <!-- 优惠券 -->
                                 <div style="padding: 5px 0;border-right: 1px solid #e2e2e2;"
-                                     flex="main:center cross:center dir:top">
+                                    flex="main:center cross:center dir:top">
                                     <div style="color: #ffbb43;">0</div>
                                     <app-ellipsis style="margin-top: 5px;" :line="1">
                                         <app-image style="display: inline-block"
-                                                   width="10px"
-                                                   height="10px"
-                                                   mode="aspectFill"
-                                                   :src="ruleForm.account_bar && ruleForm.account_bar.coupon ? ruleForm.account_bar.coupon.icon : ''">
+                                            width="10px"
+                                            height="10px"
+                                            mode="aspectFill"
+                                            :src="ruleForm.account_bar && ruleForm.account_bar.coupon ? ruleForm.account_bar.coupon.icon : ''">
                                         </app-image>
                                         {{ruleForm.account_bar && ruleForm.account_bar.coupon ?
                                         ruleForm.account_bar.coupon.text : '优惠券'}}
@@ -518,10 +529,10 @@ require __DIR__ . '/template/dothing/plugin.php';
                                     <div style="color: #ffbb43;">0</div>
                                     <app-ellipsis style="margin-top: 5px;" :line="1">
                                         <app-image style="display: inline-block"
-                                                   width="10px"
-                                                   height="10px"
-                                                   mode="aspectFill"
-                                                   :src="ruleForm.account_bar && ruleForm.account_bar.card ? ruleForm.account_bar.card.icon : ''">
+                                            width="10px"
+                                            height="10px"
+                                            mode="aspectFill"
+                                            :src="ruleForm.account_bar && ruleForm.account_bar.card ? ruleForm.account_bar.card.icon : ''">
                                         </app-image>
                                         {{ruleForm.account_bar && ruleForm.account_bar.card ?
                                         ruleForm.account_bar.card.text : '卡券'}}
@@ -537,12 +548,12 @@ require __DIR__ . '/template/dothing/plugin.php';
                                     <div style="color: #999999">查看更多></div>
                                 </div>
                                 <div flex="dir:left box:mean"
-                                     style="margin: 10px 0;padding-bottom: 10px">
+                                    style="margin: 10px 0;padding-bottom: 10px">
                                     <div v-for="item in ruleForm.order_bar" flex="main:center cross:center dir:top">
                                         <app-image width="30px"
-                                                   height="30px"
-                                                   mode="aspectFill"
-                                                   :src="item.icon_url">
+                                            height="30px"
+                                            mode="aspectFill"
+                                            :src="item.icon_url">
                                         </app-image>
                                         <app-ellipsis style="margin-top: 5px;" :line="1">{{item.name}}</app-ellipsis>
                                     </div>
@@ -551,15 +562,15 @@ require __DIR__ . '/template/dothing/plugin.php';
                         </div>
 
                         <div v-if="ruleForm.is_menu_status == 1 && ruleForm.menu_style == 1"
-                             class="mobile-menus-box">
+                            class="mobile-menus-box">
                             <div flex="dir:top">
                                 <div class="mobile-menu-title">{{ruleForm.menu_title}}</div>
                                 <div style="padding: 8px 16px" v-for="item in ruleForm.menus"
-                                     flex="dir:left cross:center">
+                                    flex="dir:left cross:center">
                                     <app-image width="25px"
-                                               height="25px"
-                                               mode="aspectFill"
-                                               :src="item.icon_url">
+                                        height="25px"
+                                        mode="aspectFill"
+                                        :src="item.icon_url">
                                     </app-image>
                                     <app-ellipsis style="margin-left: 10px;" :line="1">{{item.name}}</app-ellipsis>
                                 </div>
@@ -567,17 +578,17 @@ require __DIR__ . '/template/dothing/plugin.php';
                         </div>
 
                         <div v-if="ruleForm.is_menu_status == 1 && ruleForm.menu_style == 2"
-                             class="mobile-menus-box">
+                            class="mobile-menus-box">
                             <div class="mobile-menu-title">{{ruleForm.menu_title}}</div>
                             <div flex="wrap:wrap">
                                 <div v-for="item in ruleForm.menus"
-                                     style="width: 25%;margin-bottom: 18px"
-                                     flex="cross:center main:center dir:top">
+                                    style="width: 25%;margin-bottom: 18px"
+                                    flex="cross:center main:center dir:top">
                                     <app-image width="25px"
-                                               height="25px"
-                                               style="margin-bottom: 8px"
-                                               mode="aspectFill"
-                                               :src="item.icon_url">
+                                        height="25px"
+                                        style="margin-bottom: 8px"
+                                        mode="aspectFill"
+                                        :src="item.icon_url">
                                     </app-image>
                                     <app-ellipsis :line="1">{{item.name}}</app-ellipsis>
                                 </div>
@@ -587,17 +598,17 @@ require __DIR__ . '/template/dothing/plugin.php';
                 </div>
                 <div v-else class="new-mobile-box">
                     <div class="mobile-framework" style="height: 705px;">
-                    <div class="mobile-framework-header"
-                         flex="dir:left main:center"
-                         style="color: #242424;">
-<!--                         <div flex="cross:center">
+                        <div class="mobile-framework-header"
+                            flex="dir:left main:center"
+                            style="color: #242424;">
+                            <!--                         <div flex="cross:center">
                             <div style="font-size: 15px;font-weight: bold">
                                 用户中心
                             </div>
                         </div> -->
-                    </div>
+                        </div>
                         <div id="mobile-framework-body" class="mobile-framework-body"
-                                 :style="'background-color:'+ bg.backgroundColor+';background-image:url('+bg.backgroundPicUrl+');background-size:'+bg.backgroundWidth+'% '+bg.backgroundHeight+'%;background-repeat:'+bg.repeatText+';background-position:'+bg.positionText">
+                            :style="'background-color:'+ bg.backgroundColor+';background-image:url('+bg.backgroundPicUrl+');background-size:'+bg.backgroundWidth+'% '+bg.backgroundHeight+'%;background-repeat:'+bg.repeatText+';background-position:'+bg.positionText">
                             <div v-for="(component, index) in components" :key="index">
                                 <p-user :bg="bg" v-if="component.id == 'user'" v-model="component.data"></p-user>
                                 <p-foot v-if="component.id == 'foot'" v-model="component.data"></p-foot>
@@ -635,41 +646,41 @@ require __DIR__ . '/template/dothing/plugin.php';
                             <el-table-column label="用户端">
                                 <template slot-scope="scope">
                                     <img style="margin: 0 3px;width: 24px;height: 24px;"
-                                         v-for="item in scope.row.platform" :key="item.icon" :src="item.icon" alt="">
+                                        v-for="item in scope.row.platform" :key="item.icon" :src="item.icon" alt="">
                                 </template>
                             </el-table-column>
                             <el-table-column label="操作" fixed="right" width="240">
                                 <template slot-scope="scope">
                                     <el-tooltip v-if="activeName == 'all'" class="item" effect="dark" content="编辑"
-                                                placement="top">
+                                        placement="top">
                                         <el-button circle type="text" size="mini" @click="$navigate({r: 'mall/user-center/detail', id:scope.row.id})">
                                             <img src="statics/img/mall/edit.png" alt="">
                                         </el-button>
                                     </el-tooltip>
                                     <el-tooltip v-if="activeName == 'all'" class="item" effect="dark" content="设置用户端"
-                                                placement="top">
+                                        placement="top">
                                         <el-button circle type="text" size="mini" @click="settingIndex(scope.row)">
                                             <img src="statics/img/plugins/setting.png" alt="">
                                         </el-button>
                                     </el-tooltip>
                                     <el-tooltip v-if="activeName == 'all'" class="item" effect="dark" content="移入回收站"
-                                                placement="top">
+                                        placement="top">
                                         <el-button circle type="text" size="mini"
-                                                   @click="toOperate(scope.row, 'recycle')">
+                                            @click="toOperate(scope.row, 'recycle')">
                                             <img src="statics/img/mall/del.png" alt="">
                                         </el-button>
                                     </el-tooltip>
                                     <el-tooltip v-if="activeName == 'recycle'" class="item" effect="dark" content="恢复"
-                                                placement="top">
+                                        placement="top">
                                         <el-button circle type="text" size="mini"
-                                                   @click="toOperate(scope.row, 'resume')">
+                                            @click="toOperate(scope.row, 'resume')">
                                             <img src="statics/img/mall/order/renew.png" alt="">
                                         </el-button>
                                     </el-tooltip>
                                     <el-tooltip v-if="activeName == 'recycle'" class="item" effect="dark" content="删除"
-                                                placement="top">
+                                        placement="top">
                                         <el-button circle type="text" size="mini"
-                                                   @click="toOperate(scope.row, 'delete')">
+                                            @click="toOperate(scope.row, 'delete')">
                                             <img src="statics/img/mall/del.png" alt="">
                                         </el-button>
                                     </el-tooltip>
@@ -679,17 +690,17 @@ require __DIR__ . '/template/dothing/plugin.php';
                         <div flex="main:right cross:center" style="margin-top: 20px;">
                             <div v-if="pagination && pagination.page_count > 0">
                                 <el-pagination
-                                        @current-change="changePage"
-                                        background
-                                        :current-page="pagination.current_page"
-                                        layout="prev, pager, next, jumper"
-                                        :page-count="pagination.page_count">
+                                    @current-change="changePage"
+                                    background
+                                    :current-page="pagination.current_page"
+                                    layout="prev, pager, next, jumper"
+                                    :page-count="pagination.page_count">
                                 </el-pagination>
                             </div>
                         </div>
                     </div>
                 </div>
-<!--                 <div v-if="id > 0 || newCreate" class="form-body">
+                <!--                 <div v-if="id > 0 || newCreate" class="form-body">
                     <el-card shadow="never" style="margin-bottom: 20px;min-width:500px" body-style="padding-right:30%">
                         <div slot="header">
                             <span>名称设置</span>
@@ -954,7 +965,7 @@ require __DIR__ . '/template/dothing/plugin.php';
                     </el-card>
                 </div> -->
             </div>
-<!--             <el-button v-if="id > 0 || newCreate" class="button-item" :loading="btnLoading" type="primary"
+            <!--             <el-button v-if="id > 0 || newCreate" class="button-item" :loading="btnLoading" type="primary"
                        @click="store('ruleForm')" size="small">
                 保存
             </el-button>
@@ -965,8 +976,8 @@ require __DIR__ . '/template/dothing/plugin.php';
         </el-form>
 
         <app-setting-index title="设置用户端" :list="platform" :show="indexDialog" :loading="platformLoading" @cancel="cancel"
-                           @click="submitPlatform"></app-setting-index>
-<!--         <el-dialog
+            @click="submitPlatform"></app-setting-index>
+        <!--         <el-dialog
                 :title="dialogFormType == 4 ? '收藏栏编辑': dialogFormType == 2 ? '我的账户编辑' : dialogFormType == 3 ? '菜单栏编辑' : '订单栏编辑'"
                 :visible.sync="dialogFormVisible">
             <el-form @submit.native.prevent :model="dialogForm" label-width="120px" size="small">
@@ -1086,8 +1097,7 @@ require __DIR__ . '/template/dothing/plugin.php';
                         bg_color: '#ff4544',
                         text_color: '#FFFFFF'
                     },
-                    order_bar: [
-                        {
+                    order_bar: [{
                             id: 1,
                             name: '待付款',
                             icon_url: '',
@@ -1113,8 +1123,7 @@ require __DIR__ . '/template/dothing/plugin.php';
                             icon_url: '',
                         },
                     ],
-                    foot_bar: [
-                        {
+                    foot_bar: [{
                             id: 1,
                             name: '我的收藏',
                             icon_url: '',
@@ -1125,8 +1134,7 @@ require __DIR__ . '/template/dothing/plugin.php';
                             icon_url: '',
                         }
                     ],
-                    account: [
-                        {
+                    account: [{
                             id: 2,
                             name: '积分',
                             icon_url: '',
@@ -1162,15 +1170,21 @@ require __DIR__ . '/template/dothing/plugin.php';
                     },
                 },
                 rules: {
-                    top_pic_url: [
-                        {required: true, message: '请选择顶部背景图片', trigger: 'change'},
-                    ],
-                    member_pic_url: [
-                        {required: true, message: '请选择会员图标', trigger: 'change'},
-                    ],
-                    member_bg_pic_url: [
-                        {required: true, message: '请选择普通会员背景图', trigger: 'change'},
-                    ],
+                    top_pic_url: [{
+                        required: true,
+                        message: '请选择顶部背景图片',
+                        trigger: 'change'
+                    }, ],
+                    member_pic_url: [{
+                        required: true,
+                        message: '请选择会员图标',
+                        trigger: 'change'
+                    }, ],
+                    member_bg_pic_url: [{
+                        required: true,
+                        message: '请选择普通会员背景图',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -1373,16 +1387,15 @@ require __DIR__ . '/template/dothing/plugin.php';
                             self.name = e.data.data.detail.name;
                             self.isNew = e.data.data.detail.data ? true : false;
                             self.components = e.data.data.detail.data ? e.data.data.detail.data : [];
-                            if(self.isNew) {
-                                for(let item of self.components) {
-                                    if(item.id == 'background') {
+                            if (self.isNew) {
+                                for (let item of self.components) {
+                                    if (item.id == 'background') {
                                         self.bg = item.data;
                                     }
                                 }
-                            }else {
-                                if(!self.ruleForm.foot_bar) {
-                                    self.ruleForm.foot_bar = [
-                                        {
+                            } else {
+                                if (!self.ruleForm.foot_bar) {
+                                    self.ruleForm.foot_bar = [{
                                             id: 1,
                                             name: '我的收藏',
                                             icon_url: '',
@@ -1527,7 +1540,7 @@ require __DIR__ . '/template/dothing/plugin.php';
             //     })
             // },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

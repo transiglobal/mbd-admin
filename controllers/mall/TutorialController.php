@@ -1,9 +1,10 @@
 <?php
+
 /**
-* link: http://www.mgy.cn/
-* copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
-* author: xay
-*/
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
+ * author: xay
+ */
 
 namespace app\controllers\mall;
 
@@ -17,7 +18,7 @@ class TutorialController extends MallController
         $user = UserIdentity::findOne([
             'user_id' => \Yii::$app->user->id
         ]);
-  
+
         $form = new TutorialSettingForm();
         $form->attributes = \Yii::$app->request->get();
         $info = $form->get();

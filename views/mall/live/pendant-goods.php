@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -42,10 +43,10 @@
                 border
                 style="width: 100%">
                 <el-table-column
-                        width="80"
-                        prop="goodsId"
-                        label="商品ID"
-                        width="120">
+                    width="80"
+                    prop="goodsId"
+                    label="商品ID"
+                    width="120">
                 </el-table-column>
                 <el-table-column
                     label="商品名称"
@@ -67,19 +68,19 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="url"
-                        label="小程序路径">
+                    prop="url"
+                    label="小程序路径">
                 </el-table-column>
                 <el-table-column
-                        width="100"
-                        label="添加方式">
-                        <template slot-scope="scope">
-                            <el-tag v-if="scope.row.thirdPartyTag == 2">后台添加</el-tag>
-                            <el-tag v-else type="success">微信添加</el-tag>
-                        </template>
+                    width="100"
+                    label="添加方式">
+                    <template slot-scope="scope">
+                        <el-tag v-if="scope.row.thirdPartyTag == 2">后台添加</el-tag>
+                        <el-tag v-else type="success">微信添加</el-tag>
+                    </template>
                 </el-table-column>
                 <el-table-column
-                        width="100"
+                    width="100"
                     label="审核状态">
                     <template slot-scope="scope">
                         <el-tag v-if="status == 0" type="info">未审核</el-tag>
@@ -93,9 +94,9 @@
                     <template slot-scope="scope">
                         <template>
                             <el-button v-if="status != 1" @click="edit(scope.row)" type="text" circle size="mini">
-                            <el-tooltip class="item" effect="dark" content="编辑" placement="top">
-                                <img src="statics/img/mall/edit.png" alt="">
-                            </el-tooltip>
+                                <el-tooltip class="item" effect="dark" content="编辑" placement="top">
+                                    <img src="statics/img/mall/edit.png" alt="">
+                                </el-tooltip>
                             </el-button>
                             <el-button v-if="status == 0 || status == 3" @click="submitAudit(scope.row)" type="text" circle size="mini">
                                 <el-tooltip class="item" effect="dark" content="审核" placement="top">
@@ -139,8 +140,7 @@
                 pageCount: 0,
                 status: 0,
 
-                tabs: [
-                    {
+                tabs: [{
                         label: '未审核',
                         value: '0'
                     },
@@ -191,11 +191,11 @@
             deleteGoods(row) {
                 let self = this;
                 this.$confirm('此操作将删除该商品,直播间上架的该商品也将被同步删除不可恢复, 是否继续?', '提示', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
-                      request({
+                    request({
                         params: {
                             r: 'mall/live/delete-goods',
                         },
@@ -220,11 +220,11 @@
             cancelAudit(row) {
                 let self = this;
                 this.$confirm('撤销审核, 是否继续?', '提示', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
-                      request({
+                    request({
                         params: {
                             r: 'mall/live/cancel-audit',
                         },
@@ -249,11 +249,11 @@
             submitAudit(row) {
                 let self = this;
                 this.$confirm('提交审核, 是否继续?', '提示', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
-                      request({
+                    request({
                         params: {
                             r: 'mall/live/submit-audit',
                         },
@@ -292,7 +292,7 @@
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('status')) {
                 this.activeName = getQuery('status');
                 this.status = getQuery('status');

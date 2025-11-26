@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -135,7 +136,7 @@ class ShareOrderExport extends BaseExport
     public function export($query = null)
     {
         $query = $this->query->with(['user.userInfo', 'shareOrder', 'detail.share', 'clerkUser', 'store'])->orderBy(['created_at' => SORT_DESC]);
-        
+
         $this->exportAction($query);
 
         return true;
@@ -248,26 +249,25 @@ class ShareOrderExport extends BaseExport
 
             foreach ($parent as $user) {
                 if ($user->id == $share['second_parent_id']) {
-                    $arr['first_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s',$user->id, $user->nickname, $user->share->name, $user->share->mobile);
+                    $arr['first_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s', $user->id, $user->nickname, $user->share->name, $user->share->mobile);
                 }
                 if ($user->id == $share['third_parent_id']) {
-                    $arr['second_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s',$user->id, $user->nickname, $user->share->name, $user->share->mobile);
+                    $arr['second_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s', $user->id, $user->nickname, $user->share->name, $user->share->mobile);
                 }
             }
-
         } else {
             $arr['first'] = (float) $share['first_price'];
             $arr['second'] = (float) $share['second_price'];
             $arr['third'] = (float) $share['third_price'];
             foreach ($parent as $user) {
                 if ($user->id == $share['first_parent_id']) {
-                    $arr['first_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s',$user->id, $user->nickname, $user->share->name, $user->share->mobile);
+                    $arr['first_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s', $user->id, $user->nickname, $user->share->name, $user->share->mobile);
                 }
                 if ($user->id == $share['second_parent_id']) {
-                    $arr['second_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s',$user->id, $user->nickname, $user->share->name, $user->share->mobile);
+                    $arr['second_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s', $user->id, $user->nickname, $user->share->name, $user->share->mobile);
                 }
                 if ($user->id == $share['third_parent_id']) {
-                    $arr['third_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s',$user->id, $user->nickname, $user->share->name, $user->share->mobile);
+                    $arr['third_user'] = sprintf('id:%s  昵称:%s  姓名:%s  手机号:%s', $user->id, $user->nickname, $user->share->name, $user->share->mobile);
                 }
             }
         }

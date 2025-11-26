@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -9,17 +10,19 @@
 <style>
     .demo-table-expand {
         font-size: 0;
-        padding:10px 50px;
-      }
+        padding: 10px 50px;
+    }
+
     .demo-table-expand label {
         width: 90px;
         color: #99a9bf;
-      }
+    }
+
     .demo-table-expand .el-form-item {
         margin-right: 0;
         margin-bottom: 0;
         width: 50%;
-      }
+    }
 
     .table-body {
         padding: 20px;
@@ -35,13 +38,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -59,7 +62,7 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -133,153 +136,153 @@
     </el-card>
 </div>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            form: [],
-            pageCount: 0,
-            page: 0,
-            listLoading: false,
-            keyword:'',
-            //邀请列表
-            formChildVisible: false,
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                form: [],
+                pageCount: 0,
+                page: 0,
+                listLoading: false,
+                keyword: '',
+                //邀请列表
+                formChildVisible: false,
 
-            formChild: [],
-            pageChild: 0,
-            pageCountChild: 0,
-            childLoading: false,
-            user_id: 0,
-            lottery_id: 0,
-            selfInfo: [],
-        };
-    },
-    methods: {
-        userSearch(){
-            this.page = 1;
-            this.getList();
+                formChild: [],
+                pageChild: 0,
+                pageCountChild: 0,
+                childLoading: false,
+                user_id: 0,
+                lottery_id: 0,
+                selfInfo: [],
+            };
         },
-        switchDefault(row) {
-            request({
-                params: {
-                    r: 'plugin/lottery/mall/lottery/default',
-                },
-                method: 'post',
-                data: {
-                    lottery_id: row.lottery_id,
-                    user_id: row.user_id,
-                    status: row.lottery_default
-                }
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.$message.success(e.data.msg);
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {});
-        },
-        paginationChild(currentPage) {
-            this.pageChild = currentPage;
-            this.getChild();
-        },
-
-        getChild() {
-            this.childLoading = true;
-            request({
-                params: {
-                    r: 'plugin/lottery/mall/lottery/get-child',
-                    page: this.pageChild,
-                    user_id: this.user_id,
-                    lottery_id: this.lottery_id,
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    let list = e.data.data.list;
-                    if (this.pageChild == 1) {
-                        list.splice(0, 0, this.selfInfo);
+        methods: {
+            userSearch() {
+                this.page = 1;
+                this.getList();
+            },
+            switchDefault(row) {
+                request({
+                    params: {
+                        r: 'plugin/lottery/mall/lottery/default',
+                    },
+                    method: 'post',
+                    data: {
+                        lottery_id: row.lottery_id,
+                        user_id: row.user_id,
+                        status: row.lottery_default
                     }
-                    this.formChild = list;
-                    this.pageCountChild = e.data.data.pagination.page_count;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.childLoading = false;
-            }).catch(e => {
-                this.childLoading = false;
-            });
-        },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.$message.success(e.data.msg);
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+            paginationChild(currentPage) {
+                this.pageChild = currentPage;
+                this.getChild();
+            },
 
-        handleNum(row) {
-            this.formChildVisible = true;
-            this.pageChild = 1;
-            this.lottery_id = row.lottery_id;
-            this.user_id = row.user_id;
-            this.selfInfo = {
-                childUser: {
-                    nickname: row.user.nickname + '（本人）',
-                },
-                lucky_code: row.lucky_code,
-                status: row.status,
-                created_at: row.created_at,
-            }
-            this.getChild();
-        },
-        editSubmit() {
-            this.$refs.editForm.validate((valid) => {
-                if (valid) {
-                    this.btnLoading = true;
-                    let para = Object.assign({}, this.editForm);
-                    request({
-                        params: {
-                            r: 'plugin/lottery/mall/lottery/edit-sort',
-                        },
-                        method: 'post',
-                        data: para,
-                    }).then(e => {
-                        this.btnLoading = false;
-                        if (e.data.code == 0) {
-                            this.$message.success(e.data.msg);
-                            location.reload();
-                        } else {
-                            this.$message.error(e.data.msg);
+            getChild() {
+                this.childLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/lottery/mall/lottery/get-child',
+                        page: this.pageChild,
+                        user_id: this.user_id,
+                        lottery_id: this.lottery_id,
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        let list = e.data.data.list;
+                        if (this.pageChild == 1) {
+                            list.splice(0, 0, this.selfInfo);
                         }
-                    }).catch(e => {
-                        this.btnLoading = false;
-                    });
-                }
-            })
-        },
+                        this.formChild = list;
+                        this.pageCountChild = e.data.data.pagination.page_count;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                    this.childLoading = false;
+                }).catch(e => {
+                    this.childLoading = false;
+                });
+            },
 
-        //
-        pagination(currentPage) {
-            this.page = currentPage;
+            handleNum(row) {
+                this.formChildVisible = true;
+                this.pageChild = 1;
+                this.lottery_id = row.lottery_id;
+                this.user_id = row.user_id;
+                this.selfInfo = {
+                    childUser: {
+                        nickname: row.user.nickname + '（本人）',
+                    },
+                    lucky_code: row.lucky_code,
+                    status: row.status,
+                    created_at: row.created_at,
+                }
+                this.getChild();
+            },
+            editSubmit() {
+                this.$refs.editForm.validate((valid) => {
+                    if (valid) {
+                        this.btnLoading = true;
+                        let para = Object.assign({}, this.editForm);
+                        request({
+                            params: {
+                                r: 'plugin/lottery/mall/lottery/edit-sort',
+                            },
+                            method: 'post',
+                            data: para,
+                        }).then(e => {
+                            this.btnLoading = false;
+                            if (e.data.code == 0) {
+                                this.$message.success(e.data.msg);
+                                location.reload();
+                            } else {
+                                this.$message.error(e.data.msg);
+                            }
+                        }).catch(e => {
+                            this.btnLoading = false;
+                        });
+                    }
+                })
+            },
+
+            //
+            pagination(currentPage) {
+                this.page = currentPage;
+                this.getList();
+            },
+
+            getList() {
+                this.listLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/lottery/mall/lottery/info',
+                        page: this.page,
+                        lottery_id: getQuery('lottery_id'),
+                        keyword: this.keyword,
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        this.form = e.data.data.list;
+                        this.pageCount = e.data.data.pagination.page_count;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                    this.listLoading = false;
+                }).catch(e => {
+                    this.listLoading = false;
+                });
+            },
+        },
+        mounted: function() {
             this.getList();
-        },
-
-        getList() {
-            this.listLoading = true;
-            request({
-                params: {
-                    r: 'plugin/lottery/mall/lottery/info',
-                    page: this.page,
-                    lottery_id: getQuery('lottery_id'),
-                    keyword:this.keyword,
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    this.form = e.data.data.list;
-                    this.pageCount = e.data.data.pagination.page_count;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-                this.listLoading = false;
-            }).catch(e => {
-                this.listLoading = false;
-            });
-        },
-    },
-    mounted: function() {
-        this.getList();
-    }
-});
+        }
+    });
 </script>

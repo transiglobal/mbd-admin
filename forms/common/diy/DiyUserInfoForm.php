@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -23,7 +24,8 @@ class DiyUserInfoForm extends Model
             $level = MallMembers::findOne([
                 'mall_id' => \Yii::$app->mall->id,
                 'level' => \Yii::$app->user->identity->identity->member_level,
-                'status' => 1, 'is_delete' => 0
+                'status' => 1,
+                'is_delete' => 0
             ]);
             if ($level) {
                 $level_name = $level->name;

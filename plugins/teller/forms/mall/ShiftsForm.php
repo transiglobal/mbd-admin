@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -106,7 +107,7 @@ class ShiftsForm extends Model
                 ->page($pagination, 20, $this->page)
                 ->all();
 
-            $list = array_map(function($item) {
+            $list = array_map(function ($item) {
                 $extra = json_decode($item->extra_attributes, true);
                 return [
                     'id' => $item->id,
@@ -130,7 +131,7 @@ class ShiftsForm extends Model
                     'export_list' => (new ShiftsExport())->fieldsList(),
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -171,8 +172,7 @@ class ShiftsForm extends Model
                     'detail' => $detail,
                 ]
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -238,8 +238,8 @@ class ShiftsForm extends Model
     }
 
     /**
-    *  该方法在导出队列中有使用 所以mallId mchId 需要传入
-    */
+     *  该方法在导出队列中有使用 所以mallId mchId 需要传入
+     */
     public function getGoodsQuery($mchId)
     {
         $mallId = \Yii::$app->mall->id;
@@ -266,9 +266,9 @@ class ShiftsForm extends Model
         $query = OrderDetail::find()
             ->andWhere(['order_id' => $orderIds])
             ->select(['id', 'goods_id', 'num', 'total_price', 'goods_info'])
-            ->with(['goods' => function($query) {
+            ->with(['goods' => function ($query) {
                 $query->select(['id', 'goods_warehouse_id', 'price']);
-            }, 'goods.goodsWarehouse' => function($query) {
+            }, 'goods.goodsWarehouse' => function ($query) {
                 $query->select(['id', 'name', 'cover_pic']);
             }]);
 
@@ -277,9 +277,9 @@ class ShiftsForm extends Model
                 'mall_id' => $mallId,
                 'is_delete' => 0
             ])
-            ->andWhere(['like', 'name', $this->keyword])
-            ->select('id');
-            
+                ->andWhere(['like', 'name', $this->keyword])
+                ->select('id');
+
             $goodsIds = Goods::find()->andWhere([
                 'mall_id' => $mallId,
                 'is_delete' => 0,

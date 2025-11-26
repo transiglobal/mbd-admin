@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -17,7 +18,7 @@
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -46,7 +47,7 @@
                     </el-form-item>
                     <el-form-item label="角色">
                         <el-checkbox :indeterminate="isIndeterminate" v-model="checkAll"
-                                     @change="handleCheckAllChange">
+                            @change="handleCheckAllChange">
                             全选
                         </el-checkbox>
                         <div style="margin: 15px 0;"></div>
@@ -69,23 +70,29 @@
             return {
                 ruleForm: {},
                 rules: {
-                    username: [
-                        {required: true, message: '请输入用户名', trigger: 'change'},
-                    ],
-                    password: [
-                        {required: true, message: '请输入密码', trigger: 'change'},
-                    ],
-                    nickname: [
-                        {required: true, message: '请输入昵称', trigger: 'change'},
-                    ],
+                    username: [{
+                        required: true,
+                        message: '请输入用户名',
+                        trigger: 'change'
+                    }, ],
+                    password: [{
+                        required: true,
+                        message: '请输入密码',
+                        trigger: 'change'
+                    }, ],
+                    nickname: [{
+                        required: true,
+                        message: '请输入昵称',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
-                checkAll: false,//是否全选
-                isIndeterminate: false,//未全选样式
-                checkedCities: [],//已勾选的
-                checkList: [],//列表
-                isShow: true,//输入框是否显示
-                isDisabled: false,//输入框是否禁用
+                checkAll: false, //是否全选
+                isIndeterminate: false, //未全选样式
+                checkedCities: [], //已勾选的
+                checkList: [], //列表
+                isShow: true, //输入框是否显示
+                isDisabled: false, //输入框是否禁用
             };
         },
         methods: {
@@ -159,7 +166,7 @@
                 let self = this;
                 self.checkedCities = [];
                 if (val) {
-                    self.checkList.forEach(function (item, index) {
+                    self.checkList.forEach(function(item, index) {
                         self.checkedCities.push(item.id)
                     });
                 }
@@ -172,7 +179,7 @@
                 this.isIndeterminate = checkedCount > 0 && checkedCount < this.checkList.length;
             }
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
                 this.isShow = false;

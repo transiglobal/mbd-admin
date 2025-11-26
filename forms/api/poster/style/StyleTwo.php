@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -65,12 +66,13 @@ class StyleTwo extends StyleGrafika implements BaseStyle
         $image_path = \Yii::$app->basePath . '/web/statics/img/mall/poster/icon/three-arrow.png';
         $iconRemark = $this->setImage($image_path, 15, 17, 310 + 54 + 24 - 20 - 40, 1218);
 
-        $this->getRectangle(280
-            , 52
-            , 54 + 24
-            , 1200
-            , '#f1f1f1'
-            , [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]
+        $this->getRectangle(
+            280,
+            52,
+            54 + 24,
+            1200,
+            '#f1f1f1',
+            [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]
         );
         array_push($this->poster_arr, $remarkText, $iconRemark);
         return $this;
@@ -78,9 +80,10 @@ class StyleTwo extends StyleGrafika implements BaseStyle
 
     protected function getDrawing()
     {
-        array_push($this->poster_arr
-            , $this->setImage(self::head($this), 96, 96, 54 + 24, 1090)
-            , $this->setImage($this->takeQrcode($this), 230, 230, 455, 1052)
+        array_push(
+            $this->poster_arr,
+            $this->setImage(self::head($this), 96, 96, 54 + 24, 1090),
+            $this->setImage($this->takeQrcode($this), 230, 230, 455, 1052)
         );
         return $this;
     }

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -41,8 +41,8 @@ class PondForm extends Model
         }
         $coupon = Coupon::findAll(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]);
         $list = Pond::find()->where([
-                'mall_id' => \Yii::$app->mall->id
-            ])
+            'mall_id' => \Yii::$app->mall->id
+        ])
             ->page($pagination)
             ->with(['goods.goodsWarehouse', 'goods.attr', 'coupon'])
             ->asArray()
@@ -59,7 +59,7 @@ class PondForm extends Model
                         $attr_list = (new Goods())->signToAttr($item2['sign_id'], $detail['attr_groups']);
                         $attr_str = '';
                         foreach ($attr_list as $item3) {
-                                $attr_str .= $item3['attr_group_name'] . ':' . $item3['attr_name'] . ';';
+                            $attr_str .= $item3['attr_group_name'] . ':' . $item3['attr_name'] . ';';
                         }
                         $detail['attr'][$key2]['attr_str'] = $attr_str;
                     }
@@ -76,11 +76,12 @@ class PondForm extends Model
             unset($item['attr']);
         });
         unset($item);
-//追加
+        //追加
         $num = 8 - $pagination->total_count;
         if ($num > 0) {
             for (
-                $i = 0; $i < $num;
+                $i = 0;
+                $i < $num;
                 $i++
             ) {
                 array_push($list, [
@@ -121,7 +122,7 @@ class PondForm extends Model
                 throw new \Exception("至少选择一个'谢谢参与'");
             };
             foreach ($list as $item) {
-                $model = Pond::findOne(['mall_id' => \Yii::$app->mall->id, 'id' => $item['id'], ]);
+                $model = Pond::findOne(['mall_id' => \Yii::$app->mall->id, 'id' => $item['id'],]);
                 if (!$model) {
                     $count = Pond::find()->where(['mall_id' => \Yii::$app->mall->id])->count();
                     if ($count + 1 > 8) {

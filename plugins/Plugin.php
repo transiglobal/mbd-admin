@@ -3,7 +3,7 @@
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 12:00
  */
@@ -27,17 +27,17 @@ use yii\console\Application;
 abstract class Plugin
 {
     protected static $instance;
-/**
+    /**
      * 插件唯一id，小写英文开头，仅限小写英文、数字、下划线
      * @return string
      */
     abstract public function getName();
-/**
+    /**
      * 插件显示名称
      * @return string
      */
     abstract public function getDisplayName();
-/**
+    /**
      * 插件安装执行代码
      * @return mixed
      */
@@ -67,44 +67,32 @@ abstract class Plugin
     /**
      * 插件安装之前
      */
-    public function beforeInstall()
-    {
-    }
+    public function beforeInstall() {}
 
     /**
      * 插件安装之后
      */
-    public function afterInstall()
-    {
-    }
+    public function afterInstall() {}
 
     /**
      * 插件更新之前
      */
-    public function beforeUpdate()
-    {
-    }
+    public function beforeUpdate() {}
 
     /**
      * 插件更新之后
      */
-    public function afterUpdate()
-    {
-    }
+    public function afterUpdate() {}
 
     /**
      * 插件卸载之前
      */
-    public function beforeUninstall()
-    {
-    }
+    public function beforeUninstall() {}
 
     /**
      * 插件卸载之后
      */
-    public function afterUninstall()
-    {
-    }
+    public function afterUninstall() {}
 
 
     /**
@@ -116,9 +104,7 @@ abstract class Plugin
         return [];
     }
 
-    public function handler()
-    {
-    }
+    public function handler() {}
 
     /**
      * 插件的小程序端配置，小程序端可使用getApp().config(e => { e.plugin.xxx });获取配置，xxx为插件唯一id

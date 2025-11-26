@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -37,6 +38,7 @@
         text-align: center;
         padding: 10px 10px 0;
     }
+
     .material-item.checked,
     .material-item.selected {
         box-shadow: 0 0 0 1px #1ed0ff;
@@ -198,7 +200,7 @@
                 <el-breadcrumb separator="/" style="display: inline-block">
                     <el-breadcrumb-item>
                         <span v-if="is_recycle" style="color: #409EFF;cursor: pointer"
-                              @click="$navigate({r:'mall/material/index'})">素材管理</span>
+                            @click="$navigate({r:'mall/material/index'})">素材管理</span>
                         <span v-else>素材管理</span>
                     </el-breadcrumb-item>
                     <el-breadcrumb-item v-if="is_recycle">回收站</el-breadcrumb-item>
@@ -221,40 +223,40 @@
                         <div flex="cross:center" style="margin-left:auto">
                             <div class="search" style="margin-right: 12px">
                                 <el-input placeholder="请输入名称搜索" v-model="keyword"
-                                          clearable @clear="dialogOpened"
-                                          size="small"
-                                          @keyup.enter.native="dialogOpened"
-                                          class="input-with-select">
+                                    clearable @clear="dialogOpened"
+                                    size="small"
+                                    @keyup.enter.native="dialogOpened"
+                                    class="input-with-select">
                                     <el-button @click="dialogOpened" slot="append" icon="el-icon-search"></el-button>
                                 </el-input>
                             </div>
                             <el-checkbox v-model="selectAll"
-                                         @change="selectAllChange"
-                                         label="全选"
-                                         size="small"
-                                         style="margin-right: 12px;margin-bottom: 0"></el-checkbox>
+                                @change="selectAllChange"
+                                label="全选"
+                                size="small"
+                                style="margin-right: 12px;margin-bottom: 0"></el-checkbox>
                             <el-button v-if="is_recycle"
-                                       :loading="deleteLoading"
-                                       @click="deleteItems(2)"
-                                       size="small"
-                                       style="margin-right: 12px">还原
+                                :loading="deleteLoading"
+                                @click="deleteItems(2)"
+                                size="small"
+                                style="margin-right: 12px">还原
                             </el-button>
                             <el-button :loading="deleteLoading"
-                                       @click="deleteItems(is_recycle?3:1)"
-                                       size="small"
-                                       style="margin-right: 12px">删除
+                                @click="deleteItems(is_recycle?3:1)"
+                                size="small"
+                                style="margin-right: 12px">删除
                             </el-button>
                             <el-dropdown v-if="!is_recycle"
-                                         v-loading="moveLoading"
-                                         trigger="click"
-                                         :split-button="true"
-                                         size="small"
-                                         @command="moveItems">
+                                v-loading="moveLoading"
+                                trigger="click"
+                                :split-button="true"
+                                size="small"
+                                @command="moveItems">
                                 <span>移动至</span>
                                 <el-dropdown-menu slot="dropdown" style="height: 250px;overflow-y:scroll">
                                     <el-dropdown-item v-for="(item, index) in groupList"
-                                                      :command="index"
-                                                      :key="index">
+                                        :command="index"
+                                        :key="index">
                                         {{item.name}}
                                     </el-dropdown-item>
                                 </el-dropdown-menu>
@@ -264,8 +266,8 @@
                     <div flex="box:first" style="margin-bottom: 10px;min-height: 68vh">
                         <div style="border: 1px solid #e3e3e3;margin-right:15px">
                             <el-menu class="group-menu"
-                                     mode="vertical"
-                                     v-loading="groupListLoading">
+                                mode="vertical"
+                                v-loading="groupListLoading">
                                 <el-scrollbar style="height:635px;width:100%">
                                     <el-menu-item index="all" @click="switchGroup(-1)">
                                         <i class="el-icon-tickets"></i>
@@ -297,9 +299,9 @@
                         </div>
                         <div v-loading="loading" flex="dir:top" class="box">
                             <el-scrollbar>
-                            <div class="material-list">
-                                <div v-if="!is_recycle" class="material-item material-upload">
-                                    <app-upload
+                                <div class="material-list">
+                                    <div v-if="!is_recycle" class="material-item material-upload">
+                                        <app-upload
                                             v-loading="uploading"
                                             :disabled="uploading"
                                             @start="handleStart"
@@ -312,63 +314,63 @@
                                             :accept="accept"
                                             flex="main:center cross:center"
                                             style="width: 140px;height: 140px">
-                                        <div v-if="uploading">{{uploadCompleteFilesNum}}/{{uploadFilesNum}}</div>
-                                        <i v-else class="el-icon-upload"></i>
-                                    </app-upload>
+                                            <div v-if="uploading">{{uploadCompleteFilesNum}}/{{uploadFilesNum}}</div>
+                                            <i v-else class="el-icon-upload"></i>
+                                        </app-upload>
+                                    </div>
+                                    <template v-for="(item, index) in attachments">
+                                        <el-tooltip class="item" effect="dark" :content="item.name" placement="top"
+                                            :open-delay="1">
+                                            <div :key="index" :class="'material-item'+(item.selected ?' selected':'')"
+                                                @click="selectItem(item)">
+                                                <!-- 图片 -->
+                                                <img v-if="item.type == 1" class="material-img"
+                                                    :src="item.thumb_url"
+                                                    style="width: 140px;height: 140px;">
+                                                <!-- 视频 -->
+                                                <div v-if="item.type == 2" class="material-img"
+                                                    style="width: 140px;height: 140px;position: relative">
+                                                    <div v-if="item.cover_pic_src" class="material-video-cover"
+                                                        :style="'background-image: url('+item.cover_pic_src+');'"></div>
+                                                    <video style="width: 0;height: 0;visibility: hidden;"
+                                                        :id="'app_material_'+ _uid + '_' + index">
+                                                        <source :src="item.url">
+                                                    </video>
+                                                    <div class="material-video-info">
+                                                        <i class="el-icon-video-play"></i>
+                                                        <span>{{item.duration?item.duration:'--:--'}}</span>
+                                                    </div>
+                                                </div>
+                                                <!-- 文件 -->
+                                                <div v-if="item.type == 3" class="material-img"
+                                                    style="width: 140px;height: 140px;line-height: 140px;text-align: center">
+                                                    <i class="file-type-icon el-icon-document"></i>
+                                                </div>
+                                                <!-- 名称 -->
+                                                <div flex="dir:left" style="margin-top:5px">
+                                                    <div class="material-name">{{item.name}}</div>
+                                                    <div style="margin:0 5px">|</div>
+                                                    <div>
+                                                        <el-button @click.stop="showPicModel(index)" type="text"
+                                                            style="padding:0">编辑
+                                                        </el-button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </el-tooltip>
+                                    </template>
                                 </div>
-                                <template v-for="(item, index) in attachments">
-                                    <el-tooltip class="item" effect="dark" :content="item.name" placement="top"
-                                                :open-delay="1">
-                                        <div :key="index" :class="'material-item'+(item.selected ?' selected':'')"
-                                             @click="selectItem(item)">
-                                            <!-- 图片 -->
-                                            <img v-if="item.type == 1" class="material-img"
-                                                 :src="item.thumb_url"
-                                                 style="width: 140px;height: 140px;">
-                                            <!-- 视频 -->
-                                            <div v-if="item.type == 2" class="material-img"
-                                                 style="width: 140px;height: 140px;position: relative">
-                                                <div v-if="item.cover_pic_src" class="material-video-cover"
-                                                     :style="'background-image: url('+item.cover_pic_src+');'"></div>
-                                                <video style="width: 0;height: 0;visibility: hidden;"
-                                                       :id="'app_material_'+ _uid + '_' + index">
-                                                    <source :src="item.url">
-                                                </video>
-                                                <div class="material-video-info">
-                                                    <i class="el-icon-video-play"></i>
-                                                    <span>{{item.duration?item.duration:'--:--'}}</span>
-                                                </div>
-                                            </div>
-                                            <!-- 文件 -->
-                                            <div v-if="item.type == 3" class="material-img"
-                                                 style="width: 140px;height: 140px;line-height: 140px;text-align: center">
-                                                <i class="file-type-icon el-icon-document"></i>
-                                            </div>
-                                            <!-- 名称 -->
-                                            <div flex="dir:left" style="margin-top:5px">
-                                                <div class="material-name">{{item.name}}</div>
-                                                <div style="margin:0 5px">|</div>
-                                                <div>
-                                                    <el-button @click.stop="showPicModel(index)" type="text"
-                                                               style="padding:0">编辑
-                                                    </el-button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </el-tooltip>
-                                </template>
-                            </div>
                             </el-scrollbar>
                             <div style="padding: 5px;text-align: right;margin-top:auto">
                                 <el-pagination
-                                        v-if="pagination"
-                                        background
-                                        @size-change="handleLoadMore"
-                                        @current-change="handleLoadMore"
-                                        :current-page.sync="page"
-                                        :page-size="pagination.pageSize"
-                                        layout="prev, pager, next, jumper"
-                                        :total="pagination.totalCount">
+                                    v-if="pagination"
+                                    background
+                                    @size-change="handleLoadMore"
+                                    @current-change="handleLoadMore"
+                                    :current-page.sync="page"
+                                    :page-size="pagination.pageSize"
+                                    layout="prev, pager, next, jumper"
+                                    :total="pagination.totalCount">
                                 </el-pagination>
                             </div>
                         </div>
@@ -377,32 +379,32 @@
 
                 <!-- 分类 -->
                 <el-dialog append-to-body title="分组管理" :visible.sync="addGroupVisible" :close-on-click-modal="false"
-                           width="30%">
+                    width="30%">
                     <el-form @submit.native.prevent label-width="90px" ref="groupForm" :model="groupForm"
-                             :rules="groupFormRule">
+                        :rules="groupFormRule">
                         <el-form-item label="分组名称" prop="name" style="margin-bottom: 22px;">
                             <el-input v-model="groupForm.name" maxlength="8" show-word-limit></el-input>
                         </el-form-item>
                         <el-form-item style="text-align: right">
                             <el-button type="primary" @click="groupFormSubmit('groupForm')" :loading="groupFormLoading"
-                                       size="medium">保存
+                                size="medium">保存
                             </el-button>
                         </el-form-item>
                     </el-form>
                 </el-dialog>
                 <!-- 名称修改 -->
                 <el-dialog append-to-body :title="tab_list[tabs=='image' ? 0: 1]['label'] + '名称修改'"
-                           :visible.sync="addPicVisible" :close-on-click-modal="false"
-                           width="30%">
+                    :visible.sync="addPicVisible" :close-on-click-modal="false"
+                    width="30%">
                     <el-form @submit.native.prevent label-width="90px" ref="picForm" :model="picForm"
-                             :rules="picFormRule">
+                        :rules="picFormRule">
                         <el-form-item :label="tab_list[tabs=='image' ? 0: 1]['label'] + '名称'" prop="name"
-                                      style="margin-bottom: 22px;">
+                            style="margin-bottom: 22px;">
                             <el-input v-model="picForm.name"></el-input>
                         </el-form-item>
                         <el-form-item style="text-align: right">
                             <el-button type="primary" @click="picFormSubmit('picForm')" :loading="picFormLoading"
-                                       size="medium">保存
+                                size="medium">保存
                             </el-button>
                         </el-form-item>
                     </el-form>
@@ -430,9 +432,14 @@
         },
         data() {
             return {
-                tab_list: [
-                    {label: '图片', name: 'image'},
-                    {label: '视频', name: 'video'}
+                tab_list: [{
+                        label: '图片',
+                        name: 'image'
+                    },
+                    {
+                        label: '视频',
+                        name: 'video'
+                    }
                 ],
                 tabs: 'image',
                 is_recycle: 0,
@@ -461,9 +468,10 @@
                     name: '',
                 },
                 groupFormRule: {
-                    name: [
-                        {required: true, message: '请填写分组名称',}
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请填写分组名称',
+                    }],
                 },
                 groupFormLoading: false,
                 selectAll: false,
@@ -479,9 +487,10 @@
                     name: '',
                 },
                 picFormRule: {
-                    name: [
-                        {required: true, message: '请填写名称',}
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请填写名称',
+                    }],
                 },
                 picFormLoading: false,
             };
@@ -559,8 +568,7 @@
                     }).catch(e => {
                         this.deleteLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             selectAllChange(value) {
                 for (let i in this.attachments) {
@@ -605,8 +613,7 @@
                     }).catch(e => {
                         this.moveLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             loadGroups() {
                 this.groupListLoading = true;
@@ -662,7 +669,9 @@
                     type: 'warning'
                 }).then(() => {
                     this.$request({
-                        params: {r: 'common/attachment/group-delete'},
+                        params: {
+                            r: 'common/attachment/group-delete'
+                        },
                         method: 'POST',
                         data: {
                             id: this.groupItem[index].id,
@@ -675,10 +684,8 @@
                         } else {
                             this.$message.error(e.data.msg);
                         }
-                    }).catch(e => {
-                    });
-                }).catch(() => {
-                });
+                    }).catch(e => {});
+                }).catch(() => {});
             },
             showPicModel(index) {
                 this.picForm = {
@@ -724,7 +731,9 @@
                                 r: 'common/attachment/group-update',
                             },
                             method: 'post',
-                            data: Object.assign({}, this.groupForm, {'type': this.tabs}),
+                            data: Object.assign({}, this.groupForm, {
+                                'type': this.tabs
+                            }),
                         }).then(e => {
                             this.groupFormLoading = false;
                             if (e.data.code === 0) {
@@ -787,8 +796,7 @@
                         this.$message.error(e.data.msg);
                         this.dialogVisible = false;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             confirm() {
                 this.$emit('selected', this.checkedAttachments, this.params);

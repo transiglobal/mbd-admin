@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -14,7 +15,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/flash_sale/mall/activity/index'})">
+                        @click="$navigate({r:'plugin/flash_sale/mall/activity/index'})">
                         限时抢购
                     </span>
                 </el-breadcrumb-item>
@@ -44,7 +45,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             :referrer="url"
             ref="appGoods">
             <template slot="member_route_setting">
-                 <span class="red">注：必须在“
+                <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/flash_sale/mall/setting'}, true)">限时抢购设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
@@ -64,7 +65,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             }
         },
         created() {
-            if(getQuery('page') > 1) {
+            if (getQuery('page') > 1) {
                 this.url = {
                     r: 'plugin/flash_sale/mall/activity/edit-activity-goods',
                     page: getQuery('page')

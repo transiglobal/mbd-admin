@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-platform');
@@ -58,7 +59,7 @@ Yii::$app->loadViewComponent('app-platform');
     }
 
     .date-select {
-        margin-right: 0!important;
+        margin-right: 0 !important;
         color: #909399;
     }
 
@@ -70,7 +71,8 @@ Yii::$app->loadViewComponent('app-platform');
         border-bottom-right-radius: 0;
         color: #909399;
     }
-    .date-picker{
+
+    .date-picker {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
     }
@@ -89,22 +91,22 @@ Yii::$app->loadViewComponent('app-platform');
                 <div flex="cross:center" style="height: 32px;">商品类型：</div>
                 <el-select @change="toSearch" v-model="search.type" style="width: 150px;" placeholder="请选择" size="small">
                     <el-option
-                            label="全部"
-                            value="">
+                        label="全部"
+                        value="">
                     </el-option>
                     <el-option
-                            label="实体商品"
-                            value="goods">
+                        label="实体商品"
+                        value="goods">
                     </el-option>
                     <el-option
-                            v-if="is_show_ecard"
-                            label="虚拟商品"
-                            value="ecard">
+                        v-if="is_show_ecard"
+                        label="虚拟商品"
+                        value="ecard">
                     </el-option>
                     <el-option
-                            v-if="is_show_form_goods"
-                            label="定制商品"
-                            value="form-goods">
+                        v-if="is_show_form_goods"
+                        label="定制商品"
+                        value="form-goods">
                     </el-option>
                 </el-select>
             </div>
@@ -112,20 +114,20 @@ Yii::$app->loadViewComponent('app-platform');
             <div v-if="isShowOrderPlugin" class="item-box" flex="dir:left cross:center">
                 <div class="label">订单类型</div>
                 <el-select size="small" style="width: 120px" v-model="search.plugin" @change="toSearch"
-                           placeholder="订单类型">
+                    placeholder="订单类型">
                     <el-option v-for="item in plugins" :key="item.sign" :label="item.name"
-                               :value="item.sign">
+                        :value="item.sign">
                     </el-option>
                 </el-select>
             </div>
             <div class="item-box" v-if="isShowOrderType" flex="dir:left cross:center">
                 <div class="label">配送方式</div>
                 <el-select size="small" style="width: 120px" v-model="search.send_type" @change="toSearch"
-                           placeholder="配送方式">
-                    <el-option 
+                    placeholder="配送方式">
+                    <el-option
                         v-for="item in sendTypeList"
                         :key="item.value"
-                        :label="item.name" 
+                        :label="item.name"
                         :value="item.value">
                     </el-option>
                 </el-select>
@@ -133,29 +135,29 @@ Yii::$app->loadViewComponent('app-platform');
             <slot name="extra"></slot>
             <div style="display: inherit;">
                 <el-select class="item-box date-select" size="small" v-model="search.date_type" placeholder="请选择">
-                <el-option :label="dateLabel" value="created_time"></el-option>
-                <el-option v-for="item in dateTypeList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                    <el-option :label="dateLabel" value="created_time"></el-option>
+                    <el-option v-for="item in dateTypeList" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
                 <el-date-picker
-                        class="item-box date-picker"
-                        size="small"
-                        @change="changeTime"
-                        v-model="search.time"
-                        type="datetimerange"
-                        value-format="yyyy-MM-dd HH:mm:ss"
-                        range-separator="至"
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期">
+                    class="item-box date-picker"
+                    size="small"
+                    @change="changeTime"
+                    v-model="search.time"
+                    type="datetimerange"
+                    value-format="yyyy-MM-dd HH:mm:ss"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期">
                 </el-date-picker>
             </div>
             <div class="item-box label" :class="{'show-search-icon':!isSearchMenu}">
-                <el-input :style="{ width: isSearchMenu ? '350px' : '250px' }" size="small" v-model="search.keyword" :placeholder="placeholder"  clearable
-                          @clear="toSearch"
-                          @keyup.enter.native="toSearch">
+                <el-input :style="{ width: isSearchMenu ? '350px' : '250px' }" size="small" v-model="search.keyword" :placeholder="placeholder" clearable
+                    @clear="toSearch"
+                    @keyup.enter.native="toSearch">
                     <el-select v-if="isSearchMenu" style="width: 120px" slot="prepend" v-model="search.keyword_1">
                         <el-option v-for="item in selectList" :key="item.value"
-                                   :label="item.name"
-                                   :value="item.value">
+                            :label="item.name"
+                            :value="item.value">
                         </el-option>
                     </el-select>
                     <el-button v-if="!isSearchMenu" slot="append" icon="el-icon-search" @click="toSearch"></el-button>
@@ -172,7 +174,7 @@ Yii::$app->loadViewComponent('app-platform');
         <div class="tabs" v-if="tabs.length > 0">
             <el-tabs v-model="newActiveName" @tab-click="handleClick">
                 <el-tab-pane v-for="(item, index) in tabsList" :key="index" :label="item.name"
-                             :name="item.value"></el-tab-pane>
+                    :name="item.value"></el-tab-pane>
             </el-tabs>
         </div>
     </div>
@@ -184,16 +186,39 @@ Yii::$app->loadViewComponent('app-platform');
         props: {
             selectList: {
                 type: Array,
-                default: function () {
-                    return [
-                        {value: '1', name: '订单号'},
-                        {value: '9', name: '商户单号'},
-                        {value: '2', name: '用户名'},
-                        {value: '4', name: '用户ID'},
-                        {value: '5', name: '商品名称'},
-                        {value: '3', name: '收件人'},
-                        {value: '6', name: '收件人电话'},
-                        {value: '7', name: '门店名称'}
+                default: function() {
+                    return [{
+                            value: '1',
+                            name: '订单号'
+                        },
+                        {
+                            value: '9',
+                            name: '商户单号'
+                        },
+                        {
+                            value: '2',
+                            name: '用户名'
+                        },
+                        {
+                            value: '4',
+                            name: '用户ID'
+                        },
+                        {
+                            value: '5',
+                            name: '商品名称'
+                        },
+                        {
+                            value: '3',
+                            name: '收件人'
+                        },
+                        {
+                            value: '6',
+                            name: '收件人电话'
+                        },
+                        {
+                            value: '7',
+                            name: '门店名称'
+                        }
                     ]
                 }
             },
@@ -201,26 +226,60 @@ Yii::$app->loadViewComponent('app-platform');
             sendTypeList: {
                 type: Array,
                 default: function() {
-                    return [
-                        {value: -1, name: '全部订单'},
-                        {value: 0, name: '快递配送'},
-                        {value: 1, name: '到店核销'},
-                        {value: 2, name: '同城配送'},
+                    return [{
+                            value: -1,
+                            name: '全部订单'
+                        },
+                        {
+                            value: 0,
+                            name: '快递配送'
+                        },
+                        {
+                            value: 1,
+                            name: '到店核销'
+                        },
+                        {
+                            value: 2,
+                            name: '同城配送'
+                        },
                     ]
                 }
             },
             tabs: {
                 type: Array,
-                default: function () {
-                    return [
-                        {value: '-1', name: '全部'},
-                        {value: '0', name: '未付款'},
-                        {value: '1', name: '待发货'},
-                        {value: '2', name: '待收货'},
-                        {value: '3', name: '已完成'},
-                        {value: '4', name: '待处理'},
-                        {value: '5', name: '已取消'},
-                        {value: '7', name: '回收站'},
+                default: function() {
+                    return [{
+                            value: '-1',
+                            name: '全部'
+                        },
+                        {
+                            value: '0',
+                            name: '未付款'
+                        },
+                        {
+                            value: '1',
+                            name: '待发货'
+                        },
+                        {
+                            value: '2',
+                            name: '待收货'
+                        },
+                        {
+                            value: '3',
+                            name: '已完成'
+                        },
+                        {
+                            value: '4',
+                            name: '待处理'
+                        },
+                        {
+                            value: '5',
+                            name: '已取消'
+                        },
+                        {
+                            value: '7',
+                            name: '回收站'
+                        },
                     ]
                 }
             },
@@ -230,18 +289,16 @@ Yii::$app->loadViewComponent('app-platform');
             },
             plugins: {
                 type: Array,
-                default: function () {
-                    return [
-                        {
-                            name: '全部订单',
-                            sign: 'all',
-                        }
-                    ];
+                default: function() {
+                    return [{
+                        name: '全部订单',
+                        sign: 'all',
+                    }];
                 }
             },
             dateTypeList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -255,7 +312,7 @@ Yii::$app->loadViewComponent('app-platform');
             },
             newSearch: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {
                         time: null,
                         keyword: '',
@@ -322,11 +379,11 @@ Yii::$app->loadViewComponent('app-platform');
         computed: {
             tabsList() {
                 let list = JSON.parse(JSON.stringify(this.tabs));
-                if(this.num_list && list.length > 0) {
-                    for(let index in this.num_list) {
-                        for(let item of list) {
-                            if(index == item.value) {
-                                item.name += "("+ this.num_list[index] +")"
+                if (this.num_list && list.length > 0) {
+                    for (let index in this.num_list) {
+                        for (let item of list) {
+                            if (index == item.value) {
+                                item.name += "(" + this.num_list[index] + ")"
                             }
                         }
                     }
@@ -369,11 +426,11 @@ Yii::$app->loadViewComponent('app-platform');
                 this.toSearch();
             },
             checkSearch() {
-                if (this.search.keyword
-                    || (this.search.date_start && this.search.date_end)
-                    || this.search.plugin != 'all' 
-                    || this.search.send_type != -1
-                    || this.search.platform) {
+                if (this.search.keyword ||
+                    (this.search.date_start && this.search.date_end) ||
+                    this.search.plugin != 'all' ||
+                    this.search.send_type != -1 ||
+                    this.search.platform) {
                     this.isShowClear = true;
                 } else {
                     this.isShowClear = false;
@@ -382,7 +439,7 @@ Yii::$app->loadViewComponent('app-platform');
         },
         created() {
             this.search = this.newSearch;
-            if(this.selectList[0].value != this.newSearch.keyword_1) {
+            if (this.selectList[0].value != this.newSearch.keyword_1) {
                 this.newSearch.keyword_1 = this.selectList[0].value
             }
             this.newActiveName = this.activeName;

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,7 +39,7 @@
                 <el-form :model="form" :rules="formRules" size="small" ref="form" label-width="120px">
                     <el-form-item label="站点logo">
                         <app-upload @complete="updateSuccess" accept="image/vnd.microsoft.icon" :params="params"
-                                    v-model="form.file" :simple="true">
+                            v-model="form.file" :simple="true">
                             <el-button size="small">上传文件</el-button>
                         </app-upload>
                         <div class="preview">仅支持上传 .ico 格式文件</div>
@@ -46,7 +47,7 @@
                 </el-form>
             </el-card>
         </div>
-<!--        <el-button type="primary" class="button-item" @click="onSubmit" size="small">保存</el-button>-->
+        <!--        <el-button type="primary" class="button-item" @click="onSubmit" size="small">保存</el-button>-->
     </el-card>
 </section>
 <script>

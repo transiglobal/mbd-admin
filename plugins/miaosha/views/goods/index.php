@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 //Yii::$app->loadViewComponent('goods/app-batch');
@@ -14,8 +15,7 @@ Yii::$app->loadViewComponent('app-activity-list');
         activity_name="秒杀"
         :tabs="tabs"
         goods_url="plugin/miaosha/mall/activity/index"
-        edit_activity_url='plugin/miaosha/mall/goods/edit'
-    ></app-activity-list>
+        edit_activity_url='plugin/miaosha/mall/goods/edit'></app-activity-list>
 </div>
 <script>
     const app = new Vue({
@@ -34,8 +34,7 @@ Yii::$app->loadViewComponent('app-activity-list');
                 page: 1,
                 pageCount: 0,
                 choose_list: [],
-                tabs: [
-                    {
+                tabs: [{
                         name: '全部',
                         value: '-1'
                     },
@@ -65,7 +64,7 @@ Yii::$app->loadViewComponent('app-activity-list');
             handleSelectionChange(val) {
                 let self = this;
                 self.choose_list = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.choose_list.push(item.goods_warehouse_id);
                 })
             },

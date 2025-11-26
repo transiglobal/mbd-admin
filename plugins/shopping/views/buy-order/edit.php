@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -60,11 +61,11 @@
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="listLoading" class="box-card">
+        v-loading="listLoading" class="box-card">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/shopping/mall/buy-order/index'})">已购好物圈</span>
+                        @click="$navigate({r:'plugin/shopping/mall/buy-order/index'})">已购好物圈</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>导入</el-breadcrumb-item>
             </el-breadcrumb>
@@ -88,7 +89,7 @@
                 </el-form-item>
             </el-form>
             <el-table :data="list" border style="width: 100%;margin-bottom: 15px"
-                      @selection-change="handleSelectionChange">
+                @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="50"></el-table-column>
                 <el-table-column prop="id" label="ID"></el-table-column>
                 <el-table-column prop="order_no" label="订单号" width="200"></el-table-column>
@@ -98,7 +99,7 @@
                         <div v-for="item in scope.row.detail" flex="box:first">
                             <div style="padding-right: 10px">
                                 <app-image width="25px" height="25px" mode="aspectFill"
-                                           :src="item.goods_info.goods_attr.cover_pic"></app-image>
+                                    :src="item.goods_info.goods_attr.cover_pic"></app-image>
                             </div>
                             <div>
                                 <app-ellipsis :line="1">{{item.goods ? item.goods.goodsWarehouse.name : ''}}
@@ -108,7 +109,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作">
+                    label="操作">
                     <template slot-scope="scope">
                         <el-button @click="shopping(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="加入好物圈" placement="top">
@@ -122,11 +123,11 @@
                 <div></div>
                 <div>
                     <el-pagination
-                            v-if="pageCount > 0"
-                            @current-change="pagination"
-                            background
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
+                        v-if="pageCount > 0"
+                        @current-change="pagination"
+                        background
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
                     </el-pagination>
                 </div>
             </div>
@@ -242,7 +243,7 @@
             handleSelectionChange(val) {
                 let self = this;
                 self.multipleSelection = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.multipleSelection.push(item.id);
                 })
             },
@@ -258,7 +259,7 @@
                         let orderCount = self.multipleSelection.length;
                         let progressItem = (count / orderCount).toFixed(0);
                         self.progressVisible = true;
-                        self.multipleSelection.forEach(function (item) {
+                        self.multipleSelection.forEach(function(item) {
                             request({
                                 params: {
                                     r: 'plugin/shopping/mall/buy-order/edit',
@@ -269,7 +270,7 @@
                                 }
                             }).then(e => {
                                 self.listLoading = false;
-                                self.progressSendCount += 1;// 发送总数
+                                self.progressSendCount += 1; // 发送总数
                                 if (e.data.code === 0) {
                                     self.progressCount = self.progressCount + parseInt(progressItem);
                                 } else {

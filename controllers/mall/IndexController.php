@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/8 18:11
  */
@@ -251,7 +252,7 @@ class IndexController extends MallController
             return $this->asJson($form->save());
         }
     }
-    
+
     public function actionGoods()
     {
         if (\Yii::$app->request->isAjax) {

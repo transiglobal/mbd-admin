@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -105,7 +106,7 @@ class PluginForm extends Model
 
             $appOrder = AppOrder::find()->andWhere([
                 'name' => $pluginObject->getName(),
-                'user_id' => \Yii::$app->user->id, 
+                'user_id' => \Yii::$app->user->id,
                 'is_delete' => 0,
                 'is_pay' => 1
             ])->one();
@@ -117,7 +118,7 @@ class PluginForm extends Model
         $setting = (new PaySettingForm())->getOption();
         $data['setting'] = $setting;
         $data['random_number'] = random_int(0, count($setting['customer_service_list']) - 1);
-        
+
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => $data,

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -43,7 +44,7 @@ class DiyGiftForm extends Model
 
     public function extraGoods($arr, $goods)
     {
-        $arr['original_price'] = '';// 不显示原价
+        $arr['original_price'] = ''; // 不显示原价
         $arr['page_url'] = '/plugins/gift/goods/goods?is_share=1&id=' . $goods->id;
         return $arr;
     }

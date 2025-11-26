@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -43,6 +44,7 @@
         background-size: 100% 100%;
         position: relative;
     }
+
     .image-box .item-box {
         position: absolute;
         top: 514px;
@@ -53,12 +55,11 @@
         height: 25px;
         margin-bottom: 8px;
     }
-
 </style>
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" class="box-card" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>版权设置</span>
@@ -68,30 +69,30 @@
             <el-form :model="ruleForm" :rules="rules" size="small" ref="ruleForm" label-width="120px">
                 <el-form-item label="版权开关" prop="status">
                     <el-switch
-                            v-model="ruleForm.status"
-                            active-value="1"
-                            inactive-value="0">
+                        v-model="ruleForm.status"
+                        active-value="1"
+                        inactive-value="0">
                     </el-switch>
                 </el-form-item>
                 <template v-if="ruleForm.status == 1">
                     <el-form-item label="版权信息" prop="description">
                         <el-input
-                                maxlength="20"
-                                show-word-limit
-                                type="textarea"
-                                :rows="3"
-                                placeholder="请输入版权信息,如：xx商城 版权所有"
-                                v-model="ruleForm.description">
+                            maxlength="20"
+                            show-word-limit
+                            type="textarea"
+                            :rows="3"
+                            placeholder="请输入版权信息,如：xx商城 版权所有"
+                            v-model="ruleForm.description">
                         </el-input>
                     </el-form-item>
                     <el-form-item label="版权辅助信息" prop="sub_description">
                         <el-input
-                                maxlength="32"
-                                show-word-limit
-                                type="textarea"
-                                :rows="3"
-                                placeholder="请输入版权辅助信息"
-                                v-model="ruleForm.sub_description">
+                            maxlength="32"
+                            show-word-limit
+                            type="textarea"
+                            :rows="3"
+                            placeholder="请输入版权辅助信息"
+                            v-model="ruleForm.sub_description">
                         </el-input>
                     </el-form-item>
                     <el-form-item label="版权图标" prop="pic_url">
@@ -103,16 +104,16 @@
                         <div flex="dir:top" style="position: relative;display: inline-block;margin-top: 10px;">
                             <app-image width="100px" height="100px" mode="aspectFill" :src="ruleForm.pic_url"></app-image>
                             <el-button class="del-btn"
-                                       v-if="ruleForm.pic_url"
-                                       size="mini" type="danger" icon="el-icon-close"
-                                       @click="delPic"></el-button>
+                                v-if="ruleForm.pic_url"
+                                size="mini" type="danger" icon="el-icon-close"
+                                @click="delPic"></el-button>
                         </div>
                     </el-form-item>
                     <el-form-item label="版权链接" prop="link_url">
                         <div flex="box:last">
-<!--                            <el-input disabled v-model="ruleForm.link_url"></el-input>-->
+                            <!--                            <el-input disabled v-model="ruleForm.link_url"></el-input>-->
                             <app-pick-link @selected="selectLinkUrl" use="copyright" :show-customer="false" :link="ruleForm.link">
-<!--                                <el-button>选择链接</el-button>-->
+                                <!--                                <el-button>选择链接</el-button>-->
                             </app-pick-link>
                         </div>
                     </el-form-item>
@@ -156,21 +157,31 @@
                     mobile: '',
                 },
                 rules: {
-                    description: [
-                        {required: true, message: '请输入版权信息', trigger: 'change'},
-                    ],
-                    sub_description: [
-                        {required: true, message: '请输入版权辅助信息', trigger: 'change'},
-                    ],
-                    type: [
-                        {required: true, message: '请选择类型', trigger: 'change'},
-                    ],
-                    mobile: [
-                        {required: true, message: '请输入电话', trigger: 'change'},
-                    ],
-                    link_url: [
-                        {required: true, message: '请选择链接', trigger: 'change'},
-                    ],
+                    description: [{
+                        required: true,
+                        message: '请输入版权信息',
+                        trigger: 'change'
+                    }, ],
+                    sub_description: [{
+                        required: true,
+                        message: '请输入版权辅助信息',
+                        trigger: 'change'
+                    }, ],
+                    type: [{
+                        required: true,
+                        message: '请选择类型',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '请输入电话',
+                        trigger: 'change'
+                    }, ],
+                    link_url: [{
+                        required: true,
+                        message: '请选择链接',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -237,7 +248,7 @@
             },
             selectLinkUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.ruleForm.link_url = item.new_link_url;
                     self.ruleForm.link = item;
                 })
@@ -246,7 +257,7 @@
                 this.ruleForm.pic_url = '';
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

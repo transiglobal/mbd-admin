@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -106,7 +107,7 @@ class UserExport extends BaseExport
             ->addSelect([
                 'consume_count' => $consumeCount
             ])
-            ->orderBy(['created_at'=> SORT_DESC]);
+            ->orderBy(['created_at' => SORT_DESC]);
 
         $this->exportAction($query, ['is_array' => true]);
 

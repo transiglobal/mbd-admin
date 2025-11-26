@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -113,6 +114,7 @@
         width: 22px;
         height: 22px;
     }
+
     .screen .foot .keyword {
         height: 36px;
         width: 42px;
@@ -130,7 +132,7 @@
         flex-grow: 1;
         flex-shrink: 0;
         font-size: 15px;
-        flex:1;
+        flex: 1;
         position: relative;
     }
 
@@ -189,39 +191,40 @@
         left: 0;
     }
 
-    .screen .foot .keyword+.menus-list .menu-item.toggle-menu .sub-menu:before{
+    .screen .foot .keyword+.menus-list .menu-item.toggle-menu .sub-menu:before {
         box-sizing: content-box;
         width: 0px;
         height: 0px;
         position: absolute;
         bottom: -15px;
-        left:50%;
+        left: 50%;
         margin-left: -7px;
-        padding:0;
-        border-bottom:8px solid transparent;
-        border-top:8px solid #f6f6f6;
-        border-left:8px solid transparent;
-        border-right:8px solid transparent;
+        padding: 0;
+        border-bottom: 8px solid transparent;
+        border-top: 8px solid #f6f6f6;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
         display: block;
-        content:'';
+        content: '';
         z-index: 12;
     }
-    .screen .foot .keyword+.menus-list .menu-item.toggle-menu .sub-menu:after{
+
+    .screen .foot .keyword+.menus-list .menu-item.toggle-menu .sub-menu:after {
         box-sizing: content-box;
         width: 0px;
         height: 0px;
         position: absolute;
         bottom: -18px;
-        left:50%;
+        left: 50%;
         margin-left: -8px;
-        padding:0;
-        border-bottom:9px solid transparent;
-        border-top:9px solid #e2e2e2;
-        border-left:9px solid transparent;
-        border-right:9px solid transparent;
+        padding: 0;
+        border-bottom: 9px solid transparent;
+        border-top: 9px solid #e2e2e2;
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
         display: block;
-        content:'';
-        z-index:10
+        content: '';
+        z-index: 10
     }
 
     .screen .foot .keyword+.menus-list .menu-item.toggle-menu .sub-menu .sub-menu-item {
@@ -246,12 +249,13 @@
         line-height: 50px;
         text-align: center;
     }
+
     .screen .foot .keyword+.menus-list .menu-item.add-menu img {
         width: 16px;
         height: 16px;
     }
 
-    .screen .foot .nav-icon + div {
+    .screen .foot .nav-icon+div {
         margin-top: -10px;
     }
 
@@ -260,26 +264,31 @@
         border-bottom: 1px solid #F3F3F3;
         background-color: #fff;
     }
+
     .tips {
         margin-bottom: 20px;
         padding: 22px 0;
         background-color: #f3f5f7;
     }
+
     .tips img {
         width: 36px;
         height: 36px;
         margin: 0 20px;
     }
-    .content-input .el-textarea .el-textarea__inner{
+
+    .content-input .el-textarea .el-textarea__inner {
         resize: none;
     }
+
     .customize-share-title {
-         margin-top: 10px;
-         width: 80px;
-         height: 80px;
-         position: relative;
-         cursor: move;
-     }
+        margin-top: 10px;
+        width: 80px;
+        height: 80px;
+        position: relative;
+        cursor: move;
+    }
+
     .del-btn {
         position: absolute;
         right: -8px;
@@ -290,7 +299,7 @@
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>菜单设置</span>
@@ -314,9 +323,9 @@
                                 <img class="close-btn" @click.stop="delMenuItem(index)" src="statics/img/mall/wechat/icon-close.png" alt="">
                                 <div class="line"></div>
                                 <div v-if="item.sub_button && index == activeIndex" class="sub-menu">
-                                    <div @click.stop="showSubMenuItem(sub,idx)" v-for="(sub,idx) in item.sub_button" class="sub-menu-item" :key="idx"  :class="idx == activeSubIndex ? 'active' : ''">
+                                    <div @click.stop="showSubMenuItem(sub,idx)" v-for="(sub,idx) in item.sub_button" class="sub-menu-item" :key="idx" :class="idx == activeSubIndex ? 'active' : ''">
                                         {{sub.name ? sub.name : '子菜单名称'}}
-                                    <img class="close-btn" @click.stop="delSubMenuItem(idx,index)" src="statics/img/mall/wechat/icon-close.png" alt="">
+                                        <img class="close-btn" @click.stop="delSubMenuItem(idx,index)" src="statics/img/mall/wechat/icon-close.png" alt="">
                                     </div>
                                     <div @click.stop="addSubMenu(index)" v-if="item.sub_button.length < 5" class="sub-menu-item add-menu" flex="main:center cross:center">
                                         <img src="statics/img/mall/wechat/add.png" alt="">
@@ -368,10 +377,10 @@
                                     </app-attachment>
                                     <div class="customize-share-title">
                                         <app-image mode="aspectFill" width='80px' height='80px'
-                                                   :src="form.picurl ? form.picurl : ''"></app-image>
+                                            :src="form.picurl ? form.picurl : ''"></app-image>
                                         <el-button v-if="form.picurl" class="del-btn" size="mini"
-                                                   type="danger" icon="el-icon-close" circle
-                                                   @click="form.picurl = ''"></el-button>
+                                            type="danger" icon="el-icon-close" circle
+                                            @click="form.picurl = ''"></el-button>
                                     </div>
                                 </div>
                             </el-form-item>
@@ -398,7 +407,7 @@
                     </div>
                 </el-form>
                 <el-button v-if="form" class="button-item" :loading="btnLoading" type="primary" @click="store('form')"
-                           size="small">提交发布
+                    size="small">提交发布
                 </el-button>
             </div>
         </div>
@@ -410,9 +419,9 @@
         data() {
             var checkUrl = (rule, value, callback) => {
                 if (this.form.type === 'view') {
-                    if(!this.form.url) {
+                    if (!this.form.url) {
                         callback(new Error('请填写跳转网页'));
-                    }else if(this.form.url.indexOf('http://') == -1 && this.form.url.indexOf('https://') == -1) {
+                    } else if (this.form.url.indexOf('http://') == -1 && this.form.url.indexOf('https://') == -1) {
                         callback(new Error('请填写以http://或https://开头的有效链接'));
                     } else {
                         callback();
@@ -440,18 +449,26 @@
                 activeSubIndex: -1,
                 list: [],
                 rules: {
-                    name: [
-                        {required: true, message: '请填写菜单名称', trigger: 'blur'},
-                    ],
-                    url: [
-                        {required: true, validator: checkUrl, trigger: 'blur'},
-                    ],
-                    appid: [
-                        {required: true, message: '请填写APPID', trigger: 'blur'},
-                    ],
-                    page: [
-                        {required: true, message: '请填写跳转页面的小程序访问路径', trigger: 'blur'},
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请填写菜单名称',
+                        trigger: 'blur'
+                    }, ],
+                    url: [{
+                        required: true,
+                        validator: checkUrl,
+                        trigger: 'blur'
+                    }, ],
+                    appid: [{
+                        required: true,
+                        message: '请填写APPID',
+                        trigger: 'blur'
+                    }, ],
+                    page: [{
+                        required: true,
+                        message: '请填写跳转页面的小程序访问路径',
+                        trigger: 'blur'
+                    }, ]
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -461,13 +478,13 @@
             checkName(value) {
                 this.form.name = value.replace(/[^\w\u4E00-\u9FA5]/g, '');
                 let num = 0;
-                for(let index in value) {
-                    if(/[\u4e00-\u9fa5]/.test(value[index])) {
+                for (let index in value) {
+                    if (/[\u4e00-\u9fa5]/.test(value[index])) {
                         num += 2;
-                    }else {
+                    } else {
                         num++;
                     }
-                    if(num > 8) {
+                    if (num > 8) {
                         value = value.substr(0, index);
                         this.form.name = value.replace(/[^\w\u4E00-\u9FA5]/g, '');
                         break;
@@ -478,27 +495,27 @@
                 this.form.page = e[0].new_link_url;
                 this.$forceUpdate();
             },
-            showSubMenu(item,index) {
+            showSubMenu(item, index) {
                 this.activeIndex = index;
                 this.form = item;
-                if(!this.list[index].sub_button) {
+                if (!this.list[index].sub_button) {
                     this.list[index].sub_button = [];
                 }
             },
-            showSubMenuItem(item,index) {
+            showSubMenuItem(item, index) {
                 console.log(item)
                 this.form = null;
                 this.activeSubIndex = index;
-                this.$nextTick(()=>{
+                this.$nextTick(() => {
                     this.form = item;
                 })
             },
             delMenuItem(index) {
-                this.list.splice(index,1)
+                this.list.splice(index, 1)
                 this.$forceUpdate();
             },
-            delSubMenuItem(idx,index) {
-                this.list[index].sub_button.splice(idx,1)
+            delSubMenuItem(idx, index) {
+                this.list[index].sub_button.splice(idx, 1)
                 this.$forceUpdate();
             },
             addMenu() {
@@ -553,16 +570,16 @@
                     if (e.data.code == 0) {
                         self.list = e.data.data;
                     } else {
-                        if(e.data.msg == '微信公众平台信息尚未配置。') {
+                        if (e.data.msg == '微信公众平台信息尚未配置。') {
                             this.$alert(e.data.msg, '提示', {
                                 confirmButtonText: '确定',
                                 callback: action => {
                                     navigateTo({
-                                        r:'mall/wechat/setting'
+                                        r: 'mall/wechat/setting'
                                     })
                                 }
                             });
-                        }else {
+                        } else {
                             self.$message.error(e.data.msg);
                         }
                     }
@@ -571,7 +588,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

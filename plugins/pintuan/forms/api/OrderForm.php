@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -111,13 +112,13 @@ class OrderForm extends Model
             $orderIds = PintuanOrderRelation::find()->where([
                 'pintuan_order_id' => $pintuanOrderIds
             ])->select('order_id');
-//            $orderIds = $orderQuery->andWhere([
-//                'id' => $orderIds,
-//            ])->andWhere([
-//                'or',
-//                ['is_pay' => 1],
-//                ['pay_type' => 2]
-//            ])->select('id');
+            //            $orderIds = $orderQuery->andWhere([
+            //                'id' => $orderIds,
+            //            ])->andWhere([
+            //                'or',
+            //                ['is_pay' => 1],
+            //                ['pay_type' => 2]
+            //            ])->select('id');
 
             $query->andWhere(['order_id' => $orderIds]);
         } else {

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -48,12 +49,12 @@ class AdRewardForm extends Model
             $reward_data = \yii\helpers\BaseJson::decode($ad['reward_data']);
             switch ($reward_data['award_type']) {
                 case 1:
-                    $this->checkUser($this->id,$reward_data['award_limit_type'],$reward_data['award_limit']);
-                    $this->setIntegral($this->id,$reward_data['award_num'], $success);
+                    $this->checkUser($this->id, $reward_data['award_limit_type'], $reward_data['award_limit']);
+                    $this->setIntegral($this->id, $reward_data['award_num'], $success);
                     break;
                 case 2:
-                    $this->checkUser($this->id,$reward_data['award_limit_type'],$reward_data['award_limit']);
-                    $this->setUserCoupon($this->id,$reward_data['award_coupons'], $success);
+                    $this->checkUser($this->id, $reward_data['award_limit_type'], $reward_data['award_limit']);
+                    $this->setUserCoupon($this->id, $reward_data['award_coupons'], $success);
                     break;
                 default:
                     break;
@@ -81,9 +82,9 @@ class AdRewardForm extends Model
      * @param $award_limit
      * @throws \Exception
      */
-    protected function checkUser(int $ad_id,$award_limit_type,$award_limit)
+    protected function checkUser(int $ad_id, $award_limit_type, $award_limit)
     {
-        if(empty($award_limit_type)){
+        if (empty($award_limit_type)) {
             return;
         }
         $query = StepAdLog::find()->where([
@@ -94,7 +95,7 @@ class AdRewardForm extends Model
         ]);
         $award_limit_type == 2 && $query->andWhere("to_days(created_at) = to_days(now())");
 
-        if($award_limit <= $query->count()) {
+        if ($award_limit <= $query->count()) {
             throw new \Exception('奖励领取已达上限');
         }
     }
@@ -103,8 +104,9 @@ class AdRewardForm extends Model
      * 储存日志
      * @param int $ad_id
      */
-    private function saveLog(int $ad_id){
-        $model =new StepAdLog();
+    private function saveLog(int $ad_id)
+    {
+        $model = new StepAdLog();
         $model->mall_id = \Yii::$app->mall->id;
         $model->user_id = \Yii::$app->user->id;
         $model->ad_id = $ad_id;
@@ -112,7 +114,7 @@ class AdRewardForm extends Model
         $model->save();
     }
 
-    protected function setIntegral($id,$num, &$success)
+    protected function setIntegral($id, $num, &$success)
     {
         try {
             $t = \Yii::$app->db->beginTransaction();
@@ -143,7 +145,7 @@ class AdRewardForm extends Model
      * @param $success
      * @throws \yii\db\Exception
      */
-    protected function setUserCoupon($id,$newData, &$success)
+    protected function setUserCoupon($id, $newData, &$success)
     {
         //program 1
         $commonCoupon = new CommonCoupon();

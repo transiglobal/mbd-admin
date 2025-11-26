@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-poster');
@@ -26,11 +27,11 @@ Yii::$app->loadViewComponent('app-rich-text');
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -45,6 +46,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #bbbbbb;
         text-align: center;
     }
+
     .red {
         color: #ff4544;
     }
@@ -87,17 +89,16 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <div flex="dir:left main:center cross:center">
                                 <div style="width:100%">
                                     <el-input size="small"
-                                              type="number"
-                                              :disabled="form.convert_max === 0"
-                                              placeholder="请输入最高兑换数"
-                                              v-model.number="form.convert_max"
-                                              autocomplete="off">
+                                        type="number"
+                                        :disabled="form.convert_max === 0"
+                                        placeholder="请输入最高兑换数"
+                                        v-model.number="form.convert_max"
+                                        autocomplete="off">
                                         <template slot="append">步</template>
                                     </el-input>
                                 </div>
                                 <el-checkbox style="margin-left: 5px;" @change="itemChecked"
-                                             v-model="form.convert_max === 0"
-                                >无限制
+                                    v-model="form.convert_max === 0">无限制
                                 </el-checkbox>
                             </div>
                         </el-form-item>
@@ -125,7 +126,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 </el-tooltip>
                             </template>
                             <el-time-select size="small" v-model="form.remind_at" placeholder="选择时间"
-                                            :picker-options="{
+                                :picker-options="{
                               start: '00:00',
                               step: '00:15',
                               end: '23:45'
@@ -154,7 +155,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                 </el-tab-pane>
                 <el-tab-pane label="自定义设置" name="second">
                     <div class="form-body">
-<!--                         <el-form-item prop="share_title">
+                        <!--                         <el-form-item prop="share_title">
                             <template slot='label'>
                                 <span>转发标题</span>
                                 <el-tooltip effect="dark" content="多个标题请换行，多个标题随机选一个标题显示" placement="top">
@@ -189,17 +190,16 @@ Yii::$app->loadViewComponent('app-rich-text');
                         </el-form-item>
                     </div>
                 </el-tab-pane>
-                <el-tab-pane label="商品海报自定义" name="four" v-if="false" >
+                <el-tab-pane label="商品海报自定义" name="four" v-if="false">
                     <app-poster
-                            :rule_form="form.goods_poster"
-                            :goods_component="goodsComponentGoods">
+                        :rule_form="form.goods_poster"
+                        :goods_component="goodsComponentGoods">
                     </app-poster>
                 </el-tab-pane>
                 <el-tab-pane label="分享海报自定义" name="fives">
                     <app-poster
-                            :rule_form="form.step_poster"
-                            :goods_component="goodsComponentStep"
-                    >
+                        :rule_form="form.step_poster"
+                        :goods_component="goodsComponentStep">
                         <template v-slot:step_poster>
                             <el-form-item label="海报模板" prop="qrcode_pic">
                                 <app-attachment :multiple="true" :max="100" @selected="choosePic" style="padding-bottom:10px">
@@ -217,44 +217,44 @@ Yii::$app->loadViewComponent('app-rich-text');
                             <label slot="label">
                                 <span>自定义分享标题</span>
                                 <el-tooltip class="item" effect="dark" content="分享给好友时，作为微信分享卡片标题"
-                                            placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
                             <el-input size="small" placeholder="请输入分享标题"
-                                      v-model="form.share_title"></el-input>
+                                v-model="form.share_title"></el-input>
                             <el-button @click="app_share.dialog = true;app_share.type = 'name_bg'"
-                                       type="text">查看图例
+                                type="text">查看图例
                             </el-button>
                         </el-form-item>
                         <el-form-item prop="share_pic">
                             <label slot="label">
                                 <span>自定义分享图片</span>
                                 <el-tooltip class="item" effect="dark" content="分享给好友时，作为微信分享卡片主图"
-                                            placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
                             <app-attachment v-model="form.share_pic" :multiple="false" :max="1">
                                 <el-tooltip class="item" effect="dark" content="建议尺寸:420 * 336"
-                                            placement="top">
+                                    placement="top">
                                     <el-button size="mini">选择图片</el-button>
                                 </el-tooltip>
                             </app-attachment>
                             <div class="customize-share-title">
                                 <app-image mode="aspectFill" width='80px' height='80px'
-                                           :src="form.share_pic ? form.share_pic : ''"></app-image>
+                                    :src="form.share_pic ? form.share_pic : ''"></app-image>
                                 <el-button v-if="form.share_pic" class="del-btn" size="mini"
-                                           type="danger" icon="el-icon-close" circle
-                                           @click="form.share_pic = ''"></el-button>
+                                    type="danger" icon="el-icon-close" circle
+                                    @click="form.share_pic = ''"></el-button>
                             </div>
                             <el-button @click="app_share.dialog = true;app_share.type = 'pic_bg'"
-                                       type="text">查看图例
+                                type="text">查看图例
                             </el-button>
                         </el-form-item>
                     </div>
                 </el-tab-pane>
-            <el-button class="button-item" type="primary" size="small" :loading=submitLoading @click="submit">保存</el-button>
+                <el-button class="button-item" type="primary" size="small" :loading=submitLoading @click="submit">保存</el-button>
         </el-form>
     </el-card>
     <el-dialog :title="app_share.type == 'name_bg' ? '查看自定义分享标题图例':'查看自定义分享图片图例'" :visible.sync="app_share.dialog" width="30%">
@@ -288,27 +288,35 @@ Yii::$app->loadViewComponent('app-rich-text');
                 submitLoading: false,
                 qrcode_pic: [],
                 rules: {
-                    title: [
-                        {min: 0, max: 30, message: "标题长度在0-30个字符内"},
-                    ],
-                    convert_max: [
-                        {required: true, pattern: /^[0-9]\d{0,8}$/, message: '每日最高兑换数不能为空'},
-                    ],
-                    convert_ratio: [
-                        {required: true, pattern: /^[0-9]\d{0,8}$/, message: '步数兑换比率不能为空'},
-                    ],
-                    remind_at: [
-                        {required: true, message: '提醒时间不能为空'},
-                    ],
-                    rule: [
-                        {required: true, message: '步数兑换规则不能为空'},
-                    ],
-                    activity_rule: [
-                        {required: true, message: '步数挑战规则不能为空'},
-                    ]
+                    title: [{
+                        min: 0,
+                        max: 30,
+                        message: "标题长度在0-30个字符内"
+                    }, ],
+                    convert_max: [{
+                        required: true,
+                        pattern: /^[0-9]\d{0,8}$/,
+                        message: '每日最高兑换数不能为空'
+                    }, ],
+                    convert_ratio: [{
+                        required: true,
+                        pattern: /^[0-9]\d{0,8}$/,
+                        message: '步数兑换比率不能为空'
+                    }, ],
+                    remind_at: [{
+                        required: true,
+                        message: '提醒时间不能为空'
+                    }, ],
+                    rule: [{
+                        required: true,
+                        message: '步数兑换规则不能为空'
+                    }, ],
+                    activity_rule: [{
+                        required: true,
+                        message: '步数挑战规则不能为空'
+                    }, ]
                 },
-                goodsComponentGoods: [
-                    {
+                goodsComponentGoods: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -357,8 +365,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                         is_active: true
                     },
                 ],
-                goodsComponentStep: [
-                    {
+                goodsComponentStep: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -409,7 +416,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             },
             choosePic(e) {
                 if (e.length) {
-                    for(let i = 0;i < e.length;i++) {
+                    for (let i = 0; i < e.length; i++) {
                         this.qrcode_pic.push(e[i]);
                     }
                 }
@@ -430,7 +437,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             picDeleted(e) {
                 let pic = this.qrcode_pic;
                 let index = pic.indexOf(e);
-                this.qrcode_pic.splice(index,1)
+                this.qrcode_pic.splice(index, 1)
             },
 
             getList() {
@@ -443,12 +450,12 @@ Yii::$app->loadViewComponent('app-rich-text');
                 }).then(e => {
                     this.loading = false;
                     if (e.data.code == 0) {
-                        if(e.data.data) {
+                        if (e.data.data) {
                             this.form = e.data.data;
                             this.qrcode_pic = this.form.qrcode_pic;
-                            for(let i = 0;i < qrcode_pic.length;i++) {
+                            for (let i = 0; i < qrcode_pic.length; i++) {
                                 qrcode_pic[i].url = qrcode_pic[i].pic_url;
-                            }                            
+                            }
                         }
                     } else {
                         this.$message.error(e.data.msg);
@@ -461,7 +468,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             submit() {
                 let that = this;
                 that.submitLoading = true;
-                for(let i = 0;i < that.qrcode_pic.length;i++) {
+                for (let i = 0; i < that.qrcode_pic.length; i++) {
                     that.qrcode_pic[i].pic_url = that.qrcode_pic[i].url;
                 }
                 that.form.qrcode_pic = JSON.stringify(that.qrcode_pic)
@@ -479,10 +486,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                             message: e.data.msg,
                             type: 'success'
                         });
-                        setTimeout(function(){
+                        setTimeout(function() {
                             that.getList();
                             that.activeName = 'first';
-                        },500); 
+                        }, 500);
                     } else {
                         that.$message.error(e.data.msg);
                     }

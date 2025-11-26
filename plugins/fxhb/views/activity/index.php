@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -12,7 +13,7 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -26,13 +27,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -70,67 +71,67 @@
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="80">
+                    prop="id"
+                    label="ID"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        prop="pic_url"
-                        width="120"
-                        label="活动封面图">
+                    prop="pic_url"
+                    width="120"
+                    label="活动封面图">
                     <template slot-scope="scope">
                         <app-image :src="scope.row.pic_url"></app-image>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="name"
-                        label="活动名称">
+                    prop="name"
+                    label="活动名称">
                     <template slot-scope="scope">
                         <span>{{scope.row.name}}</span></span>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="count_price"
-                        label="红包总额度"
-                        width="180">
+                    prop="count_price"
+                    label="红包总额度"
+                    width="180">
                 </el-table-column>
                 <el-table-column
-                        prop="sponsor_count"
-                        label="活动总次数"
-                        width="150">
+                    prop="sponsor_count"
+                    label="活动总次数"
+                    width="150">
                     <template slot-scope="scope">
                         <span v-if="scope.row.sponsor_count == -1">无限制</span>
                         <span v-else>{{scope.row.sponsor_count}}</span>
-                    </template>    
+                    </template>
                 </el-table-column>
                 <el-table-column
-                        label="活动状态"
-                        width="120">
+                    label="活动状态"
+                    width="120">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchStatus(scope.row.id, scope.$index)"
-                                v-model="scope.row.status"
-                                active-value="1"
-                                inactive-value="0">
+                            @change="switchStatus(scope.row.id, scope.$index)"
+                            v-model="scope.row.status"
+                            active-value="1"
+                            inactive-value="0">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="活动时间"
-                        width="330">
+                    label="活动时间"
+                    width="330">
                     <template slot-scope="scope">
                         <span>{{scope.row.start_time}}</span>至<span>{{scope.row.end_time}}</span>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="220">
+                    label="操作"
+                    fixed="right"
+                    width="220">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -259,7 +260,7 @@
                     if (e.data.code === 0) {
                         self.$message.success(e.data.msg);
                     } else {
-                        self.list[index].status = self.list[index].status ? 1: 0;
+                        self.list[index].status = self.list[index].status ? 1 : 0;
                         self.$message.error(e.data.msg);
                     }
                 }).catch(e => {
@@ -267,7 +268,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

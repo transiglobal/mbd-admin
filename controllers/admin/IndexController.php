@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -22,7 +23,7 @@ class IndexController extends AdminController
 
     public function actionBackIndex()
     {
-    	\Yii::$app->removeSessionMallId();
+        \Yii::$app->removeSessionMallId();
         return \Yii::$app->response->redirect(\Yii::$app->urlManager->createUrl(['admin/user/me']));
     }
 }

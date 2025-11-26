@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -98,8 +99,12 @@ class CommonOrderStatistic extends Model
     private function getDefault()
     {
         return [
-            'order_count', 'order_pay_count', 'order_pay_price_count', 'order_goods_count',
-            'day_order_pay_price_count', 'monthly_order_pay_price_count',
+            'order_count',
+            'order_pay_count',
+            'order_pay_price_count',
+            'order_goods_count',
+            'day_order_pay_price_count',
+            'monthly_order_pay_price_count',
         ];
     }
 

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -90,7 +91,7 @@ class CommonTellerSetting extends Model
         // 超级会员卡权限
         $permission = \Yii::$app->branch->childPermission($this->mall->user->adminInfo);
         $permissionFlip = array_flip($permission);
-        
+
         if (!isset($permissionFlip['vip_card'])) {
             $setting['svip_status'] = -1;
         } else {
@@ -150,7 +151,7 @@ class CommonTellerSetting extends Model
         foreach ($setting['tab_list'] as $item) {
             $newTabList[] = $newCats[$item];
         }
-        
+
         $setting['new_tab_list'] = $newTabList;
 
         $setting['payment_type'] = [];
@@ -187,13 +188,13 @@ class CommonTellerSetting extends Model
     public function getDefault()
     {
         $this->getMall();
-        
+
         $default = [
-            'is_shifts' => 0,// 是否开启交班
-            'shifts_print' => 0,// 交班打印机
-            'is_member_topup' => 0,// 是否开启会员充值
-            'is_add_money' => 0,// 是否开启加钱开关
-            'is_tab' => 0,// 是否开启tab标签
+            'is_shifts' => 0, // 是否开启交班
+            'shifts_print' => 0, // 交班打印机
+            'is_member_topup' => 0, // 是否开启会员充值
+            'is_add_money' => 0, // 是否开启加钱开关
+            'is_tab' => 0, // 是否开启tab标签
             'tab_list' => [], // tab标签列表
 
             'is_coupon' => 1, // 是否使用优惠券
@@ -204,16 +205,16 @@ class CommonTellerSetting extends Model
             'is_share' => 0,
 
             'is_price' => 0, // 是否开启抹零设置
-            'price_type' => 1,// 1.抹分|2.抹角|3.四舍分|4.五入到角
+            'price_type' => 1, // 1.抹分|2.抹角|3.四舍分|4.五入到角
 
             'is_cashier_push' => 0, // 是否开启收银员提成
-            'cashier_push_type' => 1,// 1.按订单|2.按金额百分比
-            'cashier_push' => 0.00, // 收银员提成按订单 
+            'cashier_push_type' => 1, // 1.按订单|2.按金额百分比
+            'cashier_push' => 0.00, // 收银员提成按订单
             'cashier_push_percent' => 0.00, // 收银员提成按金额百分比
 
             'is_sales_push' => 0, // 是否开启导购员提成
             'sales_push_type' => 1, // 1.按订单|2.按金额百分比
-            'sales_push' => 0.00, // 导购员提成按订单 
+            'sales_push' => 0.00, // 导购员提成按订单
             'sales_push_percent' => 0.00, // 导购员提成按金额百分比
 
             'is_goods_change_price' => 0, // 是否开启商品改价
@@ -308,8 +309,7 @@ class CommonTellerSetting extends Model
             $transaction->commit();
 
             return $setting;
-        
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             throw new \Exception($exception->getMessage());
         }
@@ -326,7 +326,7 @@ class CommonTellerSetting extends Model
             CommonOption::set('teller_setting', $setting, $this->mall->id, Option::GROUP_ADMIN);
 
             return $setting;
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             throw new \Exception($exception->getMessage());
         }
     }

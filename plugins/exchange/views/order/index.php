@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -21,13 +22,13 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -62,10 +63,11 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
+
     .like-a {
         color: #3399ff;
         cursor: pointer;
@@ -85,13 +87,13 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                     </el-input>
                 </div>
                 <div style="margin-left: 20px;" class="input-item">
-                    <el-input style="width: 360px" size="small" v-model="search.keyword" placeholder="请输入搜索内容"  clearable
-                              @clear="toSearch"
-                              @keyup.enter.native="toSearch">
+                    <el-input style="width: 360px" size="small" v-model="search.keyword" placeholder="请输入搜索内容" clearable
+                        @clear="toSearch"
+                        @keyup.enter.native="toSearch">
                         <el-select style="width: 100px" slot="prepend" v-model="search.keyword_1">
                             <el-option v-for="item in selectList" :key="item.value"
-                                       :label="item.name"
-                                       :value="item.value">
+                                :label="item.name"
+                                :value="item.value">
                             </el-option>
                         </el-select>
                         <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
@@ -107,59 +109,59 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                         <el-option key="bdapp" label="百度小程序" value="bdapp"></el-option>
                     </el-select>
                 </div>
-                    <app-new-export-dialog-2
-                        style="margin-left: 15px"
-                        text='导出报表'
-                        :params="search"
-                        :directly=true
-                        :action_url="action_url">
-                    </app-new-export-dialog-2>
-                </div>
-                <!-- 表格信息 -->
-                <el-table class="table-info" :header-cell-style="{'background-color': '#F5F7FA','height':'80px'}" :data="list" border v-loading="listLoading">
-                    <el-table-column prop="order_no" label="订单号" width="260">
-                        <template slot-scope="scope">
-                            <div class="like-a" @click="toOrder(scope.row)">{{scope.row.order_no}}</div>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="user_id"  width="80" label="用户ID"></el-table-column>
-                    <el-table-column prop="nickname" label="下单用户">
-                        <template slot-scope="scope">
-                            <div flex="dir:left cross:center">
-                                <app-image mode="aspectFill" style="margin-right: 8px;flex-shrink: 0" :src="scope.row.avatar"></app-image>
-                                <div>
-                                    <div>{{scope.row.nickname}}</div>
-                                    <img :src="scope.row.platform_icon" height="24" width="24" alt=""/>
-                                </div>
+                <app-new-export-dialog-2
+                    style="margin-left: 15px"
+                    text='导出报表'
+                    :params="search"
+                    :directly=true
+                    :action_url="action_url">
+                </app-new-export-dialog-2>
+            </div>
+            <!-- 表格信息 -->
+            <el-table class="table-info" :header-cell-style="{'background-color': '#F5F7FA','height':'80px'}" :data="list" border v-loading="listLoading">
+                <el-table-column prop="order_no" label="订单号" width="260">
+                    <template slot-scope="scope">
+                        <div class="like-a" @click="toOrder(scope.row)">{{scope.row.order_no}}</div>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="user_id" width="80" label="用户ID"></el-table-column>
+                <el-table-column prop="nickname" label="下单用户">
+                    <template slot-scope="scope">
+                        <div flex="dir:left cross:center">
+                            <app-image mode="aspectFill" style="margin-right: 8px;flex-shrink: 0" :src="scope.row.avatar"></app-image>
+                            <div>
+                                <div>{{scope.row.nickname}}</div>
+                                <img :src="scope.row.platform_icon" height="24" width="24" alt="" />
                             </div>
-                        </template>
-                    </el-table-column>
-                    <el-table-column prop="goods_name" label="礼品卡名称"></el-table-column>
-                    <el-table-column prop="library_name" label="兑换码库"></el-table-column>
-                    <el-table-column prop="code" label="兑换码"></el-table-column>
-                    <el-table-column prop="created_at" label="购买时间" width="180"></el-table-column>
-                    <el-table-column prop="msg" label="状态" width="120">
-                        <template slot-scope="scope">
-                            <el-tag v-if="scope.row.msg == '可用'" size="small" type="success">可用</el-tag>
-                            <el-tag v-if="scope.row.msg == '已失效'" size="small" type="info">已失效</el-tag>
-                            <el-tag v-if="scope.row.msg == '已兑换'" size="small" type="warning">已兑换</el-tag>
-                        </template>
-                    </el-table-column>
-                </el-table>
-                <div flex="main:right cross:center" style="margin-top: 20px;">
-                    <div v-if="pagination.page_count > 0">
-                        <el-pagination
-                                @current-change="changePage"
-                                background
-                                :current-page="pagination.current_page"
-                                layout="prev, pager, next, jumper"
-                                :page-count="pagination.page_count">
-                        </el-pagination>
-                    </div>
+                        </div>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="goods_name" label="礼品卡名称"></el-table-column>
+                <el-table-column prop="library_name" label="兑换码库"></el-table-column>
+                <el-table-column prop="code" label="兑换码"></el-table-column>
+                <el-table-column prop="created_at" label="购买时间" width="180"></el-table-column>
+                <el-table-column prop="msg" label="状态" width="120">
+                    <template slot-scope="scope">
+                        <el-tag v-if="scope.row.msg == '可用'" size="small" type="success">可用</el-tag>
+                        <el-tag v-if="scope.row.msg == '已失效'" size="small" type="info">已失效</el-tag>
+                        <el-tag v-if="scope.row.msg == '已兑换'" size="small" type="warning">已兑换</el-tag>
+                    </template>
+                </el-table-column>
+            </el-table>
+            <div flex="main:right cross:center" style="margin-top: 20px;">
+                <div v-if="pagination.page_count > 0">
+                    <el-pagination
+                        @current-change="changePage"
+                        background
+                        :current-page="pagination.current_page"
+                        layout="prev, pager, next, jumper"
+                        :page-count="pagination.page_count">
+                    </el-pagination>
                 </div>
             </div>
         </div>
-    </el-card>
+</div>
+</el-card>
 </div>
 <script>
     const app = new Vue({
@@ -181,11 +183,22 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                     'msg',
                 ],
                 list: [],
-                selectList: [
-                    {value: '4', name: '用户ID'},
-                    {value: '2', name: '用户昵称'},
-                    {value: '1', name: '订单号'},
-                    {value: '8', name: '兑换码库'}
+                selectList: [{
+                        value: '4',
+                        name: '用户ID'
+                    },
+                    {
+                        value: '2',
+                        name: '用户昵称'
+                    },
+                    {
+                        value: '1',
+                        name: '订单号'
+                    },
+                    {
+                        value: '8',
+                        name: '兑换码库'
+                    }
                 ],
                 pagination: {
                     page_count: 0
@@ -208,7 +221,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                 this.$navigate({
                     r: 'mall/order/detail',
                     order_id: row.order_id
-                },true);
+                }, true);
             },
             changePage(page) {
                 this.search.page = page;

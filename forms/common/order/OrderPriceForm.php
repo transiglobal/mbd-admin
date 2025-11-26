@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -154,10 +155,10 @@ class OrderPriceForm extends Model
             if (!$orderDetail->save()) {
                 throw new \Exception($this->getErrorMsg($orderDetail));
             }
-//            $totalBackPrice = OrderDetail::find()->select('SUM(back_price)')->where([
-//                    'order_id' => $orderDetail->order_id,
-//                    'is_delete' => 0
-//                ])->scalar();
+            //            $totalBackPrice = OrderDetail::find()->select('SUM(back_price)')->where([
+            //                    'order_id' => $orderDetail->order_id,
+            //                    'is_delete' => 0
+            //                ])->scalar();
             $orderOldBackPrice = $orderDetail->order->back_price;
             $orderDetail->order->back_price = price_format($backPrice + ($orderDetail->order->back_price - $oldBackPrice));
             $totalGoodsPrice = $orderDetail->order->total_goods_price + $orderOldBackPrice - $orderDetail->order->back_price;

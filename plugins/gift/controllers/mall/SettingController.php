@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -31,16 +32,16 @@ class SettingController extends Controller
 
     public function actionTemplate()
     {
-//        $plugin = \Yii::$app->plugin->getPlugin('bdapp');
-//        $result = $plugin->idToInfo('BD0545'); // 查看指定模板编号
-//        dd($result);
+        //        $plugin = \Yii::$app->plugin->getPlugin('bdapp');
+        //        $result = $plugin->idToInfo('BD0545'); // 查看指定模板编号
+        //        dd($result);
         if (\Yii::$app->request->isAjax) {
             if (\Yii::$app->request->isGet) {
                 $form = new TemplateForm();
                 $form->mall = \Yii::$app->mall;
                 $add = \Yii::$app->request->get('add');
                 $platform = \Yii::$app->request->get('platform');
-                return $this->asJson($form->getDetail($add,$platform));
+                return $this->asJson($form->getDetail($add, $platform));
             }
             if (\Yii::$app->request->isPost) {
                 $form = new TemplateForm();

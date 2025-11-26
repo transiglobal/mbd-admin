@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -118,8 +119,8 @@ class GoodsForm extends Model
                 'id' => $goodsIds
             ])->with('attr')->all();
 
-            $groupMinPrice = 0;// 阶梯团规格最小价
-            $goodsStock = 0;// 商品总库存（单独购买 + 阶梯团）
+            $groupMinPrice = 0; // 阶梯团规格最小价
+            $goodsStock = 0; // 商品总库存（单独购买 + 阶梯团）
             $goodsSales = 0;
             /** @var Goods $gItem */
             foreach ($goodsList as $gItem) {
@@ -221,8 +222,8 @@ class GoodsForm extends Model
             $goodsList = (new Goods())->getGoodsGroups($goods);
 
             $groups = [];
-            $groupsPriceMax = 0;// 所有阶梯团中最大价格
-            $groupsPriceMin = 0;// 所有阶梯团中最小价格
+            $groupsPriceMax = 0; // 所有阶梯团中最大价格
+            $groupsPriceMin = 0; // 所有阶梯团中最小价格
             $goodsStock = 0;
             $goodsSales = 0;
             /** @var Goods $gItem */
@@ -274,8 +275,10 @@ class GoodsForm extends Model
             $newGoods['groups'] = $groups;
 
             // 最大赠送积分
-            if (isset($newGoods['goods_marketing_award']['integral']['title']) &&
-                $newGoods['goods_marketing_award']['integral']['title'] && $newGoods['give_integral_type'] == 2) {
+            if (
+                isset($newGoods['goods_marketing_award']['integral']['title']) &&
+                $newGoods['goods_marketing_award']['integral']['title'] && $newGoods['give_integral_type'] == 2
+            ) {
 
                 $price = bcmul($groupsPriceMax, $newGoods['give_integral'] / 100);
                 $newGoods['goods_marketing_award']['integral']['title'] = preg_replace_callback(
@@ -368,8 +371,8 @@ class GoodsForm extends Model
 
                 if ($orItem->robot_id == 0 && ($orItem->order->is_pay == 1 || $orItem->order->pay_type == 2)) {
                     if ($orItem->is_parent == 1) {
-                        $newItem['nickname'] =$orItem->user->nickname;
-                        $newItem['avatar'] =$orItem->user->userInfo->avatar;
+                        $newItem['nickname'] = $orItem->user->nickname;
+                        $newItem['avatar'] = $orItem->user->userInfo->avatar;
                     }
                     $newItemList[] = $orItem;
                 }

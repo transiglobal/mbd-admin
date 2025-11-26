@@ -1,57 +1,67 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 
 ?>
 
 <style>
-
     .activity-body {
         padding: 20px;
         background-color: #fff;
     }
+
     .activity-body .item {
         width: 100%;
         border-radius: 5px;
         border: 1px solid #ebeef5;
         margin-bottom: 20px;
     }
+
     .item-title {
         font-size: 14px;
         padding: 20px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .item-body {
         padding: 20px;
     }
+
     .add-goods {
         margin: 0;
         color: #3399ff;
         cursor: pointer;
     }
+
     .goods-visible-title {
         font-size: 17px;
         margin-right: 30px;
     }
+
     .set-inventory {
         height: 69px;
         border-top: 1px solid #ebeef5;
         border-left: 1px solid #ebeef5;
         border-right: 1px solid #ebeef5;
     }
+
     .set-inventory .input {
         text-align: center;
         height: 69px;
     }
+
     .set-inventory .input .el-input-group__prepend {
         width: 130px;
     }
+
     .save {
         margin: 12px 0;
     }
+
     .xin:before {
         content: '*';
         color: #ff4544;
@@ -69,7 +79,7 @@
     }
 
     .item-input .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -86,7 +96,7 @@
 </style>
 
 <div id="app" v-cloak>
-    <el-card v-loading="listLoading"  shadow="never"  class="activity-list" style="border:0"  body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+    <el-card v-loading="listLoading" shadow="never" class="activity-list" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <el-dialog title="选择地区" :visible.sync="dialogVisible" width="50%">
             <div style="margin-bottom: 1rem;">
                 <app-district :edit="area_limit" @selected="selectDistrict" :level="3"></app-district>
@@ -103,33 +113,33 @@
                 <span class="goods-visible-title">选择商品</span>
             </div>
             <div style="margin-bottom: 27px;">
-                <el-input v-model="keyword"  @change="searchGood" @clear="searchGood" placeholder="根据名称搜索" clearable autocomplete="off">
+                <el-input v-model="keyword" @change="searchGood" @clear="searchGood" placeholder="根据名称搜索" clearable autocomplete="off">
                     <template slot="append">
                         <el-button @click="searchGood">搜索</el-button>
                     </template>
                 </el-input>
             </div>
             <el-table
-                    v-loading="goodsLoading"
-                    :data="goodsList"
-                    height="500"
-                    border
-                    @selection-change="selectionItem"
-                    style="width: 100%">
+                v-loading="goodsLoading"
+                :data="goodsList"
+                height="500"
+                border
+                @selection-change="selectionItem"
+                style="width: 100%">
                 <el-table-column
-                        type="selection"
-                        :selectable='isDisabled'
-                        width="45">
+                    type="selection"
+                    :selectable='isDisabled'
+                    width="45">
                 </el-table-column>
                 <el-table-column
-                        prop="goods_id"
-                        label="ID"
-                        width="99"
-                        width="180">
+                    prop="goods_id"
+                    label="ID"
+                    width="99"
+                    width="180">
                 </el-table-column>
                 <el-table-column
-                        prop="name"
-                        label="名称">
+                    prop="name"
+                    label="名称">
                     <template slot-scope="scope">
                         <div flex="first">
                             <div style="padding-right: 10px;">
@@ -139,8 +149,7 @@
                                 <el-tooltip
                                     effect="dark"
                                     placement="top"
-                                    :content="scope.row.goodsWarehouse.name"
-                                >
+                                    :content="scope.row.goodsWarehouse.name">
                                     <app-ellipsis :line="2">{{scope.row.goodsWarehouse.name}}</app-ellipsis>
                                 </el-tooltip>
                             </div>
@@ -150,11 +159,11 @@
             </el-table>
             <div slot="footer" class="dialog-footer" flex="main:justify">
                 <el-pagination
-                        @current-change="changePagination"
-                        background
-                        :current-page="current_page"
-                        layout="prev, pager, next"
-                        :page-count="page_count">
+                    @current-change="changePagination"
+                    background
+                    :current-page="current_page"
+                    layout="prev, pager, next"
+                    :page-count="page_count">
                 </el-pagination>
                 <el-button type="primary" size="small" @click="addGoods()">确 定</el-button>
             </div>
@@ -187,21 +196,21 @@
                 @selection-change="selectionStock"
                 style="width: 100%">
                 <el-table-column
-                        type="selection"
-                        width="55">
+                    type="selection"
+                    width="55">
                 </el-table-column>
                 <el-table-column v-for="(item, key) in attrList" :key="key" :prop="'attr_list[' + key + '].attr_name'" :label="item.attr_group_name">
                 </el-table-column>
                 <el-table-column
-                        :render-header="renderHeader"
-                        label="库存">
+                    :render-header="renderHeader"
+                    label="库存">
                     <template slot-scope="scope" oninput="this.value = this.value.replace(/[^0-9]/g, '');" :min="0" type="number">
                         <el-input v-model="scope.row.stock"></el-input>
                     </template>
                 </el-table-column>
             </el-table>
             <div slot="footer" class="dialog-footer">
-                <el-button  @click="stockVisible = false">取消</el-button>
+                <el-button @click="stockVisible = false">取消</el-button>
                 <el-button type="primary" @click="sureStock">确 定</el-button>
             </div>
         </el-dialog>
@@ -219,22 +228,22 @@
                         <div class="item">
                             <div class="item-title">活动设置</div>
                             <div class="item-body">
-                                <el-form-item  label="团购名称" required>
+                                <el-form-item label="团购名称" required>
                                     <div style="width: 350px">
                                         <el-input v-model="form.title" show-word-limit maxlength="10"></el-input>
                                     </div>
                                 </el-form-item>
                                 <el-form-item label="活动时间" required>
                                     <el-date-picker
-                                            :disabled="activity_id > 0"
-                                            size="small"
-                                            type="datetimerange"
-                                            value-format="yyyy-MM-dd HH:mm:ss"
-                                            range-separator="至"
-                                            v-model="picker_time"
-                                            start-placeholder="开始日期"
-                                            :picker-options="expireTimeOption"
-                                            end-placeholder="结束日期">
+                                        :disabled="activity_id > 0"
+                                        size="small"
+                                        type="datetimerange"
+                                        value-format="yyyy-MM-dd HH:mm:ss"
+                                        range-separator="至"
+                                        v-model="picker_time"
+                                        start-placeholder="开始日期"
+                                        :picker-options="expireTimeOption"
+                                        end-placeholder="结束日期">
                                     </el-date-picker>
                                 </el-form-item>
                                 <el-form-item label="活动地区" required>
@@ -310,16 +319,16 @@
                                     </div>
                                     <div style="width: 960px">
                                         <el-table
-                                                v-if="activityGoods.length > 0"
-                                                :data="activityGoods"
-                                                border
-                                                :header-cell-style="{'background':'#F6F7FA'}"
-                                                v-loading="tab_list_loading"
-                                                @selection-change="selectionItem"
-                                                style="width: 100%">
+                                            v-if="activityGoods.length > 0"
+                                            :data="activityGoods"
+                                            border
+                                            :header-cell-style="{'background':'#F6F7FA'}"
+                                            v-loading="tab_list_loading"
+                                            @selection-change="selectionItem"
+                                            style="width: 100%">
                                             <el-table-column
-                                                    prop="name"
-                                                    label="商品">
+                                                prop="name"
+                                                label="商品">
                                                 <template slot-scope="scope">
                                                     <div flex="first">
                                                         <div style="padding-right: 10px;">
@@ -329,8 +338,7 @@
                                                             <el-tooltip
                                                                 effect="dark"
                                                                 placement="top"
-                                                                :content="scope.row.goodsWarehouse.name"
-                                                            >
+                                                                :content="scope.row.goodsWarehouse.name">
                                                                 <app-ellipsis :line="1">{{scope.row.goodsWarehouse.name}}</app-ellipsis>
                                                             </el-tooltip>
                                                             <div v-if="scope.row.use_attr == 1" style="color: #999;font-size: 12px">已选{{scope.row.attr.length}}个规格</div>
@@ -339,9 +347,9 @@
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    prop="name"
-                                                    width="80"
-                                                    label="活动库存">
+                                                prop="name"
+                                                width="80"
+                                                label="活动库存">
                                                 <template slot-scope="scope">
                                                     <div flex="dir:left cross:center">
                                                         <span>{{scope.row.goods_stock}}</span>
@@ -349,8 +357,8 @@
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    width="130"
-                                                    label="排序">
+                                                width="130"
+                                                label="排序">
                                                 <template slot-scope="scope">
                                                     <div flex="dir:left cross:center" v-if="sort_goods_id != scope.row.id">
                                                         <span>{{scope.row.sort}}</span>
@@ -360,22 +368,22 @@
                                                     </div>
                                                     <div style="display: flex;align-items: center" v-else>
                                                         <el-input style="min-width: 70px" type="number" min="0" size="mini" class="change"
-                                                                  v-model="sort"
-                                                                  autocomplete="off"></el-input>
+                                                            v-model="sort"
+                                                            autocomplete="off"></el-input>
                                                         <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                                                   icon="el-icon-error"
-                                                                   circle @click="sort_goods_id = 0"></el-button>
+                                                            icon="el-icon-error"
+                                                            circle @click="sort_goods_id = 0"></el-button>
                                                         <el-button class="change-success" type="text"
-                                                                   style="margin-left: 0;color: #67C23A;padding: 0"
-                                                                   icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                                            style="margin-left: 0;color: #67C23A;padding: 0"
+                                                            icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                                         </el-button>
                                                     </div>
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    prop="name"
-                                                    width="150"
-                                                    label="买家购买价格">
+                                                prop="name"
+                                                width="150"
+                                                label="买家购买价格">
                                                 <template slot-scope="scope">
                                                     <div flex="dir:left cross:center">
                                                         <div flex="dir:left cross:center" v-if="scope.row.use_attr == 1">
@@ -394,11 +402,11 @@
                                                             <div style="display: flex;align-items: center" v-else>
                                                                 <el-input style="min-width: 70px" type="number" min="0" size="mini" class="change" v-model="price" autocomplete="off"></el-input>
                                                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                                                           icon="el-icon-error"
-                                                                           circle @click="price_goods_id = 0"></el-button>
+                                                                    icon="el-icon-error"
+                                                                    circle @click="price_goods_id = 0"></el-button>
                                                                 <el-button class="change-success" type="text"
-                                                                           style="margin-left: 0;color: #67C23A;padding: 0"
-                                                                           icon="el-icon-success" circle @click="changePriceSubmit(scope.row)">
+                                                                    style="margin-left: 0;color: #67C23A;padding: 0"
+                                                                    icon="el-icon-success" circle @click="changePriceSubmit(scope.row)">
                                                                 </el-button>
                                                             </div>
                                                         </div>
@@ -406,9 +414,9 @@
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    prop="name"
-                                                    width="150"
-                                                    label="团长供货价格">
+                                                prop="name"
+                                                width="150"
+                                                label="团长供货价格">
                                                 <template slot-scope="scope">
                                                     <div flex="dir:left cross:center">
                                                         <div flex="dir:left cross:center" v-if="scope.row.use_attr == 1">
@@ -427,11 +435,11 @@
                                                             <div style="display: flex;align-items: center" v-else>
                                                                 <el-input style="min-width: 70px" type="number" min="0" size="mini" class="change" v-model="supply_price" autocomplete="off"></el-input>
                                                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                                                           icon="el-icon-error"
-                                                                           circle @click="supply_goods_id = 0"></el-button>
+                                                                    icon="el-icon-error"
+                                                                    circle @click="supply_goods_id = 0"></el-button>
                                                                 <el-button class="change-success" type="text"
-                                                                           style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                                                           icon="el-icon-success" circle @click="changeSupplySubmit(scope.row)">
+                                                                    style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                                                    icon="el-icon-success" circle @click="changeSupplySubmit(scope.row)">
                                                                 </el-button>
                                                             </div>
                                                         </div>
@@ -439,27 +447,27 @@
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    prop="name"
-                                                    width="80"
-                                                    label="是否上架">
+                                                prop="name"
+                                                width="80"
+                                                label="是否上架">
                                                 <template slot-scope="scope">
                                                     <el-switch @change="switchStatus(scope.$index)" v-model="scope.row.status" :active-value="1"
-                                                 :inactive-value="0"></el-switch>
+                                                        :inactive-value="0"></el-switch>
                                                 </template>
                                             </el-table-column>
                                             <el-table-column
-                                                    prop="name"
-                                                    width="120"
-                                                    label="操作">
+                                                prop="name"
+                                                width="120"
+                                                label="操作">
                                                 <template slot-scope="scope">
                                                     <div flex="dir:left cross:center">
                                                         <el-button v-if="scope.row.status == 0 || form.activity_status != 1" class="edit-sort" type="text" @click="editGoods(scope.row)">
-                                                            <el-tooltip  effect="dark" content="编辑商品" placement="top">
+                                                            <el-tooltip effect="dark" content="编辑商品" placement="top">
                                                                 <img src="statics/img/mall/edit.png" alt="">
                                                             </el-tooltip>
                                                         </el-button>
                                                         <el-button @click="destroy(scope.row, scope.$index)" type="text" circle size="mini">
-                                                            <el-tooltip  effect="dark" content="删除" placement="top">
+                                                            <el-tooltip effect="dark" content="删除" placement="top">
                                                                 <img src="statics/img/mall/del.png" alt="">
                                                             </el-tooltip>
                                                         </el-button>
@@ -470,11 +478,11 @@
                                         <div flex="main:right cross:center" style="margin-top: 20px;">
                                             <div v-if="goods.page_count > 0">
                                                 <el-pagination
-                                                        @current-change="goodsPagination"
-                                                        background
-                                                        :current-page="goods.current_page"
-                                                        layout="prev, pager, next"
-                                                        :page-count="goods.page_count">
+                                                    @current-change="goodsPagination"
+                                                    background
+                                                    :current-page="goods.current_page"
+                                                    layout="prev, pager, next"
+                                                    :page-count="goods.page_count">
                                                 </el-pagination>
                                             </div>
                                         </div>
@@ -486,12 +494,12 @@
                 </el-tabs>
             </el-form>
         </div>
-        <el-button :loading="saveLoading" type="primary" size="small" class="save"  @click="saveEdit">保存</el-button>
+        <el-button :loading="saveLoading" type="primary" size="small" class="save" @click="saveEdit">保存</el-button>
     </el-card>
     <el-dialog class="dialog-choose" title="选择其他团购活动" :visible.sync="listDialog" width="30%">
         <div class="dialog-goods-list">
             <div style="margin-bottom: 27px;">
-                <el-input size="small" v-model="activityKeyword"  @change="searchActivity" @clear="searchActivity" placeholder="根据名称搜索" clearable autocomplete="off">
+                <el-input size="small" v-model="activityKeyword" @change="searchActivity" @clear="searchActivity" placeholder="根据名称搜索" clearable autocomplete="off">
                     <template slot="append">
                         <el-button @click="searchActivity">搜索</el-button>
                     </template>
@@ -514,13 +522,13 @@
                 </el-table-column>
             </el-table>
             <el-pagination
-                    v-if="pagination.page_count > 0"
-                    style="display: flex;justify-content: center;"
-                    @current-change="changePage"
-                    background
-                    :current-page="pagination.current_page"
-                    layout="prev, pager, next"
-                    :page-count="pagination.page_count">
+                v-if="pagination.page_count > 0"
+                style="display: flex;justify-content: center;"
+                @current-change="changePage"
+                background
+                :current-page="pagination.current_page"
+                layout="prev, pager, next"
+                :page-count="pagination.page_count">
             </el-pagination>
         </div>
         <span slot="footer" class="dialog-footer">
@@ -617,8 +625,8 @@
                     this.listDialog = false;
                     if (e.data.code == 0) {
                         this.$message({
-                          message: e.data.msg,
-                          type: 'success'
+                            message: e.data.msg,
+                            type: 'success'
                         });
                         this.getOldGoodsList(this.activity_id);
                     } else {
@@ -679,14 +687,14 @@
                 });
             },
             deleteRlue(index) {
-                this.form.full_price.splice(index,1)
+                this.form.full_price.splice(index, 1)
             },
             openDistrict(index) {
                 this.area_limit = JSON.parse(JSON.stringify(this.form.area_limit));
                 this.dialogVisible = true;
             },
             districtConfirm(e) {
-                if(this.area_limit.length == 0) {
+                if (this.area_limit.length == 0) {
                     this.$message({
                         type: 'warning',
                         message: '请选择地区'
@@ -709,7 +717,10 @@
                 this.area_limit = list;
             },
             addRlue() {
-                let para = {full_price:'',reduce_price:''}
+                let para = {
+                    full_price: '',
+                    reduce_price: ''
+                }
                 this.form.full_price.push(para)
             },
             getGood() {
@@ -733,8 +744,14 @@
                 });
                 if (e.data.code === 0) {
                     this.goodsLoading = false;
-                    let { list, pagination } = e.data.data;
-                    let { current_page, page_count } = pagination;
+                    let {
+                        list,
+                        pagination
+                    } = e.data.data;
+                    let {
+                        current_page,
+                        page_count
+                    } = pagination;
                     for (let i = 0; i < list.length; i++) {
                         list[i].goods_id = list[i].id;
                         delete list[i].id;
@@ -801,11 +818,11 @@
             changePriceSubmit(row) {
                 if (this.price < 0) {
                     this.$message.warning('买家购买价格不能小于0');
-                } else if(!this.price) {
+                } else if (!this.price) {
                     this.$message.warning('买家购买价需要是一个数字');
-                } else if(this.price < +row.supply_price) {
+                } else if (this.price < +row.supply_price) {
                     this.$message.warning('买家购买价不能小于团长供货价');
-                }  else {
+                } else {
                     row.price = (+this.price).toFixed(2);
                     this.price_goods_id = 0;
                     let data = JSON.parse(JSON.stringify(row));
@@ -816,9 +833,9 @@
             changeSupplySubmit(row) {
                 if (this.supply_price < 0) {
                     this.$message.warning('团长供货价不能小于0');
-                } else if(!this.supply_price) {
+                } else if (!this.supply_price) {
                     this.$message.warning('团长供货价需要是一个数字');
-                } else if(this.supply_price > +row.price) {
+                } else if (this.supply_price > +row.price) {
                     this.$message.warning('团长供货价不能大于买家购买价');
                 } else {
                     row.supply_price = (+this.supply_price).toFixed(2);
@@ -877,7 +894,9 @@
                     type: 'warning'
                 }).then(() => {
                     that.tab_list_loading = true;
-                    that.editSaveGoods([{id: row.communityGoods.id}], 'del').then(() => {
+                    that.editSaveGoods([{
+                        id: row.communityGoods.id
+                    }], 'del').then(() => {
                         console.log(1)
                         that.$delete(that.activityGoods, index);
                         that.getOldGoodsList(that.activity_id).then(e => {
@@ -885,7 +904,7 @@
                         });
                     });
                 }).catch(() => {
-                        console.log(2)
+                    console.log(2)
                     // this.$message({
                     //     type: 'info',
                     //     message: '已取消删除'
@@ -927,23 +946,23 @@
             },
 
             async saveEdit() {
-                if(this.activeName == "first" && this.activityGoods.length == 0) {
+                if (this.activeName == "first" && this.activityGoods.length == 0) {
                     this.$message({
                         type: 'warning',
                         message: '请添加商品'
                     });
                     return false
                 }
-                for(let item of this.form.full_price) {
-                    if(item.full_price  && item.reduce_price && +item.full_price > -0.1 && +item.reduce_price > -0.1) {
-                        if(+item.full_price < +item.reduce_price) {
+                for (let item of this.form.full_price) {
+                    if (item.full_price && item.reduce_price && +item.full_price > -0.1 && +item.reduce_price > -0.1) {
+                        if (+item.full_price < +item.reduce_price) {
                             this.$message({
                                 type: 'warning',
                                 message: '优惠金额大于门槛金额'
                             });
                             return false;
                         }
-                    }else {
+                    } else {
                         this.$message({
                             type: 'warning',
                             message: '优惠方式设置有误'
@@ -959,9 +978,9 @@
                     this.start_at = '';
                     this.end_at = '';
                 }
-                if(this.form.condition == 1) {
+                if (this.form.condition == 1) {
                     this.form.num = this.people_num;
-                }else if(this.form.condition == 2) {
+                } else if (this.form.condition == 2) {
                     this.form.num = this.goods_num;
                 }
                 const e = await request({
@@ -984,7 +1003,7 @@
                 this.saveLoading = false;
                 localStorage.removeItem("community");
                 if (e.data.code === 0) {
-                    if(this.activity_id > 0) {
+                    if (this.activity_id > 0) {
                         this.$message({
                             type: 'success',
                             message: e.data.msg
@@ -992,7 +1011,7 @@
                         this.$navigate({
                             r: 'plugin/community/mall/activity/index'
                         });
-                    }else {
+                    } else {
                         this.activity_id = e.data.activity_id;
                         this.activeName = 'first';
                     }
@@ -1017,28 +1036,31 @@
                     this.form = e.data.data.detail;
                     this.start_at = e.data.data.detail.start_at;
                     this.end_at = e.data.data.detail.end_at;
-                    if(this.form.condition == 1) {
+                    if (this.form.condition == 1) {
                         this.people_num = this.form.num;
-                    }else if(this.form.condition == 2) {
+                    } else if (this.form.condition == 2) {
                         this.goods_num = this.form.num;
                     }
                     this.area_limit = JSON.parse(JSON.stringify(this.form.area_limit));
                     this.picker_time = [this.start_at, this.end_at];
-                }else {
+                } else {
                     this.listLoading = false;
                 }
             },
 
             routeGo(r) {
-                if(r == 'mall/goods/edit') {
-                    localStorage.setItem("community",this.activity_id);
+                if (r == 'mall/goods/edit') {
+                    localStorage.setItem("community", this.activity_id);
                 }
                 this.$navigate({
                     r: r
                 });
             },
 
-            renderHeader(h, {column, $index}) {
+            renderHeader(h, {
+                column,
+                $index
+            }) {
                 return h("div", [
                     h("i", {
                         attrs: {
@@ -1055,7 +1077,7 @@
             },
 
             isEdit(sign) {
-                if (this.status !== '2'){
+                if (this.status !== '2') {
                     return true;
                 } else {
                     if (sign === 'community') {
@@ -1066,8 +1088,8 @@
                 }
             },
 
-            editGoods(row,other) {
-                localStorage.setItem("community",this.activity_id);
+            editGoods(row, other) {
+                localStorage.setItem("community", this.activity_id);
                 this.$navigate({
                     r: 'plugin/community/mall/activity/edit-activity-goods',
                     id: row.communityGoods.goods_id,
@@ -1101,7 +1123,11 @@
                         page: this.goods.page
                     }
                 });
-                let { pagination, goods, list } = e.data.data;
+                let {
+                    pagination,
+                    goods,
+                    list
+                } = e.data.data;
                 this.oldGoodsList = goods;
                 this.activityGoods = list;
                 this.goods.page_count = pagination.page_count;
@@ -1126,9 +1152,9 @@
             if (id) {
                 this.getDetail(id);
                 this.getOldGoodsList(id);
-            }else {
+            } else {
                 this.activity_id = localStorage.getItem("community");
-                if(this.activity_id > 0) {
+                if (this.activity_id > 0) {
                     this.getDetail(this.activity_id);
                     this.getOldGoodsList(this.activity_id);
                 }

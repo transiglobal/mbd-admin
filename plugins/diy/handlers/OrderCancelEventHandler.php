@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -22,7 +23,7 @@ class OrderCancelEventHandler extends OrderCanceledHandlerClass
 
     protected function sendTemplate()
     {
-    	// TODO
+        // TODO
         return $this;
     }
 
@@ -72,8 +73,7 @@ class OrderCancelEventHandler extends OrderCanceledHandlerClass
             if (!$res) {
                 throw new \Exception((new Model())->getErrorMsg($diyForm->diyFormList));
             }
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('diy自定义表单库存退回异常');
             \Yii::error($exception);
         }

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -22,19 +22,19 @@ use app\plugins\exchange\models\ExchangeCode;
 
 class ExchangeFactory
 {
-    public $is_anti_brush = 0;//防刷
-    public $anti_brush_minute = 0;//N分
-    public $exchange_error = 0;//兑换次数
-    public $freeze_hour = 0;//冻结小时
+    public $is_anti_brush = 0; //防刷
+    public $anti_brush_minute = 0; //N分
+    public $exchange_error = 0; //兑换次数
+    public $freeze_hour = 0; //冻结小时
 
-    public $is_limit = 0;//限制兑换次数
-    public $limit_user_num = 0;//每位用户每天限制兑换成功次数
-    public $limit_user_success_num = 0;// 永久兑换成功次数字
+    public $is_limit = 0; //限制兑换次数
+    public $limit_user_num = 0; //每位用户每天限制兑换成功次数
+    public $limit_user_success_num = 0; // 永久兑换成功次数字
     public $limit_user_type = 'day'; //限制方式
 
     public $code = '';    //验证码
     public $user_id = ''; //用户id
-    public $origin = '';//admin app
+    public $origin = ''; //admin app
     public $token = '';
     public $result_token;
     public $extra_info;
@@ -169,7 +169,7 @@ class ExchangeFactory
                 ]);
             }
             $rewards = CommonModel::destoryCoupon($model->libraryModel->rewards);
-            $f->imitateUser($rewards, $model->libraryModel->mode, $this->token, $has_imitate);//后台
+            $f->imitateUser($rewards, $model->libraryModel->mode, $this->token, $has_imitate); //后台
             $model->libraryModel->mode > 0 && $f->token($rewards, $this->token);   //简单检测
 
             $queueId = \Yii::$app->queue->delay(0)->push(new ExchangeJob([

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -50,7 +50,7 @@ class CovertJob extends BaseJob implements JobInterface
                 $this->token,
                 ['origin' => $this->origin]
             );
-             $t->commit();
+            $t->commit();
         } catch (\Exception $e) {
             $t->rollBack();
             \Yii::error($e->getMessage());

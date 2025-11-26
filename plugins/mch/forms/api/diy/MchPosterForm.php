@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -37,7 +38,7 @@ class MchPosterForm extends StyleGrafika implements BaseStyle
             ];
 
             $code = (new CommonQrCode())->getQrCode(['mch_id' => $mch->id], 124, 'plugins/mch/shop/shop');
-            $config[] = $this->setImage($code['file_path'], 124 , 124, 94, 450);
+            $config[] = $this->setImage($code['file_path'], 124, 124, 94, 450);
 
             $picUrl = json_decode($mch->store->pic_url, true);
             if (is_array($picUrl) && count($picUrl) > 0) {
@@ -82,9 +83,9 @@ class MchPosterForm extends StyleGrafika implements BaseStyle
             $oNewConfig = $this->setText($orderCount, 0, 369, 24, '#999999');
             $oArr = any2eucjp($oNewConfig['font'], 0, $this->font_path, $orderCount);
             $oWidth = $oArr[2] - $oArr[0];
-            
+
             $left = $this->mWidth / 2 - ($gWidth + $oWidth) / 2;
-            
+
             $gNewConfig['left'] = $left - 15;
             $oNewConfig['left'] = $left + $gWidth + 15;
             $config[] = $gNewConfig;
@@ -99,7 +100,7 @@ class MchPosterForm extends StyleGrafika implements BaseStyle
             $poster = $this->getPoster($config);
 
             return $poster;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             throw $exception;
         }
     }
@@ -109,8 +110,5 @@ class MchPosterForm extends StyleGrafika implements BaseStyle
         $this->model->resizeExact($goods_qrcode, $this->mWidth, $this->mHeight);
     }
 
-    public function extraSetting(&$goods_qrcode)
-    {
-
-    }
+    public function extraSetting(&$goods_qrcode) {}
 }

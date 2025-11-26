@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/10/30 14:42
  */
@@ -332,7 +333,7 @@ class Plugin extends \app\plugins\Plugin
         return [
             'subscribe' => UserPlatform::find()
                 ->where(['mall_id' => $user->mall_id, 'user_id' => $user->id, 'platform' => UserInfo::PLATFORM_WECHAT])
-            ->select('subscribe')->scalar(),
+                ->select('subscribe')->scalar(),
             'other_config' => CommonOption::get('other_config', \Yii::$app->mall->id, 'wechat', []),
             'wechat_name' => $name,
             'wechat_logo' => $logo,

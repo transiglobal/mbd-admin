@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\forms\mall\video;
 
 use app\core\response\ApiCode;
@@ -64,10 +66,10 @@ class VideoForm extends Model
             'is_delete' => 0,
         ])
             ->keyword($this->keyword, ['like', 'title', $this->keyword])
-        ->page($pagination, $this->page_size)
-        ->orderBy('sort ASC,id DESC')
-        ->asArray()
-        ->all();
+            ->page($pagination, $this->page_size)
+            ->orderBy('sort ASC,id DESC')
+            ->asArray()
+            ->all();
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => [
@@ -83,7 +85,7 @@ class VideoForm extends Model
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }
-        
+
         $model = Video::findOne([
             'id' => $this->id,
             'mall_id' => \Yii::$app->mall->id,
@@ -112,7 +114,7 @@ class VideoForm extends Model
             return $this->getErrorResponse();
         }
 
-        $list = Video::find()->where(['mall_id' => \Yii::$app->mall->id,'id' => $this->id])->one();
+        $list = Video::find()->where(['mall_id' => \Yii::$app->mall->id, 'id' => $this->id])->one();
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'data' => [

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -26,12 +27,15 @@ echo $html;
     .el-dialog__wrapper .el-dialog {
         min-width: 0;
     }
+
     .el-dialog__wrapper .el-dialog__body {
         padding: 10px 20px;
     }
+
     .el-dialog__wrapper .el-dialog__footer {
         padding: 10px 20px;
     }
+
     .el-dialog__wrapper .icon {
         font-size: 20px;
         margin-right: 5px;
@@ -116,7 +120,6 @@ echo $html;
                 this.catIdList = res;
             }
         },
-        mounted: function () {
-        },
+        mounted: function() {},
     });
 </script>

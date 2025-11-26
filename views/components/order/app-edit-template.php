@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -54,7 +55,7 @@
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
@@ -71,15 +72,21 @@
                 },
                 submitLoading: false,
                 rules: {
-                    title: [
-                        {required: true, message: '请输入模板名称', trigger: 'change'},
-                    ],
-                    content: [
-                        {required: true, message: '请输入模板内容', trigger: 'change'},
-                    ],
-                    type: [
-                        {required: true, message: '请选择模板类型', trigger: 'change'},
-                    ],
+                    title: [{
+                        required: true,
+                        message: '请输入模板名称',
+                        trigger: 'change'
+                    }, ],
+                    content: [{
+                        required: true,
+                        message: '请输入模板内容',
+                        trigger: 'change'
+                    }, ],
+                    type: [{
+                        required: true,
+                        message: '请选择模板类型',
+                        trigger: 'change'
+                    }, ],
                 },
             }
         },
@@ -91,7 +98,7 @@
                     this.ruleForm.title = this.template.title;
                     this.ruleForm.content = this.template.content;
                     this.ruleForm.type = this.template.type;
-                } else  {
+                } else {
                     this.ruleForm.id = null;
                     this.ruleForm.title = '';
                     this.ruleForm.content = '';
@@ -113,8 +120,8 @@
                             data: {
                                 id: this.ruleForm.id,
                                 title: this.ruleForm.title,
-                                content:this.ruleForm.content,
-                                type:this.ruleForm.type,
+                                content: this.ruleForm.content,
+                                type: this.ruleForm.type,
                             },
                             method: 'post'
                         }).then(e => {
@@ -127,8 +134,7 @@
                                 this.$message.error(e.data.msg);
                             }
 
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         console.log('error submit!!');
                         return false;

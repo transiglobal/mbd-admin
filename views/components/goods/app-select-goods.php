@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -24,8 +25,8 @@
                 <el-button slot="append" @click="searchList">搜索</el-button>
             </el-input>
             <el-table v-loading="listLoading" :data="list" stripe height="544"
-                      style="margin-top:27px"
-                      @selection-change="handleSelectionChange" border>
+                style="margin-top:27px"
+                @selection-change="handleSelectionChange" border>
                 <el-table-column v-if="false" type="selection" width="55"></el-table-column>
                 <el-table-column v-if="false" label="ID" width="100" prop="id"></el-table-column>
                 <el-table-column width="100" label="ID" props="id">
@@ -47,14 +48,14 @@
             <div slot="footer" class="dialog-footer">
                 <div style="float: left">
                     <el-pagination
-                            v-if="pagination"
-                            background
-                            :page-size="pagination.pageSize"
-                            @current-change="pageChange"
-                            layout="prev, pager, next"
-                            :page-size="pagination.pageSize"
-                            :current-page.sync="pagination.current_page"
-                            :total="pagination.totalCount">
+                        v-if="pagination"
+                        background
+                        :page-size="pagination.pageSize"
+                        @current-change="pageChange"
+                        layout="prev, pager, next"
+                        :page-size="pagination.pageSize"
+                        :current-page.sync="pagination.current_page"
+                        :total="pagination.totalCount">
                     </el-pagination>
                 </div>
                 <el-button v-if="is_cancel" @click="dialogSelectVisible = false" size="mini">取 消</el-button>
@@ -147,6 +148,4 @@
             }
         }
     })
-
-
 </script>

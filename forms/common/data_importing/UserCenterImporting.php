@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -94,7 +95,7 @@ class UserCenterImporting extends BaseImporting
             $copyright = [
                 'pic_url' =>  $this->v3Data['copyright']['icon'],
                 'description' => $this->v3Data['copyright']['text'],
-                'type' => $this->v3Data['copyright']['is_phone'] ? 1: 2,
+                'type' => $this->v3Data['copyright']['is_phone'] ? 1 : 2,
                 'link_url' => $pickLink['url'],
                 'mobile' => $this->v3Data['copyright']['phone'],
                 'link' => $pickLink['data']['parmas'] ?? [],

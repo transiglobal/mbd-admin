@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -75,15 +76,15 @@ class TellerOrderForm extends Model
             $query = TellerOrders::find()->andWhere([
                 'order_type' => TellerOrders::ORDER_TYPE_ORDER,
                 'order_id' => $orderIds
-            ])->with(['order' => function($query) {
+            ])->with(['order' => function ($query) {
                 $query->select(['id', 'order_no', 'total_pay_price', 'seller_remark']);
-            }, 'sales' => function($query) {
+            }, 'sales' => function ($query) {
                 $query->select(['id', 'name']);
-            }, 'cashier.user' => function($query) {
+            }, 'cashier.user' => function ($query) {
                 $query->select(['id', 'nickname']);
-            }, 'order.detail' => function($query) {
+            }, 'order.detail' => function ($query) {
                 $query->select(['id', 'order_id', 'goods_id', 'num', 'goods_info', 'total_price']);
-            }, 'order.detail.refund' => function($query) {
+            }, 'order.detail.refund' => function ($query) {
                 $query->select(['id', 'order_detail_id']);
             }]);
 
@@ -119,7 +120,7 @@ class TellerOrderForm extends Model
                 $newItem['detail'] = $newDetailList;
                 $newList[] = $newItem;
             }
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -128,7 +129,7 @@ class TellerOrderForm extends Model
                     'pagination' => $pagination,
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -149,13 +150,13 @@ class TellerOrderForm extends Model
                 'mch_id' => \Yii::$app->user->identity->mch_id,
                 'order_type' => TellerOrders::ORDER_TYPE_ORDER,
                 'order_id' => $this->order_id
-            ])->with(['order' => function($query) {
+            ])->with(['order' => function ($query) {
                 $query->select(['id', 'order_no', 'total_pay_price', 'seller_remark', 'is_sale']);
-            }, 'sales' => function($query) {
+            }, 'sales' => function ($query) {
                 $query->select(['id', 'name']);
-            }, 'cashier.user' => function($query) {
+            }, 'cashier.user' => function ($query) {
                 $query->select(['id', 'nickname']);
-            }, 'order.detail' => function($query) {
+            }, 'order.detail' => function ($query) {
                 $query->select(['id', 'order_id', 'goods_id', 'num', 'goods_info', 'total_price']);
             }, 'order.detail.orderRefund', 'order.paymentOrder']);
 
@@ -214,7 +215,7 @@ class TellerOrderForm extends Model
             $newDetail['detail'] = $newDetailList;
 
             $newDetail['pay_type'] = $detail->getPayWay($detail->pay_type);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -222,7 +223,7 @@ class TellerOrderForm extends Model
                     'detail' => $newDetail,
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -256,12 +257,11 @@ class TellerOrderForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '更新成功',
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
-                'line'=> $exception->getLine()
+                'line' => $exception->getLine()
             ];
         }
     }
@@ -290,7 +290,7 @@ class TellerOrderForm extends Model
                     'mall_id' => \Yii::$app->mall->id,
                     'mch_id' => \Yii::$app->user->identity->mch_id,
                     'status' => 0,
-                    'is_delete' => 1,// 收银台订单创建订单时该状态为1 支付成功改为0
+                    'is_delete' => 1, // 收银台订单创建订单时该状态为1 支付成功改为0
                 ]);
 
                 if (!$order) {
@@ -319,7 +319,7 @@ class TellerOrderForm extends Model
                     'action_type' => 5
                 ]));
             }
-            
+
             $transactioan->commit();
 
             return [
@@ -331,8 +331,8 @@ class TellerOrderForm extends Model
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage(),
-                'line'=>$e->getLine(),
-                'e'=>$e->getTraceAsString()
+                'line' => $e->getLine(),
+                'e' => $e->getTraceAsString()
             ];
         }
     }
@@ -358,7 +358,7 @@ class TellerOrderForm extends Model
             $orderQueryForm->reverse();
 
             \Yii::warning('撤销订单结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::warning('撤销订单异常');
             \Yii::warning($exception);
         }

@@ -36,7 +36,7 @@ $currentRoute = Yii::$app->controller->route;
         <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/flex.css">
         <link rel="stylesheet" href="<?= Yii::$app->request->baseUrl ?>/statics/css/common.css">
         <link href="//at.alicdn.com/t/font_353057_qq5xo4ymtf.css" rel="stylesheet">
-        <link href="//at.alicdn.com/t/font_1861175_6hlb1v8lw9r.css" rel="stylesheet"><!-- 蘑菇云商城后台 -->
+        <link href="//at.alicdn.com/t/font_1861175_6hlb1v8lw9r.css" rel="stylesheet"><!-- 云管饭后台 -->
         <link href="<?= Yii::$app->request->baseUrl ?>/../favicon.ico" mce_href="<?= Yii::$app->request->baseUrl ?>/../favicon.ico" rel="shortcut icon"/>
         <script src="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/jquery@3.3.1/dist/jquery.min.js"></script>
         <script src="<?= Yii::$app->request->baseUrl ?>/statics/unpkg/vue@2.6.10/dist/vue.js"></script>

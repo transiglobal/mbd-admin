@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -15,9 +16,9 @@ class ExceptionLog
     /**
      * 异常等级
      */
-    const LEVEL_ERROR = 1;// 错误
-    const LEVEL_WARNING = 2;// 警告
-    const LEVEL_INFO = 3;// 记录信息
+    const LEVEL_ERROR = 1; // 错误
+    const LEVEL_WARNING = 2; // 警告
+    const LEVEL_INFO = 3; // 记录信息
 
     public static function index($page)
     {
@@ -65,7 +66,6 @@ class ExceptionLog
             $res = $log->save();
             \Yii::warning('异常日志记录是否存储成功:' . $res);
             return $res;
-
         } catch (\Exception $e) {
             \Yii::error($e->getMessage());
             return false;

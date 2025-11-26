@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -94,11 +95,11 @@
             <el-col :span="24" class="toolbar" style="padding-bottom: 0px">
                 <div class="input-item">
                     <el-input @keyup.enter.native="searchList"
-                              size="small"
-                              placeholder="请输入参数模板名称或者参数内容搜索"
-                              v-model="search.keyword"
-                              clearable
-                              @clear="searchList">
+                        size="small"
+                        placeholder="请输入参数模板名称或者参数内容搜索"
+                        v-model="search.keyword"
+                        clearable
+                        @clear="searchList">
                         <el-button slot="append" icon="el-icon-search" @click="searchList"></el-button>
                     </el-input>
                 </div>
@@ -133,42 +134,42 @@
             <!--工具条 分页-->
             <el-col flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
-                        background
-                        hide-on-single-page
-                        layout="prev, pager, next, jumper"
-                        @current-change="pageChange"
-                        :page-size="pagination.pageSize"
-                        :total="pagination.total_count"
-                        style="float:right;margin:15px 0">
+                    background
+                    hide-on-single-page
+                    layout="prev, pager, next, jumper"
+                    @current-change="pageChange"
+                    :page-size="pagination.pageSize"
+                    :total="pagination.total_count"
+                    style="float:right;margin:15px 0">
                 </el-pagination>
             </el-col>
         </div>
 
         <el-dialog :title="title" :visible.sync="ruleFormVisible" class="params-template" top="10vh">
             <el-form :model="ruleForm" :rules="rules" size="small" ref="ruleForm" label-width="120px"
-                     @submit.native.prevent>
+                @submit.native.prevent>
                 <el-form-item label="参数模板名称" prop="name" style="width: 35vw">
                     <el-input v-model="ruleForm.name" placeholder="请输入参数模板名称"></el-input>
                 </el-form-item>
                 <el-form-item label="参数内容" prop="content">
                     <el-scrollbar>
                         <draggable :options="{draggable:'.params-list',filter:'.d-filter',preventOnFilter:false}"
-                                   @end="makeparamsGroup" :mask="false"
-                                   flex="dir:left" style="flex-wrap: wrap" v-model="ruleForm.content">
+                            @end="makeparamsGroup" :mask="false"
+                            flex="dir:left" style="flex-wrap: wrap" v-model="ruleForm.content">
                             <div v-for="(c,i) of ruleForm.content" :key="i" class="params-list">
                                 <el-form-item :prop="'content.' + i + '.label'"
-                                              :rules="[{required: true, message: '参数名不能为空', trigger: 'blur'}]"
-                                              label="参数名" style="width: 30vw;margin-left: -40px">
+                                    :rules="[{required: true, message: '参数名不能为空', trigger: 'blur'}]"
+                                    label="参数名" style="width: 30vw;margin-left: -40px">
                                     <el-input class="d-filter" v-model="c.label" placeholder="请输入参数名"></el-input>
                                 </el-form-item>
                                 <el-form-item label="参数值"
-                                              :prop="'content.' + i + '.value'"
-                                              :rules="[{required: true, message: '参数值不能为空', trigger: 'blur'}]"
-                                              style="width: 30vw;margin-left: -40px">
+                                    :prop="'content.' + i + '.value'"
+                                    :rules="[{required: true, message: '参数值不能为空', trigger: 'blur'}]"
+                                    style="width: 30vw;margin-left: -40px">
                                     <el-input class="d-filter" v-model="c.value" placeholder="请输入参数值"></el-input>
                                 </el-form-item>
                                 <div v-if="ruleForm.content.length > 1" class="params-btn"
-                                     @click="handleParamsListDel(i)">
+                                    @click="handleParamsListDel(i)">
                                     <icon class="el-icon-delete" name="123213" style="color: #FFFFFF"></icon>
                                 </div>
                             </div>
@@ -178,7 +179,7 @@
                 <div style="margin-left: 35px">
                     <div style="color:#c9c9c9;font-size: 13px;margin-bottom: 10px">注：最多添加{{maxLength}}组参数内容</div>
                     <el-button v-if="ruleForm.content.length < maxLength" @click="addParams" size="small"
-                               type="primary">+添加参数内容
+                        type="primary">+添加参数内容
                     </el-button>
                 </div>
             </el-form>
@@ -211,10 +212,15 @@
                 },
                 ruleFormVisible: false,
                 rules: {
-                    name: [
-                        {required: true, message: '模板名称不能为空', trigger: 'blur'},
+                    name: [{
+                            required: true,
+                            message: '模板名称不能为空',
+                            trigger: 'blur'
+                        },
                         {
-                            required: true, type: 'string', validator: (rule, value, callback) => {
+                            required: true,
+                            type: 'string',
+                            validator: (rule, value, callback) => {
                                 let preg = /[\'"\\=]/;
                                 if (preg.test(value)) {
                                     callback(`规格名称不能包含\ ' " \\ =等特殊符`);
@@ -223,10 +229,15 @@
                             }
                         }
                     ],
-                    content: [
-                        {required: true, message: '参数内容不能为空', trigger: 'change'},
+                    content: [{
+                            required: true,
+                            message: '参数内容不能为空',
+                            trigger: 'change'
+                        },
                         {
-                            required: true, type: 'array', validator: (rule, value, callback) => {
+                            required: true,
+                            type: 'array',
+                            validator: (rule, value, callback) => {
                                 callback();
                                 let s = new Set();
                                 let sentinel = false;
@@ -328,7 +339,9 @@
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
-                    let para = {id: row.id};
+                    let para = {
+                        id: row.id
+                    };
                     request({
                         params: {
                             r: 'mall/goods-params-template/destroy'
@@ -348,7 +361,10 @@
             getList() {
                 const self = this;
                 self.listLoading = true;
-                const params = Object.assign({r: 'mall/goods-params-template/index', page: self.page}, self.search);
+                const params = Object.assign({
+                    r: 'mall/goods-params-template/index',
+                    page: self.page
+                }, self.search);
                 request({
                     params,
                     method: 'get',

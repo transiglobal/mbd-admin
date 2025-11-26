@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -192,21 +193,21 @@ class CommonAdminUser
             throw new \Exception($model->getErrorMsg($userIdentity));
         }
         //取当前操作者权限     注释于2019年9月29日 10:22:36，固定权限，不与操作者同权限
-//        $permissions = CommonAuth::getPermissionsList();
-//        $permissions_arr = [];
-//        $key = 0;
-//        foreach ($permissions['mall'] as $mall_k => $mall_v) {
-//            $permissions_arr[$mall_k] = $mall_v['name'];
-//            $key = $mall_k;
-//        }
-//        foreach ($permissions['plugins'] as $plugins_k => $plugins_v) {
-//            $permissions_arr[$plugins_k + $key] = $plugins_v['name'];
-//        }
+        //        $permissions = CommonAuth::getPermissionsList();
+        //        $permissions_arr = [];
+        //        $key = 0;
+        //        foreach ($permissions['mall'] as $mall_k => $mall_v) {
+        //            $permissions_arr[$mall_k] = $mall_v['name'];
+        //            $key = $mall_k;
+        //        }
+        //        foreach ($permissions['plugins'] as $plugins_k => $plugins_v) {
+        //            $permissions_arr[$plugins_k + $key] = $plugins_v['name'];
+        //        }
         // 管理员信息
         $adminInfo->user_id = $user->id;
         $adminInfo->app_max_count = 0;
         $adminInfo->remark = '小程序端管理员';
-        $adminInfo->permissions = '["app_admin"]';//\Yii::$app->serializer->encode($permissions_arr);
+        $adminInfo->permissions = '["app_admin"]'; //\Yii::$app->serializer->encode($permissions_arr);
         $adminInfo->expired_at = '0000-00-00 00:00:00';
         $adminInfo->we7_user_id = $data['we7_user_id'] ?? 0;
         $adminInfo->is_delete = 0;

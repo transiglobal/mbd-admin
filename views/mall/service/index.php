@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -20,13 +21,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -83,54 +84,54 @@
         </div>
         <div class="table-body">
             <div class="input-item">
-                <el-input @keyup.enter.native="search" size="small" placeholder="请输入搜索内容" v-model="keyword"clearable @clear="getList">
+                <el-input @keyup.enter.native="search" size="small" placeholder="请输入搜索内容" v-model="keyword" clearable @clear="getList">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="100">
+                    prop="id"
+                    label="ID"
+                    width="100">
                 </el-table-column>
                 <el-table-column
-                        label="服务名称" width="350px">
+                    label="服务名称" width="350px">
                     <template slot-scope="scope">
-                    <div style="word-break:break-all;-webkit-line-clamp: 1;height: 25px;display: -webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;">
-                    {{scope.row.name}}
-                    </div>
+                        <div style="word-break:break-all;-webkit-line-clamp: 1;height: 25px;display: -webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;">
+                            {{scope.row.name}}
+                        </div>
                         <!-- <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis> -->
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="备注">
+                    label="备注">
                     <template slot-scope="scope">
-                     <div style="word-break:break-all;-webkit-line-clamp: 1;height: 25px;display: -webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;">
-                    {{scope.row.remark}}
-                    </div>
+                        <div style="word-break:break-all;-webkit-line-clamp: 1;height: 25px;display: -webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;">
+                            {{scope.row.remark}}
+                        </div>
                         <!-- <app-ellipsis :line="1">{{scope.row.remark}}</app-ellipsis> -->
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="服务标识">
+                    label="服务标识">
                     <template slot-scope="scope">
                         <img :src="scope.row.pic" alt="" style="width: 50px;height: 50px;">
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="是否默认"
-                        width="100">
+                    label="是否默认"
+                    width="100">
                     <template slot-scope="scope">
                         <el-switch
-                                @change="switchChange(scope.row)"
-                                v-model="scope.row.is_default"
-                                active-value="1"
-                                inactive-value="0"
-                                active-color="#3399ff">
+                            @change="switchChange(scope.row)"
+                            v-model="scope.row.is_default"
+                            active-value="1"
+                            inactive-value="0"
+                            active-color="#3399ff">
                         </el-switch>
                     </template>
                 </el-table-column>
@@ -146,24 +147,24 @@
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change" v-model="sort"
-                                          autocomplete="off"></el-input>
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px" icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text" style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="change(scope.row)">
+                                icon="el-icon-success" circle @click="change(scope.row)">
                             </el-button>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="created_at"
-                        width="220"
-                        label="添加日期">
+                    prop="created_at"
+                    width="220"
+                    label="添加日期">
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="220">
+                    label="操作"
+                    fixed="right"
+                    width="220">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -255,17 +256,17 @@
                         this.list = e.data.data.list;
                         this.select = e.data.data.select;
                         this.pagination = e.data.data.pagination;
-                    }else{
+                    } else {
                         this.$alert(e.data.msg, '提示', {
-                          confirmButtonText: '确定'
+                            confirmButtonText: '确定'
                         })
-                }
+                    }
                 }).catch(e => {
                     this.listLoading = false;
                     this.$alert(e.data.msg, '提示', {
-                      confirmButtonText: '确定'
+                        confirmButtonText: '确定'
                     })
-                });        
+                });
             },
 
             pagination(currentPage) {
@@ -355,7 +356,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

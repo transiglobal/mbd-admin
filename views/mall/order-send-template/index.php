@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 Yii::$app->loadViewComponent('app-order');
@@ -128,16 +129,21 @@ Yii::$app->loadViewComponent('app-order');
     .input-1 .el-icon-search {
         margin: 0px;
     }
+
     .print-div {
-        position: absolute;top: 0; z-index: -1;
+        position: absolute;
+        top: 0;
+        z-index: -1;
     }
+
     .price-area div {
         border-left: 1px solid #000000;
         height: 30px;
         line-height: 30px;
         padding-left: 3%;
-        font-size:10px;
+        font-size: 10px;
     }
+
     .price-show-area div {
         border-left: 1px solid #000000;
         font-size: 10px;
@@ -168,18 +174,18 @@ Yii::$app->loadViewComponent('app-order');
             <div style="width: 95%" flex="">
                 <el-form-item style="width: 50%" label="网点地址" props="area" required>
                     <el-cascader
-                            :options="district"
-                            :props="props"
-                            v-model="outletform.area">
+                        :options="district"
+                        :props="props"
+                        v-model="outletform.area">
                     </el-cascader>
                 </el-form-item>
             </div>
             <el-form-item style="width: 50%" label="详细地址" props="address" required>
                 <el-input
-                        type="textarea"
-                        :rows="2"
-                        placeholder="请输入内容"
-                        v-model="outletform.address">
+                    type="textarea"
+                    :rows="2"
+                    placeholder="请输入内容"
+                    v-model="outletform.address">
                 </el-input>
             </el-form-item>
         </el-form>
@@ -189,18 +195,18 @@ Yii::$app->loadViewComponent('app-order');
         </div>
     </el-dialog>
     <el-dialog title="打印设置" :visible.sync="settingVisible" width="30%">
-        <el-form  label-width="100px" ref="ruleForm" @submit.native.prevent>
-            <el-form-item  label="页面设置" props="username" >
+        <el-form label-width="100px" ref="ruleForm" @submit.native.prevent>
+            <el-form-item label="页面设置" props="username">
                 <div>
                     <div>
-                        <el-radio v-model="printSetting.page_type"  :label="1">按间距连续打印</el-radio>
+                        <el-radio v-model="printSetting.page_type" :label="1">按间距连续打印</el-radio>
                     </div>
                     <div>
-                        <el-radio v-model="printSetting.page_type"  :label="2">自动换页打印</el-radio>
+                        <el-radio v-model="printSetting.page_type" :label="2">自动换页打印</el-radio>
                     </div>
                 </div>
             </el-form-item>
-            <el-form-item style="width: 80%" label="发货单间距" props="name" >
+            <el-form-item style="width: 80%" label="发货单间距" props="name">
                 <el-input v-model="printSetting.space" @keyup.enter.native="handleQuery">
                     <template slot="append">
                         mm
@@ -228,36 +234,36 @@ Yii::$app->loadViewComponent('app-order');
                             发货地址
                         </div>
                         <el-table
-                                max-height="360"
-                                :data="address_list"
-                                border
-                                style="width: 100%">
+                            max-height="360"
+                            :data="address_list"
+                            border
+                            style="width: 100%">
                             <el-table-column
-                                    prop="name"
-                                    label="网点名称"
-                                    width="180">
+                                prop="name"
+                                label="网点名称"
+                                width="180">
                             </el-table-column>
                             <el-table-column
-                                    prop="username"
-                                    label="联系人"
-                                    width="180">
+                                prop="username"
+                                label="联系人"
+                                width="180">
                             </el-table-column>
                             <el-table-column
-                                    prop="mobile"
-                                    width="180"
-                                    label="联系方式">
+                                prop="mobile"
+                                width="180"
+                                label="联系方式">
                             </el-table-column>
                             <el-table-column
-                                    label="地址">
+                                label="地址">
                                 <template slot-scope="scope">
                                     {{scope.row.province}} {{scope.row.city}} {{scope.row.district}}
                                     {{scope.row.address}}
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    prop="code"
-                                    width="120"
-                                    label="网点邮编">
+                                prop="code"
+                                width="120"
+                                label="网点邮编">
                             </el-table-column>
                         </el-table>
                         <div style="height: 40px;background-color: #f3f5f6;line-height: 40px;text-align: center;marginBottom: 15px;marginTop: 30px">
@@ -267,127 +273,127 @@ Yii::$app->loadViewComponent('app-order');
                             <div style="width: 20%; height: 100%;">
                                 <p style="margin-bottom: 30px;" flex="main:left">
                                     网点名称：
-                                    <span :class="global.sellerInf.branch ? 'blue-text' : 'decoration'">{{global.sellerInf.branch  | conversion}}</span>
+                                    <span :class="global.sellerInf.branch ? 'blue-text' : 'decoration'">{{global.sellerInf.branch | conversion}}</span>
                                 </p>
                                 <p style="margin-bottom: 30px;" flex="main:left">
                                     网点联系人：
-                                    <span :class="global.sellerInf.name ? 'blue-text' : 'decoration'">{{global.sellerInf.name  | conversion}}</span>
+                                    <span :class="global.sellerInf.name ? 'blue-text' : 'decoration'">{{global.sellerInf.name | conversion}}</span>
                                 </p>
                                 <p style="margin-bottom: 30px;" flex="main:left">
                                     网点联系方式：
-                                    <span :class="global.sellerInf.phone ? 'blue-text' : 'decoration'">{{global.sellerInf.phone  | conversion}}</span>
+                                    <span :class="global.sellerInf.phone ? 'blue-text' : 'decoration'">{{global.sellerInf.phone | conversion}}</span>
                                 </p>
                                 <p style="margin-bottom: 30px;" flex="main:left">
                                     网点地址：
-                                    <span :class="global.sellerInf.address ? 'blue-text' : 'decoration'">{{global.sellerInf.address  | conversion}}</span>
+                                    <span :class="global.sellerInf.address ? 'blue-text' : 'decoration'">{{global.sellerInf.address | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     网点邮编：
-                                    <span :class="global.sellerInf.postcode ? 'blue-text' : 'decoration'">{{global.sellerInf.postcode   | conversion}}</span>
+                                    <span :class="global.sellerInf.postcode ? 'blue-text' : 'decoration'">{{global.sellerInf.postcode | conversion}}</span>
                                 </p>
                             </div>
                             <div style="width: 20%; height: 100%;">
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     订单号：
-                                    <span :class="global.order.orderNumber ? 'blue-text' : 'decoration'">{{global.order.orderNumber  | conversion}}</span>
+                                    <span :class="global.order.orderNumber ? 'blue-text' : 'decoration'">{{global.order.orderNumber | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     订单时间：
-                                    <span :class="global.order.time ? 'blue-text' : 'decoration'">{{global.order.time  | conversion}}</span>
+                                    <span :class="global.order.time ? 'blue-text' : 'decoration'">{{global.order.time | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     打印日期：
-                                    <span :class="global.order.date ? 'blue-text' : 'decoration'">{{global.order.date   | conversion}}</span>
+                                    <span :class="global.order.date ? 'blue-text' : 'decoration'">{{global.order.date | conversion}}</span>
                                 </p>
                             </div>
                             <div style="width: 20%; height: 100%;">
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     商品序号：
-                                    <span :class="global.goodsInf.serial ? 'blue-text' : 'decoration'">{{global.goodsInf.serial  | conversion}}</span>
+                                    <span :class="global.goodsInf.serial ? 'blue-text' : 'decoration'">{{global.goodsInf.serial | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     商品名称：
-                                    <span :class="global.goodsInf.name ? 'blue-text' : 'decoration'">{{global.goodsInf.name  | conversion}}</span>
+                                    <span :class="global.goodsInf.name ? 'blue-text' : 'decoration'">{{global.goodsInf.name | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     规格：
-                                    <span :class="global.goodsInf.attr ? 'blue-text' : 'decoration'">{{global.goodsInf.attr  | conversion}}</span>
+                                    <span :class="global.goodsInf.attr ? 'blue-text' : 'decoration'">{{global.goodsInf.attr | conversion}}</span>
                                 </p>
-                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
+                                <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     单价：
-                                    <span :class="global.goodsInf.unitPrice ? 'blue-text' : 'decoration'">{{global.goodsInf.unitPrice  | conversion}}</span>
+                                    <span :class="global.goodsInf.unitPrice ? 'blue-text' : 'decoration'">{{global.goodsInf.unitPrice | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     数量：
-                                    <span :class="global.goodsInf.number ? 'blue-text' : 'decoration'">{{global.goodsInf.number  | conversion}}</span>
+                                    <span :class="global.goodsInf.number ? 'blue-text' : 'decoration'">{{global.goodsInf.number | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     小计：
-                                    <span :class="global.goodsInf.univalent ? 'blue-text' : 'decoration'">{{global.goodsInf.univalent  | conversion}}</span>
+                                    <span :class="global.goodsInf.univalent ? 'blue-text' : 'decoration'">{{global.goodsInf.univalent | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     货号：
-                                    <span :class="global.goodsInf.article_number ? 'blue-text' : 'decoration'">{{global.goodsInf.article_number   | conversion}}</span>
+                                    <span :class="global.goodsInf.article_number ? 'blue-text' : 'decoration'">{{global.goodsInf.article_number | conversion}}</span>
                                 </p>
                             </div>
                             <div style="width: 20%; height: 100%;">
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     单位：
-                                    <span :class="global.goodsInf.unit  ? 'blue-text' : 'decoration'">{{global.goodsInf.unit  | conversion}}</span>
+                                    <span :class="global.goodsInf.unit  ? 'blue-text' : 'decoration'">{{global.goodsInf.unit | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     订单金额：
-                                    <span :class="global.goodsInf.amount ? 'blue-text' : 'decoration'">{{global.goodsInf.amount  | conversion}}</span>
+                                    <span :class="global.goodsInf.amount ? 'blue-text' : 'decoration'">{{global.goodsInf.amount | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     总数量：
-                                    <span :class="global.goodsInf.totalAmount ? 'blue-text' : 'decoration'">{{global.goodsInf.totalAmount  | conversion}}</span>
+                                    <span :class="global.goodsInf.totalAmount ? 'blue-text' : 'decoration'">{{global.goodsInf.totalAmount | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     优惠：
-                                    <span :class="global.goodsInf.discount ? 'blue-text' : 'decoration'">{{global.goodsInf.discount  | conversion}}</span>
+                                    <span :class="global.goodsInf.discount ? 'blue-text' : 'decoration'">{{global.goodsInf.discount | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     实付：
-                                    <span :class="global.goodsInf.actually_paid ? 'blue-text' : 'decoration'">{{global.goodsInf.actually_paid  | conversion}}</span>
+                                    <span :class="global.goodsInf.actually_paid ? 'blue-text' : 'decoration'">{{global.goodsInf.actually_paid | conversion}}</span>
                                 </p>
                                 <p style="width:170px;margin-bottom: 30px;" flex="main:left">
                                     运费：
-                                    <span :class="global.goodsInf.fare ? 'blue-text' : 'decoration'">{{global.goodsInf.fare  | conversion}}</span>
+                                    <span :class="global.goodsInf.fare ? 'blue-text' : 'decoration'">{{global.goodsInf.fare | conversion}}</span>
                                 </p>
                             </div>
                             <div style="width: 20%; height: 100%;">
                                 <p flex="main:left">
                                     收货人昵称：
-                                    <span :class="global.personalInf.nickname ? 'blue-text' : 'decoration'">{{global.personalInf.nickname  | conversion}}</span>
+                                    <span :class="global.personalInf.nickname ? 'blue-text' : 'decoration'">{{global.personalInf.nickname | conversion}}</span>
                                 </p>
                                 <p flex="main:left">
                                     收货人姓名：
-                                    <span :class="global.personalInf.name ? 'blue-text' : 'decoration'">{{global.personalInf.name  | conversion}}</span>
+                                    <span :class="global.personalInf.name ? 'blue-text' : 'decoration'">{{global.personalInf.name | conversion}}</span>
                                 </p>
                                 <p style="width:170px;" flex="main:left">
                                     联系方式：
-                                    <span :class="global.personalInf.payMethod ? 'blue-text' : 'decoration'">{{global.personalInf.payMethod  | conversion}}</span>
+                                    <span :class="global.personalInf.payMethod ? 'blue-text' : 'decoration'">{{global.personalInf.payMethod | conversion}}</span>
                                 </p>
                                 <p flex="main:left">
                                     支付方式：
-                                    <span :class="global.personalInf.phone ? 'blue-text' : 'decoration'">{{global.personalInf.phone  | conversion}}</span>
+                                    <span :class="global.personalInf.phone ? 'blue-text' : 'decoration'">{{global.personalInf.phone | conversion}}</span>
                                 </p>
                                 <p style="width:170px;" flex="main:left">
                                     发货方式：
-                                    <span :class="global.personalInf.shipMethod ? 'blue-text' : 'decoration'">{{global.personalInf.shipMethod  | conversion}}</span>
+                                    <span :class="global.personalInf.shipMethod ? 'blue-text' : 'decoration'">{{global.personalInf.shipMethod | conversion}}</span>
                                 </p>
                                 <p style="width:170px;" flex="main:left">
                                     收货地址：
-                                    <span :class="global.personalInf.address ? 'blue-text' : 'decoration'">{{global.personalInf.address  | conversion}}</span>
+                                    <span :class="global.personalInf.address ? 'blue-text' : 'decoration'">{{global.personalInf.address | conversion}}</span>
                                 </p>
                                 <p style="width:170px;" flex="main:left">
                                     买家留言：
-                                    <span :class="global.personalInf.leaveComments? 'blue-text' : 'decoration'">{{global.personalInf.leaveComments  | conversion}}</span>
+                                    <span :class="global.personalInf.leaveComments? 'blue-text' : 'decoration'">{{global.personalInf.leaveComments | conversion}}</span>
                                 </p>
                                 <p style="width:170px;" flex="main:left">
                                     商家自定义：
-                                    <span :class="global.sellerInf.remark ? 'blue-text' : 'decoration'">{{global.sellerInf.remark  | conversion}}</span>
+                                    <span :class="global.sellerInf.remark ? 'blue-text' : 'decoration'">{{global.sellerInf.remark | conversion}}</span>
                                 </p>
                             </div>
                         </div>
@@ -399,88 +405,84 @@ Yii::$app->loadViewComponent('app-order');
                         </div>
                         <el-form label-width="125px">
                             <div class="tem-name"
-                                 style="max-width:770px; height: 68px;line-height: 68px;border: 1px solid #e8eaee">
+                                style="max-width:770px; height: 68px;line-height: 68px;border: 1px solid #e8eaee">
                                 <el-form-item label="模板名称" style="700px">
                                     <el-input maxlength="8" v-model="template_name" show-word-limit></el-input>
                                 </el-form-item>
                             </div>
                             <el-table
-                                    :data="[{}]"
-                                    style="width: 770px;margin-bottom: 15px"
-                                    row-key="id"
-                                    border
-                                    lazy
-                                    :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
+                                :data="[{}]"
+                                style="width: 770px;margin-bottom: 15px"
+                                row-key="id"
+                                border
+                                lazy
+                                :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
                                 <el-table-column
-                                        prop="date"
-                                        label="模板宽（mm）"
-                                        width="180">
+                                    prop="date"
+                                    label="模板宽（mm）"
+                                    width="180">
                                     <template slot-scope="scope">
                                         <el-input
-                                                size="small"
-                                                class="input-with-select"
-                                                v-model="stencil_width"
-                                        >
+                                            size="small"
+                                            class="input-with-select"
+                                            v-model="stencil_width">
                                         </el-input>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        prop="name"
-                                        label="模板高（mm）"
-                                        width="180">
+                                    prop="name"
+                                    label="模板高（mm）"
+                                    width="180">
                                     <template slot-scope="scope">
                                         <el-input
-                                                size="small"
-                                                class="input-with-select"
-                                                v-model="stencil_high"
-                                        >
+                                            size="small"
+                                            class="input-with-select"
+                                            v-model="stencil_high">
                                         </el-input>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        prop="address"
-                                        label="左边距（mm）">
+                                    prop="address"
+                                    label="左边距（mm）">
                                     <template slot-scope="scope">
                                         <el-input
-                                                size="small"
-                                                class="input-with-select"
-                                                v-model="left_right_margins"
-                                        >
+                                            size="small"
+                                            class="input-with-select"
+                                            v-model="left_right_margins">
                                         </el-input>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        prop="address"
-                                        label="模板边框宽度（mm）">
+                                    prop="address"
+                                    label="模板边框宽度（mm）">
                                     <template slot-scope="scope">
                                         <el-input
-                                                size="small"
-                                                class="input-with-select"
-                                                v-model="border_width"
-                                        >
+                                            size="small"
+                                            class="input-with-select"
+                                            v-model="border_width">
                                         </el-input>
                                     </template>
                                 </el-table-column>
                             </el-table>
                             <div style="height: 180px;border: 1px solid #e8eaee;width: 770px;background-color: #f5f7fa;margin-bottom: 25px;"
-                                 v-if="show === 0">
+                                v-if="show === 0">
                                 <div class="template-name"
-                                     style="width:100%; height: 68px;line-height: 68px;border: 1px solid #e8eaee">
+                                    style="width:100%; height: 68px;line-height: 68px;border: 1px solid #e8eaee">
                                     <el-form-item label="发货单标题">
                                         <el-input maxlength="6" v-model="headline.name" show-word-limit></el-input>
                                     </el-form-item>
                                 </div>
                                 <el-form class="invoice-title" style="margin-top: 18px;" :inline="true" size="mini"
-                                         flex="">
+                                    flex="">
                                     <img @click="headline.bold = !headline.bold"
-                                         :src="headline.bold ? 'statics/img/mall/bold-act.png' : 'statics/img/mall/bold.png'"
-                                         style="width: 25px; height: 25px;margin-right:7px;cursor: pointer">
+                                        :src="headline.bold ? 'statics/img/mall/bold-act.png' : 'statics/img/mall/bold.png'"
+                                        style="width: 25px; height: 25px;margin-right:7px;cursor: pointer">
                                     <img @click="headline.italic = !headline.italic"
-                                         :src="headline.italic ? 'statics/img/mall/italic-act.png':'statics/img/mall/italic.png'"
-                                         style="width:25px;height: 25px;margin-right: 7px;cursor: pointer">
+                                        :src="headline.italic ? 'statics/img/mall/italic-act.png':'statics/img/mall/italic.png'"
+                                        style="width:25px;height: 25px;margin-right: 7px;cursor: pointer">
                                     <img @click="headline.underline = !headline.underline"
-                                         :src="headline.underline ? 'statics/img/mall/underline-act.png': 'statics/img/mall/underline.png'"
-                                         style="width: 25px; height: 25px;margin-right:7px;cursor: pointer">
+                                        :src="headline.underline ? 'statics/img/mall/underline-act.png': 'statics/img/mall/underline.png'"
+                                        style="width: 25px; height: 25px;margin-right:7px;cursor: pointer">
                                     <el-form-item label="字体：" style="width: 155px" flex="">
                                         <el-select v-model="headline.fimaly">
                                             <el-option label="宋体" value="宋体"></el-option>
@@ -540,13 +542,13 @@ Yii::$app->loadViewComponent('app-order');
                                 </div>
                             </div>
                             <div style="height: 70px;border: 1px solid #e8eaee;width: 770px;background-color: #f5f7fa;line-height:70px;padding-left: 18px;margin-bottom: 25px;"
-                                 v-if="show === 1">
+                                v-if="show === 1">
                                 <el-checkbox v-model="order.orderNumber" label="订单号"></el-checkbox>
                                 <el-checkbox v-model="order.time" label="订单时间"></el-checkbox>
                                 <el-checkbox v-model="order.date" label="打印日期"></el-checkbox>
                             </div>
                             <div style="margin-bottom: 25px;height: 105px;border: 1px solid #e8eaee;width: 770px;background-color: #f5f7fa;line-height:40px;padding-left: 18px;"
-                                 v-if="show === 2">
+                                v-if="show === 2">
                                 <el-checkbox v-model="personalInf.name" label="收货人姓名"></el-checkbox>
                                 <el-checkbox v-model="personalInf.nickname" label="收货人昵称"></el-checkbox>
                                 <el-checkbox v-model="personalInf.phone" label="联系方式"></el-checkbox>
@@ -571,7 +573,7 @@ Yii::$app->loadViewComponent('app-order');
                                 <el-checkbox v-model="goodsInf.actually_paid" label="实付"></el-checkbox>
                             </div>
                             <div style="margin-bottom: 25px;height: 70px;border: 1px solid #e8eaee;width: 770px;background-color: #f5f7fa;line-height:70px;padding-left: 18px;"
-                                 v-if="show === 4">
+                                v-if="show === 4">
                                 <el-checkbox v-model="sellerInf.branch" label="网点名称"></el-checkbox>
                                 <el-checkbox v-model="sellerInf.name" label="联系人"></el-checkbox>
                                 <el-checkbox v-model="sellerInf.phone" label="联系方式"></el-checkbox>
@@ -580,86 +582,85 @@ Yii::$app->loadViewComponent('app-order');
                                 <el-checkbox v-model="sellerInf.remark" label="卖家备注"></el-checkbox>
                             </div>
                             <div style="margin-bottom: 25px;border: 1px solid #e8eaee;width: 770px;background-color: #f5f7fa;"
-                                 v-if="show === 5">
+                                v-if="show === 5">
                                 <div style="width: 100%;height: 73px;border-right: 1px solid #e4e5eb;padding-left: 15px;padding: 20px 0 0 20px;"
-                                     flex="dir:top main:center ">
-                                        <span style="font-size: 13px;color: #999999;margin-bottom: 5px;"
-                                              flex="cross:center">
-                                            <span>图片上传</span>
-                                            <el-tooltip effect="dark" content="最多六张" placement="top-start">
-                                                <image src="statics/img/mall/order/prompt.png"
-                                                       style="width:14px;height:14px;margin-left: 5px;"></image>
-                                            </el-tooltip>
-                                        </span>
+                                    flex="dir:top main:center ">
+                                    <span style="font-size: 13px;color: #999999;margin-bottom: 5px;"
+                                        flex="cross:center">
+                                        <span>图片上传</span>
+                                        <el-tooltip effect="dark" content="最多六张" placement="top-start">
+                                            <image src="statics/img/mall/order/prompt.png"
+                                                style="width:14px;height:14px;margin-left: 5px;"></image>
+                                        </el-tooltip>
+                                    </span>
                                     <app-attachment @selected="upadtePic">
                                         <el-button
-                                                style="width: 80px;height:28px;padding: 0; text-align: center;margin-top: 5px;position: relative">
+                                            style="width: 80px;height:28px;padding: 0; text-align: center;margin-top: 5px;position: relative">
                                             选择图片
                                         </el-button>
                                     </app-attachment>
                                 </div>
                                 <div style="width: 100%; margin-top: 10px;padding: 5px 20px 20px 0px;" flex="">
                                     <draggable @change="draggaleChange" class="goods-list" flex v-model="img_url"
-                                               ref="parentNode">
+                                        ref="parentNode">
                                         <div class="goods-item drag-drop"
-                                             style="margin: 10px 0 10px 20px;position: relative;width: 80px;"
-                                             v-for="(item, index) in img_url">
+                                            style="margin: 10px 0 10px 20px;position: relative;width: 80px;"
+                                            v-for="(item, index) in img_url">
                                             <app-image width="80px"
-                                                       height="80px"
-                                                       mode="aspectFill"
-                                                       :src="item.url"
-                                            >
+                                                height="80px"
+                                                mode="aspectFill"
+                                                :src="item.url">
                                             </app-image>
                                             <el-button class="del-btn" size="mini" @click="deleteImg(index, item.id)"
-                                                       type="danger" icon="el-icon-close" circle></el-button>
+                                                type="danger" icon="el-icon-close" circle></el-button>
                                         </div>
                                     </draggable>
                                 </div>
                                 <div style="height: 95px;border-bottom: 1px solid #e4e5eb;border-top: 1px solid #e4e5eb;"
-                                     flex="">
+                                    flex="">
                                     <div class="order-template"
-                                         style="width: 33%;height: 100%;border-right: 1px solid #e4e5eb;padding-left: 15px;"
-                                         flex="dir:top main:center ">
+                                        style="width: 33%;height: 100%;border-right: 1px solid #e4e5eb;padding-left: 15px;"
+                                        flex="dir:top main:center ">
                                         <span style="font-size: 13px;color: #999999;margin-bottom: 5px;"
-                                              flex="cross:center">
+                                            flex="cross:center">
                                             <span>图片宽度（mm）：</span>
                                             <el-tooltip effect="dark" content="最大图片宽度限制为47mm" placement="top-start">
                                                 <image src="statics/img/mall/order/prompt.png"
-                                                       style="width:14px;height:14px;margin-left: 5px;"></image>
+                                                    style="width:14px;height:14px;margin-left: 5px;"></image>
                                             </el-tooltip>
                                         </span>
                                         <el-input v-model.number="setImage.width" @input="numberChange"
-                                                  @change="numberChange"
-                                                  style="width: 120px; height: 30px;margin-top: 5px;"></el-input>
+                                            @change="numberChange"
+                                            style="width: 120px; height: 30px;margin-top: 5px;"></el-input>
                                     </div>
                                     <div class="order-template"
-                                         style="width: 33%;height: 100%;border-right: 1px solid #e4e5eb;padding-left: 15px;"
-                                         flex="dir:top main:center ">
+                                        style="width: 33%;height: 100%;border-right: 1px solid #e4e5eb;padding-left: 15px;"
+                                        flex="dir:top main:center ">
                                         <span style="font-size: 13px;color: #999999;margin-bottom: 5px;">上边距（mm）：</span>
                                         <el-input v-model="setImage.top"
-                                                  style="width: 120px; height: 30px;margin-top: 5px;">
+                                            style="width: 120px; height: 30px;margin-top: 5px;">
                                         </el-input>
                                     </div>
                                     <div class="order-template" style="width: 33%;height: 100%;padding-left: 15px;"
-                                         flex="dir:top main:center ">
+                                        flex="dir:top main:center ">
                                         <span style="font-size: 13px;color: #999999;margin-bottom: 5px;">左边距（mm）：</span>
                                         <el-input v-model="setImage.left"
-                                                  style="width: 120px; height: 30px;margin-top: 5px;"></el-input>
+                                            style="width: 120px; height: 30px;margin-top: 5px;"></el-input>
                                     </div>
                                 </div>
                                 <div style="height: 122px;padding-left:15px;" flex="cross:center">
                                     <div style="height: 88px;"><span>备注</span></div>
                                     <div id="textarea"
-                                         style="width: 580px;height:88px;border: 1px solid #e9ebf0;margin-left:13px;background-color: white"
-                                         contenteditable></div>
+                                        style="width: 580px;height:88px;border: 1px solid #e9ebf0;margin-left:13px;background-color: white"
+                                        contenteditable></div>
                                     <!--                                    <el-input type="textarea" class="textarea" maxlength="100" v-model="customize" placeholder="最多输入100个字符" style="width: 580px;height:88px;border: 1px solid #e9ebf0;margin-left:13px;background-color: white"></el-input>-->
                                 </div>
                             </div>
                         </el-form>
                         <div id="canvas"
-                             :style="{padding: `0 ${mmConversionPx(left_right_margins) + 'px'}`, width: `${mmConversionPx(Number(left_right_margins) + Number(left_right_margins) + Number(stencil_width) + Number(border_width)+ Number(border_width)) + 'px'}`}">
+                            :style="{padding: `0 ${mmConversionPx(left_right_margins) + 'px'}`, width: `${mmConversionPx(Number(left_right_margins) + Number(left_right_margins) + Number(stencil_width) + Number(border_width)+ Number(border_width)) + 'px'}`}">
                             <div id="invoice"
-                                 :style="{width: mmConversionPx(stencil_width) + 'px',overflow: 'hidden',minHeight:mmConversionPx(stencil_high) + 'px', cursor: 'pointer', border: `${mmConversionPx(border_width)}px solid #000000`, boxSizing: 'content-box', margin: 0}">
+                                :style="{width: mmConversionPx(stencil_width) + 'px',overflow: 'hidden',minHeight:mmConversionPx(stencil_high) + 'px', cursor: 'pointer', border: `${mmConversionPx(border_width)}px solid #000000`, boxSizing: 'content-box', margin: 0}">
                                 <div flex="">
                                     <div :style="{
                                 textAlign: headline.align === 0 ? 'center' : headline.align === 1 ? 'left' : 'right',
@@ -669,26 +670,25 @@ Yii::$app->loadViewComponent('app-order');
                                 fontStyle: headline.italic ? 'italic' : 'normal',
                                 width: order.hidden_bar_code ? '100%' : '58%',
                                 fontSize: headline.font / (4/3) + 'px',height: '50px',lineHeight: '50px', letterSpacing: headline.space / (4/3)+'px',backgroundColor: `${show === 0? '#ecf4ff' : '#ffffff'}`, borderBottom: `${!order.date && !order.time && !order.orderNumber ? '1px solid #000000' : 'none'}`}"
-                                         class="title"
-                                         @click="showTab(0)"
-                                         @mouseenter="mouseenter(0, true)"
-                                         @mouseleave="mouseleave(0, false)"
-                                         :class="{backgroundmous: mouseIndex === 0}"
-                                    >{{headline.name}}
+                                        class="title"
+                                        @click="showTab(0)"
+                                        @mouseenter="mouseenter(0, true)"
+                                        @mouseleave="mouseleave(0, false)"
+                                        :class="{backgroundmous: mouseIndex === 0}">{{headline.name}}
                                     </div>
                                     <div v-if="!order.hidden_bar_code" flex="cross:center main:center" style="width: 42%;height: 50px;border-left: 1px solid #000000;text-align: center">
                                         <img style="width: 180px; height: 34px;line-height: 50px;" src="statics/img/mall/order/bar-code.png">
                                     </div>
                                 </div>
                                 <div
-                                        @mouseenter="mouseenter(1, true)"
-                                        @mouseleave="mouseleave(1, false)"
-                                        :class="{backgroundmous: mouseIndex === 1}"
-                                        v-if="order.date || order.time || order.orderNumber"
-                                        :style="{display: 'flex',flexWrap:'wrap',borderTop: '1px solid #000000',borderBottom: '1px solid #000000',padding:'10px 10px 10px 0.5%', backgroundColor: `${show === 1? '#ecf4ff' : '#ffffff'}`}"
-                                        @click="showTab(1)">
+                                    @mouseenter="mouseenter(1, true)"
+                                    @mouseleave="mouseleave(1, false)"
+                                    :class="{backgroundmous: mouseIndex === 1}"
+                                    v-if="order.date || order.time || order.orderNumber"
+                                    :style="{display: 'flex',flexWrap:'wrap',borderTop: '1px solid #000000',borderBottom: '1px solid #000000',padding:'10px 10px 10px 0.5%', backgroundColor: `${show === 1? '#ecf4ff' : '#ffffff'}`}"
+                                    @click="showTab(1)">
                                     <div style="width: 50%;font-size:10px;line-height:1;margin-bottom: 6px"
-                                         v-if="order.date">打印日期：2020年2月10日
+                                        v-if="order.date">打印日期：2020年2月10日
                                     </div>
                                     <div style="width: 50%;font-size:10px;line-height:1;" v-if="order.time">
                                         订单时间：2020年1月8日11:35:28
@@ -698,15 +698,14 @@ Yii::$app->loadViewComponent('app-order');
                                     </div>
                                 </div>
                                 <div @mouseenter="mouseenter(2, true)"
-                                     @mouseleave="mouseleave(2, false)"
-                                     :class="{backgroundmous: mouseIndex === 2}"
-                                     :style="{display: 'flex',backgroundColor: `${show === 2? '#ecf4ff' : '#ffffff'}`}"
-                                     v-if="personalInf.name || personalInf.nickname || personalInf.phone || personalInf.address || personalInf.leaveComments || personalInf.payMethod || personalInf.shipMethod"
-                                     @click="showTab(2)">
+                                    @mouseleave="mouseleave(2, false)"
+                                    :class="{backgroundmous: mouseIndex === 2}"
+                                    :style="{display: 'flex',backgroundColor: `${show === 2? '#ecf4ff' : '#ffffff'}`}"
+                                    v-if="personalInf.name || personalInf.nickname || personalInf.phone || personalInf.address || personalInf.leaveComments || personalInf.payMethod || personalInf.shipMethod"
+                                    @click="showTab(2)">
                                     <div v-if="personalInf.name || personalInf.nickname || personalInf.phone || personalInf.address || personalInf.payMethod || personalInf.shipMethod"
 
-                                         :style="{width: `${personalInf.leaveComments ? '70%' : '100%'}`,borderBottom:'1px solid #000000',borderRight: `${ personalInf.leaveComments ? '1px solid #000000': 'none'}`, padding:' 10px 10px 10px 0.5%'}"
-                                    >
+                                        :style="{width: `${personalInf.leaveComments ? '70%' : '100%'}`,borderBottom:'1px solid #000000',borderRight: `${ personalInf.leaveComments ? '1px solid #000000': 'none'}`, padding:' 10px 10px 10px 0.5%'}">
                                         <div style="font-size:10px;line-height:1.5;" v-if="personalInf.name">收货人信息：张三
                                         </div>
                                         <div style="font-size:10px;line-height:1.5;" v-if="personalInf.nickname">
@@ -726,79 +725,78 @@ Yii::$app->loadViewComponent('app-order');
                                         </div>
                                     </div>
                                     <div :style="{width: `${personalInf.name || personalInf.nickname || personalInf.phone || personalInf.address || personalInf.payMethod || personalInf.shipMethod? '30%' : '100%'}`,borderBottom:'1px solid #000000',padding: '10px 10px 10px 0.5%', fontSize:'10px', lineHeight:'1.2'}"
-                                         v-if="personalInf.leaveComments">
+                                        v-if="personalInf.leaveComments">
                                         买家留言：尽快发货，发中通快递
                                     </div>
                                 </div>
                                 <div @click="showTab(3)"
-                                     @mouseenter="mouseenter(3, true)"
-                                     @mouseleave="mouseleave(3, false)"
-                                     :class="{backgroundmous: mouseIndex === 3}"
-                                     :style="{backgroundColor: `${show === 3? '#ecf4ff' : '#ffffff'}`}">
+                                    @mouseenter="mouseenter(3, true)"
+                                    @mouseleave="mouseleave(3, false)"
+                                    :class="{backgroundmous: mouseIndex === 3}"
+                                    :style="{backgroundColor: `${show === 3? '#ecf4ff' : '#ffffff'}`}">
                                     <div style="display: flex;border-bottom:1px solid #000000;position: relative;left: -0.5px;"
-                                         v-if="goodsInf.serial || goodsInf.name || goodsInf.attr || goodsInf.number || goodsInf.univalent || goodsInf.article_number || goodsInf.unit || goodsInf.article_number">
+                                        v-if="goodsInf.serial || goodsInf.name || goodsInf.attr || goodsInf.number || goodsInf.univalent || goodsInf.article_number || goodsInf.unit || goodsInf.article_number">
                                         <div style="width: 6%;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: .5%;font-size:10px;"
-                                             v-if="goodsInf.serial">序号
+                                            v-if="goodsInf.serial">序号
                                         </div>
-                                        <div  style="display: flex;min-width: 0;-webkit-box-flex: 1;flex-grow: 1;flex-shrink: 1;" v-if="goodsInf.name || goodsInf.attr ||  goodsInf.article_number">
-                                            <div :style="{width: goodsInf.article_number ? '75%' : '100%'}"  v-if="goodsInf.name || goodsInf.attr" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: .5%;font-size:10px;">商品信息
+                                        <div style="display: flex;min-width: 0;-webkit-box-flex: 1;flex-grow: 1;flex-shrink: 1;" v-if="goodsInf.name || goodsInf.attr ||  goodsInf.article_number">
+                                            <div :style="{width: goodsInf.article_number ? '75%' : '100%'}" v-if="goodsInf.name || goodsInf.attr" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: .5%;font-size:10px;">商品信息
                                             </div>
-                                            <div :style="{width: goodsInf.name || goodsInf.attr ? '25%' : '100%'}"  v-if="goodsInf.article_number" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 0.5%;font-size:10px;">货号
+                                            <div :style="{width: goodsInf.name || goodsInf.attr ? '25%' : '100%'}" v-if="goodsInf.article_number" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 0.5%;font-size:10px;">货号
                                             </div>
                                         </div>
                                         <div style="width: 8%;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 10px;font-size:10px;"
-                                             v-if="goodsInf.number">数量
+                                            v-if="goodsInf.number">数量
                                         </div>
                                         <div style="width: 30%;" flex="dir:left" class="price-area">
                                             <div :style="{'width': !goodsInf.univalent ? 18/30*100 + '%' : !goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
-                                                 v-if="goodsInf.unitPrice">单价
+                                                v-if="goodsInf.unitPrice">单价
                                             </div>
                                             <div :style="{'width': !goodsInf.unitPrice ? 18/30*100 + '%' : !goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
-                                                 v-if="goodsInf.univalent">小计
+                                                v-if="goodsInf.univalent">小计
                                             </div>
                                             <div :style="{'width': !goodsInf.univalent ? 12/30*100 + '%' : !goodsInf.unitPrice ? 12/30*100 + '%' : 6/30*100 + '%' }"
-                                                 v-if="goodsInf.unit">单位
+                                                v-if="goodsInf.unit">单位
                                             </div>
                                         </div>
                                     </div>
                                     <div style="display: flex;border-bottom: 1px solid #000000;position: relative;left: -0.5px;"
-                                         v-if="goodsInf.serial || goodsInf.name || goodsInf.attr || goodsInf.number || goodsInf.univalent || goodsInf.article_number || goodsInf.unit|| goodsInf.article_number">
+                                        v-if="goodsInf.serial || goodsInf.name || goodsInf.attr || goodsInf.number || goodsInf.univalent || goodsInf.article_number || goodsInf.unit|| goodsInf.article_number">
                                         <div style="width: 6%;word-wrap: break-word;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
-                                             v-if="goodsInf.serial">
+                                            v-if="goodsInf.serial">
                                             <span>1</span>
                                         </div>
-                                       <div style="display: flex;min-width: 0;-webkit-box-flex: 1;flex-grow: 1;flex-shrink: 1;" v-if="goodsInf.name || goodsInf.attr || goodsInf.article_number">
-                                           <div :style="{width: goodsInf.article_number ? '75%' : '100%'}" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;word-wrap: break-word;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
+                                        <div style="display: flex;min-width: 0;-webkit-box-flex: 1;flex-grow: 1;flex-shrink: 1;" v-if="goodsInf.name || goodsInf.attr || goodsInf.article_number">
+                                            <div :style="{width: goodsInf.article_number ? '75%' : '100%'}" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;word-wrap: break-word;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
                                                 v-if="goodsInf.name || goodsInf.attr">
-                                               <span>男士羊毛衫:规格:默认</span>
-                                           </div>
-                                           <div :style="{width: goodsInf.name || goodsInf.attr ? '25%' : '100%'}" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;word-wrap: break-word;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
+                                                <span>男士羊毛衫:规格:默认</span>
+                                            </div>
+                                            <div :style="{width: goodsInf.name || goodsInf.attr ? '25%' : '100%'}" style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;word-wrap: break-word;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
                                                 v-if="goodsInf.article_number">
-                                            <span style="position: relative;transform:translate(-50%,-50%);width: calc(100% - 20px);word-wrap: break-word;"
-                                            >56</span>
-                                           </div>
-                                           
-                                       </div>
+                                                <span style="position: relative;transform:translate(-50%,-50%);width: calc(100% - 20px);word-wrap: break-word;">56</span>
+                                            </div>
+
+                                        </div>
                                         <div style="width: 8%;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative"
-                                             v-if="goodsInf.number">
+                                            v-if="goodsInf.number">
                                             <span style="position: relative;transform:translate(-50%,-50%);width: calc(100% - 20px);;word-wrap: break-word;">1</span>
                                         </div>
                                         <div style="width: 30%;" flex="dir:left" class="price-show-area">
                                             <div :style="{'width': !goodsInf.univalent ? 18/30*100 + '%' : !goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
-                                                 v-if="goodsInf.unitPrice">￥10
+                                                v-if="goodsInf.unitPrice">￥10
                                             </div>
                                             <div :style="{'width': !goodsInf.unitPrice ? 18/30*100 + '%' : !goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
-                                                 v-if="goodsInf.univalent">￥110
+                                                v-if="goodsInf.univalent">￥110
                                             </div>
                                             <div :style="{'width': !goodsInf.univalent ? 12/30*100 + '%' : !goodsInf.unitPrice ? 12/30*100 + '%' : 6/30*100 + '%' }"
-                                                 v-if="goodsInf.unit">
+                                                v-if="goodsInf.unit">
                                                 <span style="position: relative;transform:translate(-50%,-50%);">件</span>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div style="display: flex;height: 30px;padding-left: .5%;border-bottom:1px solid #000000;font-size: 10px"
-                                         v-if="goodsInf.amount || goodsInf.fare || goodsInf.discount || goodsInf.actually_paid || goodsInf.totalAmount">
+                                        v-if="goodsInf.amount || goodsInf.fare || goodsInf.discount || goodsInf.actually_paid || goodsInf.totalAmount">
                                         <div style="width: 24%;height: 30px;line-height:30px;" v-if="goodsInf.amount">
                                             订单金额：￥110.00
                                         </div>
@@ -812,18 +810,18 @@ Yii::$app->loadViewComponent('app-order');
                                             优惠：￥0.00
                                         </div>
                                         <div style="width: 19%;height: 30px;line-height:30px;"
-                                             v-if="goodsInf.actually_paid">实付：￥110.00
+                                            v-if="goodsInf.actually_paid">实付：￥110.00
                                         </div>
                                     </div>
                                 </div>
                                 <div @click="showTab(4)"
-                                     @mouseenter="mouseenter(4, true)"
-                                     @mouseleave="mouseleave(4, false)"
-                                     :class="{backgroundmous: mouseIndex === 4}"
-                                     :style="{display:'flex',borderBottom:'1px solid #000000',backgroundColor: `${show === 4? '#ecf4ff' : '#ffffff'}`}"
-                                     v-if="sellerInf.branch || sellerInf.name || sellerInf.phone || sellerInf.postcode || sellerInf.address || sellerInf.remark">
+                                    @mouseenter="mouseenter(4, true)"
+                                    @mouseleave="mouseleave(4, false)"
+                                    :class="{backgroundmous: mouseIndex === 4}"
+                                    :style="{display:'flex',borderBottom:'1px solid #000000',backgroundColor: `${show === 4? '#ecf4ff' : '#ffffff'}`}"
+                                    v-if="sellerInf.branch || sellerInf.name || sellerInf.phone || sellerInf.postcode || sellerInf.address || sellerInf.remark">
                                     <div :style="{width:`${!sellerInf.remark ? '100%': '70%'}`,padding: '10px 10px 10px .5%', fontSize: '10px',borderRight: `${!sellerInf.remark ? 'none' : '1px solid #000000'}`}"
-                                         v-if="sellerInf.branch || sellerInf.name || sellerInf.phone || sellerInf.postcode || sellerInf.address">
+                                        v-if="sellerInf.branch || sellerInf.name || sellerInf.phone || sellerInf.postcode || sellerInf.address">
                                         <div v-if="sellerInf.branch">网点名称：中国建设银行一营业网点</div>
                                         <div v-if="sellerInf.name">联系人：小王</div>
                                         <div v-if="sellerInf.phone">联系方式：15795411230</div>
@@ -831,23 +829,23 @@ Yii::$app->loadViewComponent('app-order');
                                         <div v-if="sellerInf.address">网点地址：咸阳市迎宾大道202研究所家属区门口</div>
                                     </div>
                                     <div :style="{width: `${!sellerInf.branch && !sellerInf.name && !sellerInf.phone && !sellerInf.postcode && !sellerInf.address ? '100%' : '30%'}`,padding: '10px 10px 10px .5%', fontSize: '10px'}"
-                                         v-if="sellerInf.remark">
+                                        v-if="sellerInf.remark">
                                         卖家备注：欢迎光临本店，祝亲购物愉快！
                                     </div>
                                 </div>
                                 <div
-                                        @mouseenter="mouseenter(5, true)"
-                                        @mouseleave="mouseleave(5, false)"
-                                        :class="{backgroundmous: mouseIndex === 5}"
-                                        :style="{padding: '10px 10px 10px .5%', backgroundColor: `${show === 5? '#ecf4ff' : '#ffffff'}`, fontSize: '10px'}"
-                                        @click="showTab(5)">
+                                    @mouseenter="mouseenter(5, true)"
+                                    @mouseleave="mouseleave(5, false)"
+                                    :class="{backgroundmous: mouseIndex === 5}"
+                                    :style="{padding: '10px 10px 10px .5%', backgroundColor: `${show === 5? '#ecf4ff' : '#ffffff'}`, fontSize: '10px'}"
+                                    @click="showTab(5)">
                                     <div style="width: 100%;" flex="">
                                         <div v-html="customize" style="width: 100%;word-wrap:break-word;">
                                             {{customize}}
                                         </div>
                                     </div>
                                     <div v-html="customize_image"
-                                         style="width: 100%;margin-top: 10px;word-wrap:break-word;">{{customize_image}}
+                                        style="width: 100%;margin-top: 10px;word-wrap:break-word;">{{customize_image}}
                                     </div>
                                 </div>
                             </div>
@@ -860,82 +858,82 @@ Yii::$app->loadViewComponent('app-order');
                         <el-button type="primary" size="small" @click="addInvoiceTemplate">添加发货单模板</el-button>
                     </div>
                     <el-table
-                            max-height="360"
-                            :data="template_list"
-                            border
-                            @cell-click="cellClick"
-                            style="width: 100%">
+                        max-height="360"
+                        :data="template_list"
+                        border
+                        @cell-click="cellClick"
+                        style="width: 100%">
                         <el-table-column
-                                prop="name"
-                                label="模板名称"
-                                width="180">
+                            prop="name"
+                            label="模板名称"
+                            width="180">
                         </el-table-column>
                         <el-table-column
-                                prop="username"
-                                label="模板大小（mm）"
-                                width="180">
+                            prop="username"
+                            label="模板大小（mm）"
+                            width="180">
                             <template slot-scope="scope">
                                 {{scope.row.params.stencil_width}}*{{scope.row.params.stencil_high}}
                             </template>
                         </el-table-column>
                         <el-table-column
-                                prop="mobile"
-                                label="左边距（mm）">
+                            prop="mobile"
+                            label="左边距（mm）">
                             <template slot-scope="scope">
                                 <div class="offset">
                                     <span style="margin-right: 30px;">
                                         左：
                                         <el-input @change="changeOffset(scope.row.id)" type="text"
-                                                  style="height: 30px;width: 40px;"
-                                                  v-model="scope.row.params.left_right_margins">
+                                            style="height: 30px;width: 40px;"
+                                            v-model="scope.row.params.left_right_margins">
                                     </span>
                                 </div>
                             </template>
                         </el-table-column>
 
                         <el-table-column
-                                prop="mobile"
-                                label="设为默认">
+                            prop="mobile"
+                            label="设为默认">
                             <template slot-scope="scope">
                                 <el-switch v-model="scope.row.is_default"
-                                           :active-value="1"
-                                           :inactive-value="0"
-                                           @change="handleDefault(scope.row)"></el-switch>
+                                    :active-value="1"
+                                    :inactive-value="0"
+                                    @change="handleDefault(scope.row)"></el-switch>
                             </template>
                         </el-table-column>
 
                         <el-table-column
-                                prop="code"
-                                label="操作">
+                            prop="code"
+                            label="操作">
                             <template slot-scope="scope">
                                 <div flex="">
                                     <el-tooltip class="item" effect="dark"
-                                                content="编辑" placement="top">
+                                        content="编辑" placement="top">
                                         <img class="app-order-icon"
-                                             @click.stop="editTemplate(scope.row)"
-                                             src="statics/img/mall/edit.png" alt="">
+                                            @click.stop="editTemplate(scope.row)"
+                                            src="statics/img/mall/edit.png" alt="">
                                     </el-tooltip>
                                     <el-tooltip class="item" effect="dark" content="打印测试" placement="top">
                                         <img class="app-order-icon"
-                                             @click.stop="printTest(scope.row)"
-                                             src="statics/img/mall/order/print.png" alt="">
+                                            @click.stop="printTest(scope.row)"
+                                            src="statics/img/mall/order/print.png" alt="">
                                     </el-tooltip>
                                     <el-tooltip class="item" effect="dark" content="打印预览" placement="top">
                                         <img class="app-order-icon"
-                                             @click.stop="printPreview(scope.row)"
-                                             src="statics/img/mall/order/preview.png" alt="">
+                                            @click.stop="printPreview(scope.row)"
+                                            src="statics/img/mall/order/preview.png" alt="">
                                     </el-tooltip>
                                     <el-tooltip class="item" effect="dark"
-                                                content="删除" placement="top">
+                                        content="删除" placement="top">
                                         <img class="app-order-icon"
-                                             @click.stop="deleteTemp(scope.row)"
-                                             src="statics/img/mall/del.png" alt="">
+                                            @click.stop="deleteTemp(scope.row)"
+                                            src="statics/img/mall/del.png" alt="">
                                     </el-tooltip>
-                                    <el-tooltip  class="item" effect="dark"
-                                                content="打印设置" placement="top">
+                                    <el-tooltip class="item" effect="dark"
+                                        content="打印设置" placement="top">
                                         <img class="app-order-icon"
-                                             @click.stop="setting(scope.row, scope.$index)"
-                                             src="statics/img/plugins/setting.png" alt="">
+                                            @click.stop="setting(scope.row, scope.$index)"
+                                            src="statics/img/plugins/setting.png" alt="">
                                     </el-tooltip>
                                 </div>
                             </template>
@@ -943,13 +941,12 @@ Yii::$app->loadViewComponent('app-order');
                     </el-table>
                 </el-card>
                 <el-dialog
-                        title="预览"
-                        :visible.sync="isPrintPreview"
-                        width="40%"
-                >
+                    title="预览"
+                    :visible.sync="isPrintPreview"
+                    width="40%">
                     <div style="width: 100%; position: relative;">
                         <image :src="temp_url.src"
-                               :style="{width: '100%', position: 'relative',transform: 'translateX(-50%)' , left: '50%'}"></image>
+                            :style="{width: '100%', position: 'relative',transform: 'translateX(-50%)' , left: '50%'}"></image>
                     </div>
                     <span slot="footer" class="dialog-footer">
                         <el-button type="primary" @click="isPrintPreview = false">确 定</el-button>
@@ -976,21 +973,20 @@ Yii::$app->loadViewComponent('app-order');
                         @print_invoice="print_invoice"
                         :is-send-template="true"
                         :select-list="selectList"
-                        order-url="mall/order-send-template/order"
-                    ></app-order>
+                        order-url="mall/order-send-template/order"></app-order>
                 </el-card>
             </el-tab-pane>
         </el-tabs>
         <el-button type="primary" @click="save" :loading="saveloading" v-if="edit && !showList">保存</el-button>
         <div id="print" v-show="false" class="print-div">
             <div v-for="(item) in printData"
-                 :style="{padding: `0 ${mmConversionPx(printPar.left_right_margins) + 'px'}`,
+                :style="{padding: `0 ${mmConversionPx(printPar.left_right_margins) + 'px'}`,
                  pageBreakBefore: `${printPar.printSetting.page_type === 2 ? 'always' : 'auto'}`,
                  width: `${mmConversionPx(Number(printPar.left_right_margins) + Number(printPar.left_right_margins) + Number(printPar.stencil_width) + Number(printPar.border_width)+ Number(printPar.border_width)) + 'px'}`, marginBottom: `${printPar.printSetting.page_type === 1 ? printPar.printSetting.space + 'px' : '0'}`}">
                 <div id="invoice"
-                     :style="{width: mmConversionPx(printPar.stencil_width) + 'px', marginLeft: printPar.offset.left + 'px', marginRight: printPar.offset.right + 'px',minHeight:mmConversionPx(printPar.stencil_high) + 'px', cursor: 'pointer', border: `${mmConversionPx(printPar.border_width)}px solid #000000`, boxSizing: 'content-box', margin: 0}">
-                   <div style="display: inline-block;position: relative;white-space: nowrap;width: 100%;height: 50px">
-                       <div :style="{
+                    :style="{width: mmConversionPx(printPar.stencil_width) + 'px', marginLeft: printPar.offset.left + 'px', marginRight: printPar.offset.right + 'px',minHeight:mmConversionPx(printPar.stencil_high) + 'px', cursor: 'pointer', border: `${mmConversionPx(printPar.border_width)}px solid #000000`, boxSizing: 'content-box', margin: 0}">
+                    <div style="display: inline-block;position: relative;white-space: nowrap;width: 100%;height: 50px">
+                        <div :style="{
                                 textAlign: printPar.headline.align === 0 ? 'center' : printPar.headline.align === 1 ? 'left' : 'right',
                                 fontFamily: printPar.headline.fimaly,
                                 textDecoration: printPar.headline.underline ? 'underline' : 'none',
@@ -1007,19 +1003,17 @@ Yii::$app->loadViewComponent('app-order');
                                 letterSpacing: printPar.headline.space / (4/3)+'px',
                                 borderBottom: `${!printPar.order.date && !printPar.order.time && !printPar.order.orderNumber ? '1px solid #000000' : 'none'}`
                              }"
-                            class="title"
-                       >{{printPar.headline.name}}
-                       </div>
-                       <div v-show="!printPar.order.hidden_bar_code" style="width: 42%;height: 50px;border-left: 1px solid #000000;padding: 8px 0;text-align: center; box-sizing: border-box;display: inline-block;position: absolute;right: 0;">
-                           <img :id="'code_' + item.order_no" style="height: 34px;"/>
-                       </div>
-                   </div>
+                            class="title">{{printPar.headline.name}}
+                        </div>
+                        <div v-show="!printPar.order.hidden_bar_code" style="width: 42%;height: 50px;border-left: 1px solid #000000;padding: 8px 0;text-align: center; box-sizing: border-box;display: inline-block;position: absolute;right: 0;">
+                            <img :id="'code_' + item.order_no" style="height: 34px;" />
+                        </div>
+                    </div>
                     <div
                         v-if="printPar.order.date || printPar.order.time || printPar.order.orderNumber"
-                        :style="{display: 'flex',flexWrap:'wrap',borderTop: '1px solid #000000',borderBottom: '1px solid #000000',padding:'10px 10px 10px 0.5%', boxSizing: 'border-box'}"
-                    >
+                        :style="{display: 'flex',flexWrap:'wrap',borderTop: '1px solid #000000',borderBottom: '1px solid #000000',padding:'10px 10px 10px 0.5%', boxSizing: 'border-box'}">
                         <div style="width: 50%;font-size:10px;line-height:1;margin-bottom: 6px"
-                             v-if="printPar.order.date">打印日期：{{printTime}}
+                            v-if="printPar.order.date">打印日期：{{printTime}}
                         </div>
                         <div style="width: 50%;font-size:10px;line-height:1;" v-if="printPar.order.time">
                             订单时间：{{item.pay_time}}
@@ -1029,10 +1023,9 @@ Yii::$app->loadViewComponent('app-order');
                         </div>
                     </div>
                     <div :style="{display: 'flex', boxSizing: 'border-box'}"
-                         v-if="printPar.personalInf.name || printPar.personalInf.nickname || printPar.personalInf.phone || printPar.personalInf.address || printPar.personalInf.leaveComments || printPar.personalInf.payMethod || printPar.personalInf.shipMethod">
+                        v-if="printPar.personalInf.name || printPar.personalInf.nickname || printPar.personalInf.phone || printPar.personalInf.address || printPar.personalInf.leaveComments || printPar.personalInf.payMethod || printPar.personalInf.shipMethod">
                         <div v-if="printPar.personalInf.name || printPar.personalInf.nickname || printPar.personalInf.phone || printPar.personalInf.address  || printPar.personalInf.payMethod || printPar.personalInf.shipMethod"
-                             :style="{width: `${printPar.personalInf.leaveComments ? '70%' : '100%'}`, boxSizing: 'border-box', borderBottom:'1px solid #000000',borderRight: `${ printPar.personalInf.leaveComments ? '1px solid #000000': 'none'}`, padding:'10px 10px 10px 0.5%'}"
-                        >
+                            :style="{width: `${printPar.personalInf.leaveComments ? '70%' : '100%'}`, boxSizing: 'border-box', borderBottom:'1px solid #000000',borderRight: `${ printPar.personalInf.leaveComments ? '1px solid #000000': 'none'}`, padding:'10px 10px 10px 0.5%'}">
                             <div style="font-size:10px;line-height:1.5;" v-if="printPar.personalInf.name">
                                 收货人信息：{{item.name}}
                             </div>
@@ -1047,101 +1040,98 @@ Yii::$app->loadViewComponent('app-order');
                                 '余额支付' : ''}}
                             </div>
                             <div style="font-size:10px;line-height:1.5;"
-                                 v-if="printPar.personalInf.shipMethod && item.send_type != 1">发货方式：{{item.send_type ==
+                                v-if="printPar.personalInf.shipMethod && item.send_type != 1">发货方式：{{item.send_type ==
                                 0 ? '快递配送' : item.send_type == 1 ? '到店自提' : item.send_type == 2 ? '同城配送' : ''}}
                             </div>
                             <div style="font-size:10px;line-height:1.5;"
-                                 v-if="printPar.personalInf.address && item.send_type != 1">收货地址：{{item.address}}
+                                v-if="printPar.personalInf.address && item.send_type != 1">收货地址：{{item.address}}
                             </div>
                             <div style="font-size:10px;line-height:1.5;"
-                                 v-if="printPar.personalInf.mention_address && item.send_type == 1">
+                                v-if="printPar.personalInf.mention_address && item.send_type == 1">
                                 自提门店地址：{{item.store_address}}
                             </div>
                         </div>
                         <div :style="{width: `${printPar.personalInf.name || printPar.personalInf.nickname || printPar.personalInf.phone || printPar.personalInf.address  || printPar.personalInf.payMethod || printPar.personalInf.shipMethod ? '30%' : '100%'}`,borderBottom:'1px solid #000000',padding: '10px 10px 10px 0.5%', fontSize:'10px', boxSizing: 'border-box', lineHeight:'1.2', boxSizing: 'border-box'}"
-                             v-if="printPar.personalInf.leaveComments">
+                            v-if="printPar.personalInf.leaveComments">
                             买家留言：{{item.remark}}
                         </div>
                     </div>
                     <div style="width: 100%;box-sizing:border-box;">
                         <div style="display: flex;border-bottom:1px solid #000000;width: 100%;position: relative;left: -0.5px;"
-                             v-if="printPar.goodsInf.serial || printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.number || printPar.goodsInf.univalent || printPar.goodsInf.article_number || printPar.goodsInf.unit || printPar.goodsInf.unitPrice">
+                            v-if="printPar.goodsInf.serial || printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.number || printPar.goodsInf.univalent || printPar.goodsInf.article_number || printPar.goodsInf.unit || printPar.goodsInf.unitPrice">
                             <div style="width: 6%;border-left: 1px solid #000000;box-sizing:border-box;height: 30px;line-height: 30px;padding-left: .5%;font-size:10px;"
-                                 v-if="printPar.goodsInf.serial">序号
+                                v-if="printPar.goodsInf.serial">序号
                             </div>
                             <div :style="tableWidth" style="display: flex;" v-if="printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.unitPrice">
                                 <div style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;width: 60%;border-left: 1px solid #000000;box-sizing:border-box;height: 30px;line-height: 30px;padding-left: 10px;font-size:10px;"
-                                     :style="{width: !printPar.goodsInf.article_number ? '75%' :'100%'}"
-                                     v-if="printPar.goodsInf.name || printPar.goodsInf.attr"
-                                >商品名称
+                                    :style="{width: !printPar.goodsInf.article_number ? '75%' :'100%'}"
+                                    v-if="printPar.goodsInf.name || printPar.goodsInf.attr">商品名称
                                 </div>
                                 <div style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;width: 60%;border-left: 1px solid #000000;box-sizing:border-box;height: 30px;line-height: 30px;padding-left: 10px;font-size:10px;"
-                                     :style="{width: !printPar.goodsInf.name || !printPar.goodsInf.attr ? '25%' : '100%'}"
-                                     v-if="printPar.goodsInf.article_number"
-                                >货号
+                                    :style="{width: !printPar.goodsInf.name || !printPar.goodsInf.attr ? '25%' : '100%'}"
+                                    v-if="printPar.goodsInf.article_number">货号
                                 </div>
                             </div>
                             <div style="width: 8%;border-left: 1px solid #000000;box-sizing:border-box;height: 30px;line-height: 30px;padding-left: .5%;font-size:10px;"
-                                 v-if="printPar.goodsInf.number">数量
+                                v-if="printPar.goodsInf.number">数量
                             </div>
                             <div style="width: 30%;display: flex;">
                                 <div :style="{'width': !printPar.goodsInf.univalent ? 18/30*100 + '%' : !printPar.goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
                                     style="box-sizing:border-box;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 0.5%;font-size:10px;flex-shrink: 0;"
-                                     v-if="printPar.goodsInf.unitPrice">单价
+                                    v-if="printPar.goodsInf.unitPrice">单价
                                 </div>
                                 <div :style="{'width': !printPar.goodsInf.unitPrice ? 18/30*100 + '%' : !printPar.goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
                                     style="box-sizing:border-box;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 0.5%;font-size:10px;flex-shrink: 0;"
-                                     v-if="printPar.goodsInf.univalent">小计
+                                    v-if="printPar.goodsInf.univalent">小计
                                 </div>
                                 <div :style="{'width': !printPar.goodsInf.univalent ? 12/30*100 + '%' : !printPar.goodsInf.unitPrice ? 12/30*100 + '%' : 6/30*100 + '%' }"
                                     style="box-sizing:border-box;border-left: 1px solid #000000;height: 30px;line-height: 30px;padding-left: 0.5%;font-size:10px;flex-shrink: 0;"
-                                     v-if="printPar.goodsInf.unit">单位
+                                    v-if="printPar.goodsInf.unit">单位
                                 </div>
                             </div>
                         </div>
                         <div v-for="good in item.detail"
-                             style="box-sizing:border-box;width: 100%;display: flex;border-bottom: 1px solid #000000;position: relative;left: -0.5px;"
-                             v-if="printPar.goodsInf.serial || printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.number || printPar.goodsInf.univalent || printPar.goodsInf.article_number || printPar.goodsInf.unit || printPar.goodsInf.unitPrice">
+                            style="box-sizing:border-box;width: 100%;display: flex;border-bottom: 1px solid #000000;position: relative;left: -0.5px;"
+                            v-if="printPar.goodsInf.serial || printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.number || printPar.goodsInf.univalent || printPar.goodsInf.article_number || printPar.goodsInf.unit || printPar.goodsInf.unitPrice">
                             <div style="word-wrap:break-word;box-sizing:border-box;width: 6%;border-left: 1px solid #000000;padding: 10px 10px 10px 0.5%;font-size:10px;position: relative;flex-shrink: 0"
-                                 v-if="printPar.goodsInf.serial">
+                                v-if="printPar.goodsInf.serial">
                                 {{good.id}}
                             </div>
                             <div :style="tableWidth" style="display: flex;" v-if="printPar.goodsInf.name || printPar.goodsInf.attr || printPar.goodsInf.article_number">
-                               <div
-                                       :style="{width: printPar.goodsInf.article_number ? '75%' :'100%'}"
-                                       style="min-width: 0;flex-grow: 1; word-break: break-all;flex-shrink: 1;-webkit-box-flex: 1;word-wrap:break-word;box-sizing:border-box;word-wrap: break-word;border-left: 1px solid #000000;padding:  10px 10px 10px 0.5%;font-size:10px;position: relative;flex-shrink: 0"  v-if="printPar.goodsInf.name || printPar.goodsInf.attr">
-                                   {{good.name}}:{{good.attr}}
-                               </div>
-                                <div style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;width: 60%;border-left: 1px solid #000000;box-sizing:border-box;padding:  10px 10px 10px 0.5%;font-size:10px;flex-shrink: 0;word-break: break-all"
-                                     :style="{width: printPar.goodsInf.name || printPar.goodsInf.attr ? '25%' : '100%'}"
-                                     v-if="printPar.goodsInf.article_number"
-                                >{{good.goods_no}}
+                                <div
+                                    :style="{width: printPar.goodsInf.article_number ? '75%' :'100%'}"
+                                    style="min-width: 0;flex-grow: 1; word-break: break-all;flex-shrink: 1;-webkit-box-flex: 1;word-wrap:break-word;box-sizing:border-box;word-wrap: break-word;border-left: 1px solid #000000;padding:  10px 10px 10px 0.5%;font-size:10px;position: relative;flex-shrink: 0" v-if="printPar.goodsInf.name || printPar.goodsInf.attr">
+                                    {{good.name}}:{{good.attr}}
                                 </div>
-                           </div>
+                                <div style="min-width: 0;flex-grow: 1;flex-shrink: 1;-webkit-box-flex: 1;width: 60%;border-left: 1px solid #000000;box-sizing:border-box;padding:  10px 10px 10px 0.5%;font-size:10px;flex-shrink: 0;word-break: break-all"
+                                    :style="{width: printPar.goodsInf.name || printPar.goodsInf.attr ? '25%' : '100%'}"
+                                    v-if="printPar.goodsInf.article_number">{{good.goods_no}}
+                                </div>
+                            </div>
                             <div style="word-wrap:break-word;box-sizing:border-box;width: 8%;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px 0.5%;position: relative;flex-shrink: 0;word-break: break-all"
-                                 v-if="printPar.goodsInf.number">
+                                v-if="printPar.goodsInf.number">
                                 {{good.num}}
                             </div>
                             <div style="width: 30%;display: flex;">
                                 <div :style="{'width': !printPar.goodsInf.univalent ? 18/30*100 + '%' : !printPar.goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
                                     style="word-wrap:break-word;box-sizing:border-box;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px .5%;position: relative;flex-shrink: 0;word-break: break-all"
-                                     v-if="printPar.goodsInf.unitPrice">
+                                    v-if="printPar.goodsInf.unitPrice">
                                     ￥{{good.unit_price}}
                                 </div>
                                 <div :style="{'width': !printPar.goodsInf.unitPrice ? 18/30*100 + '%' : !printPar.goodsInf.unit ? 15/30*100 + '%' : 12/30*100 + '%' }"
                                     style="word-wrap:break-word;box-sizing:border-box;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px .5%;position: relative;flex-shrink: 0;word-break: break-all"
-                                     v-if="printPar.goodsInf.univalent">
+                                    v-if="printPar.goodsInf.univalent">
                                     {{good.price}}
                                 </div>
                                 <div :style="{'width': !printPar.goodsInf.univalent ? 12/30*100 + '%' : !printPar.goodsInf.unitPrice ? 12/30*100 + '%' : 6/30*100 + '%' }"
                                     style="word-wrap:break-word;box-sizing:border-box;border-left: 1px solid #000000;font-size:10px;padding: 10px 10px 10px .5%;position: relative;flex-shrink: 0"
-                                     v-if="printPar.goodsInf.unit">
+                                    v-if="printPar.goodsInf.unit">
                                     {{good.unit}}
                                 </div>
                             </div>
                         </div>
                         <div style="display: flex;height: 30px;padding-left: 0.5%;border-bottom:1px solid #000000;font-size: 10px"
-                             v-if="printPar.goodsInf.amount || printPar.goodsInf.totalAmount || printPar.goodsInf.fare || printPar.goodsInf.discount || printPar.goodsInf.actually_paid">
+                            v-if="printPar.goodsInf.amount || printPar.goodsInf.totalAmount || printPar.goodsInf.fare || printPar.goodsInf.discount || printPar.goodsInf.actually_paid">
                             <div style="width: 24%;height: 30px;line-height:30px;" v-if="printPar.goodsInf.amount">
                                 订单金额：￥{{item.total_goods_original_price}}
                             </div>
@@ -1155,15 +1145,15 @@ Yii::$app->loadViewComponent('app-order');
                                 优惠：￥{{item.send_template_discount_price}}
                             </div>
                             <div style="width: 19%;height: 30px;line-height:30px;"
-                                 v-if="printPar.goodsInf.actually_paid">实付：￥{{item.total_pay_price}}
+                                v-if="printPar.goodsInf.actually_paid">实付：￥{{item.total_pay_price}}
                             </div>
                         </div>
                     </div>
                     <div :style="{display:'flex',borderBottom:'1px solid #000000', boxSizing: 'border-box'}"
-                         v-if="printPar.sellerInf.branch || printPar.sellerInf.name || printPar.sellerInf.phone || printPar.sellerInf.postcode || printPar.sellerInf.address || printPar.sellerInf.remark">
+                        v-if="printPar.sellerInf.branch || printPar.sellerInf.name || printPar.sellerInf.phone || printPar.sellerInf.postcode || printPar.sellerInf.address || printPar.sellerInf.remark">
                         <div v-if="address_list.length>0"
-                             :style="{width:`${!printPar.sellerInf.remark ? '100%': '70%'}`,padding: ' 10px 10px 10px .5%', fontSize: '10px',borderRight: `${!printPar.sellerInf.remark ? 'none' : '1px solid #000000'}`, boxSizing: 'border-box'}"
-                             v-if="printPar.sellerInf.branch || printPar.sellerInf.name || printPar.sellerInf.phone || printPar.sellerInf.postcode || printPar.sellerInf.address">
+                            :style="{width:`${!printPar.sellerInf.remark ? '100%': '70%'}`,padding: ' 10px 10px 10px .5%', fontSize: '10px',borderRight: `${!printPar.sellerInf.remark ? 'none' : '1px solid #000000'}`, boxSizing: 'border-box'}"
+                            v-if="printPar.sellerInf.branch || printPar.sellerInf.name || printPar.sellerInf.phone || printPar.sellerInf.postcode || printPar.sellerInf.address">
                             <div v-if="printPar.sellerInf.branch">网点名称：{{address_list[0].name}}</div>
                             <div v-if="printPar.sellerInf.name">联系人：{{address_list[0].username}}</div>
                             <div v-if="printPar.sellerInf.phone">联系方式：{{address_list[0].mobile}}</div>
@@ -1173,7 +1163,7 @@ Yii::$app->loadViewComponent('app-order');
                             </div>
                         </div>
                         <div :style="{boxSizing: 'border-box',width: `${!printPar.sellerInf.branch && !printPar.sellerInf.name && !printPar.sellerInf.phone && !printPar.sellerInf.postcode && !printPar.sellerInf.address ? '100%' : '30%'}`,padding: ' 10px 10px 10px .5%', fontSize: '10px'}"
-                             v-if="printPar.sellerInf.remark">
+                            v-if="printPar.sellerInf.remark">
                             卖家备注：{{item.seller_remark}}
                         </div>
                     </div>
@@ -1184,7 +1174,7 @@ Yii::$app->loadViewComponent('app-order');
                             </div>
                         </div>
                         <div v-html="printPar.customize_image"
-                             style="width: 100%;margin-top: 10px;word-wrap:break-word;">{{printPar.customize_image}}
+                            style="width: 100%;margin-top: 10px;word-wrap:break-word;">{{printPar.customize_image}}
                         </div>
                     </div>
                 </div>
@@ -1201,14 +1191,27 @@ Yii::$app->loadViewComponent('app-order');
         el: '#app',
         data() {
             return {
-                tabs: [
-                    {value: '-1', name: '全部'},
-                    {value: '1', name: '待发货'},
-                    {value: '2', name: '待收货'}
+                tabs: [{
+                        value: '-1',
+                        name: '全部'
+                    },
+                    {
+                        value: '1',
+                        name: '待发货'
+                    },
+                    {
+                        value: '2',
+                        name: '待收货'
+                    }
                 ],
-                selectList: [
-                    {value: '1', name: '订单号'},
-                    {value: '5', name: '商品名称'}
+                selectList: [{
+                        value: '1',
+                        name: '订单号'
+                    },
+                    {
+                        value: '5',
+                        name: '商品名称'
+                    }
                 ],
                 edit: false,
                 showList: false,
@@ -1326,21 +1329,31 @@ Yii::$app->loadViewComponent('app-order');
                     children: 'list'
                 },
                 rules: {
-                    name: [
-                        {required: true, message: '请输入网点名称', trigger: 'blur'}
-                    ],
-                    username: [
-                        {required: true, message: '请输入网点名称', trigger: 'blur'}
-                    ],
-                    mobile: [
-                        {required: true, message: '请输入网点名称', trigger: 'blur'}
-                    ],
-                    area: [
-                        {required: true, message: '请输入网点名称', trigger: 'blur'}
-                    ],
-                    address: [
-                        {required: true, message: '请输入网点名称', trigger: 'blur'}
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请输入网点名称',
+                        trigger: 'blur'
+                    }],
+                    username: [{
+                        required: true,
+                        message: '请输入网点名称',
+                        trigger: 'blur'
+                    }],
+                    mobile: [{
+                        required: true,
+                        message: '请输入网点名称',
+                        trigger: 'blur'
+                    }],
+                    area: [{
+                        required: true,
+                        message: '请输入网点名称',
+                        trigger: 'blur'
+                    }],
+                    address: [{
+                        required: true,
+                        message: '请输入网点名称',
+                        trigger: 'blur'
+                    }]
                 },
                 isPrintPreview: false,
                 temp_url: {
@@ -1462,7 +1475,11 @@ Yii::$app->loadViewComponent('app-order');
                 });
             },
             editTemplate(item) {
-                let {params, name, id} = item;
+                let {
+                    params,
+                    name,
+                    id
+                } = item;
                 this.template_id = id;
                 this.edit = true;
                 this.order = params.order;
@@ -1501,10 +1518,8 @@ Yii::$app->loadViewComponent('app-order');
                     this.customize_image += `<image id='customize_image_${this.img_url[i].id}' src='${this.img_url[i].local_url}' ${srt}/>`;
                 }
             },
-            change() {
-            },
-            getImage(e) {
-            },
+            change() {},
+            getImage(e) {},
             print_invoice(express_list, order_list) {
                 this.printData = [];
                 if (order_list.length === 0) {
@@ -1628,32 +1643,34 @@ Yii::$app->loadViewComponent('app-order');
                 }
                 document.getElementById('print').style.display = 'block';
                 this.nameWidth(this.printPar);
-               setTimeout(() => {
-                   for (let i = 0; i < this.printData.length; i++) {
-                       JsBarcode('#code_' + this.printData[i].order_no, this.printData[i].order_no, {
-                           format: "CODE39",//选择要使用的条形码类型
-                           width:4,//设置条之间的宽度
-                           height:200,//高度
-                           displayValue:false,//是否在条形码下方显示文字
-                           background:"#ffffff",//设置条形码的背景
-                           lineColor:"#000000"//设置条和文本的颜色。
-                       });
-                   }
-                   setTimeout(() => {
-                       let newWindow = window.open("打印窗口", "_blank");//打印窗口要换成页面的url
-                       let docStr = document.getElementById('print').outerHTML;
-                       newWindow.document.write(docStr);
-                       newWindow.document.close();
-                       newWindow.print();
-                       newWindow.close();
-                       document.getElementById('print').style.display = 'none';
-                   }, 1000);
-               })
+                setTimeout(() => {
+                    for (let i = 0; i < this.printData.length; i++) {
+                        JsBarcode('#code_' + this.printData[i].order_no, this.printData[i].order_no, {
+                            format: "CODE39", //选择要使用的条形码类型
+                            width: 4, //设置条之间的宽度
+                            height: 200, //高度
+                            displayValue: false, //是否在条形码下方显示文字
+                            background: "#ffffff", //设置条形码的背景
+                            lineColor: "#000000" //设置条和文本的颜色。
+                        });
+                    }
+                    setTimeout(() => {
+                        let newWindow = window.open("打印窗口", "_blank"); //打印窗口要换成页面的url
+                        let docStr = document.getElementById('print').outerHTML;
+                        newWindow.document.write(docStr);
+                        newWindow.document.close();
+                        newWindow.print();
+                        newWindow.close();
+                        document.getElementById('print').style.display = 'none';
+                    }, 1000);
+                })
 
             },
             select_template(params, select_order, order) {
                 this.printData = [];
-                let {detail} = order;
+                let {
+                    detail
+                } = order;
                 let new_detailExpress = JSON.parse(JSON.stringify(order.detailExpress));
                 let new_select_order = [];
                 for (let i = 0; i < detail.length; i++) {
@@ -1716,7 +1733,7 @@ Yii::$app->loadViewComponent('app-order');
                             attr: this.getGoodsAttr(new_detailExpress[i].expressRelation[j].orderDetail.goods_info.attr_list)
                         });
                     }
-                    for(let index in detail) {
+                    for (let index in detail) {
                         detail[index].id = +index + 1
                     }
                     let data = {
@@ -1757,7 +1774,7 @@ Yii::$app->loadViewComponent('app-order');
                         attr: this.getGoodsAttr(order_list[i].goods_info.attr_list)
                     });
                 }
-                for(let index in order_detail) {
+                for (let index in order_detail) {
                     order_detail[index].id = +index + 1
                 }
                 if (order_detail.length > 0) {
@@ -1793,16 +1810,16 @@ Yii::$app->loadViewComponent('app-order');
                 setTimeout(() => {
                     for (let i = 0; i < this.printData.length; i++) {
                         JsBarcode('#code_' + this.printData[i].order_no, this.printData[i].order_no, {
-                            format: "CODE39",//选择要使用的条形码类型
-                            width:4,//设置条之间的宽度
-                            height:200,//高度
-                            displayValue:false,//是否在条形码下方显示文字
-                            background:"#ffffff",//设置条形码的背景
-                            lineColor:"#000000"//设置条和文本的颜色
+                            format: "CODE39", //选择要使用的条形码类型
+                            width: 4, //设置条之间的宽度
+                            height: 200, //高度
+                            displayValue: false, //是否在条形码下方显示文字
+                            background: "#ffffff", //设置条形码的背景
+                            lineColor: "#000000" //设置条和文本的颜色
                         });
                     }
                     setTimeout(() => {
-                        let newWindow = window.open("打印窗口", "_blank");//打印窗口要换成页面的url
+                        let newWindow = window.open("打印窗口", "_blank"); //打印窗口要换成页面的url
                         let docStr = document.getElementById('print').outerHTML;
                         newWindow.document.write(docStr);
                         newWindow.document.close();
@@ -1814,35 +1831,31 @@ Yii::$app->loadViewComponent('app-order');
             },
             printTest(e) {
                 let date = new Date();
-                this.printData = [
-                    {
-                        order_no: '20200103113524825998',
-                        pay_time: '2020-02-14 16:24:30',
-                        name: '张三',
-                        nickname: '屋顶上的小猫咪',
-                        mobile: '0573-82261300',
-                        address: '湖北省长沙市蔡锷北路三单元201号',
-                        remark: '尽快发货，发中通快递',
-                        total_goods_price: '110',
-                        total_pay_price: '110',
-                        express_price: '0',
-                        discount_price: '0',
-                        detail: [
-                            {
-                                name: '男士羊毛衫',
-                                num: '1',
-                                unit: '件',
-                                unit_price: '110',
-                                price: '110',
-                                id: 1,
-                                goods_no: 'A1',
-                                attr: '规格:默认'
-                            }
-                        ],
-                        send_type: 0,
-                        pay_type: 1
-                    }
-                ];
+                this.printData = [{
+                    order_no: '20200103113524825998',
+                    pay_time: '2020-02-14 16:24:30',
+                    name: '张三',
+                    nickname: '屋顶上的小猫咪',
+                    mobile: '0573-82261300',
+                    address: '湖北省长沙市蔡锷北路三单元201号',
+                    remark: '尽快发货，发中通快递',
+                    total_goods_price: '110',
+                    total_pay_price: '110',
+                    express_price: '0',
+                    discount_price: '0',
+                    detail: [{
+                        name: '男士羊毛衫',
+                        num: '1',
+                        unit: '件',
+                        unit_price: '110',
+                        price: '110',
+                        id: 1,
+                        goods_no: 'A1',
+                        attr: '规格:默认'
+                    }],
+                    send_type: 0,
+                    pay_type: 1
+                }];
                 let Y = date.getFullYear() + '年';
                 let M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '月';
                 let D = date.getDate() + '日';
@@ -1852,15 +1865,15 @@ Yii::$app->loadViewComponent('app-order');
                 this.nameWidth(this.printPar);
                 setTimeout(() => {
                     JsBarcode('#code_20200103113524825998', '20200103113524825998', {
-                        format: "CODE39",//选择要使用的条形码类型
-                        width:4,//设置条之间的宽度
-                        height:200,//高度
-                        displayValue:false,//是否在条形码下方显示文字
-                        background:"#ffffff",//设置条形码的背景
-                        lineColor:"#000000"//设置条和文本的颜色。
+                        format: "CODE39", //选择要使用的条形码类型
+                        width: 4, //设置条之间的宽度
+                        height: 200, //高度
+                        displayValue: false, //是否在条形码下方显示文字
+                        background: "#ffffff", //设置条形码的背景
+                        lineColor: "#000000" //设置条和文本的颜色。
                     });
                     setTimeout(() => {
-                        let newWindow = window.open("打印窗口", "_blank");//打印窗口要换成页面的url
+                        let newWindow = window.open("打印窗口", "_blank"); //打印窗口要换成页面的url
                         let docStr = document.getElementById('print').outerHTML;
                         newWindow.document.write(docStr);
                         newWindow.document.close();
@@ -1875,7 +1888,7 @@ Yii::$app->loadViewComponent('app-order');
                 let _this = this;
                 img.src = e.cover_pic;
                 this.temp_url.src = e.cover_pic;
-                img.onload = function () {
+                img.onload = function() {
                     // alert('width:'+img.width+',height:'+img.height);
                     _this.temp_url.width = img.width;
                     _this.temp_url.height = img.height;
@@ -2012,7 +2025,14 @@ Yii::$app->loadViewComponent('app-order');
                 this.outletform = {};
             },
             saveOutlet(formName) {
-                let {address, name, username, mobile, code, area} = this.outletform;
+                let {
+                    address,
+                    name,
+                    username,
+                    mobile,
+                    code,
+                    area
+                } = this.outletform;
                 if (!address) {
                     this.$message({
                         type: 'warning',
@@ -2115,8 +2135,7 @@ Yii::$app->loadViewComponent('app-order');
                             this.outletform.area = [JSON.parse(JSON.stringify(this.address_list[0].province)), JSON.parse(JSON.stringify(this.address_list[0].city)), JSON.parse(JSON.stringify(this.address_list[0].district))];
                         }
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             mmConversionPx(value) {
                 let inch = value * 2.834;
@@ -2167,7 +2186,7 @@ Yii::$app->loadViewComponent('app-order');
                 let _this = this;
                 if (status == 5) {
                     setTimeout(() => {
-                        document.getElementById('textarea').addEventListener('input', function (e) {
+                        document.getElementById('textarea').addEventListener('input', function(e) {
                             _this.customize = e.target.innerHTML;
                         })
                     }, 10)
@@ -2354,7 +2373,7 @@ Yii::$app->loadViewComponent('app-order');
                 return attr;
             },
 
-            setting(row,index) {
+            setting(row, index) {
                 this.printSetting = JSON.parse(JSON.stringify(row.params.printSetting));
                 this.settingVisible = true;
                 this.settingIndex = index;
@@ -2390,7 +2409,13 @@ Yii::$app->loadViewComponent('app-order');
             handleQuery() {},
             nameWidth(data) {
                 let per = 56;
-                let { serial, number, univalent, unitPrice, unit } = data.goodsInf;
+                let {
+                    serial,
+                    number,
+                    univalent,
+                    unitPrice,
+                    unit
+                } = data.goodsInf;
                 if (!serial) {
                     per += 6;
                 }

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -56,72 +57,72 @@
                             <h3>一级分类</h3>
                             <div class="app-goods-cat-list active">
                                 <div :class="{'active': current1 == option.value ? true : false}" class="cat-item"
-                                     flex="dir:left box:first"
-                                     v-for="(option,index) in options"
-                                     :key="option.value">
+                                    flex="dir:left box:first"
+                                    v-for="(option,index) in options"
+                                    :key="option.value">
                                     <el-checkbox @change="optionClick(option)" v-model="option.checked"
-                                             :label="option.value" size="mini"  :disabled="option.checked ? false: maxDisabled">
-                                    <span style="display: none;">{{option.label}}</span>
-                                </el-checkbox>
-                                <div @click="selectCats(option,1)" flex="box:last cross:center">
-                                    <span>{{option.label}}</span>
-                                    <i v-if="option.children" class="el-icon-arrow-right"></i>
+                                        :label="option.value" size="mini" :disabled="option.checked ? false: maxDisabled">
+                                        <span style="display: none;">{{option.label}}</span>
+                                    </el-checkbox>
+                                    <div @click="selectCats(option,1)" flex="box:last cross:center">
+                                        <span>{{option.label}}</span>
+                                        <i v-if="option.children" class="el-icon-arrow-right"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </el-col>
-                    <el-col :span="8" v-if="children.length > 0">
-                        <h3>二级分类</h3>
-                        <div class="app-goods-cat-list">
-                            <div :class="{'active': current2 == option.value ? true : false}" class="cat-item"
-                                 flex="dir:left box:first"
-                                 v-for="(option,index) in children"
-                                 :key="option.value">
-                                <el-checkbox @change="optionClick(option)" v-model="option.checked"
-                                             :label="option.value" size="mini" :disabled="option.checked ? false: maxDisabled">
-                                    <span style="display: none;">{{option.label}}</span>
-                                </el-checkbox>
-                                <div @click="selectCats(option,2)" flex="box:last cross:center">
-                                    <span>{{option.label}}</span>
-                                    <i v-if="option.children" class="el-icon-arrow-right"></i>
+                        </el-col>
+                        <el-col :span="8" v-if="children.length > 0">
+                            <h3>二级分类</h3>
+                            <div class="app-goods-cat-list">
+                                <div :class="{'active': current2 == option.value ? true : false}" class="cat-item"
+                                    flex="dir:left box:first"
+                                    v-for="(option,index) in children"
+                                    :key="option.value">
+                                    <el-checkbox @change="optionClick(option)" v-model="option.checked"
+                                        :label="option.value" size="mini" :disabled="option.checked ? false: maxDisabled">
+                                        <span style="display: none;">{{option.label}}</span>
+                                    </el-checkbox>
+                                    <div @click="selectCats(option,2)" flex="box:last cross:center">
+                                        <span>{{option.label}}</span>
+                                        <i v-if="option.children" class="el-icon-arrow-right"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </el-col>
-                    <el-col :span="8" v-if="third.length > 0">
-                        <h3>三级分类</h3>
-                        <div class="app-goods-cat-list">
-                            <div :class="{'active': current3 == option.value ? true : false}" class="cat-item"
-                                 flex="dir:left box:first"
-                                 v-for="(option,index) in third"
-                                 :key="option.value">
-                                <el-checkbox @change="optionClick(option)" v-model="option.checked"
-                                             :label="option.value" size="mini" :disabled="option.checked ? false: maxDisabled">
-                                    <span style="display: none;">{{option.label}}</span>
-                                </el-checkbox>
-                                <div @click="selectCats(option,3)" flex="box:last cross:center">
-                                    <span>{{option.label}}</span>
-                                    <i v-if="option.children" class="el-icon-arrow-right"></i>
+                        </el-col>
+                        <el-col :span="8" v-if="third.length > 0">
+                            <h3>三级分类</h3>
+                            <div class="app-goods-cat-list">
+                                <div :class="{'active': current3 == option.value ? true : false}" class="cat-item"
+                                    flex="dir:left box:first"
+                                    v-for="(option,index) in third"
+                                    :key="option.value">
+                                    <el-checkbox @change="optionClick(option)" v-model="option.checked"
+                                        :label="option.value" size="mini" :disabled="option.checked ? false: maxDisabled">
+                                        <span style="display: none;">{{option.label}}</span>
+                                    </el-checkbox>
+                                    <div @click="selectCats(option,3)" flex="box:last cross:center">
+                                        <span>{{option.label}}</span>
+                                        <i v-if="option.children" class="el-icon-arrow-right"></i>
+                                    </div>
                                 </div>
                             </div>
+                        </el-col>
+                    </template>
+                    <template v-else>
+                        <div flex="main:center" style="align-items: center;margin-top: 20px;">
+                            <span>无系统分类</span>
+                            <el-button style="display: inline-block;margin-left: 10px" flex="main:center" type="primary"
+                                size="small"
+                                @click="$navigate({r: 'mall/cat/edit'})">
+                                请先添加商品分类
+                            </el-button>
                         </div>
-                    </el-col>
-                </template>
-                <template v-else>
-                    <div flex="main:center" style="align-items: center;margin-top: 20px;">
-                        <span>无系统分类</span>
-                        <el-button style="display: inline-block;margin-left: 10px" flex="main:center" type="primary"
-                                   size="small"
-                                   @click="$navigate({r: 'mall/cat/edit'})">
-                            请先添加商品分类
-                        </el-button>
-                    </div>
-                </template>
+                    </template>
                 </el-row>
                 <div class="tag-box" v-if="cats.length > 0">
                     <el-tag type="warning" class="tag-item" @close="deleteCat(item, index)" closable
-                            v-for="(item, index) in cats"
-                            :key="item.value">
+                        v-for="(item, index) in cats"
+                        :key="item.value">
                         {{item.label}}
                     </el-tag>
                 </div>
@@ -144,7 +145,7 @@
             },
             newCats: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return []
                 }
             },
@@ -163,14 +164,14 @@
                     this.maxDisabled = false;
                     return;
                 }
-                this.maxDisabled =  this.cats.length >= this.selectMax;
+                this.maxDisabled = this.cats.length >= this.selectMax;
             }
         },
         data() {
             return {
                 maxDisabled: false,
                 dialogVisible: false,
-                options: [],// 商品分类列表
+                options: [], // 商品分类列表
                 children: [],
                 third: [],
                 cats: [], //用于前端已选的分类展示
@@ -216,9 +217,9 @@
             },
             setCats() {
                 let self = this;
-                self.options.forEach(function (item) {
+                self.options.forEach(function(item) {
                     item.checked = false;
-                    self.newCats.forEach(function (cItem) {
+                    self.newCats.forEach(function(cItem) {
                         if (item.value === cItem) {
                             item.checked = true;
                             self.cats.push({
@@ -228,9 +229,9 @@
                         }
                     });
                     if (item.children) {
-                        item.children.forEach(function (item2) {
+                        item.children.forEach(function(item2) {
                             item2.checked = false;
-                            self.newCats.forEach(function (cItem) {
+                            self.newCats.forEach(function(cItem) {
                                 if (item2.value === cItem) {
                                     item2.checked = true;
                                     self.cats.push({
@@ -240,9 +241,9 @@
                                 }
                             });
                             if (item2.children) {
-                                item2.children.forEach(function (item3) {
+                                item2.children.forEach(function(item3) {
                                     item3.checked = false;
-                                    self.newCats.forEach(function (cItem) {
+                                    self.newCats.forEach(function(cItem) {
                                         if (item3.value === cItem) {
                                             item3.checked = true;
                                             self.cats.push({
@@ -260,17 +261,17 @@
             deleteCat(option, index) {
                 let self = this;
                 self.cats.splice(index, 1);
-                self.options.forEach(function (item) {
+                self.options.forEach(function(item) {
                     if (item.value === option.value) {
                         item.checked = false;
                     }
                     if (item.children) {
-                        item.children.forEach(function (item2) {
+                        item.children.forEach(function(item2) {
                             if (item2.value === option.value) {
                                 item2.checked = false
                             }
                             if (item2.children) {
-                                item2.children.forEach(function (item3) {
+                                item2.children.forEach(function(item3) {
                                     if (item3.value === option.value) {
                                         item3.checked = false
                                     }
@@ -283,7 +284,7 @@
             optionClick(option) {
                 let self = this;
                 let sign = true;
-                self.cats.forEach(function (item, index) {
+                self.cats.forEach(function(item, index) {
                     // 移除分类
                     if (option.value === item.value) {
                         sign = false;
@@ -306,7 +307,7 @@
                     self.children = [];
                     self.third = [];
                     if (option.children) {
-                        option.children.forEach(function (item) {
+                        option.children.forEach(function(item) {
                             self.children.push(item);
                         })
                     }
@@ -316,7 +317,7 @@
                     self.current2 = option.value;
                     self.third = [];
                     if (option.children) {
-                        option.children.forEach(function (item) {
+                        option.children.forEach(function(item) {
                             self.third.push(item);
                         })
                     }

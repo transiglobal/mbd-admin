@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -90,7 +91,7 @@ class ActivityListForm extends Model
                     }
                     $newGroupItem = [];
                     $newGroupItem['people_num'] = $groupItem->oneGroups->people_num;
-                    $newGroupItem['price'] = $minPrice;// 最小价
+                    $newGroupItem['price'] = $minPrice; // 最小价
                     $newGroups[$groupItem->oneGroups->people_num] = $newGroupItem;
                 }
             }
@@ -99,7 +100,7 @@ class ActivityListForm extends Model
             foreach ($goods->attr as $attrItem) {
                 $goodsStock += $attrItem->stock;
             }
-            $newItem['goods_stock'] = $goodsStock;//单独购买库存 + 阶梯团库存 = 总库存
+            $newItem['goods_stock'] = $goodsStock; //单独购买库存 + 阶梯团库存 = 总库存
             $newItem['groups'] = $newGroups;
             $newList[] = $newItem;
         }
@@ -156,12 +157,17 @@ class ActivityListForm extends Model
                 'or',
                 ['between', 'start_time', $search['date_start'], $search['date_end']],
                 ['between', 'end_time', $search['date_start'], $search['date_end']],
-                ['and',
+                [
+                    'and',
                     [
-                        '<=', 'start_time', $search['date_start']
+                        '<=',
+                        'start_time',
+                        $search['date_start']
                     ],
                     [
-                        '>=', 'end_time', $search['date_end']
+                        '>=',
+                        'end_time',
+                        $search['date_end']
                     ]
                 ]
             ])->andWhere([
@@ -228,7 +234,7 @@ class ActivityListForm extends Model
                     break;
                 // 已结束
                 case 4:
-//                    $ptQuery->andWhere(['<', 'end_time', $today]);
+                    //                    $ptQuery->andWhere(['<', 'end_time', $today]);
                     $ptQuery->andWhere("if((`end_time`= '0000-00-00 00:00:00'),(`end_time` != '0000-00-00 00:00:00'),(`end_time` < '$today'))");
                     $query->andWhere(['status' => 1]);
                     break;

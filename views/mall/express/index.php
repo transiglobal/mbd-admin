@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -97,7 +98,7 @@
                 <el-table-column label="操作">
                     <template slot-scope="scope">
                         <el-button circle size="small" type="text"
-                                   @click="$navigate({r:'mall/express/edit', id:scope.row.id})">
+                            @click="$navigate({r:'mall/express/edit', id:scope.row.id})">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -112,7 +113,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
         <!--默认发件人信息-->
@@ -135,7 +136,7 @@
                 </el-form-item>
                 <el-form-item label="发件人地区" prop="default">
                     <el-cascader style="width: 100%;" size="small" @change="handleChange" v-model="senderForm.default" placeholder="请选择地址"
-                                 :options="district" filterable></el-cascader>
+                        :options="district" filterable></el-cascader>
                 </el-form-item>
                 <el-form-item label="发件人地址" prop="address">
                     <el-input size="small" v-model="senderForm.address" auto-complete="off"></el-input>
@@ -163,14 +164,21 @@
                 btnLoading: false,
                 keyword: '',
                 senderFormRules: {
-                    name: [
-                        {required: true, message: '发件人名称不能为空', trigger: 'blur'},
-                    ],
-                    address: [
-                        {required: true, message: '发件人地址不能为空', trigger: 'blur'},
-                    ],
-                    default: [
-                        {required: true, message: '发件人地区不能为空', trigger: 'blur'},
+                    name: [{
+                        required: true,
+                        message: '发件人名称不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    address: [{
+                        required: true,
+                        message: '发件人地址不能为空',
+                        trigger: 'blur'
+                    }, ],
+                    default: [{
+                            required: true,
+                            message: '发件人地区不能为空',
+                            trigger: 'blur'
+                        },
                         {
                             validator(rule, value, callback) {
                                 if (value[0]) {
@@ -181,12 +189,16 @@
                             }
                         }
                     ],
-                    mobile: [
-                        {required: false, pattern: /^1\d{10}$/, message: '发件人格式不正确'},
-                    ],
-                    tel: [
-                        {required: true, message: '发件人电话不能为空', trigger: 'blur'},
-                    ],
+                    mobile: [{
+                        required: false,
+                        pattern: /^1\d{10}$/,
+                        message: '发件人格式不正确'
+                    }, ],
+                    tel: [{
+                        required: true,
+                        message: '发件人电话不能为空',
+                        trigger: 'blur'
+                    }, ],
                 },
 
             };
@@ -228,7 +240,7 @@
                 })
             },
             //删除
-            destroy: function (column) {
+            destroy: function(column) {
                 this.$confirm('确认删除该记录吗?', '提示', {
                     type: 'warning'
                 }).then(() => {
@@ -237,7 +249,9 @@
                         params: {
                             r: 'mall/express/destroy'
                         },
-                        data: {id: column.id},
+                        data: {
+                            id: column.id
+                        },
                         method: 'post'
                     }).then(e => {
                         location.reload();
@@ -277,7 +291,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

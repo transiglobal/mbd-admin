@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -111,7 +112,7 @@
 
 <div id="app" v-cloak>
     <el-card v-loading="loading" v-if="is_show" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;" shadow="never">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;" shadow="never">
         <div slot="header">
             推荐设置
         </div>
@@ -121,27 +122,27 @@
                     <el-col :span="12">
                         <el-form-item label="推荐商品状态">
                             <el-switch :active-value="1" :inactive-value="0"
-                                       v-model="form.fxhb.is_recommend_status"></el-switch>
+                                v-model="form.fxhb.is_recommend_status"></el-switch>
                         </el-form-item>
                         <el-form-item v-if="form.fxhb.is_recommend_status" label="自定义推荐商品">
                             <el-switch :active-value="1" :inactive-value="0" v-model="form.fxhb.is_custom"></el-switch>
                             <span>{{form.fxhb.is_custom ? "最多添加20件商品" : "按商品列表排序显示前10件商品"}}</span>
                             <div v-if="form.fxhb.is_custom">
                                 <draggable v-model="form.fxhb.goods_list" flex class="goods-list">
-                                <div class="goods-item" v-for="(goods,goodsIndex) in form.fxhb.goods_list">
-                                    <el-tooltip effect="dark" content="移除商品" placement="top">
-                                        <el-button @click="deleteGoods(goodsIndex, 'fxhb')" circle
-                                                   class="goods-delete" type="danger"
-                                                   icon="el-icon-close"></el-button>
-                                    </el-tooltip>
-                                    <div class="goods-pic"
-                                         :style="'background-image:url('+goods.cover_pic+')'"></div>
-                                </div>
+                                    <div class="goods-item" v-for="(goods,goodsIndex) in form.fxhb.goods_list">
+                                        <el-tooltip effect="dark" content="移除商品" placement="top">
+                                            <el-button @click="deleteGoods(goodsIndex, 'fxhb')" circle
+                                                class="goods-delete" type="danger"
+                                                icon="el-icon-close"></el-button>
+                                        </el-tooltip>
+                                        <div class="goods-pic"
+                                            :style="'background-image:url('+goods.cover_pic+')'"></div>
+                                    </div>
                                 </draggable>
                                 <div v-if="form.fxhb.goods_list.length < goodsDialog.max" class="goods-add">
                                     <el-tooltip effect="dark" content="添加商品" placement="top">
                                         <el-button @click="showGoodsDialog('fxhb')"
-                                                   icon="el-icon-plus"></el-button>
+                                            icon="el-icon-plus"></el-button>
                                     </el-tooltip>
                                 </div>
                             </div>
@@ -160,8 +161,8 @@
             <el-form-item>
                 <div class="input-item">
                     <el-input @clear="toSearch" clearable @keyup.enter.native="toSearch" size="small"
-                              placeholder="请输入商品ID/名称搜索"
-                              v-model="search.keyword">
+                        placeholder="请输入商品ID/名称搜索"
+                        v-model="search.keyword">
                         <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
                     </el-input>
                 </div>
@@ -174,13 +175,13 @@
         </el-table>
         <div style="text-align: center; margin-top: 15px;">
             <el-pagination
-                    v-if="goodsDialog.pagination"
-                    style="display: inline-block"
-                    background
-                    @current-change="goodsDialogPageChange"
-                    layout="prev, pager, next, jumper"
-                    :page-size.sync="goodsDialog.pagination.pageSize"
-                    :total="goodsDialog.pagination.totalCount">
+                v-if="goodsDialog.pagination"
+                style="display: inline-block"
+                background
+                @current-change="goodsDialogPageChange"
+                layout="prev, pager, next, jumper"
+                :page-size.sync="goodsDialog.pagination.pageSize"
+                :total="goodsDialog.pagination.totalCount">
             </el-pagination>
         </div>
         <div slot="footer">
@@ -209,7 +210,7 @@
                     list: null,
                     index: null,
                     selectedList: null,
-                    max: 20,//添加商品最大数量
+                    max: 20, //添加商品最大数量
                 },
                 loading: false,
                 is_show: false,
@@ -296,7 +297,7 @@
                     self.btnLoading = false;
                     if (e.data.code === 0) {
                         self.$message.success(e.data.msg)
-                    } else  {
+                    } else {
                         self.$message.error(e.data.msg)
                     }
                 }).catch(e => {

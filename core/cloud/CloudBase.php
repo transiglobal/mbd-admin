@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/4 18:21:00
  */
@@ -26,7 +27,7 @@ class CloudBase extends Component
     public $centerVersion = 'sakura';
     // todo 开发完成此处请切换
     //  private $xBaseUrl = 'aHR0cHM6Ly9iZGF1dGguempoZWppYW5nLmNvbQ=='; // 正式
-     private $xBaseUrl = 'aHR0cDovL2xvY2FsaG9zdC9iZGF1dGgvd2Vi'; // 开发
+    private $xBaseUrl = 'aHR0cDovL2xvY2FsaG9zdC9iZGF1dGgvd2Vi'; // 开发
     private $xLocalAuthInfo;
     //优化多次DB查询使用
     private $cps;

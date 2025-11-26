@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -108,8 +109,8 @@ class OrderCancelForm extends Model
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage(),
-                'line'=>$e->getLine(),
-                'e'=>$e->getTraceAsString()
+                'line' => $e->getLine(),
+                'e' => $e->getTraceAsString()
             ];
         }
     }
@@ -167,7 +168,7 @@ class OrderCancelForm extends Model
                     'action_type' => 5
                 ]));
             }
-            
+
             if ($this->status == 2) {
                 $this->sendTemplate($order);
             }
@@ -184,8 +185,8 @@ class OrderCancelForm extends Model
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage(),
-                'line'=>$e->getLine(),
-                'e'=>$e->getTraceAsString()
+                'line' => $e->getLine(),
+                'e' => $e->getTraceAsString()
             ];
         }
     }
@@ -236,7 +237,7 @@ class OrderCancelForm extends Model
             if (!$cityService) {
                 throw new \Exception('配送商家不存在');
             }
-            
+
             $cityServiceForm =  new CityServiceForm($cityService);
             $model = $cityServiceForm->getModel();
             $instance = $cityServiceForm->getInstance();

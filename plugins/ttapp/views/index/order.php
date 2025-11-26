@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('order/app-search');
@@ -22,13 +23,13 @@ Yii::$app->loadViewComponent('order/app-search');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -52,10 +53,10 @@ Yii::$app->loadViewComponent('order/app-search');
     .order-type-list .el-tabs__nav-wrap::after {
         height: 0;
     }
+
     .order-type-list .el-tabs__header {
         margin: 0;
     }
-
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
@@ -63,10 +64,10 @@ Yii::$app->loadViewComponent('order/app-search');
             <div flex="dir:left">
                 <div class="order-type-list" flex="cross:center" flex-box="1">
                     <el-tabs v-model="searchData.order_type" @tab-click="search">
-                    <el-tab-pane label="订单" name="order"></el-tab-pane>
-                    <el-tab-pane label="余额充值" name="balance"></el-tab-pane>
-                    <el-tab-pane label="会员等级购买" name="member"></el-tab-pane>
-                  </el-tabs>
+                        <el-tab-pane label="订单" name="order"></el-tab-pane>
+                        <el-tab-pane label="余额充值" name="balance"></el-tab-pane>
+                        <el-tab-pane label="会员等级购买" name="member"></el-tab-pane>
+                    </el-tabs>
                 </div>
                 <div>
                     <el-button v-if="searchData.sub_account_type == '2'" :loading="btnLoading" @click="batchSettle" type="primary" size="small">批量分账</el-button>
@@ -78,11 +79,11 @@ Yii::$app->loadViewComponent('order/app-search');
                 <app-search @search="search" :select-list="selectList" :is-show-platform="false" :is-show-order-type="false" :tabs="tabs" :new-search="searchData"></app-search>
                 <el-tab-pane label="已分账" name="1">
                     <el-table
-                    ref="multipleTable1"
-                    :data="list"
-                    border
-                    style="width: 100%"
-                    v-loading="listLoading">
+                        ref="multipleTable1"
+                        :data="list"
+                        border
+                        style="width: 100%"
+                        v-loading="listLoading">
                         <el-table-column prop="created_at" label="下单时间" width="220"></el-table-column>
                         <el-table-column prop="order_no" label="订单号" width="220"></el-table-column>
                         <el-table-column prop="price" label="分账金额"></el-table-column>
@@ -91,11 +92,11 @@ Yii::$app->loadViewComponent('order/app-search');
                 </el-tab-pane>
                 <el-tab-pane label="未分账" name="2">
                     <el-table
-                    ref="multipleTable2"
-                    :data="list"
-                    border
-                    style="width: 100%"
-                    v-loading="listLoading">
+                        ref="multipleTable2"
+                        :data="list"
+                        border
+                        style="width: 100%"
+                        v-loading="listLoading">
                         <el-table-column prop="created_at" label="下单时间" width="220"></el-table-column>
                         <el-table-column prop="order_no" label="订单号" width="250"></el-table-column>
                         <el-table-column prop="pay_price" label="订单金额"></el-table-column>
@@ -105,21 +106,21 @@ Yii::$app->loadViewComponent('order/app-search');
                                     <el-button v-if="scope.row.is_sale" @click="subAccount(scope.row)" circle type="text" size="mini">
                                         <img src="statics/img/mall/order/sub-account.png" alt="">
                                     </el-button>
-                                    <div style="color: #ff4544;" v-else >订单未过售后</div>
+                                    <div style="color: #ff4544;" v-else>订单未过售后</div>
                                 </el-tooltip>
                             </template>
                         </el-table-column>
                     </el-table>
                 </el-tab-pane>
             </el-tabs>
-            
+
             <div flex="dir:right" style="margin-top: 20px;">
-                <el-pagination 
-                    @current-change="pagination" 
-                    hide-on-single-page 
-                    background 
+                <el-pagination
+                    @current-change="pagination"
+                    hide-on-single-page
+                    background
                     layout="total, prev, pager, next, jumper"
-                    :total="pageCount">  
+                    :total="pageCount">
                 </el-pagination>
             </div>
         </div>
@@ -150,9 +151,10 @@ Yii::$app->loadViewComponent('order/app-search');
                 list: [],
                 page: 1,
                 pageCount: null,
-                selectList: [
-                    {value: 'order_no', name: '订单号'}
-                ]
+                selectList: [{
+                    value: 'order_no',
+                    name: '订单号'
+                }]
             };
         },
         methods: {
@@ -187,9 +189,9 @@ Yii::$app->loadViewComponent('order/app-search');
             },
             subAccount(item) {
                 this.$confirm('是否对订单号 ' + item.order_no + ' 进行分账', '分账', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
                     this.listLoading = true;
                     request({
@@ -217,9 +219,9 @@ Yii::$app->loadViewComponent('order/app-search');
             },
             batchSettle() {
                 this.$confirm('是否对全部未分账订单进行分账', '批量分账', {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning'
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
                 }).then(() => {
                     this.btnLoading = true;
                     let searchData = JSON.parse(JSON.stringify(this.searchData));
@@ -247,7 +249,7 @@ Yii::$app->loadViewComponent('order/app-search');
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

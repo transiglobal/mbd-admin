@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -33,16 +34,18 @@ class StyleFour extends StyleGrafika implements BaseStyle
 
     protected function getHead()
     {
-        $nickname = sprintf('%s%s', \Yii::$app->user->identity->nickname,$this->defaultText['explanation_four']);
+        $nickname = sprintf('%s%s', \Yii::$app->user->identity->nickname, $this->defaultText['explanation_four']);
         $n = any2eucjp(24 / self::FONT_FORMAT, 0, $this->font_path, $nickname);
         $n_width = $n[2] - $n[0];
 
-        $this->getRectangle($n_width + 24 * 2
-            , 54
-            , 140
-            , 56
-            , '#f1f1f1'
-            , [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]);
+        $this->getRectangle(
+            $n_width + 24 * 2,
+            54,
+            140,
+            56,
+            '#f1f1f1',
+            [30, ['left-top', 'left-bottom', 'right-top', 'right-bottom']]
+        );
 
         $user = $this->setText($nickname, 164, 75, 24, '#353535');
 
@@ -63,9 +66,10 @@ class StyleFour extends StyleGrafika implements BaseStyle
         $r_width = $r[2] - $r[0];
         $remark['left'] = (750 - $r_width) / 2;
 
-        array_push($this->poster_arr
-            , $goods
-            , $remark
+        array_push(
+            $this->poster_arr,
+            $goods,
+            $remark
         );
         return $this;
     }
@@ -73,17 +77,19 @@ class StyleFour extends StyleGrafika implements BaseStyle
     protected function getImageBg()
     {
         $image_path = \Yii::$app->basePath . '/web/statics/img/mall/poster/icon/four-bg.png';
-        array_push($this->poster_arr
-            , $this->setImage($image_path, 700, 1150, 24, 160)
+        array_push(
+            $this->poster_arr,
+            $this->setImage($image_path, 700, 1150, 24, 160)
         );
         return $this;
     }
 
     protected function getDrawing()
     {
-        array_push($this->poster_arr
-            , $this->setImage(self::head($this), 90, 90, 24 + 5, 30 + 5)
-            , $this->setImage($this->takeQrcode($this), 150, 150, 300, 1090)
+        array_push(
+            $this->poster_arr,
+            $this->setImage(self::head($this), 90, 90, 24 + 5, 30 + 5),
+            $this->setImage($this->takeQrcode($this), 150, 150, 300, 1090)
         );
         return $this;
     }

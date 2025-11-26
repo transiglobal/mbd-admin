@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -53,7 +54,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <div>
                 <span>提现记录</span>
@@ -71,11 +72,11 @@
         </div>
         <div class="table-body">
             <el-date-picker size="small" v-model="date" type="datetimerange"
-                            style="float: left"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至" start-placeholder="开始日期"
-                            @change="selectDateTime"
-                            end-placeholder="结束日期">
+                style="float: left"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                range-separator="至" start-placeholder="开始日期"
+                @change="selectDateTime"
+                end-placeholder="结束日期">
             </el-date-picker>
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入搜索内容" v-model="keyword" clearable @clear="search">
@@ -131,20 +132,20 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
 
     <el-dialog title="申请提现" :visible.sync="dialogFormVisible">
         <el-form :model="dialogForm" :rules="dialogRules" ref="dialogForm" label-width="120px" size="small"
-                 @submit.native.prevent>
+            @submit.native.prevent>
             <el-form-item label="提现金额" prop="money">
                 <el-input type="number" v-model="dialogForm.money" autocomplete="off"></el-input>
             </el-form-item>
             <el-form-item label="提现方式" prop="type">
                 <el-radio v-for="(item, index) in mchSetting.cash_type" :key="index" v-model="dialogForm.type"
-                          :label="item">
+                    :label="item">
                     <template v-if="item == 'auto'">自动打款</template>
                     <template v-if="item == 'wx'">微信</template>
                     <template v-if="item == 'alipay'">支付宝</template>
@@ -216,15 +217,21 @@
                     }
                 },
                 dialogRules: {
-                    money: [
-                        {required: true, message: '请填写提现金额', trigger: 'change'},
-                    ],
-                    type: [
-                        {required: true, message: '请选择提现类型', trigger: 'change'},
-                    ],
-                    type_data: [
-                        {required: true, message: '请填写提现信息', trigger: 'change'},
-                    ],
+                    money: [{
+                        required: true,
+                        message: '请填写提现金额',
+                        trigger: 'change'
+                    }, ],
+                    type: [{
+                        required: true,
+                        message: '请选择提现类型',
+                        trigger: 'change'
+                    }, ],
+                    type_data: [{
+                        required: true,
+                        message: '请填写提现信息',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 mchSetting: {
@@ -323,7 +330,7 @@
                 this.search();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

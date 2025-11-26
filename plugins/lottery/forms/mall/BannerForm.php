@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\lottery\forms\mall;
 
 use app\core\response\ApiCode;
@@ -61,7 +63,7 @@ class BannerForm extends Model
 
         $t = \Yii::$app->db->beginTransaction();
 
-        LotteryBanner::updateAll(['is_delete' => 1,'deleted_at' => date('Y-m-d H:i:s')], [
+        LotteryBanner::updateAll(['is_delete' => 1, 'deleted_at' => date('Y-m-d H:i:s')], [
             'is_delete' => 0,
             'mall_id' => \Yii::$app->mall->id,
         ]);

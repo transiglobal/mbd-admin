@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -68,11 +69,11 @@
         </div>
         <div class="table-body">
             <el-date-picker size="small" v-model="date" type="datetimerange"
-                            style="float: left"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至" start-placeholder="开始日期"
-                            @change="selectDateTime"
-                            end-placeholder="结束日期">
+                style="float: left"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                range-separator="至" start-placeholder="开始日期"
+                @change="selectDateTime"
+                end-placeholder="结束日期">
             </el-date-picker>
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入搜索内容" v-model="keyword" clearable @clear="search">
@@ -94,7 +95,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -168,7 +169,7 @@
                 this.search();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

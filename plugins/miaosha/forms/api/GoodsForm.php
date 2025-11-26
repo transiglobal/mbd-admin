@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -104,10 +105,10 @@ class GoodsForm extends Model
                 }
             }
 
-            $newItem['miaosha_count'] = (int)$count;// 已秒杀数量
-            $newItem['miaosha_num'] = $miaoshaNum;// 当前秒杀商品库存
-            $newItem['miaosha_percentage'] = $miaoshaPercentage;// 已秒杀百分比
-            $newItem['is_level'] = $item['goods']['is_level'];// 是否显示会员价
+            $newItem['miaosha_count'] = (int)$count; // 已秒杀数量
+            $newItem['miaosha_num'] = $miaoshaNum; // 当前秒杀商品库存
+            $newItem['miaosha_percentage'] = $miaoshaPercentage; // 已秒杀百分比
+            $newItem['is_level'] = $item['goods']['is_level']; // 是否显示会员价
             $newItem['level_price'] = CommonGoodsMember::getCommon()->getGoodsMemberPrice($item['goods']);
             $newItem['goods'] = array_merge($newItem, ArrayHelper::toArray($item['goods']['goodsWarehouse']));
             $newItem['vip_card_appoint'] = CommonGoodsVipCard::getInstance()->setGoods($item['goods'])->getAppoint();
@@ -153,18 +154,18 @@ class GoodsForm extends Model
             $startTime = strtotime($miaoshaGoods['open_date'] . ' ' . $H . ':00:00');
 
             if (strtotime($miaoshaGoods['open_date']) < strtotime(date('Y-m-d'))) {
-                $miaoshaStatus = 0;// 已结束
+                $miaoshaStatus = 0; // 已结束
                 $miaoshaTime = 0;
             } elseif ($miaoshaGoods['open_date'] == date('Y-m-d')) {
                 if ($miaoshaGoods['open_time'] > date('H')) {
-                    $miaoshaStatus = 2;// 未开始
+                    $miaoshaStatus = 2; // 未开始
                     $miaoshaTime = $startTime - time();
                 } elseif ($miaoshaGoods['open_time'] == date('H')) {
-                    $miaoshaStatus = 1;// 正在进行中
+                    $miaoshaStatus = 1; // 正在进行中
                     $time = strtotime(date('Y-m-d H') . ':00:00') + 60 * 60;
                     $miaoshaTime = $time - time();
                 } else {
-                    $miaoshaStatus = 0;// 已结束
+                    $miaoshaStatus = 0; // 已结束
                     $miaoshaTime = 0;
                 }
             } else {
@@ -192,7 +193,7 @@ class GoodsForm extends Model
             if (!$setting['is_share']) {
                 $res['share'] = 0;
             }
-//            dd($miaoshaTime);
+            //            dd($miaoshaTime);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',

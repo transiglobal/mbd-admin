@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -29,7 +30,7 @@ class StoreForm extends Model
             [['keyword',], 'string'],
             [['keyword',], 'default', 'value' => ''],
             [['page_size'], 'default', 'value' => 20],
-            ['status', 'in', 'range' => [0,1]]
+            ['status', 'in', 'range' => [0, 1]]
         ];
     }
 
@@ -39,7 +40,8 @@ class StoreForm extends Model
             'id' => '门店ID',
         ];
     }
-    public function switchStatus(){
+    public function switchStatus()
+    {
         if (!$this->validate()) {
             return $this->getErrorResponse();
         }

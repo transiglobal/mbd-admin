@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -32,7 +33,7 @@
 
 <div id="app" v-cloak v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>多商户设置</span>
@@ -46,41 +47,41 @@
                             <el-col :span="12">
                                 <el-form-item label="提现方式" prop="cash_type">
                                     <el-checkbox :indeterminate="isIndeterminate"
-                                                 v-model="checkAll"
-                                                 @change="handleCheckAllChange">
+                                        v-model="checkAll"
+                                        @change="handleCheckAllChange">
                                         全选
                                     </el-checkbox>
                                     <el-checkbox-group v-model="ruleForm.cash_type" @change="handleCheckedCitiesChange">
                                         <el-checkbox style="margin-right: 15px;"
-                                                     v-for="item in cashOptions"
-                                                     :label="item.value" :key="item.value">
+                                            v-for="item in cashOptions"
+                                            :label="item.value" :key="item.value">
                                             {{item.label}}
                                         </el-checkbox>
                                     </el-checkbox-group>
                                 </el-form-item>
                                 <el-form-item label="入驻协议" prop="desc">
                                     <el-input
-                                            type="textarea"
-                                            :rows="10"
-                                            placeholder="请输入驻协议内容"
-                                            v-model="ruleForm.desc">
+                                        type="textarea"
+                                        :rows="10"
+                                        placeholder="请输入驻协议内容"
+                                        v-model="ruleForm.desc">
                                     </el-input>
                                 </el-form-item>
                                 <el-form-item label="客服图标" prop="is_service">
                                     <el-switch v-model="ruleForm.is_service" :onactive-value="0"
-                                               :active-value="1"></el-switch>
+                                        :active-value="1"></el-switch>
                                 </el-form-item>
                                 <el-form-item label="商户距离排序" prop="is_distance">
                                     <el-switch v-model="ruleForm.is_distance" :onactive-value="0"
-                                               :active-value="1"></el-switch>
+                                        :active-value="1"></el-switch>
                                 </el-form-item>
                                 <el-form-item label="商品上架审核" prop="is_goods_audit">
                                     <el-switch v-model="ruleForm.is_goods_audit" :onactive-value="0"
-                                               :active-value="1"></el-switch>
+                                        :active-value="1"></el-switch>
                                 </el-form-item>
                                 <el-form-item label="订单确认收货" prop="is_confirm_order">
                                     <el-switch v-model="ruleForm.is_confirm_order" :onactive-value="0"
-                                               :active-value="1"></el-switch>
+                                        :active-value="1"></el-switch>
                                 </el-form-item>
                             </el-col>
                         </el-row>
@@ -91,9 +92,9 @@
                                 <el-form-item label="表单状态" prop="status" style="width: 180px">
                                     <div>
                                         <el-switch
-                                                v-model="ruleForm.status"
-                                                active-value="1"
-                                                inactive-value="0">
+                                            v-model="ruleForm.status"
+                                            active-value="1"
+                                            inactive-value="0">
                                         </el-switch>
                                     </div>
                                 </el-form-item>
@@ -113,17 +114,17 @@
                                         <template slot="append">
                                             <app-attachment v-model="ruleForm.logo" :multiple="false" :max="1">
                                                 <el-tooltip class="item"
-                                                            effect="dark"
-                                                            content="建议尺寸:325 * 325"
-                                                            placement="top">
+                                                    effect="dark"
+                                                    content="建议尺寸:325 * 325"
+                                                    placement="top">
                                                     <el-button size="mini">上传图片</el-button>
                                                 </el-tooltip>
                                             </app-attachment>
                                         </template>
                                     </el-input>
                                     <img class="my-img"
-                                         style="background-color: #100a46;border-color: #100a46; height: 36px;"
-                                         v-if="ruleForm.logo" :src="ruleForm.logo">
+                                        style="background-color: #100a46;border-color: #100a46; height: 36px;"
+                                        v-if="ruleForm.logo" :src="ruleForm.logo">
                                     <div v-else class="preview">建议尺寸98*36</div>
                                 </el-form-item>
                                 <el-form-item label="底部版权信息">
@@ -131,7 +132,7 @@
                                 </el-form-item>
                                 <el-form-item label="底部版权链接">
                                     <el-input class="currency-width" v-model="ruleForm.copyright_url"
-                                              placeholder="例如:https://www.baidu.com"></el-input>
+                                        placeholder="例如:https://www.baidu.com"></el-input>
                                 </el-form-item>
                             </el-col>
                         </el-row>
@@ -144,8 +145,7 @@
     </el-card>
 </div>
 <script>
-    const options = [
-        {
+    const options = [{
             label: '自动打款',
             value: 'auto'
         },
@@ -200,8 +200,7 @@
                         this.ruleForm = e.data.data.setting;
                         this.handleCheckedCitiesChange(this.ruleForm.cash_type);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             store(formName) {
                 this.$refs[formName].validate((valid) => {
@@ -241,7 +240,7 @@
                 let self = this;
                 self.ruleForm.cash_type = [];
                 if (val) {
-                    self.cashOptions.forEach(function (item) {
+                    self.cashOptions.forEach(function(item) {
                         self.ruleForm.cash_type.push(item.value)
                     });
                 }
@@ -256,7 +255,7 @@
                 console.log(tab, event);
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

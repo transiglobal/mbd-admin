@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -190,7 +191,9 @@ class CommonGoods extends Model
             ])->groupBy('goods_id')->select('goods_id');
 
             $goodsIds = PintuanGoods::find()->andWhere([
-                '>', 'end_time', mysql_timestamp(),
+                '>',
+                'end_time',
+                mysql_timestamp(),
             ])
                 ->andWhere(['start_time' =>  '0000-00-00 00:00:00'])
                 ->andWhere(['goods_id' => $groupGoodsIds])

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -38,9 +39,20 @@ class GoodsForm extends Model
     public function rules()
     {
         return [
-            [['id', 'page', 'goods_id', 'status', 'goods_warehouse_id', 'is_all',
-                'is_goods_confine', 'is_order_confine', 'continue_goods_count', 'continue_order_count',
-                'freight_id', 'activity_id'], 'integer'],
+            [[
+                'id',
+                'page',
+                'goods_id',
+                'status',
+                'goods_warehouse_id',
+                'is_all',
+                'is_goods_confine',
+                'is_order_confine',
+                'continue_goods_count',
+                'continue_order_count',
+                'freight_id',
+                'activity_id'
+            ], 'integer'],
             [['page'], 'default', 'value' => 1],
             [['search', 'choose_list', 'batch_ids'], 'safe'],
             [['plugin_sign'], 'string'],

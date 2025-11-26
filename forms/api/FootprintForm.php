@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -84,10 +85,10 @@ class FootprintForm extends Model
                         $this->save(['percentage']);
                         unset($this->map['percentage']);
                         break;
-                    case 'pay_price' :
-                    case 'pay_num' :
-                    case 'member_discount_price' :
-                    case 'coupon_discount_price' :
+                    case 'pay_price':
+                    case 'pay_num':
+                    case 'member_discount_price':
+                    case 'coupon_discount_price':
                     case 'coupon_num':
                         $this->order_info();
                         $this->save(['pay_price', 'pay_num', 'member_discount_price', 'coupon_discount_price', 'coupon_num']);
@@ -128,17 +129,17 @@ class FootprintForm extends Model
     private function order_info()
     {
         $model = $this->order_where();
-//        $coupon_model = clone $model;
+        //        $coupon_model = clone $model;
         $order_info = $model
             ->andWhere(['<>', 'o.cancel_status', 1])
             ->andWhere(['od.is_refund' => 0])
             ->groupBy('o.id')
             ->asArray()
             ->all();
-//        $coupon_order_info = $coupon_model
-//            ->groupBy('o.user_id')
-//            ->asArray()
-//            ->one();
+        //        $coupon_order_info = $coupon_model
+        //            ->groupBy('o.user_id')
+        //            ->asArray()
+        //            ->one();
         $this->list['pay_price'] = 0;
         $this->list['pay_num'] = 0;
         $this->list['coupon_discount_price'] = 0;
@@ -155,9 +156,9 @@ class FootprintForm extends Model
         $this->list['member_discount_price'] = price_format($this->list['member_discount_price']);
 
         $this->list['coupon_num'] = UserCoupon::find()
-                ->where(['mall_id' => \Yii::$app->mall->id, 'user_id' => \Yii::$app->user->id, 'is_use' => 1])
-                ->andWhere(['<', 'created_at', date('Y-m-d 00:00:00', time())])
-                ->count() ?? '0';
+            ->where(['mall_id' => \Yii::$app->mall->id, 'user_id' => \Yii::$app->user->id, 'is_use' => 1])
+            ->andWhere(['<', 'created_at', date('Y-m-d 00:00:00', time())])
+            ->count() ?? '0';
         return;
     }
 
@@ -219,13 +220,16 @@ class FootprintForm extends Model
     {
         $model = Order::find()->alias('o')
             ->select([
-                'o.coupon_discount_price', 'o.total_pay_price',
+                'o.coupon_discount_price',
+                'o.total_pay_price',
                 'sum(od.num) as all_num',
                 'sum(od.member_discount_price) as all_member_discount_price'
             ])
             ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
             ->where([
-                'o.is_delete' => 0, 'o.is_pay' => 1, 'o.mall_id' => \Yii::$app->mall->id,
+                'o.is_delete' => 0,
+                'o.is_pay' => 1,
+                'o.mall_id' => \Yii::$app->mall->id,
                 'o.user_id' => \Yii::$app->user->id
             ])
             ->andWhere(['<', 'o.created_at', date('Y-m-d 00:00:00', time())]);
@@ -233,12 +237,12 @@ class FootprintForm extends Model
             \Yii::$app->plugin->getPlugin('vip_card');
             $model->leftJoin(['vcd' => VipCardDiscount::tableName()], 'vcd.order_id = o.id')
                 ->select([
-                    'o.coupon_discount_price', 'o.total_pay_price',
+                    'o.coupon_discount_price',
+                    'o.total_pay_price',
                     'sum(od.num) as all_num',
                     '(sum(od.member_discount_price) + IFNULL(sum(vcd.discount),0)) as all_member_discount_price'
                 ]);
         } catch (\Exception $exception) {
-
         }
 
         return $model;
@@ -254,8 +258,12 @@ class FootprintForm extends Model
             $query = FootprintGoodsLog::find()->alias('fg')
                 ->select('g.*,fg.goods_id,fg.updated_at,fg.updated_at as date_time,fg.id')
                 ->leftJoin(['g' => Goods::tableName()], 'g.id = fg.goods_id')
-                ->andWhere(['fg.mall_id' => \Yii::$app->mall->id, 'fg.user_id' => \Yii::$app->user->id, 'fg.is_delete' => 0,
-                    'g.status' => 1])->andWhere(CommonGoodsList::showAuthCondition('g'));
+                ->andWhere([
+                    'fg.mall_id' => \Yii::$app->mall->id,
+                    'fg.user_id' => \Yii::$app->user->id,
+                    'fg.is_delete' => 0,
+                    'g.status' => 1
+                ])->andWhere(CommonGoodsList::showAuthCondition('g'));
             if ($this->start_time) {
                 $query->andWhere(['>', 'fg.updated_at', $this->start_time]);
             }
@@ -268,21 +276,21 @@ class FootprintForm extends Model
                 ->orderBy('fg.updated_at desc')
                 ->asArray()
                 ->all();
-//            $permission = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);
-//            try {
-//                $plugin = \Yii::$app->plugin->getPlugin('vip_card');
-//            } catch (\Exception $e) {
-//                $plugin = false;
-//            }
+            //            $permission = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);
+            //            try {
+            //                $plugin = \Yii::$app->plugin->getPlugin('vip_card');
+            //            } catch (\Exception $e) {
+            //                $plugin = false;
+            //            }
             $group_list = [];
             $group_time = null;
             $key = 0;
             $goods = new Goods();
             foreach ($list as $item) {
-//                $item['level_price'] = CommonGoodsMember::getCommon()->getGoodsMemberPrice((object)$item);
-//                if ($plugin && in_array('vip_card', $permission)) {
-//                    $item['vip_card_appoint'] = $plugin->getAppoint($item);
-//                }
+                //                $item['level_price'] = CommonGoodsMember::getCommon()->getGoodsMemberPrice((object)$item);
+                //                if ($plugin && in_array('vip_card', $permission)) {
+                //                    $item['vip_card_appoint'] = $plugin->getAppoint($item);
+                //                }
                 $item['attr_groups'] = json_decode($item['attr_groups'], true) ?? $item['attr_groups'];
                 $item['cover_pic'] = $item['goodsWarehouse']['cover_pic'];
                 $item['goods_num'] = 0;
@@ -325,11 +333,12 @@ class FootprintForm extends Model
                 'list' => $group_list,
                 'pagination' => $pagination
             ];
-
         } catch (\Exception $exception) {
-            return ['code' => ApiCode::CODE_ERROR,
+            return [
+                'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
-                'line' => $exception->getLine(),];
+                'line' => $exception->getLine(),
+            ];
         }
     }
 

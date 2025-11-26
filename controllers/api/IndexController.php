@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/12/7 14:03
  */
@@ -21,8 +22,7 @@ class IndexController extends ApiController
 {
     public function behaviors()
     {
-        return array_merge(parent::behaviors(), [
-        ]);
+        return array_merge(parent::behaviors(), []);
     }
 
     public function actionConfig()

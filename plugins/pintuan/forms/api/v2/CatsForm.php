@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -59,12 +60,12 @@ class CatsForm extends Model
                 'is_delete' => 0,
                 'status' => 1,
             ])
-            ->andWhere([
-                'or',
-                ['id' => $catIds],
-                ['parent_id' => $catIds]
-            ])
-            ->orderBy(['sort' => SORT_ASC])->all();
+                ->andWhere([
+                    'or',
+                    ['id' => $catIds],
+                    ['parent_id' => $catIds]
+                ])
+                ->orderBy(['sort' => SORT_ASC])->all();
 
             $parentIds = [];
             foreach ($catList as $item) {
@@ -81,11 +82,11 @@ class CatsForm extends Model
                 'is_delete' => 0,
                 'status' => 1,
             ])
-            ->andWhere([
-                'or',
-                ['id' => $parentIds],
-                ['parent_id' => $parentIds]
-            ])
+                ->andWhere([
+                    'or',
+                    ['id' => $parentIds],
+                    ['parent_id' => $parentIds]
+                ])
                 ->orderBy(['sort' => SORT_ASC])->all();
 
 

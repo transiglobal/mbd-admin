@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -100,7 +101,7 @@
         width: 20px;
     }
 
-    .screen .foot .nav-icon + div {
+    .screen .foot .nav-icon+div {
         margin-top: -10px;
     }
 
@@ -113,7 +114,7 @@
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <div slot="header">
             <div>
                 <span>标签栏设置</span>
@@ -123,10 +124,10 @@
             <div class="mobile">
                 <div class="screen">
                     <div class="head"
-                         :style="{backgroundColor: ruleForm.top_background_color, color: ruleForm.top_text_color}">这里是标题
+                        :style="{backgroundColor: ruleForm.top_background_color, color: ruleForm.top_text_color}">这里是标题
                     </div>
                     <div class="foot"
-                         :style="{backgroundColor: ruleForm.bottom_background_color, color: ruleForm.bottom_text_color}">
+                        :style="{backgroundColor: ruleForm.bottom_background_color, color: ruleForm.bottom_text_color}">
                         <div flex="dir:left box:mean">
                             <div flex="dir:top cross:center" v-for="(item, index) in ruleForm.navs" @click="navClick(index)">
                                 <div>
@@ -151,7 +152,7 @@
                             </el-form-item>
                             <el-form-item label="背景颜色" prop="top_background_color">
                                 <el-color-picker
-                                        v-model="ruleForm.top_background_color">
+                                    v-model="ruleForm.top_background_color">
                                 </el-color-picker>
                             </el-form-item>
                         </el-col>
@@ -160,54 +161,54 @@
                     <div class='form-body'>
                         <el-form-item label="背景颜色" prop="bottom_background_color">
                             <el-color-picker
-                                    v-model="ruleForm.bottom_background_color">
+                                v-model="ruleForm.bottom_background_color">
                             </el-color-picker>
                         </el-form-item>
                         <el-form-item label="导航阴影效果">
                             <el-switch
-                                    v-model="ruleForm.shadow"
-                                    active-color="#3399ff">
+                                v-model="ruleForm.shadow"
+                                active-color="#3399ff">
                             </el-switch>
                         </el-form-item>
                         <el-form-item label="底部导航图标">
                             <div flex="main:left">
                                 <draggable flex="main:left" style="flex-wrap: wrap" v-model="ruleForm.navs" id="box">
                                     <div @mouseenter="navIconEnter(index)"
-                                         @mouseleave="navIconAway"
-                                         style="position: relative"
-                                         flex="dir:top box:mean"
-                                         v-for="(item, index) in ruleForm.navs"
-                                         class="bottom-icon">
+                                        @mouseleave="navIconAway"
+                                        style="position: relative"
+                                        flex="dir:top box:mean"
+                                        v-for="(item, index) in ruleForm.navs"
+                                        class="bottom-icon">
                                         <div flex="main:center cross:center"><img :src="item.icon" class="nav-icon">
                                         </div>
                                         <div flex="main:center cross:center">{{item.text}}</div>
                                         <div v-show="navIconIndex == index"
-                                             style="position: absolute;bottom: 0;width: 100%;height: 25px;"
-                                             class="nav-action"
-                                             flex="box:mean">
-                                        <span @click="navIconEdit(index)" style="background: rgba(64, 158, 255, 0.9);"
-                                              flex="main:center cross:center">
-                                            编辑
-                                        </span>
+                                            style="position: absolute;bottom: 0;width: 100%;height: 25px;"
+                                            class="nav-action"
+                                            flex="box:mean">
+                                            <span @click="navIconEdit(index)" style="background: rgba(64, 158, 255, 0.9);"
+                                                flex="main:center cross:center">
+                                                编辑
+                                            </span>
                                             <span @click="navIconDestroy(index)"
-                                                  style="background: rgba(245, 108, 108, 0.9);"
-                                                  flex="main:center cross:center">
-                                            删除
-                                        </span>
+                                                style="background: rgba(245, 108, 108, 0.9);"
+                                                flex="main:center cross:center">
+                                                删除
+                                            </span>
                                         </div>
                                     </div>
                                 </draggable>
                                 <div v-if="ruleForm.navs.length < navMaxCount"
-                                     @click="navIconEdit('-1')"
-                                     flex="main:center cross:center"
-                                     class="bottom-icon nav-add">
+                                    @click="navIconEdit('-1')"
+                                    flex="main:center cross:center"
+                                    class="bottom-icon nav-add">
                                     <i class="el-icon-plus nav-add-icon"></i>
                                 </div>
                             </div>
                         </el-form-item>
                     </div>
                     <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')"
-                               size="small">保存
+                        size="small">保存
                     </el-button>
                     <el-button class="button-item" :loading="btnLoading" size="small" plain @click="restoreDefault">
                         恢复默认
@@ -226,7 +227,7 @@
                                 </el-tooltip>
                             </app-attachment>
                             <app-image mode="aspectFill" width="80px" height="80px"
-                                       :src="dialogRuleForm.icon"></app-image>
+                                :src="dialogRuleForm.icon"></app-image>
                         </el-form-item>
                         <el-form-item label="选择状态图标" prop="active_icon">
                             <app-attachment :multiple="false" :max="1" @selected="activeIconUrl">
@@ -235,9 +236,9 @@
                                 </el-tooltip>
                             </app-attachment>
                             <app-image mode="aspectFill"
-                                       width="80px"
-                                       height="80px"
-                                       :src="dialogRuleForm.active_icon">
+                                width="80px"
+                                height="80px"
+                                :src="dialogRuleForm.active_icon">
                             </app-image>
                         </el-form-item>
                         <el-form-item label="名称" prop="text">
@@ -245,23 +246,23 @@
                         </el-form-item>
                         <el-form-item label="文字颜色" prop="color">
                             <el-color-picker
-                                    v-model="dialogRuleForm.color">
+                                v-model="dialogRuleForm.color">
                             </el-color-picker>
                         </el-form-item>
                         <el-form-item label="选中文字颜色" prop="active_color">
                             <el-color-picker
-                                    v-model="dialogRuleForm.active_color">
+                                v-model="dialogRuleForm.active_color">
                             </el-color-picker>
                         </el-form-item>
                         <el-form-item label="导航链接" prop="url">
                             <div flex="box:last">
                                 <el-input disabled v-model="dialogRuleForm.url" style="display: none"></el-input>
-<!--                                <div>-->
-                                    <app-pick-link @selected="selectNavUrl" ignore="navigate"
-                                                   :show-customer="false" :link="link">
-<!--                                        <el-button>选择链接</el-button>-->
-                                    </app-pick-link>
-<!--                                </div>-->
+                                <!--                                <div>-->
+                                <app-pick-link @selected="selectNavUrl" ignore="navigate"
+                                    :show-customer="false" :link="link">
+                                    <!--                                        <el-button>选择链接</el-button>-->
+                                </app-pick-link>
+                                <!--                                </div>-->
                             </div>
                         </el-form-item>
                     </el-col>
@@ -289,16 +290,18 @@
                     navs: [],
                 },
                 rules: {
-                    bottom_background_color: [
-                        {required: true, message: '请选择底栏背景颜色', trigger: 'change'},
-                    ],
+                    bottom_background_color: [{
+                        required: true,
+                        message: '请选择底栏背景颜色',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
 
                 activeName: 'first',
-                isNavAction: false,//编辑删除框是否显示
-                navIconIndex: -1,//控制导航编辑隐藏显示
+                isNavAction: false, //编辑删除框是否显示
+                navIconIndex: -1, //控制导航编辑隐藏显示
                 navEditIndex: -1, //当前编辑的导航索引
                 dialogFormVisible: false,
                 dialogRuleForm: {
@@ -313,24 +316,36 @@
                 },
                 navMaxCount: 5, // 导航最大数量限制
                 dialogRules: {
-                    icon: [
-                        {required: true, message: '请选择图标', trigger: 'change'},
-                    ],
-                    active_icon: [
-                        {required: true, message: '请选择选中状态图标', trigger: 'change'},
-                    ],
-                    color: [
-                        {required: true, message: '请选择文字颜色', trigger: 'change'},
-                    ],
-                    active_color: [
-                        {required: true, message: '请选择文字选中状态颜色', trigger: 'change'},
-                    ],
-                    text: [
-                        {required: true, message: '请输入导航名称', trigger: 'change'},
-                    ],
-                    url: [
-                        {required: true, message: '请选择导航链接', trigger: 'change'},
-                    ],
+                    icon: [{
+                        required: true,
+                        message: '请选择图标',
+                        trigger: 'change'
+                    }, ],
+                    active_icon: [{
+                        required: true,
+                        message: '请选择选中状态图标',
+                        trigger: 'change'
+                    }, ],
+                    color: [{
+                        required: true,
+                        message: '请选择文字颜色',
+                        trigger: 'change'
+                    }, ],
+                    active_color: [{
+                        required: true,
+                        message: '请选择文字选中状态颜色',
+                        trigger: 'change'
+                    }, ],
+                    text: [{
+                        required: true,
+                        message: '请输入导航名称',
+                        trigger: 'change'
+                    }, ],
+                    url: [{
+                        required: true,
+                        message: '请选择导航链接',
+                        trigger: 'change'
+                    }, ],
                 },
                 navCurrent: 0,
             };
@@ -460,7 +475,7 @@
             // 导航链接选择
             selectNavUrl(e) {
                 let self = this;
-                e.forEach(function (item, index) {
+                e.forEach(function(item, index) {
                     self.dialogRuleForm.url = item.new_link_url;
                     self.dialogRuleForm.open_type = !item.open_type || item.open_type === 'navigate' ? 'redirect' : item.open_type;
                     self.dialogRuleForm.params = item.params;
@@ -502,7 +517,7 @@
                 this.navCurrent = index
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         },
         computed: {

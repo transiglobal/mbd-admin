@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: zbj
  */
 
@@ -81,7 +82,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             if ($order_info->order_id != 0) {
                 throw new OrderException('该预售，您有未支付的尾款订单，请去个人中心-待付款订单支付。');
             }
-            $discount = 10;//初始10折，等于没有优惠折扣
+            $discount = 10; //初始10折，等于没有优惠折扣
             if (!is_array($advance_goods->ladder_rules)) {
                 $advance_goods->ladder_rules = json_decode($advance_goods->ladder_rules, true);
             }
@@ -120,7 +121,8 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                 'is_refund' => 0,
                 'is_delete' => 0,
                 'is_recycle' => 0,
-                'id' => $this->advance_id])
+                'id' => $this->advance_id
+            ])
                 ->one();
 
             $order_model->preferential_price = $goodsItem['preferential_price'] * $goodsItem['num'];
@@ -172,7 +174,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
 
     public function subGoodsNum($goodsAttr, $subNum, $goodsItem)
     {
-        return;//预售在定金阶段已扣除库存
+        return; //预售在定金阶段已扣除库存
     }
 
     public function checkGoodsStock($goodsList)
@@ -260,8 +262,9 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             }
             /* @var OrderGoodsAttr $goodsAttr */
             $goodsAttr = $goodsItem['goods_attr'];
-            $goodsItem['preferential_price'] = bcsub($goodsAttr->price,
-                                                     bcdiv(bcmul($goodsAttr->price, $goodsItem['ladder_discount']), 10)
+            $goodsItem['preferential_price'] = bcsub(
+                $goodsAttr->price,
+                bcdiv(bcmul($goodsAttr->price, $goodsItem['ladder_discount']), 10)
             );
             //阶梯优惠
             $goodsItem['total_price'] = price_format(bcsub($goodsItem['total_price'], $goodsItem['preferential_price']));

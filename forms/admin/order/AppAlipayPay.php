@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -16,16 +17,16 @@ use app\forms\admin\order\PaymentInterface;
 
 class AppAlipayPay implements PaymentInterface
 {
-	public function getService()
-	{
-		$setting = (new PaySettingForm())->getOption();
+    public function getService()
+    {
+        $setting = (new PaySettingForm())->getOption();
 
         $aop = new AopClient(
             $setting['alipay_app_id'],
             AlipayKeyPair::create($setting['alipay_private_key'], $setting['alipay_public_key'])
         );
         return $aop;
-	}
+    }
 
     public function getNotifyUrl()
     {

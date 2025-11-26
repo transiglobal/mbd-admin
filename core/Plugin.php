@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/6 18:18
  */
@@ -61,8 +62,7 @@ class Plugin extends Component
         $this->list = $query->all();
         foreach ($this->list as $item) {
             $Class = '\\app\\plugins\\' . $item->name . '\\Plugin';
-            set_error_handler(function () {
-            });
+            set_error_handler(function () {});
             if (class_exists($Class)) {
                 /** @var \app\plugins\Plugin $plugin */
                 $plugin = new $Class();

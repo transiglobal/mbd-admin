@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -47,7 +48,8 @@ class MchManageForm extends Model
             $visitCount = MchVisitLog::find()->where(['mch_id' => $this->mch_id])->count();
             $mch['visit_count'] = $visitCount;
             $mch['page_url'] = \Yii::$app->urlManager->createAbsoluteUrl([
-                'admin/passport/mch-login','mall_id' => base64_encode($mch['mall_id'])
+                'admin/passport/mch-login',
+                'mall_id' => base64_encode($mch['mall_id'])
             ]);
 
             $form = new CommonOrderStatistic();
@@ -63,7 +65,7 @@ class MchManageForm extends Model
                 ->count();
             $mch['form_id_count'] = $formIdCount;
             $mch['is_add_formid'] = \Yii::$app->user->id == $mch['user_id'] ? true : false;
-            $mch['template_message_list']= $this->getTemplateMessage();
+            $mch['template_message_list'] = $this->getTemplateMessage();
 
             return [
                 'code' => ApiCode::CODE_SUCCESS,
@@ -103,7 +105,7 @@ class MchManageForm extends Model
             $mch['store']['pic_url'] = \Yii::$app->serializer->decode($mch['store']['pic_url']);
 
             $form = new CommonQrCode();
-            $res = $form->getQrCode(['mch_id' => $mch['id'],'user_id' => \Yii::$app->user->id], 150, 'plugins/mch/shop/shop');
+            $res = $form->getQrCode(['mch_id' => $mch['id'], 'user_id' => \Yii::$app->user->id], 150, 'plugins/mch/shop/shop');
 
 
 

@@ -1,136 +1,136 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 ?>
 
 <style>
-.theme-list {
-    width: 60%;
-}
+    .theme-list {
+        width: 60%;
+    }
 
-.item {
-    width: 127px;
-    height: 61px;
-    position: relative;
-    border: 1px solid #e2e2e2;
-    border-radius: 5px;
-    margin-left: 20px;
-    margin-bottom: 20px;
-    overflow: hidden;
-    cursor: pointer;
-}
+    .item {
+        width: 127px;
+        height: 61px;
+        position: relative;
+        border: 1px solid #e2e2e2;
+        border-radius: 5px;
+        margin-left: 20px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        cursor: pointer;
+    }
 
-.item-active {
-    border: 2px solid #3399ff;
-}
+    .item-active {
+        border: 2px solid #3399ff;
+    }
 
-.item:hover {
-    margin-top: -3px;
-    box-shadow: 0 4px 4px 4px #ECECEC;
-}
+    .item:hover {
+        margin-top: -3px;
+        box-shadow: 0 4px 4px 4px #ECECEC;
+    }
 
-.item .color {
-    width: 46px;
-    height: 33px;
-    margin-right: 5px;
-    transform-origin: 50% 50%;
+    .item .color {
+        width: 46px;
+        height: 33px;
+        margin-right: 5px;
+        transform-origin: 50% 50%;
 
-    position: relative;
-}
+        position: relative;
+    }
 
-.color div {
-    width: 25px;
-    height: 25px;
-    border-radius: 5px;
-    position: absolute;
-    top: 3.5px;
-    transform: rotate(45deg);
-}
+    .color div {
+        width: 25px;
+        height: 25px;
+        border-radius: 5px;
+        position: absolute;
+        top: 3.5px;
+        transform: rotate(45deg);
+    }
 
-.item .text {
-    margin-left: 5px;
-    font-size: 12px;
-    color: #666666;
-}
+    .item .text {
+        margin-left: 5px;
+        font-size: 12px;
+        color: #666666;
+    }
 
-.deep {
-    left: 3.5px;
-}
+    .deep {
+        left: 3.5px;
+    }
 
-.shallow {
-    left: 18.5px;
+    .shallow {
+        left: 18.5px;
 
-}
+    }
 
-.theme-show {
-    height: 460px;
-    width: 60%;
-    margin-left: 20px;
-    padding: 5px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
+    .theme-show {
+        height: 460px;
+        width: 60%;
+        margin-left: 20px;
+        padding: 5px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
 
-.theme-item {
-    width: 250px;
-    height: 100%;
-    box-shadow: 0 10px 30px 3px #dddddd;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    position: relative;
-}
+    .theme-item {
+        width: 250px;
+        height: 100%;
+        box-shadow: 0 10px 30px 3px #dddddd;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        position: relative;
+    }
 
-.button-item {
-    margin-top: 12px;
-    padding: 9px 25px;
-}
+    .button-item {
+        margin-top: 12px;
+        padding: 9px 25px;
+    }
 
-.style-tab {
-    padding: 9px 25px;
-    margin-bottom: 30px;
-}
+    .style-tab {
+        padding: 9px 25px;
+        margin-bottom: 30px;
+    }
 
-.style-label {
-    text-align: right;
-    width: 56px;
-    margin-right: 36px;
-}
+    .style-label {
+        text-align: right;
+        width: 56px;
+        margin-right: 36px;
+    }
 
-.style-label-2 {
-    width: 156px;
-}
+    .style-label-2 {
+        width: 156px;
+    }
 
-.diy-show {
-    position: absolute;
-    bottom: 6px;
-    right: 9px;
-    width: 178px;
-    height: 25px;
-}
+    .diy-show {
+        position: absolute;
+        bottom: 6px;
+        right: 9px;
+        width: 178px;
+        height: 25px;
+    }
 
-.diy-show-left {
-    height: 25px;
-    width: 89px;
-    border-top-left-radius: 30px;
-    border-bottom-left-radius: 30px;
-    font-size: 10px;
-    text-align: center;
-    line-height: 25px;
-}
+    .diy-show-left {
+        height: 25px;
+        width: 89px;
+        border-top-left-radius: 30px;
+        border-bottom-left-radius: 30px;
+        font-size: 10px;
+        text-align: center;
+        line-height: 25px;
+    }
 
-.diy-show-right {
-    height: 25px;
-    width: 89px;
-    border-top-right-radius: 30px;
-    border-bottom-right-radius: 30px;
-    font-size: 10px;
-    text-align: center;
-    line-height: 25px;
-}
+    .diy-show-right {
+        height: 25px;
+        width: 89px;
+        border-top-right-radius: 30px;
+        border-bottom-right-radius: 30px;
+        font-size: 10px;
+        text-align: center;
+        line-height: 25px;
+    }
 </style>
 
 <div id="app" v-cloak>
@@ -202,109 +202,109 @@
 </div>
 
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            mallStyle: 1,
-            loading: true,
-            list: [],
-            timeout: -1,
-            index: 0,
-            pic_list: [],
-            diy_color: {
-                main: '#ff4544',
-                secondary: '#f39800',
-                main_text: '#ffffff',
-                secondary_text: '#ffffff',
-            },
-        };
-    },
-    methods: {
-        changeStyle(e) {
-            if (e == 2) {
-                for (let item of this.list) {
-                    if (item.key == 'custom') {
-                        this.pic_list = item.pic_list
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                mallStyle: 1,
+                loading: true,
+                list: [],
+                timeout: -1,
+                index: 0,
+                pic_list: [],
+                diy_color: {
+                    main: '#ff4544',
+                    secondary: '#f39800',
+                    main_text: '#ffffff',
+                    secondary_text: '#ffffff',
+                },
+            };
+        },
+        methods: {
+            changeStyle(e) {
+                if (e == 2) {
+                    for (let item of this.list) {
+                        if (item.key == 'custom') {
+                            this.pic_list = item.pic_list
+                        }
+                    }
+                } else {
+                    for (let i in this.list) {
+                        if (this.index == i) {
+                            this.list[i].is_select = true;
+                            this.pic_list = this.list[this.index].pic_list;
+                        }
                     }
                 }
-            } else {
-                for (let i in this.list) {
-                    if (this.index == i) {
-                        this.list[i].is_select = true;
-                        this.pic_list = this.list[this.index].pic_list;
+            },
+            select(index) {
+                this.list.map(item => {
+                    item.is_select = false;
+                });
+                this.index = index;
+                this.list[index].is_select = true;
+                this.pic_list = this.list[index].pic_list;
+
+            },
+
+            onSubmit() {
+                this.save();
+            },
+
+            async save() {
+                this.loading = true;
+                try {
+                    let para = {
+                        theme_color: this.mallStyle == 1 ? this.list[this.index].key : 'custom',
                     }
+                    if (this.mallStyle == 2) {
+                        para.main = this.diy_color.main
+                        para.secondary = this.diy_color.secondary
+                        para.main_text = this.diy_color.main_text
+                        para.secondary_text = this.diy_color.secondary_text
+                    }
+                    const e = await request({
+                        params: {
+                            r: '/mall/theme-color/index',
+                        },
+                        data: para,
+                        method: 'post',
+                    });
+                    this.loading = false;
+                    if (e.data.code === 0) {} else {
+                        this.$message.error(e.data.msg);
+                    }
+                } catch (e) {
+                    this.$message.error(e);
                 }
             }
         },
-        select(index) {
-            this.list.map(item => {
-                item.is_select = false;
-            });
-            this.index = index;
-            this.list[index].is_select = true;
-            this.pic_list = this.list[index].pic_list;
-
-        },
-
-        onSubmit() {
-            this.save();
-        },
-
-        async save() {
-            this.loading = true;
-            try {
-                let para = {
-                    theme_color: this.mallStyle == 1 ? this.list[this.index].key : 'custom',
-                }
-                if (this.mallStyle == 2) {
-                    para.main = this.diy_color.main
-                    para.secondary = this.diy_color.secondary
-                    para.main_text = this.diy_color.main_text
-                    para.secondary_text = this.diy_color.secondary_text
-                }
-                const e = await request({
-                    params: {
-                        r: '/mall/theme-color/index',
-                    },
-                    data: para,
-                    method: 'post',
-                });
+        mounted: function() {
+            request({
+                params: {
+                    r: '/mall/theme-color/index'
+                },
+                method: 'get',
+            }).then(e => {
                 this.loading = false;
-                if (e.data.code === 0) {} else {
+                if (e.data.code === 0) {
+                    this.list = e.data.data.list;
+                    this.list.map(item => {
+                        if (item.is_select) {
+                            if (item.key == 'custom') {
+                                this.mallStyle = 2;
+                                this.diy_color = item.color;
+                            }
+                            this.pic_list = item.pic_list;
+                        }
+                    })
+                } else {
                     this.$message.error(e.data.msg);
                 }
-            } catch (e) {
-                this.$message.error(e);
-            }
-        }
-    },
-    mounted: function() {
-        request({
-            params: {
-                r: '/mall/theme-color/index'
-            },
-            method: 'get',
-        }).then(e => {
-            this.loading = false;
-            if (e.data.code === 0) {
-                this.list = e.data.data.list;
-                this.list.map(item => {
-                    if (item.is_select) {
-                        if (item.key == 'custom') {
-                            this.mallStyle = 2;
-                            this.diy_color = item.color;
-                        }
-                        this.pic_list = item.pic_list;
-                    }
-                })
-            } else {
+            }).catch(e => {
                 this.$message.error(e.data.msg);
-            }
-        }).catch(e => {
-            this.$message.error(e.data.msg);
-            this.loading = false;
-        });
-    },
-});
+                this.loading = false;
+            });
+        },
+    });
 </script>

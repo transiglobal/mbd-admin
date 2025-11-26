@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $mchId = Yii::$app->user->identity->mch_id;
@@ -83,7 +84,8 @@ $mchId = Yii::$app->user->identity->mch_id;
         padding: 10px 20px;
     }
 
-    .el-table td, .el-table th {
+    .el-table td,
+    .el-table th {
         padding: 5px 0;
     }
 
@@ -107,11 +109,11 @@ $mchId = Yii::$app->user->identity->mch_id;
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" class="box-card" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="cardLoading" v-loading="cardLoading">
+        v-loading="cardLoading" v-loading="cardLoading">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'mall/cat/index'})">分类</span></el-breadcrumb-item>
+                        @click="$navigate({r:'mall/cat/index'})">分类</span></el-breadcrumb-item>
                 <el-breadcrumb-item>分类编辑</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -123,7 +125,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                             <el-radio :disabled="ruleForm.id ? true : false" v-model="currentRadioKey" :label="1">一级分类</el-radio>
                         </div>
                         <div @click="changeParent(2)">
-                            <el-radio :disabled="ruleForm.id ? true : false"  v-model="currentRadioKey" :label="2">二级分类</el-radio>
+                            <el-radio :disabled="ruleForm.id ? true : false" v-model="currentRadioKey" :label="2">二级分类</el-radio>
                         </div>
                         <div @click="changeParent(3)">
                             <el-radio :disabled="ruleForm.id ? true : false" v-model="currentRadioKey" :label="3">三级分类</el-radio>
@@ -141,7 +143,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <div flex="dir:left">
                             <div>{{currentCatShow.label}}</div>
                             <div v-if="!currentCatShow.oneChildren && !ruleForm.id" @click="changeParent(currentCatLevelShow)"
-                                 class="cat-edit-text">修改
+                                class="cat-edit-text">修改
                             </div>
                         </div>
                     </el-form-item>
@@ -159,7 +161,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                     <template slot='label'>
                         <span>排序</span>
                         <el-tooltip effect="dark" content="排序值越小排序越靠前"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -172,14 +174,14 @@ $mchId = Yii::$app->user->identity->mch_id;
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="ruleForm.pic_url" :show-delete="true" @deleted="ruleForm.pic_url = ''"
-                                 width="80px" height="80px">
+                        width="80px" height="80px">
                     </app-gallery>
                 </el-form-item>
                 <el-form-item prop="pic_url">
                     <template slot='label'>
                         <span>分类大图</span>
                         <el-tooltip effect="dark" content="显示在分类页面"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -189,11 +191,11 @@ $mchId = Yii::$app->user->identity->mch_id;
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="ruleForm.big_pic_url" :show-delete="true"
-                                 @deleted="ruleForm.big_pic_url = ''"
-                                 width="80px" height="80px">
+                        @deleted="ruleForm.big_pic_url = ''"
+                        width="80px" height="80px">
                     </app-gallery>
                     <span class="show-example" @click="imageShow(1)">
-                            查看图例
+                        查看图例
                     </span>
                 </el-form-item>
                 <template v-if="!is_mch">
@@ -201,7 +203,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                         <template slot='label'>
                             <span>分类广告图</span>
                             <el-tooltip effect="dark" content="小图标模式下显示"
-                                        placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </template>
@@ -211,20 +213,20 @@ $mchId = Yii::$app->user->identity->mch_id;
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery :url="ruleForm.advert_pic" :show-delete="true"
-                                     @deleted="ruleForm.advert_pic = ''"
-                                     width="80px" height="80px">
+                            @deleted="ruleForm.advert_pic = ''"
+                            width="80px" height="80px">
                         </app-gallery>
                         <span class="show-example" @click="imageShow(2)">
                             查看图例
                         </span>
                     </el-form-item>
                     <el-form-item label="分类广告链接" prop="advert_url">
-<!--                        <div flex="box:last">-->
-<!--                            <el-input disabled v-model="ruleForm.advert_url"></el-input>-->
-                            <app-pick-link @selected="selectAdvertUrl" :show-customer="false" :link="link">
-<!--                                <el-button>选择链接</el-button>-->
-                            </app-pick-link>
-<!--                        </div>-->
+                        <!--                        <div flex="box:last">-->
+                        <!--                            <el-input disabled v-model="ruleForm.advert_url"></el-input>-->
+                        <app-pick-link @selected="selectAdvertUrl" :show-customer="false" :link="link">
+                            <!--                                <el-button>选择链接</el-button>-->
+                        </app-pick-link>
+                        <!--                        </div>-->
                     </el-form-item>
                 </template>
                 <el-form-item label="是否启用" prop="status">
@@ -240,48 +242,48 @@ $mchId = Yii::$app->user->identity->mch_id;
     </el-card>
     <div class="el-dialog-1">
         <el-dialog
-                title="选择归属的一级分类"
-                :visible.sync="dialogVisible1"
-                width="20%">
+            title="选择归属的一级分类"
+            :visible.sync="dialogVisible1"
+            width="20%">
             <el-form v-loading="dialogLoading" size="small" :inline="true" :model="search" @submit.native.prevent>
                 <el-form-item>
                     <div class="input-item">
                         <el-input @keyup.enter.native="searchCat" size="small" placeholder="请输入分类名称搜索"
-                                  v-model="search.keyword" clearable @clear="searchCat">
+                            v-model="search.keyword" clearable @clear="searchCat">
                             <el-button slot="append" icon="el-icon-search" @click="searchCat"></el-button>
                         </el-input>
                     </div>
                 </el-form-item>
                 <div class="dialog-cat-box">
                     <el-table
-                            :show-header="false"
-                            :data="catList1"
-                            highlight-current-row
-                            @current-change="tableRowClick"
-                            :row-class-name="tableRowClassName"
-                            style="width: 100%">
+                        :show-header="false"
+                        :data="catList1"
+                        highlight-current-row
+                        @current-change="tableRowClick"
+                        :row-class-name="tableRowClassName"
+                        style="width: 100%">
                         <el-table-column
-                                prop="label">
+                            prop="label">
                         </el-table-column>
                     </el-table>
                 </div>
             </el-form>
             <span slot="footer" class="dialog-footer">
-            <el-button size="small" @click="dialogVisible1 = false">取 消</el-button>
-            <el-button size="small" type="primary" @click="selectCatSubmit">确 定</el-button>
-        </span>
+                <el-button size="small" @click="dialogVisible1 = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="selectCatSubmit">确 定</el-button>
+            </span>
         </el-dialog>
     </div>
     <div class="el-dialog-2">
         <el-dialog
-                title="选择归属的二级分类"
-                :visible.sync="dialogVisible2"
-                width="30%">
+            title="选择归属的二级分类"
+            :visible.sync="dialogVisible2"
+            width="30%">
             <el-form v-loading="dialogLoading" size="small" :inline="true" :model="search" @submit.native.prevent>
                 <el-form-item>
                     <div class="input-item">
                         <el-input @keyup.enter.native="searchCat" size="small" placeholder="请输入分类名称搜索"
-                                  v-model="search.keyword" clearable @clear="searchCat">
+                            v-model="search.keyword" clearable @clear="searchCat">
                             <el-button slot="append" icon="el-icon-search" @click="searchCat"></el-button>
                         </el-input>
                     </div>
@@ -289,12 +291,12 @@ $mchId = Yii::$app->user->identity->mch_id;
                 <div flex="dir:left">
                     <div class="dialog-cat-box">
                         <el-table
-                                :show-header="false"
-                                :data="catList2"
-                                highlight-current-row
-                                @current-change="tableRowClick"
-                                :row-class-name="tableRowClassName2"
-                                style="width: 100%">
+                            :show-header="false"
+                            :data="catList2"
+                            highlight-current-row
+                            @current-change="tableRowClick"
+                            :row-class-name="tableRowClassName2"
+                            style="width: 100%">
                             <el-table-column>
                                 <template slot-scope="scope">
                                     <div flex="box:last">
@@ -309,29 +311,29 @@ $mchId = Yii::$app->user->identity->mch_id;
                     </div>
                     <div class="dialog-cat-box">
                         <el-table
-                                :show-header="false"
-                                :data="catList3"
-                                highlight-current-row
-                                @current-change="tableRowClick2"
-                                :row-class-name="tableRowClassName3"
-                                style="width: 100%">
+                            :show-header="false"
+                            :data="catList3"
+                            highlight-current-row
+                            @current-change="tableRowClick2"
+                            :row-class-name="tableRowClassName3"
+                            style="width: 100%">
                             <el-table-column
-                                    prop="label">
+                                prop="label">
                             </el-table-column>
                         </el-table>
                     </div>
                 </div>
             </el-form>
             <span slot="footer" class="dialog-footer">
-            <el-button size="small" @click="dialogVisible2 = false">取 消</el-button>
-            <el-button size="small" type="primary" @click="selectCatSubmit">确 定</el-button>
-        </span>
+                <el-button size="small" @click="dialogVisible2 = false">取 消</el-button>
+                <el-button size="small" type="primary" @click="selectCatSubmit">确 定</el-button>
+            </span>
         </el-dialog>
     </div>
     <el-dialog
-            :title="imageShowData.title"
-            :visible.sync="imageDialogVisible"
-            width="20%">
+        :title="imageShowData.title"
+        :visible.sync="imageDialogVisible"
+        width="20%">
         <div class="image-show-box" flex="main:center">
             <image :src="imageShowData.image_url"></image>
         </div>
@@ -360,13 +362,22 @@ $mchId = Yii::$app->user->identity->mch_id;
                 parentIds: [],
                 options: [],
                 rules: {
-                    name: [
-                        {required: true, message: '请输入分类名称', trigger: 'change'},
-                        {max: 16, message: '最多输入16个字符', trigger: 'change'},
+                    name: [{
+                            required: true,
+                            message: '请输入分类名称',
+                            trigger: 'change'
+                        },
+                        {
+                            max: 16,
+                            message: '最多输入16个字符',
+                            trigger: 'change'
+                        },
                     ],
-                    sort: [
-                        {required: true, message: '请输入排序', trigger: 'change'},
-                    ],
+                    sort: [{
+                        required: true,
+                        message: '请输入排序',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -453,7 +464,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             setCatList1() {
                 let self = this;
                 self.catList1 = [];
-                self.options.forEach(function (item) {
+                self.options.forEach(function(item) {
                     if (self.ruleForm.id != item.value) {
                         self.catList1.push({
                             label: item.label,
@@ -466,7 +477,7 @@ $mchId = Yii::$app->user->identity->mch_id;
             setCatList2() {
                 let self = this;
                 self.catList2 = [];
-                self.options.forEach(function (item) {
+                self.options.forEach(function(item) {
                     if (self.ruleForm.id != item.value) {
                         self.catList2.push({
                             label: item.label,
@@ -481,7 +492,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                 let self = this;
                 self.catList3 = [];
                 if (list) {
-                    list.forEach(function (item) {
+                    list.forEach(function(item) {
                         if (self.ruleForm.id != item.value) {
                             self.catList3.push({
                                 label: item.label,
@@ -520,7 +531,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                 self.currentRadioKey = self.ruleForm.parents.length + 1;
                 self.currentCatLevelShow = self.ruleForm.parents.length + 1;
                 let parents = self.ruleForm.parents.reverse();
-                parents.forEach(function (item, index) {
+                parents.forEach(function(item, index) {
                     self.parentIds.push(item.id);
                     // 一级分类
                     if (index === 0) {
@@ -616,14 +627,20 @@ $mchId = Yii::$app->user->identity->mch_id;
                     this.imageShowData.image_url = 'statics/img/mall/cat/example-2.png';
                 }
             },
-            tableRowClassName({row, rowIndex}) {
+            tableRowClassName({
+                row,
+                rowIndex
+            }) {
                 if (this.currentCat && this.currentCat.value == row.value) {
                     return 'current-row';
                 }
 
                 return '';
             },
-            tableRowClassName2({row, rowIndex}) {
+            tableRowClassName2({
+                row,
+                rowIndex
+            }) {
                 console.log(this.currentCat)
                 console.log(row.value)
                 if (this.currentCat && this.currentCat.value == row.value) {
@@ -634,16 +651,19 @@ $mchId = Yii::$app->user->identity->mch_id;
 
                 return '';
             },
-            tableRowClassName3({row, rowIndex}) {
-                if (this.currentCat && this.currentCat.oneChildren
-                    && this.currentCat.oneChildren.value == row.value) {
+            tableRowClassName3({
+                row,
+                rowIndex
+            }) {
+                if (this.currentCat && this.currentCat.oneChildren &&
+                    this.currentCat.oneChildren.value == row.value) {
                     return 'current-row';
                 }
 
                 return '';
             },
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

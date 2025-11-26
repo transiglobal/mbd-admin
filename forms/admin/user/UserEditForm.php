@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -35,8 +36,16 @@ class UserEditForm extends Model
     public function rules()
     {
         return [
-            [['username', 'password', 'mobile', 'app_max_count',
-                'expired_at', 'isCheckExpired', 'isAppMaxCount', 'user_group_id'], 'required'],
+            [[
+                'username',
+                'password',
+                'mobile',
+                'app_max_count',
+                'expired_at',
+                'isCheckExpired',
+                'isAppMaxCount',
+                'user_group_id'
+            ], 'required'],
             [['user_id', 'page', 'user_group_id'], 'integer'],
             [['mobile', 'username', 'password'], 'trim'],
             [['mobile'], PhoneNumberValidator::className()],
@@ -72,7 +81,7 @@ class UserEditForm extends Model
             if ($this->app_max_count != -1 && $count > $this->app_max_count) {
                 throw new \Exception('可创建小程序数量不能小于' . $count);
             }
-            
+
             $expiredAt = !$this->isCheckExpired ? $this->expired_at : '0000-00-00 00:00:00';
 
             $group = AccountUserGroup::find()->andWhere(['id' => $this->user_group_id, 'is_delete' => 0])->with('permissionsGroup')->one();

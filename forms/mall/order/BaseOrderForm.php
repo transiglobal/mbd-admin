@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -121,7 +122,6 @@ abstract class BaseOrderForm extends Model
             \Yii::$app->plugin->getPlugin('mch');
             $query->with('mch.store', 'detail.goods.mch.store');
         } catch (\Exception $exception) {
-
         }
 
         if (($this->app_clerk && $this->is_clerk == 1) || $this->clerk_id) {
@@ -594,7 +594,6 @@ abstract class BaseOrderForm extends Model
         }
         if ($this->plugin) {
             if ($this->plugin == 'all') {
-
             } elseif ($this->plugin == 'mall') {
                 $query->andWhere(['o.sign' => '']);
             } else {
@@ -644,11 +643,15 @@ abstract class BaseOrderForm extends Model
                     foreach ($storeIds as $storeId) {
                         $arr[] = $storeId['id'];
                     }
-                    $query->andWhere(['or', ['in', 'o.store_id', $arr], ['like', 'o.order_no', $this->keyword],
+                    $query->andWhere([
+                        'or',
+                        ['in', 'o.store_id', $arr],
+                        ['like', 'o.order_no', $this->keyword],
                         ['exists', (OrderDetail::find()->alias('od')
                             ->innerJoinWith(['goodsWarehouse gw' => function ($query1) {
                                 $query1->where(['like', 'gw.name', $this->keyword]);
-                            }])->where("o.id = od.order_id"))]]);
+                            }])->where("o.id = od.order_id"))]
+                    ]);
                     break;
                 case 9:
                     // 商户支付订单号
@@ -688,14 +691,19 @@ abstract class BaseOrderForm extends Model
                     foreach ($storeIds as $storeId) {
                         $arr[] = $storeId['id'];
                     }
-                    $query->andWhere(['or', ['like', 'o.order_no', $this->keyword], ['like', 'o.name', $this->keyword],
-                        ['like', 'o.mobile', $this->keyword], ['like', 'u.nickname', $this->keyword], ['in', 'o.store_id', $arr],
+                    $query->andWhere([
+                        'or',
+                        ['like', 'o.order_no', $this->keyword],
+                        ['like', 'o.name', $this->keyword],
+                        ['like', 'o.mobile', $this->keyword],
+                        ['like', 'u.nickname', $this->keyword],
+                        ['in', 'o.store_id', $arr],
                         ['exists', (OrderDetail::find()->alias('od')
                             ->innerJoinWith(['goodsWarehouse gw' => function ($query1) {
                                 $query1->where(['like', 'gw.name', $this->keyword]);
-                            }])->where("o.id = od.order_id"))]]);
+                            }])->where("o.id = od.order_id"))]
+                    ]);
             }
-
         }
         if ($this->type) {
             if ($this->type === 'ecard') {

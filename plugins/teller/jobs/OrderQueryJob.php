@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -60,7 +61,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
             }
 
             $orderQueryForm = new OrderQueryForm();
-            $orderQueryForm->id= $orderUnion->id;
+            $orderQueryForm->id = $orderUnion->id;
             $orderQueryForm->pay_type = $this->pay_type;
             $res = $orderQueryForm->getQueryOrder();
 
@@ -77,7 +78,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
                     'id' => $this->id,
                     'pay_type' => $this->pay_type
                 ]));
-                
+
                 $tellerOrder->order_query = $tellerOrder->order_query + 1;
                 $tellerOrder->save();
                 \Yii::warning('付款码支付查询进行中');
@@ -94,7 +95,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
                     $paymentOrder->save();
 
                     $transaction->commit();
-                } catch(\Exception $exception) {
+                } catch (\Exception $exception) {
                     $transaction->rollBack();
                     throw $exception;
                 }
@@ -108,7 +109,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
                     'notifyClass' => $paymentOrder->notify_class,
                     'payType' => $this->pay_type,
                 ]);
-                
+
                 try {
                     $notifyObject->notify($po);
                 } catch (\Exception $exception) {
@@ -125,7 +126,6 @@ class OrderQueryJob extends BaseJob implements JobInterface
             \Yii::warning('付款码支付查询异常');
             \Yii::warning($e);
             $this->checkOrder();
-            
         }
     }
 
@@ -141,7 +141,7 @@ class OrderQueryJob extends BaseJob implements JobInterface
             \Yii::$app->queue->delay(10)->push(new OrderQueryJob([
                 'id' => $this->id,
                 'pay_type' => $this->pay_type,
-            ])); 
-        } 
+            ]));
+        }
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -56,8 +56,8 @@ class PrintForm extends Model
             return $this->getErrorResponse();
         }
         try {
-            $this->order_detail_ids = json_decode($this->order_detail_ids,true);
-            if(empty($this->order_detail_ids)){
+            $this->order_detail_ids = json_decode($this->order_detail_ids, true);
+            if (empty($this->order_detail_ids)) {
                 throw new \Exception('请选择发货商品');
             }
             $result = $this->track();
@@ -188,9 +188,11 @@ class PrintForm extends Model
             'express_code' => $express['code'],
             'order_detail_id' => $this->order_detail_ids
         ]);
-        if (empty($expressSingle)
+        if (
+            empty($expressSingle)
             || count($this->order_detail_ids) !== count($expressSingle)
-            || count(array_unique(array_column($expressSingle, 'order'))) > 1) {
+            || count(array_unique(array_column($expressSingle, 'order'))) > 1
+        ) {
             return false;
         }
         $expressSingle = current($expressSingle);
@@ -206,7 +208,7 @@ class PrintForm extends Model
         return [
             'EBusinessID' => $expressSingle->ebusiness_id,
             'Order' => $Order,
-            'PrintTemplate' => isset($Order['data']['imgBase64']) ? 'data:image/jpg;base64,' . current(json_decode($Order['data']['imgBase64'],true)) : $expressSingle->print_teplate,
+            'PrintTemplate' => isset($Order['data']['imgBase64']) ? 'data:image/jpg;base64,' . current(json_decode($Order['data']['imgBase64'], true)) : $expressSingle->print_teplate,
             'express_single' => $expressSingle
         ];
     }

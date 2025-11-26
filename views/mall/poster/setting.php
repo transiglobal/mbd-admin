@@ -1,7 +1,7 @@
 <?php defined('YII_ENV') or exit('Access Denied');
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('poster/app-poster-new');
@@ -23,8 +23,8 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
         width: 754px;
         height: 1334px;
         zoom: 0.5;
-        -moz-transform:scale(0.5);
-        -moz-transform-origin:top left;
+        -moz-transform: scale(0.5);
+        -moz-transform-origin: top left;
     }
 
     .bg-pic {
@@ -97,14 +97,15 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
         left: 0;
     }
 
-    .el-card, .el-tabs__content {
+    .el-card,
+    .el-tabs__content {
         overflow: visible;
     }
 </style>
 
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;"
-             v-loading="cardLoading">
+        v-loading="cardLoading">
         <el-form v-if="ruleForm" :model="ruleForm" :rules="rules" size="small" ref="ruleForm" label-width="20%">
             <el-tabs v-model="activeName" @tab-click="handleClick">
                 <el-tab-pane label="分销海报" name="first">
@@ -112,48 +113,48 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                         <div class="mobile-box" flex="dir:top">
                             <div class="bg-box">
                                 <div class="bg-pic"
-                                     :style="{'background-image':'url('+ruleForm.share.bg_pic.url+')'}">
+                                    :style="{'background-image':'url('+ruleForm.share.bg_pic.url+')'}">
                                 </div>
                                 <app-image v-if="ruleForm.share.head.is_show == 1"
-                                           mode="aspectFill"
-                                           radius="50%"
-                                           :style="{
+                                    mode="aspectFill"
+                                    radius="50%"
+                                    :style="{
                                                     position: 'absolute',
                                                     top: ruleForm.share.head.top + 'px',
                                                     left: ruleForm.share.head.left + 'px'}"
-                                           :width='ruleForm.share.head.size + ""'
-                                           :height='ruleForm.share.head.size + ""'
-                                           src="statics/img/mall/poster/default_head.png">
+                                    :width='ruleForm.share.head.size + ""'
+                                    :height='ruleForm.share.head.size + ""'
+                                    src="statics/img/mall/poster/default_head.png">
                                 </app-image>
                                 <app-image v-if="ruleForm.share.qr_code.is_show == 1"
-                                           mode="aspectFill"
-                                           :radius="ruleForm.share.qr_code.type == 1 ? '50%' : '0%'"
-                                           :style="{
+                                    mode="aspectFill"
+                                    :radius="ruleForm.share.qr_code.type == 1 ? '50%' : '0%'"
+                                    :style="{
                                                     position: 'absolute',
                                                     top: ruleForm.share.qr_code.top + 'px',
                                                     left: ruleForm.share.qr_code.left + 'px'}"
-                                           :width='ruleForm.share.qr_code.size + ""'
-                                           :height='ruleForm.share.qr_code.size + ""'
-                                           src="statics/img/mall/poster/default_qr_code.png">
+                                    :width='ruleForm.share.qr_code.size + ""'
+                                    :height='ruleForm.share.qr_code.size + ""'
+                                    src="statics/img/mall/poster/default_qr_code.png">
                                 </app-image>
                                 <span v-if="ruleForm.share.name.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                     position: 'absolute',
                                                     top: ruleForm.share.name.top + 'px',
                                                     left: ruleForm.share.name.left + 'px',
                                                     fontSize: ruleForm.share.name.font * 2 + 'px',
                                                     color: ruleForm.share.name.color}">
-                                          用户昵称
-                                    </span>
+                                    用户昵称
+                                </span>
                             </div>
                         </div>
                         <div class="form-body" v-if="ruleForm.share.bg_pic.url" flex="dir:top">
                             <app-attachment style="margin-bottom: 15px" :multiple="false" :max="1"
-                                            v-model="ruleForm.share.bg_pic.url">
+                                v-model="ruleForm.share.bg_pic.url">
                                 <el-tooltip class="item"
-                                            effect="dark"
-                                            content="建议尺寸:750 * 1334"
-                                            placement="top">
+                                    effect="dark"
+                                    content="建议尺寸:750 * 1334"
+                                    placement="top">
                                     <el-button size="mini">
                                         {{ruleForm.share.bg_pic.url ? '更换背景图' : '添加背景图'}}
                                     </el-button>
@@ -161,16 +162,16 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                             </app-attachment>
                             <div flex="wrap:wrap">
                                 <div v-for="(item,index) in shareComponent"
-                                     @click="componentItemClick(index)"
-                                     class="component-item"
-                                     :class="shareComponentKey == item.key ? 'active' : ''"
-                                     flex="dir:top cross:center main:center">
+                                    @click="componentItemClick(index)"
+                                    class="component-item"
+                                    :class="shareComponentKey == item.key ? 'active' : ''"
+                                    flex="dir:top cross:center main:center">
                                     <img :src="item.icon_url">
                                     <div>{{item.title}}</div>
                                     <img v-if="test(index)"
-                                         @click.stop="componentItemRemove(index)"
-                                         class="component-item-remove"
-                                         src="statics/img/mall/poster/icon_delete.png">
+                                        @click.stop="componentItemRemove(index)"
+                                        class="component-item-remove"
+                                        src="statics/img/mall/poster/icon_delete.png">
                                 </div>
                             </div>
                             <el-card shadow="never" class="box-card" style="width: 100%">
@@ -183,60 +184,60 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                     <template v-if="shareComponentKey == 'head'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=40
-                                                    :max=300
-                                                    v-model="ruleForm.share.head.size"
-                                                    show-input>
+                                                :min=40
+                                                :max=300
+                                                v-model="ruleForm.share.head.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.share.head.size)
-                                                    v-model="ruleForm.share.head.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.share.head.size)
+                                                v-model="ruleForm.share.head.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.share.head.size)
-                                                    v-model="ruleForm.share.head.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.share.head.size)
+                                                v-model="ruleForm.share.head.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
                                     <template v-else-if="shareComponentKey == 'name'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=40
-                                                    v-model="ruleForm.share.name.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=40
+                                                v-model="ruleForm.share.name.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.share.name.font)
-                                                    v-model="ruleForm.share.name.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.share.name.font)
+                                                v-model="ruleForm.share.name.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.share.name.font)
-                                                    v-model="ruleForm.share.name.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.share.name.font)
+                                                v-model="ruleForm.share.name.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.share.name.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.share.name.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -247,33 +248,33 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=80
-                                                    :max=750
-                                                    v-model="ruleForm.share.qr_code.size"
-                                                    show-input>
+                                                :min=80
+                                                :max=750
+                                                v-model="ruleForm.share.qr_code.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.share.qr_code.size)
-                                                    v-model="ruleForm.share.qr_code.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.share.qr_code.size)
+                                                v-model="ruleForm.share.qr_code.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.share.qr_code.size)
-                                                    v-model="ruleForm.share.qr_code.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.share.qr_code.size)
+                                                v-model="ruleForm.share.qr_code.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
                                 </div>
                             </el-card>
                             <el-button class="button-item" :loading="btnLoading" type="primary"
-                                       @click="store('ruleForm')" size="small">保存
+                                @click="store('ruleForm')" size="small">保存
                             </el-button>
                         </div>
                     </div>
@@ -281,7 +282,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                 <el-tab-pane label="商品海报" name="second">
                     <app-poster-new v-model="ruleFormNew.goods">
                         <el-button style="margin-left: 20px;" :loading="btnLoading" type="primary"
-                                   @click="submit" size="small">保存
+                            @click="submit" size="small">保存
                         </el-button>
                     </app-poster-new>
                 </el-tab-pane>
@@ -290,51 +291,51 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                         <div class="mobile-box">
                             <div class="bg-box">
                                 <div class="bg-pic"
-                                     :style="{'background-image':'url('+ruleForm.topic.bg_pic.url+')'}"></div>
+                                    :style="{'background-image':'url('+ruleForm.topic.bg_pic.url+')'}"></div>
                                 <span v-if="ruleForm.topic.title.is_show == 1"
-                                      style="text-overflow: -o-ellipsis-lastline;overflow: hidden;text-overflow: ellipsis;display: -webkit-box; -webkit-line-clamp: 1;line-clamp: 1;-webkit-box-orient: vertical;"
-                                      :style="{
+                                    style="text-overflow: -o-ellipsis-lastline;overflow: hidden;text-overflow: ellipsis;display: -webkit-box; -webkit-line-clamp: 1;line-clamp: 1;-webkit-box-orient: vertical;"
+                                    :style="{
                                                 position: 'absolute',
                                                 top: ruleForm.topic.title.top + 'px',
                                                 left: ruleForm.topic.title.left + 'px',
                                                 fontSize: ruleForm.topic.title.font * 2 + 'px',
                                                 maxWidth: ruleForm.topic.title.width + 'px',
                                                 color: ruleForm.topic.title.color}">
-                                        专题标题专题标题专题标题
+                                    专题标题专题标题专题标题
                                 </span>
                                 <app-image
-                                        v-if="ruleForm.topic.pic.is_show == 1"
-                                        mode="aspectFill" width='375px' height="200px"
-                                        :style="{
+                                    v-if="ruleForm.topic.pic.is_show == 1"
+                                    mode="aspectFill" width='375px' height="200px"
+                                    :style="{
                                                     position: 'absolute',
                                                     width: ruleForm.topic.pic.width + 'px',
                                                     height: ruleForm.topic.pic.height + 'px',
                                                     top: ruleForm.topic.pic.top + 'px',
                                                     left: ruleForm.topic.pic.left + 'px'}"
-                                        src="statics/img/mall/poster/default_topic.jpg">
+                                    src="statics/img/mall/poster/default_topic.jpg">
                                 </app-image>
                                 <app-image v-if="ruleForm.topic.qr_code.is_show == 1"
-                                           mode="aspectFill"
-                                           :radius="ruleForm.topic.qr_code.type == 1 ? '50%' : '0%'"
-                                           :style="{
+                                    mode="aspectFill"
+                                    :radius="ruleForm.topic.qr_code.type == 1 ? '50%' : '0%'"
+                                    :style="{
                                                     position: 'absolute',
                                                     top: ruleForm.topic.qr_code.top + 'px',
                                                     left: ruleForm.topic.qr_code.left + 'px'}"
-                                           :width='ruleForm.topic.qr_code.size + ""'
-                                           :height='ruleForm.topic.qr_code.size + ""'
-                                           src="statics/img/mall/poster/default_qr_code.png">
+                                    :width='ruleForm.topic.qr_code.size + ""'
+                                    :height='ruleForm.topic.qr_code.size + ""'
+                                    src="statics/img/mall/poster/default_qr_code.png">
                                 </app-image>
                                 <span v-if="ruleForm.topic.look.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 position: 'absolute',
                                                 top: ruleForm.topic.look.top + 'px',
                                                 left: ruleForm.topic.look.left + 'px',
                                                 fontSize: ruleForm.topic.look.font * 2 + 'px',
                                                 color: ruleForm.topic.look.color}">
-                                        100人浏览
+                                    100人浏览
                                 </span>
                                 <span v-if="ruleForm.topic.content.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 position: 'absolute',
                                                 width: '335px',
                                                 wordWrap: 'break-word',
@@ -344,23 +345,23 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                                 left: ruleForm.topic.content.left + 'px',
                                                 fontSize: ruleForm.topic.content.font * 2 + 'px',
                                                 color: ruleForm.topic.content.color}">
-                                        专题内容|专题内容|专题内容专题内容
+                                    专题内容|专题内容|专题内容专题内容
                                 </span>
                                 <span v-if="ruleForm.topic.open_desc.is_show == 1"
-                                      flex="dir:top"
-                                      :style="{
+                                    flex="dir:top"
+                                    :style="{
                                                 position: 'absolute',
                                                 top: ruleForm.topic.open_desc.top + 'px',
                                                 left: ruleForm.topic.open_desc.left + 'px',
                                                 fontSize: ruleForm.topic.open_desc.font * 2 + 'px',
                                                 color: ruleForm.topic.open_desc.color}">
-                                        {{ruleForm.topic.open_desc.text}}
-                                        <i style="transform:rotate(90deg)"
-                                           class="el-icon-d-arrow-right"
-                                           flex="main:center"></i>
+                                    {{ruleForm.topic.open_desc.text}}
+                                    <i style="transform:rotate(90deg)"
+                                        class="el-icon-d-arrow-right"
+                                        flex="main:center"></i>
                                 </span>
                                 <div v-if="ruleForm.topic.line.is_show == 1"
-                                     :style="{
+                                    :style="{
                                                 position: 'absolute',
                                                 backgroundColor: ruleForm.topic.line.color,
                                                 width: ruleForm.topic.line.width + 'px',
@@ -369,7 +370,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                                 left: ruleForm.topic.line.left + 'px'}">
                                 </div>
                                 <span v-if="ruleForm.topic.desc.is_show == 1"
-                                      :style="{
+                                    :style="{
                                                 width: ruleForm.topic.desc.width + 'px',
                                                 wordWrap: 'break-word',
                                                 wordBreak: 'normal',
@@ -378,42 +379,42 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                                 left: ruleForm.topic.desc.left + 'px',
                                                 fontSize: ruleForm.topic.desc.font * 2 + 'px',
                                                 color: ruleForm.topic.desc.color}">
-                                        {{ruleForm.topic.desc.text}}
+                                    {{ruleForm.topic.desc.text}}
                                 </span>
                             </div>
                         </div>
                         <div class="form-body" flex="dir:top">
                             <div flex="dir:left" style="margin-bottom: 15px">
                                 <app-attachment :multiple="false" :max="1"
-                                                v-model="ruleForm.topic.bg_pic.url">
+                                    v-model="ruleForm.topic.bg_pic.url">
                                     <el-tooltip class="item"
-                                                effect="dark"
-                                                content="建议尺寸:750 * 1334"
-                                                placement="top">
+                                        effect="dark"
+                                        content="建议尺寸:750 * 1334"
+                                        placement="top">
                                         <el-button size="mini">
                                             {{ruleForm.topic.bg_pic.url ? '更换背景图' : '添加背景图'}}
                                         </el-button>
                                     </el-tooltip>
                                 </app-attachment>
                                 <el-button v-if="ruleForm.topic.bg_pic.url" @click="removeBgPic()"
-                                           style="margin-left: 10px;"
-                                           type="danger"
-                                           size="mini">
+                                    style="margin-left: 10px;"
+                                    type="danger"
+                                    size="mini">
                                     删除背景
                                 </el-button>
                             </div>
                             <div flex="wrap:wrap" style="width: 100%;">
                                 <div v-for="(item,index) in topicComponent"
-                                     @click="componentItemClick(index)"
-                                     class="component-item"
-                                     :class="topicComponentKey == item.key ? 'active' : ''"
-                                     flex="dir:top cross:center main:center">
+                                    @click="componentItemClick(index)"
+                                    class="component-item"
+                                    :class="topicComponentKey == item.key ? 'active' : ''"
+                                    flex="dir:top cross:center main:center">
                                     <img :src="item.icon_url">
                                     <div>{{item.title}}</div>
                                     <img v-if="test3(index)"
-                                         @click.stop="componentItemRemove(index)"
-                                         class="component-item-remove"
-                                         src="statics/img/mall/poster/icon_delete.png">
+                                        @click.stop="componentItemRemove(index)"
+                                        class="component-item-remove"
+                                        src="statics/img/mall/poster/icon_delete.png">
                                 </div>
                             </div>
                             <el-card shadow="never" class="box-card" style="width: 100%;">
@@ -431,42 +432,42 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                     <template v-if="topicComponentKey == 'title'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="ruleForm.topic.title.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="ruleForm.topic.title.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.title.font)
-                                                    v-model="ruleForm.topic.title.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.title.font)
+                                                v-model="ruleForm.topic.title.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.title.font)
-                                                    v-model="ruleForm.topic.title.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.title.font)
+                                                v-model="ruleForm.topic.title.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文字宽度">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.title.left)
-                                                    v-model="ruleForm.topic.title.width"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.title.left)
+                                                v-model="ruleForm.topic.title.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.title.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.title.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -474,34 +475,34 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                     <template v-if="topicComponentKey == 'look'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="ruleForm.topic.look.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="ruleForm.topic.look.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.look.font)
-                                                    v-model="ruleForm.topic.look.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.look.font)
+                                                v-model="ruleForm.topic.look.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.look.font)
-                                                    v-model="ruleForm.topic.look.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.look.font)
+                                                v-model="ruleForm.topic.look.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.look.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.look.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -509,34 +510,34 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                     <template v-if="topicComponentKey == 'content'">
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="ruleForm.topic.content.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="ruleForm.topic.content.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.content.font)
-                                                    v-model="ruleForm.topic.content.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.content.font)
+                                                v-model="ruleForm.topic.content.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.content.font)
-                                                    v-model="ruleForm.topic.content.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.content.font)
+                                                v-model="ruleForm.topic.content.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.content.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.content.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -547,34 +548,34 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="ruleForm.topic.open_desc.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="ruleForm.topic.open_desc.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.open_desc.font)
-                                                    v-model="ruleForm.topic.open_desc.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.open_desc.font)
+                                                v-model="ruleForm.topic.open_desc.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.open_desc.font)
-                                                    v-model="ruleForm.topic.open_desc.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.open_desc.font)
+                                                v-model="ruleForm.topic.open_desc.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.open_desc.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.open_desc.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
@@ -586,26 +587,26 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=30
-                                                    :max=300
-                                                    v-model="ruleForm.topic.qr_code.size"
-                                                    show-input>
+                                                :min=30
+                                                :max=300
+                                                v-model="ruleForm.topic.qr_code.size"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.qr_code.size)
-                                                    v-model="ruleForm.topic.qr_code.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.qr_code.size)
+                                                v-model="ruleForm.topic.qr_code.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.qr_code.size)
-                                                    v-model="ruleForm.topic.qr_code.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.qr_code.size)
+                                                v-model="ruleForm.topic.qr_code.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
@@ -616,125 +617,125 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                                         </el-form-item>
                                         <el-form-item label="大小">
                                             <el-slider
-                                                    :min=12
-                                                    :max=30
-                                                    v-model="ruleForm.topic.desc.font"
-                                                    show-input>
+                                                :min=12
+                                                :max=30
+                                                v-model="ruleForm.topic.desc.font"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="文本宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="ruleForm.topic.desc.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="ruleForm.topic.desc.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.desc.font)
-                                                    v-model="ruleForm.topic.desc.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.desc.font)
+                                                v-model="ruleForm.topic.desc.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.desc.font)
-                                                    v-model="ruleForm.topic.desc.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.desc.font)
+                                                v-model="ruleForm.topic.desc.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.desc.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.desc.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
                                     <template v-else-if="topicComponentKey == 'pic'">
                                         <el-form-item label="宽度">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750
-                                                    v-model="ruleForm.topic.pic.width"
-                                                    show-input>
+                                                :min=0
+                                                :max=750
+                                                v-model="ruleForm.topic.pic.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="高度">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334
-                                                    v-model="ruleForm.topic.pic.height"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334
+                                                v-model="ruleForm.topic.pic.height"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.pic.height)
-                                                    v-model="ruleForm.topic.pic.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.pic.height)
+                                                v-model="ruleForm.topic.pic.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.pic.width)
-                                                    v-model="ruleForm.topic.pic.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.pic.width)
+                                                v-model="ruleForm.topic.pic.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                     </template>
                                     <template v-else-if="topicComponentKey == 'line'">
                                         <el-form-item label="宽度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=750
-                                                    v-model="ruleForm.topic.line.width"
-                                                    show-input>
+                                                :min=1
+                                                :max=750
+                                                v-model="ruleForm.topic.line.width"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="高度">
                                             <el-slider
-                                                    :min=1
-                                                    :max=30
-                                                    v-model="ruleForm.topic.line.height"
-                                                    show-input>
+                                                :min=1
+                                                :max=30
+                                                v-model="ruleForm.topic.line.height"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="上间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=1334-(ruleForm.topic.line.height)
-                                                    v-model="ruleForm.topic.line.top"
-                                                    show-input>
+                                                :min=0
+                                                :max=1334-(ruleForm.topic.line.height)
+                                                v-model="ruleForm.topic.line.top"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="左间距">
                                             <el-slider
-                                                    :min=0
-                                                    :max=750-(ruleForm.topic.line.width)
-                                                    v-model="ruleForm.topic.line.left"
-                                                    show-input>
+                                                :min=0
+                                                :max=750-(ruleForm.topic.line.width)
+                                                v-model="ruleForm.topic.line.left"
+                                                show-input>
                                             </el-slider>
                                         </el-form-item>
                                         <el-form-item label="颜色">
                                             <el-color-picker
-                                                    style="margin-left: 20px;"
-                                                    color-format="rgb"
-                                                    v-model="ruleForm.topic.line.color"
-                                                    :predefine="predefineColors">
+                                                style="margin-left: 20px;"
+                                                color-format="rgb"
+                                                v-model="ruleForm.topic.line.color"
+                                                :predefine="predefineColors">
                                             </el-color-picker>
                                         </el-form-item>
                                     </template>
                                 </div>
                             </el-card>
                             <el-button class="button-item" :loading="btnLoading" type="primary"
-                                       @click="store('ruleForm')" size="small">保存
+                                @click="store('ruleForm')" size="small">保存
                             </el-button>
                         </div>
                     </div>
@@ -749,8 +750,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
         data() {
             return {
                 ruleForm: null,
-                shareComponent: [
-                    {
+                shareComponent: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -770,8 +770,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                     },
                 ],
                 shareComponentKey: 'head',
-                goodsComponent: [
-                    {
+                goodsComponent: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -815,8 +814,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                     },
                 ],
                 goodsComponentKey: 'pic',
-                topicComponent: [
-                    {
+                topicComponent: [{
                         key: 'title',
                         icon_url: 'statics/img/mall/poster/icon_name.png',
                         title: '专题标题',
@@ -887,19 +885,19 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
         computed: {
             // 控制显示的内容
             test() {
-                return function (index) {
+                return function(index) {
                     var isShow = this.ruleForm.share[this.shareComponent[index].key].is_show;
                     return isShow == 1 ? true : false;
                 }
             },
             test2() {
-                return function (index) {
+                return function(index) {
                     var isShow = this.ruleForm.goods[this.goodsComponent[index].key].is_show;
                     return isShow == 1 ? true : false;
                 }
             },
             test3() {
-                return function (index) {
+                return function(index) {
                     var isShow = this.ruleForm.topic[this.topicComponent[index].key].is_show;
                     return isShow == 1 ? true : false;
                 }
@@ -955,8 +953,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                     console.log(e);
                 });
             },
-            transformData() {
-            },
+            transformData() {},
             handleClick(tab, event) {
                 console.log(tab, event);
             },
@@ -1044,7 +1041,7 @@ Yii::$app->loadViewComponent('poster/app-poster-new');
                 }
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getNewDetail();
             this.getDetail();
         }

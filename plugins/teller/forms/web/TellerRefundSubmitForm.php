@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -20,7 +21,7 @@ use app\plugins\teller\models\TellerWorkLog;
 
 class TellerRefundSubmitForm extends Model
 {
-	public $order_detail_id;
+    public $order_detail_id;
     public $type;
     public $refund_price;
     public $remark;
@@ -44,18 +45,18 @@ class TellerRefundSubmitForm extends Model
         ];
     }
 
-	public function submit()
-	{
-		if (!$this->validate()) {
+    public function submit()
+    {
+        if (!$this->validate()) {
             return $this->getErrorResponse();
         }
 
-		$transaction = \Yii::$app->db->beginTransaction();
-		try {
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
             $this->checkIsRefund();
-			$this->checkData();
+            $this->checkData();
 
-			$orderDetail = OrderDetail::find()->where([
+            $orderDetail = OrderDetail::find()->where([
                 'id' => $this->order_detail_id,
             ])->with(['order', 'userCards' => function ($query) {
                 $query->andWhere(
@@ -75,7 +76,7 @@ class TellerRefundSubmitForm extends Model
                 throw new \Exception('订单已过售后时间,无法申请售后');
             }
 
-			// 退款金额不能大于商品单价
+            // 退款金额不能大于商品单价
             if (price_format($this->refund_price) > price_format($orderDetail->total_price)) {
                 throw new \Exception('最多可退款金额￥' . price_format($orderDetail->total_price));
             }
@@ -142,21 +143,21 @@ class TellerRefundSubmitForm extends Model
 
             $this->refund($orderRefund, $this->refund_price);
 
-			$transaction->commit();
+            $transaction->commit();
 
-			return [
-				'code' => ApiCode::CODE_SUCCESS,
-				'msg' => '处理成功，已完成退款'
-			];
-		}catch(\Exception $exception) {
-			$transaction->rollBack();
+            return [
+                'code' => ApiCode::CODE_SUCCESS,
+                'msg' => '处理成功，已完成退款'
+            ];
+        } catch (\Exception $exception) {
+            $transaction->rollBack();
             return [
                 'code'  => ApiCode::CODE_ERROR,
                 'msg'   => $exception->getMessage(),
                 'line' => $exception->getLine(),
             ];
-		}
-	}
+        }
+    }
 
     // 售后订单统计
     private function setWorkLog($tellerOrder)
@@ -204,16 +205,16 @@ class TellerRefundSubmitForm extends Model
 
             $transaction->commit();
             \Yii::warning('收银台售后订单统计结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             \Yii::error('收银台售后订单统计异常');
             \Yii::error($exception);
         }
     }
 
-	private function refund($orderRefund, $refundPrice)
-	{
-		$user = User::findOne(['id' => $orderRefund->order->user_id]);
+    private function refund($orderRefund, $refundPrice)
+    {
+        $user = User::findOne(['id' => $orderRefund->order->user_id]);
         // 用户抵扣积分恢复
         $goodsInfo = \Yii::$app->serializer->decode($orderRefund->detail->goods_info);
         $goodsAttr = $goodsInfo->goods_attr;
@@ -231,9 +232,9 @@ class TellerRefundSubmitForm extends Model
             'order_refund' => $orderRefund,
             'advance_refund' => price_format(0),
         ]));
-	}
+    }
 
-	private function checkData()
+    private function checkData()
     {
         if (mb_strlen($this->remark) > 200) {
             throw new \Exception("备注最多输入200个字");
@@ -243,8 +244,8 @@ class TellerRefundSubmitForm extends Model
             throw new \Exception('退款金额不能小于0');
         }
 
-        if (!in_array($this->type, [1,3])) {
-        	throw new \Exception('退款类型不支持');
+        if (!in_array($this->type, [1, 3])) {
+            throw new \Exception('退款类型不支持');
         }
     }
 

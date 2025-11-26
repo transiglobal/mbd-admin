@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -93,9 +94,9 @@ class CouponUseLogExport extends BaseExport
             }
 
             if ($item->userCoupon->type == 1 && $item->userCoupon->discount_limit) {
-                $arr['preferential_mode'] = $arr['preferential_mode'] . ' 优惠上限: ' . $item->userCoupon->discount_limit; 
+                $arr['preferential_mode'] = $arr['preferential_mode'] . ' 优惠上限: ' . $item->userCoupon->discount_limit;
             }
-            
+
             $newList[] = $arr;
         }
 

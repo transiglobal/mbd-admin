@@ -43,7 +43,7 @@
   运费/
     /不同包邮规则的多件商品同时下单，计算邮费规则为：不满足包邮规则的继续计算邮费：
 案例：商品A：订单满50元包邮，商品B：订单满20件包邮，商品C：单商品满5件包邮，商品D：单商品满20元包邮 则计算方法：当ABCD的商品售价满50元，商品A才包邮；当ABCD的商品总件数满20件，商品B才包邮； 商品C和商品D只考虑单商品的金额和数量，满足则该商品包邮，否则不包邮
-                                            
+
     订单满额包邮、单品满额包邮计算的金额以商品原价计算
 
     运费按件计算/不同地区不同运费。
@@ -100,7 +100,7 @@ $form = new OrderSubmitForm();
     ```
     OrderSubmitForm::getGoodsListData($goodsList);
     ```
-    
+
    - 参数示例:
    ```
    // 表单提交form_data['list'][n]['goods_list']的数据
@@ -113,7 +113,7 @@ $form = new OrderSubmitForm();
        ]
    ]
    ```
-   
+
    - 返回示例:
     ```
     [
@@ -170,7 +170,7 @@ $form = new OrderSubmitForm();
     ```
     OrderSubmitForm::getMchListData($formMchList);
     ```
-    
+
    - 参数示例:
    ```
    // 表单提交form_data['list']的数据
@@ -190,14 +190,14 @@ $form = new OrderSubmitForm();
        ]
    ]
    ```
-   
+
    - 返回示例
    ```
    [
        0 => [
            'mch' => [
                'id' => 0
-               'name' => '蘑菇云商城🎁'
+               'name' => '云管饭🎁'
            ]
            'goods_list' => [], // getGoodsListData返回的结果
            'form_data' => [
@@ -216,23 +216,23 @@ $form = new OrderSubmitForm();
        ]
    ]
    ```
-   
+
 0. **商品库存更新**
 
    - 方法定义:
     ```
     OrderSubmitForm::subGoodsNum($goodsAttr, $subNum, $goodsItem);
     ```
-    
+
    - 参数示例:
    ```
    // $goodsAttr: 当前商品的app\models\GoodsAttr对象
-   
+
    // $subNum: 扣除的商品数量
-   
+
    // $goodsItem: OrderSubmitForm::getGoodsListData() 返回的列表的一项
    ```
-   
+
    - 返回示例
    ```
    // 库存更新成功返回true，库存不足或更新失败抛出异常。
@@ -241,7 +241,7 @@ $form = new OrderSubmitForm();
 0. **小程序端**
 
    小程序端`/pages/order-submit/order-submit`页面也支持一些参数以实现订单的定制化:
-   
+
    - preview_url: 表单预览的接口（需urlEncode）。
-   
+
    - submit_url: 表单提交的接口（需urlEncode）。

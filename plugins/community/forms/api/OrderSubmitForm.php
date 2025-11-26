@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -28,11 +29,11 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     public $activity_id;
     public $middleman_id;
 
-//    public $setting;
+    //    public $setting;
 
     public function setPluginData()
     {
-//        $this->setting = CommonSetting::getCommon()->getSetting();
+        //        $this->setting = CommonSetting::getCommon()->getSetting();
         $this->setEnableMemberPrice(false)->setEnableCoupon(false)
             ->setEnableIntegral(false)->setEnableVipPrice(true)
             ->setEnablePriceEnable(false)->setEnableAddressEnable(false)
@@ -105,10 +106,10 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         }
         // elseif ($this->setting['is_allow_change'] == 1 && $formMchItem['middleman_id'] != $relations->middleman_id) {
         //切换团长绑定
-//            if (CommunityRelations::updateAll(['middleman_id' => $formMchItem['middleman_id'], ['user_id' => \Yii::$app->user->id]]) <= 0) {
-//                throw new OrderException('切换团长错误');
-//            }
-//        }
+        //            if (CommunityRelations::updateAll(['middleman_id' => $formMchItem['middleman_id'], ['user_id' => \Yii::$app->user->id]]) <= 0) {
+        //                throw new OrderException('切换团长错误');
+        //            }
+        //        }
         $mchItem['middleman_id'] = $this->middleman_id = $relations->middleman_id;
         //是否符合活动条件
         $activity = CommunityActivity::findOne(['id' => $this->activity_id, 'is_delete' => 0]);
@@ -147,8 +148,8 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         }
         $mchItem['activity_id'] = $this->activity_id;
 
-        $mchItem['full_price'] = 0;//满多少金额
-        $mchItem['reduce_price'] = 0;//减多少金额
+        $mchItem['full_price'] = 0; //满多少金额
+        $mchItem['reduce_price'] = 0; //减多少金额
         if (!empty($activity->full_price)) {
             $full_price = json_decode($activity->full_price, true);
 
@@ -161,11 +162,11 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         }
 
         $totalSubPrice = $mchItem['reduce_price'] > $price ? $price : $mchItem['reduce_price']; // 总计优惠金额
-        $mchItem['profit'] = 0;//总利润金额
-        $profit = [];//利润数据
+        $mchItem['profit'] = 0; //总利润金额
+        $profit = []; //利润数据
         $mchItem['community_discount'] = price_format(0);
         if ($totalSubPrice) {
-            $rate = bcdiv($totalSubPrice, $price, 8);//优惠比例
+            $rate = bcdiv($totalSubPrice, $price, 8); //优惠比例
 
             foreach ($mchItem['goods_list'] as $k => &$goodsItem) {
                 /* @var OrderGoodsAttr $goodsAttr */
@@ -180,7 +181,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                 $profit[$k]['num'] = $goodsItem['num'];
                 $profit[$k]['total_price'] = price_format(bcmul($goodsAttr->price, (1 - $rate), 8));
                 $profit[$k]['profit_price'] = $profit_price = price_format(bcmul(($goodsAttr->price - $attr['supply_price']), (1 - $rate), 8));
-                $mchItem['profit'] += ($profit_price > 0 ? $profit_price : 0) * $goodsItem['num'];//总利润
+                $mchItem['profit'] += ($profit_price > 0 ? $profit_price : 0) * $goodsItem['num']; //总利润
 
                 //商品实付价
                 $communityUnitPrice = price_format(bcmul($goodsAttr->price, (1 - $rate), 8));
@@ -220,7 +221,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
                 $profit[$k]['num'] = $goodsItem['num'];
                 $profit[$k]['total_price'] = price_format($goodsAttr->price);
                 $profit[$k]['profit_price'] = $profit_price = price_format($goodsAttr->price - $attr['supply_price']);
-                $mchItem['profit'] += ($profit_price > 0 ? $profit_price : 0) * $goodsItem['num'];//总利润
+                $mchItem['profit'] += ($profit_price > 0 ? $profit_price : 0) * $goodsItem['num']; //总利润
             }
         }
         $mchItem['profit_data'] = $profit;
@@ -271,7 +272,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         }
         if (!$model->save()) {
             throw new OrderException('社区团购订单记录失败');
-//            throw new OrderException((new Model())->getErrorMsg($model));
+            //            throw new OrderException((new Model())->getErrorMsg($model));
         }
         return true;
     }

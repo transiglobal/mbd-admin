@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright ©2018 云南蘑菇云科技
  * @author Lu Wei
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2019/1/23 16:31
  */
@@ -59,7 +60,7 @@ class GoodsDestroyHandler extends HandlerBase
                 'goods_id' => $event->goods->id,
                 'is_delete' => 0,
             ])->one();
-            if( $hot ){
+            if ($hot) {
                 $hot->delete();
             }
 

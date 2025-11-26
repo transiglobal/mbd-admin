@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -59,7 +60,7 @@ class MchDiyForm extends Model
             $defaultData['mch']['default_goods_image'] =  $baseUrl . '/statics/img/mall/mch/default-goods.png';
             $mch = Mch::findOne($defaultData['mch']['mch_id']);
             $defaultData['mch']['business_hours'] = (new IndexForm())->getBusinessHours($mch);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',

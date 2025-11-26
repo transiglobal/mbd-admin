@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -257,7 +258,13 @@ class HomeBlockForm extends Model
         foreach ($blocks as $block) {
             if ($block['id'] == $homePage['relation_id']) {
                 $homePage['block'] = ArrayHelper::filter($block, [
-                    'id', 'style', 'type','name', 'value', 'status', 'height'
+                    'id',
+                    'style',
+                    'type',
+                    'name',
+                    'value',
+                    'status',
+                    'height'
                 ]);
                 return $homePage;
             }

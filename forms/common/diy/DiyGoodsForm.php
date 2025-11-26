@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -94,7 +95,7 @@ class DiyGoodsForm extends Model
         $form->status = 1;
         $form->is_show = 1;
         $form->sort = 1;
-        $form->mch_id =$mchId;
+        $form->mch_id = $mchId;
         $form->limit = count($goodsIds);
         $list = $form->search();
         $newList = $this->getGoodsList($list);

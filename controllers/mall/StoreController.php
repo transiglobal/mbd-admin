@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -54,7 +55,8 @@ class StoreController extends MallController
         }
     }
 
-    public function actionSwitchStatus(){
+    public function actionSwitchStatus()
+    {
         if (\Yii::$app->request->isPost) {
             $form = new StoreForm();
             $form->attributes = \Yii::$app->request->post();

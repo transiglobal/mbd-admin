@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -48,7 +49,7 @@ class InfoExport extends BaseExport
                 'key' => 'reply',
                 'value' => '回复内容',
             ],
-            
+
         ];
     }
 
@@ -180,7 +181,7 @@ class InfoExport extends BaseExport
                             $string .= $item['label'] . ":" . '； ';
                         }
                     }
-    
+
                     if (isset($item['key']) && $item['key'] == 'text') {
                         if (isset($item['value']) && strlen($item['value'])) {
                             $string .= $item['label'] . ":" . $item['value'] . '； ';
@@ -188,7 +189,7 @@ class InfoExport extends BaseExport
                             $string .= $item['label'] . ":" . '； ';
                         }
                     }
-    
+
                     if (isset($item['key']) && $item['key'] == 'menu') {
                         if (isset($item['value']['text']) && strlen($item['value']['text'])) {
                             $string .= $item['label'] . ":" . $item['value']['text'] . '； ';
@@ -223,7 +224,7 @@ class InfoExport extends BaseExport
                             foreach ($item['value'] as $key => $selectItem) {
                                 $selectText .= $selectItem . '|';
                             }
-                            $selectText = substr($selectText,0,strlen($selectText)-1);
+                            $selectText = substr($selectText, 0, strlen($selectText) - 1);
                             $string .= $item['label'] . ":" . $selectText . '； ';
                         } else {
                             $string .= $item['label'] . ":" . '； ';
@@ -244,11 +245,11 @@ class InfoExport extends BaseExport
                             foreach ($item['value'] as $key => $imageIten) {
                                 $text .= $imageIten . '|';
                             }
-                            $text = substr($text,0,strlen($text)-1);
+                            $text = substr($text, 0, strlen($text) - 1);
                             $string .= $item['label'] . ":" . $text . '； ';
                         } else {
                             $string .= $item['label'] . ":" . '； ';
-                        }   
+                        }
                     }
 
                     if (isset($item['key']) && $item['key'] == 'uvideo') {
@@ -257,7 +258,7 @@ class InfoExport extends BaseExport
                             foreach ($item['value'] as $key => $videoItem) {
                                 $text .= $videoItem . '|';
                             }
-                            $text = substr($text,0,strlen($text)-1);
+                            $text = substr($text, 0, strlen($text) - 1);
                             $string .= $item['label'] . ":" . $text . '； ';
                         } else {
                             $string .= $item['label'] . ":" . '； ';
@@ -274,7 +275,7 @@ class InfoExport extends BaseExport
                                 foreach ($item['value']['data'] as $key => $dateItem) {
                                     $text .= $dateItem . '|';
                                 }
-                                $text = substr($text,0,strlen($text)-1);
+                                $text = substr($text, 0, strlen($text) - 1);
                                 $string .= $item['label'] . ":" . $text . '； ';
                             }
                         } else {
@@ -304,7 +305,7 @@ class InfoExport extends BaseExport
                     $text .=  $card['num'] . '张' . $card['name'] . '|';
                 }
 
-                $text = substr($text,0,strlen($text)-1);
+                $text = substr($text, 0, strlen($text) - 1);
                 $string .= $text . '； ';
             }
 
@@ -314,7 +315,7 @@ class InfoExport extends BaseExport
                     $text .=  $coupon['send_num'] . '张' . $coupon['name'] . '|';
                 }
 
-                $text = substr($text,0,strlen($text)-1);
+                $text = substr($text, 0, strlen($text) - 1);
                 $string .= $text . '； ';
             }
 
@@ -337,7 +338,7 @@ class InfoExport extends BaseExport
             if (isset($snedData['send_scratch']) && $snedData['send_scratch']) {
                 $string .= '赠送抽奖:' . $snedData['send_scratch'] . '次刮刮卡抽奖； ';
             }
-            $string = $string ? substr($string,0,strlen($string)-1) : $string;
+            $string = $string ? substr($string, 0, strlen($string) - 1) : $string;
         } catch (\Exception $exception) {
             \Yii::error('formData赠送数据处理异常');
             \Yii::error($exception);

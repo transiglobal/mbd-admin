@@ -1,14 +1,13 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
 <style>
-    .app-poster-new {
-
-    }
+    .app-poster-new {}
 
     .app-poster-new .preview {
         width: 400px;
@@ -51,7 +50,7 @@
         border: 1px solid red;
     }
 
-    .poster-style-box > img {
+    .poster-style-box>img {
         height: 100px;
         width: 100%;
     }
@@ -99,38 +98,38 @@
                         <el-form-item label="海报样式" prop="poster_style">
                             <el-checkbox-group v-model="ruleForm.poster_style" style="width: 800px">
                                 <div @click="changeStyle(`1`)"
-                                     :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`1`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`1`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="1">样式一</el-checkbox>
-                                    <img src="http://t.cn/A6zsnUiE" alt=""/>
+                                    <img src="http://t.cn/A6zsnUiE" alt="" />
                                 </div>
                                 <div @click="changeStyle(`2`)"
-                                     :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`2`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`2`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="2">样式二</el-checkbox>
-                                    <img src="http://t.cn/A6zsnUiE" alt=""/>
+                                    <img src="http://t.cn/A6zsnUiE" alt="" />
                                 </div>
                                 <div @click="changeStyle(`3`)"
-                                     :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`3`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`3`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="3">样式三</el-checkbox>
-                                    <img src="http://t.cn/A6zsnUiE" alt=""/>
+                                    <img src="http://t.cn/A6zsnUiE" alt="" />
                                 </div>
                                 <div @click="changeStyle(`4`)"
-                                     :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`4`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-style-box`, `${ruleForm.poster_style.indexOf(`4`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="4">样式四</el-checkbox>
-                                    <img src="http://t.cn/A6zsnUiE" alt=""/>
+                                    <img src="http://t.cn/A6zsnUiE" alt="" />
                                 </div>
                             </el-checkbox-group>
                         </el-form-item>
                         <el-form-item label="商品图数量" prop="image_style">
                             <el-checkbox-group v-model="ruleForm.image_style" style="width: 500px">
                                 <div @click="changePic(`1`)"
-                                     :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`1`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`1`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="1">一张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width: 100%"></div>
                                     </div>
                                 </div>
                                 <div @click="changePic(`2`)"
-                                     :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`2`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`2`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="2">二张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:100%;border-bottom: 1px solid #00ffff"></div>
@@ -138,7 +137,7 @@
                                     </div>
                                 </div>
                                 <div @click="changePic(`3`)"
-                                     :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`3`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`3`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="3">三张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:100%;border-bottom: 1px solid #00ffff"></div>
@@ -147,7 +146,7 @@
                                     </div>
                                 </div>
                                 <div @click="changePic(`4`)"
-                                     :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`4`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`4`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="4">四张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:50%;border-right: 1px solid #00ffff;border-bottom: 1px solid #00ffff"></div>
@@ -157,7 +156,7 @@
                                     </div>
                                 </div>
                                 <div @click="changePic(`5`)"
-                                     :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`5`) === -1 ? ``:`active`}`]">
+                                    :class="[`poster-pic-box`, `${ruleForm.image_style.indexOf(`5`) === -1 ? ``:`active`}`]">
                                     <el-checkbox class="event-step" label="5">五张</el-checkbox>
                                     <div flex="dir:left" class="grid">
                                         <div style="height: 50%;width:50%;border-right: 1px solid #00ffff;border-bottom:1px solid #00ffff"></div>
@@ -182,7 +181,7 @@
         template: '#app-poster-new',
         props: {
             value: Object,
-            default() {
+            default () {
                 return {
                     poster_style: [],
                     image_style: [],

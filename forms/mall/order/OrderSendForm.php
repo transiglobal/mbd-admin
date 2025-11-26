@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -27,7 +27,7 @@ class OrderSendForm extends Model
     public $express_no;
     public $words;
     public $arrCSV;
-    public $file_name;//文件名称无用
+    public $file_name; //文件名称无用
 
     public function rules()
     {
@@ -97,7 +97,8 @@ class OrderSendForm extends Model
             while (($data = fgetcsv($handle, 0, ",")) !== false) {
                 $c = count($data);
                 for (
-                    $x = 0; $x < $c;
+                    $x = 0;
+                    $x < $c;
                     $x++
                 ) {
                     $arrCSV[$key][$x] = trim($data[$x]);
@@ -188,7 +189,7 @@ class OrderSendForm extends Model
                 continue;
             }
 
-            if($order->sign === 'community'){
+            if ($order->sign === 'community') {
                 $error[] = $v[1];
                 continue;
             }
@@ -266,7 +267,8 @@ class OrderSendForm extends Model
         $data = [];
         $max = max(count($empty), count($error), count($cancel), count($send), count($offline), count($pay), count($success));
         for (
-            $i = 0, $k = 0; $i < $max;
+            $i = 0, $k = 0;
+            $i < $max;
             $k++, $i++
         ) {
             $data[$k]['empty'] = $empty[$k] ?? '';

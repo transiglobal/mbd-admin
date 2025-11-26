@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -144,7 +145,9 @@ class CommonMallMember
         $userIdentity = CommonUser::getUserIdentity('member_level');
 
         $memberCouponQuery = CouponMemberRelation::find()->where([
-            'member_level' => $userIdentity->member_level, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+            'member_level' => $userIdentity->member_level,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ])->select('coupon_id');
 
         $common = new CommonCoupon();
@@ -152,16 +155,19 @@ class CommonMallMember
         $userCouponMemberQuery = (new Query())->from(['a' => $userCouponMemberTable])->select('a.user_coupon_id');
 
         $userCouponQuery = UserCoupon::find()->alias('uc')->where([
-            'uc.is_delete' => 0, 'uc.mall_id' => \Yii::$app->mall->id, 'uc.user_id' => \Yii::$app->user->id
+            'uc.is_delete' => 0,
+            'uc.mall_id' => \Yii::$app->mall->id,
+            'uc.user_id' => \Yii::$app->user->id
         ])->andWhere(['id' => $userCouponMemberQuery])->groupBy('uc.coupon_id')
             ->select('uc.coupon_id, count(1) count');
 
-//        $userCouponCountQuery = (new Query())->from(['uc' => $userCouponQuery])->where('uc.coupon_id=c.id')
-//            ->select('count(1)');
+        //        $userCouponCountQuery = (new Query())->from(['uc' => $userCouponQuery])->where('uc.coupon_id=c.id')
+        //            ->select('count(1)');
 
         $list = Coupon::find()->alias('c')->where([
             'c.mall_id' => \Yii::$app->mall->id,
-            'c.is_delete' => 0, 'is_member' => 1
+            'c.is_delete' => 0,
+            'is_member' => 1
         ])->andWhere(['c.id' => $memberCouponQuery])
             ->leftJoin(['ucc' => $userCouponQuery], 'ucc.coupon_id=c.id')
             ->select(['c.*'])
@@ -175,7 +181,7 @@ class CommonMallMember
                 ['c.expire_type' => 1]
             ])
             ->addSelect('CASE WHEN `c`.`can_receive_count` = \'-1\'
-            || ISNULL(`ucc`.`count`) && `c`.`can_receive_count` > 0 
+            || ISNULL(`ucc`.`count`) && `c`.`can_receive_count` > 0
             || `c`.`can_receive_count` > `ucc`.`count` THEN 0 ELSE 1 END as user_count')
             ->asArray()
             ->page($pagination)
@@ -279,23 +285,24 @@ class CommonMallMember
 
         // 售后申请退款的订单详情
         $orderDetailList = OrderDetail::find()->alias('od')->where([
-            'od.order_id' => $orderIdList, 'od.is_delete' => 0
+            'od.order_id' => $orderIdList,
+            'od.is_delete' => 0
         ])->with('refund')->all();
 
         /* @var OrderDetail[] $orderDetailList */
         foreach ($orderDetailList as $orderDetail) {
             // 售后部分退款时 金额要去除退款部分
-                if ($orderDetail->refund && in_array($orderDetail->refund->type, [1,3])) {
-                    // 实际退款金额
-                    if ($orderDetail->refund->is_refund == 1) {
-                        $orderMoneyCount -= $orderDetail->refund->reality_refund_price;
-                    }
-
-                    // 兼容 以前的售后订单不能修改退款金额
-                    if ($orderDetail->refund->is_refund == 2) {
-                        $orderMoneyCount -= $orderDetail->refund->refund_price;
-                    }
+            if ($orderDetail->refund && in_array($orderDetail->refund->type, [1, 3])) {
+                // 实际退款金额
+                if ($orderDetail->refund->is_refund == 1) {
+                    $orderMoneyCount -= $orderDetail->refund->reality_refund_price;
                 }
+
+                // 兼容 以前的售后订单不能修改退款金额
+                if ($orderDetail->refund->is_refund == 2) {
+                    $orderMoneyCount -= $orderDetail->refund->refund_price;
+                }
+            }
         }
 
         return price_format($orderMoneyCount);

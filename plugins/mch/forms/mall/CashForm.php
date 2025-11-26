@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -24,7 +25,7 @@ class CashForm extends Model
     public function rules()
     {
         return [
-            [['status','transfer_status'], 'integer'],
+            [['status', 'transfer_status'], 'integer'],
             [['keyword'], 'string'],
         ];
     }
@@ -55,11 +56,11 @@ class CashForm extends Model
 
         if ($this->keyword_nickname) {
             $mall_id = \Yii::$app->mall->id;
-            $subQuery = User::find()->alias('u')->select('id')->where(['like','nickname',$this->keyword_nickname])
+            $subQuery = User::find()->alias('u')->select('id')->where(['like', 'nickname', $this->keyword_nickname])
                 ->andWhere(['u.mall_id' => \Yii::$app->mall->id]);
             $query = $query->leftJoin(['m' => Mch::tableName()], "mc.mch_id = m.id AND m.mall_id = $mall_id")
-                ->leftJoin(['mu'=> User::tableName()], "m.user_id = mu.id AND mu.mall_id = $mall_id")
-                ->andWhere(['in','mu.id',$subQuery]);
+                ->leftJoin(['mu' => User::tableName()], "m.user_id = mu.id AND mu.mall_id = $mall_id")
+                ->andWhere(['in', 'mu.id', $subQuery]);
         }
 
         $list = $query->page($pagination)
@@ -88,7 +89,7 @@ class CashForm extends Model
             'AND',
             ['mall_id' => \Yii::$app->mall->id],
             ['is_delete' => 0],
-            ['or', ['status' => 0], ['transfer_status' => 0,'status' => 1]]
+            ['or', ['status' => 0], ['transfer_status' => 0, 'status' => 1]]
         ])->count();
 
         return $count;

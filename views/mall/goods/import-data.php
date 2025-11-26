@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -50,11 +51,11 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 <span>批量导入</span>
                 <div style="float: right;margin-top: -5px">
                     <el-button v-if="activeName === 'first'" type="primary" size="small"
-                               @click="$navigate({r:'mall/goods/import-goods-log'})">
+                        @click="$navigate({r:'mall/goods/import-goods-log'})">
                         <span>商品导入历史</span>
                     </el-button>
                     <el-button v-if="activeName === 'second'" type="primary" size="small"
-                               @click="$navigate({r:'mall/cat/import-cat-log'})">
+                        @click="$navigate({r:'mall/cat/import-cat-log'})">
                         <span>分类导入历史</span>
                     </el-button>
                 </div>
@@ -87,8 +88,8 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             <template v-if="active <= 2">
                 <!-- 商品导入 -->
                 <el-form v-show="activeName == 'first'" :model="ruleForm" :rules="rules" ref="ruleForm"
-                         label-width="100px"
-                         style="margin-top: 30px;width: 600px">
+                    label-width="100px"
+                    style="margin-top: 30px;width: 600px">
                     <el-form-item></el-form-item>
                     <el-form-item></el-form-item>
                     <el-form-item label="状态" prop="goods_status">
@@ -99,26 +100,26 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         <template slot="label">
                             <span>上传数据</span>
                             <el-tooltip effect="dark" content="仅支持上传csv格式"
-                                        placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </template>
                         <label>{{ruleForm.file ? ruleForm.file.name : ''}}</label>
                         <el-upload
-                                action=""
-                                :multiple="false"
-                                :http-request="handleFile"
-                                :on-change="excelChange"
-                                accept=".csv"
-                                :show-file-list="false">
+                            action=""
+                            :multiple="false"
+                            :http-request="handleFile"
+                            :on-change="excelChange"
+                            accept=".csv"
+                            :show-file-list="false">
                             <span style="color: #409EFF;">选择本地文件</span>
                         </el-upload>
                     </el-form-item>
                     <el-form-item v-if="mch_id > 0" label="系统分类" prop="system_cat_ids">
                         <el-tag v-if="systemCats.length > 0" type="warning" class="tag-item"
-                                @close="deleteSystemCat(item, index)" closable
-                                v-for="(item, index) in systemCats"
-                                :key="item.value">
+                            @close="deleteSystemCat(item, index)" closable
+                            v-for="(item, index) in systemCats"
+                            :key="item.value">
                             {{item.label}}
                         </el-tag>
                         <el-button type="primary" @click="$refs.systemCats.openDialog()" size="small">选择分类
@@ -126,10 +127,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     </el-form-item>
                     <el-form-item label="商品分类" prop="cat_ids">
                         <el-tag v-if="cats.length > 0" type="warning" class="tag-item"
-                                @close="deleteCat(item, index)"
-                                closable
-                                v-for="(item, index) in cats"
-                                :key="item.value">
+                            @close="deleteCat(item, index)"
+                            closable
+                            v-for="(item, index) in cats"
+                            :key="item.value">
                             {{item.label}}
                         </el-tag>
                         <el-button type="primary" @click="$refs.cats.openDialog()" size="small">选择分类</el-button>
@@ -137,53 +138,53 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
 
                     <el-form-item>
                         <el-button :loading="btnLoading" type="primary" @click="submit('ruleForm')"
-                                   size="small">一键导入
+                            size="small">一键导入
                         </el-button>
                     </el-form-item>
                 </el-form>
                 <!-- 分类导入 -->
                 <el-form v-show="activeName == 'second'" :model="ruleCatForm" :rules="catRules" ref="ruleCatForm"
-                         label-width="100px"
-                         style="margin-top: 30px;width: 600px">
+                    label-width="100px"
+                    style="margin-top: 30px;width: 600px">
                     <el-form-item></el-form-item>
                     <el-form-item></el-form-item>
                     <el-form-item label="上传数据" prop="file">
                         <template slot="label">
                             <span>上传数据</span>
                             <el-tooltip effect="dark" content="仅支持上传csv格式"
-                                        placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </template>
                         <label>{{ruleCatForm.file ? ruleCatForm.file.name : ''}}</label>
                         <el-upload
-                                action=""
-                                :multiple="false"
-                                :http-request="handleFile2"
-                                :on-change="excelChange2"
-                                accept=".csv"
-                                :show-file-list="false">
+                            action=""
+                            :multiple="false"
+                            :http-request="handleFile2"
+                            :on-change="excelChange2"
+                            accept=".csv"
+                            :show-file-list="false">
                             <span style="color: #409EFF;">选择本地文件</span>
                         </el-upload>
                     </el-form-item>
                     <el-form-item label="是否启用" prop="status">
                         <el-switch
-                                v-model="ruleCatForm.status"
-                                :active-value="1"
-                                :inactive-value="0">
+                            v-model="ruleCatForm.status"
+                            :active-value="1"
+                            :inactive-value="0">
                         </el-switch>
                     </el-form-item>
                     <el-form-item label="是否显示" prop="is_show">
                         <el-switch
-                                v-model="ruleCatForm.is_show"
-                                :active-value="1"
-                                :inactive-value="0">
+                            v-model="ruleCatForm.is_show"
+                            :active-value="1"
+                            :inactive-value="0">
                         </el-switch>
                     </el-form-item>
 
                     <el-form-item>
                         <el-button :loading="btnLoading" type="primary" @click="submit('ruleCatForm')"
-                                   size="small">一键导入
+                            size="small">一键导入
                         </el-button>
                     </el-form-item>
                 </el-form>
@@ -209,14 +210,14 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             </template>
 
             <el-dialog
-                    :before-close="beforeClose"
-                    :close-on-click-modal="false"
-                    title="上传"
-                    :visible.sync="importDialogVisible"
-                    width="20%">
+                :before-close="beforeClose"
+                :close-on-click-modal="false"
+                title="上传"
+                :visible.sync="importDialogVisible"
+                width="20%">
                 <template>
                     <el-progress :text-inside="true" :stroke-width="18"
-                                 :percentage="importParams.percentage"></el-progress>
+                        :percentage="importParams.percentage"></el-progress>
                 </template>
             </el-dialog>
 
@@ -241,18 +242,26 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 },
                 active: 0,
                 rules: {
-                    goods_status: [
-                        {required: true, message: '请选择商品状态', trigger: 'change'},
-                    ],
-                    file: [
-                        {required: true, message: '请上传文件', trigger: 'change'},
-                    ],
-                    cat_ids: [
-                        {required: true, message: '请选择商品分类', trigger: 'change'},
-                    ],
-                    system_cat_ids: [
-                        {required: true, message: '请选择系统分类', trigger: 'change'},
-                    ],
+                    goods_status: [{
+                        required: true,
+                        message: '请选择商品状态',
+                        trigger: 'change'
+                    }, ],
+                    file: [{
+                        required: true,
+                        message: '请上传文件',
+                        trigger: 'change'
+                    }, ],
+                    cat_ids: [{
+                        required: true,
+                        message: '请选择商品分类',
+                        trigger: 'change'
+                    }, ],
+                    system_cat_ids: [{
+                        required: true,
+                        message: '请选择系统分类',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 errorCount: 0,
@@ -271,9 +280,11 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     is_show: 0,
                 },
                 catRules: {
-                    file: [
-                        {required: true, message: '请上传文件', trigger: 'change'},
-                    ],
+                    file: [{
+                        required: true,
+                        message: '请上传文件',
+                        trigger: 'change'
+                    }, ],
                 },
                 logUrl: 'mall/goods/import-goods-log',
                 searchData: {}
@@ -298,7 +309,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             deleteCat(option, index) {
                 let self = this;
-                self.ruleForm.cat_ids.forEach(function (item, index) {
+                self.ruleForm.cat_ids.forEach(function(item, index) {
                     if (item == option.value) {
                         self.ruleForm.cat_ids.splice(index, 1)
                     }
@@ -307,17 +318,15 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             deleteSystemCat(option, index) {
                 let self = this;
-                self.ruleForm.system_cat_ids.forEach(function (item, index) {
+                self.ruleForm.system_cat_ids.forEach(function(item, index) {
                     if (item == option.value) {
                         self.ruleForm.system_cat_ids.splice(index, 1)
                     }
                 })
                 self.systemCats.splice(index, 1);
             },
-            handleFile() {
-            },
-            handleFile2() {
-            },
+            handleFile() {},
+            handleFile2() {},
             excelChange(file, fileList) {
                 this.setActive();
                 this.ruleForm.file = file.raw;
@@ -352,8 +361,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                             } else {
                                 this.submitAction2();
                             }
-                        }).catch(() => {
-                        });
+                        }).catch(() => {});
                     } else {
                         console.log('error submit!!');
                         return false;
@@ -365,10 +373,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 let formData = new FormData();
                 formData.append('file', this.ruleForm.file);
                 formData.append('goods_status', this.ruleForm.goods_status);
-                this.ruleForm.cat_ids.forEach(function (item, index) {
+                this.ruleForm.cat_ids.forEach(function(item, index) {
                     formData.append('cat_ids[]', item);
                 });
-                this.ruleForm.system_cat_ids.forEach(function (item, index) {
+                this.ruleForm.system_cat_ids.forEach(function(item, index) {
                     formData.append('system_cat_ids[]', item);
                 });
                 formData.append('current_num', this.importParams.current_num);
@@ -419,9 +427,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                         type: 'warning'
                     }).then(() => {
                         this.importDialogVisible = false;
-                        navigateTo({r: 'mall/goods/import-data'});
-                    }).catch(() => {
-                    });
+                        navigateTo({
+                            r: 'mall/goods/import-data'
+                        });
+                    }).catch(() => {});
                 }
             },
             handleClick(tab, event) {
@@ -488,7 +497,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 this.searchData.type = 'activeName';
             }
         },
-        mounted: function () {
+        mounted: function() {
 
         }
     });

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: fjt
  */
 Yii::$app->loadViewComponent('app-setting');
@@ -16,10 +17,12 @@ Yii::$app->loadViewComponent('app-rich-text');
         line-height: 56px;
         background-color: #fff;
     }
+
     .red {
         padding: 0 25px;
         color: #ff4544;
     }
+
     .form-body {
         padding: 20px 0;
         background-color: #fff;
@@ -29,12 +32,13 @@ Yii::$app->loadViewComponent('app-rich-text');
     }
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
+
     .poster-mobile-box {
         width: 400px;
         height: 740px;
@@ -43,6 +47,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         border-radius: 30px;
         margin-right: 20px;
     }
+
     .zidingyi .poster-bg-box {
         position: relative;
         border: 2px solid #e2e3e3;
@@ -66,19 +71,23 @@ Yii::$app->loadViewComponent('app-rich-text');
         background-color: #ffffff;
         min-width: 640px;
     }
+
     .poster-form-title {
         padding: 24px 25% 24px 32px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .poster-form-baby {
         padding: 26px 25% 26px 24px;
     }
+
     .del-btn.el-button--mini.is-circle {
         position: absolute;
         top: -8px;
         right: -8px;
         padding: 4px;
     }
+
     .zidingyi .bg_url {
         width: 100%;
         position: absolute;
@@ -87,8 +96,9 @@ Yii::$app->loadViewComponent('app-rich-text');
         background-size: 100% 100%;
         background-repeat: no-repeat;
     }
+
     .zidingyi .poster-bg-title {
-        width:100%;
+        width: 100%;
         height: 40px;
         background-color: #fff0f0;
         line-height: 40px;
@@ -97,6 +107,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         top: 250px;
         position: absolute;
     }
+
     .el-date-editor .el-range-separator {
         padding: 0;
     }
@@ -106,14 +117,13 @@ Yii::$app->loadViewComponent('app-rich-text');
         <el-form :model="form" :rules="rules" label-width="150px" ref="form">
             <el-tabs v-model="activeName">
                 <el-tab-pane label="基本设置" name="first">
-                        <app-setting
-                            v-model="form"
-                            :is_mail="false"
-                            :is_print="false"
-                            :is_sms="false"
-                            :is_regional="true"
-                            :is_discount="false"
-                        ></app-setting>
+                    <app-setting
+                        v-model="form"
+                        :is_mail="false"
+                        :is_print="false"
+                        :is_sms="false"
+                        :is_regional="true"
+                        :is_discount="false"></app-setting>
                     <div class="form-body " style="padding-right: 0">
                         <div class="poster-form-title" style="margin-bottom: 24px;">活动规则设置</div>
                         <div style="width: 50%">
@@ -130,8 +140,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                 </el-tab-pane>
                 <el-tab-pane label="自定义海报" name="second" v-if="false">
                     <app-poster :rule_form="form.goods_poster"
-                                :goods_component="goodsComponent"
-                    ></app-poster>
+                        :goods_component="goodsComponent"></app-poster>
                 </el-tab-pane>
                 <el-tab-pane label="自定义背景图" name="three">
                     <div style="display: flex;" class="zidingyi">
@@ -146,36 +155,36 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 <div class="poster-form-title" style="border-bottom: 1px solid #ebeef5;">
                                     活动背景图设置
                                 </div>
-                                <div class="poster-form-baby"  style="margin-bottom: 15px;position: relative;">
+                                <div class="poster-form-baby" style="margin-bottom: 15px;position: relative;">
                                     <el-form-item label="头部banner图片" required>
-                                       <div flex="">
-                                           <app-attachment
-                                                   :multiple="false"
-                                                   :max="1"
-                                                   v-model="form.bg_url">
-                                               <el-tooltip
-                                                       class="item"
-                                                       effect="dark"
-                                                       content="建议尺寸:750 * 1334"
-                                                       placement="top">
-                                                   <el-button size="mini">
-                                                       选择文件
-                                                   </el-button>
-                                               </el-tooltip>
-                                           </app-attachment>
-                                          <div style="margin-left: 15px;">
-                                              <el-button size="mini" @click="form.bg_url = form.default_bg_url" type="primary">
-                                                  恢复默认
-                                              </el-button>
-                                          </div>
-                                       </div>
+                                        <div flex="">
+                                            <app-attachment
+                                                :multiple="false"
+                                                :max="1"
+                                                v-model="form.bg_url">
+                                                <el-tooltip
+                                                    class="item"
+                                                    effect="dark"
+                                                    content="建议尺寸:750 * 1334"
+                                                    placement="top">
+                                                    <el-button size="mini">
+                                                        选择文件
+                                                    </el-button>
+                                                </el-tooltip>
+                                            </app-attachment>
+                                            <div style="margin-left: 15px;">
+                                                <el-button size="mini" @click="form.bg_url = form.default_bg_url" type="primary">
+                                                    恢复默认
+                                                </el-button>
+                                            </div>
+                                        </div>
                                     </el-form-item>
-                                    <el-form-item >
+                                    <el-form-item>
                                         <div style="position: relative;width: 80px;">
                                             <app-image width="80px"
-                                                       height="80px"
-                                                       mode="aspectFill"
-                                                       :src="form.bg_url">
+                                                height="80px"
+                                                mode="aspectFill"
+                                                :src="form.bg_url">
                                             </app-image>
                                             <el-button v-if="form.bg_url != ''" class="del-btn" @click="form.bg_url = ''" size="mini" type="danger" icon="el-icon-close" circle></el-button>
                                         </div>
@@ -183,31 +192,31 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 </div>
                             </div>
                             <div style="background-color: #f3f3f3;margin-top: 10px;"></div>
-                            <div  class="poster-form">
+                            <div class="poster-form">
                                 <div class="poster-form-title" style="margin-bottom: 30px;">
                                     组合方案标识设置
                                 </div>
-                                <el-form-item label="文字颜色" >
+                                <el-form-item label="文字颜色">
                                     <div flex="cross:center">
                                         <el-color-picker v-model="form.form.text.color"></el-color-picker>
-                                        <el-button size="mini" @click="form.form.text.color = form.default_form.text.color"  style="height: 30px;margin-left: 15px;" type="primary">
+                                        <el-button size="mini" @click="form.form.text.color = form.default_form.text.color" style="height: 30px;margin-left: 15px;" type="primary">
                                             恢复默认
                                         </el-button>
                                     </div>
                                 </el-form-item>
-                                <el-form-item label="背景颜色" >
-                                   <div flex="cross:center">
-                                       <el-color-picker v-model="form.form.bg.color" ></el-color-picker>
-                                       <el-button size="mini" @click="form.form.bg.color = form.default_form.bg.color" style="height: 30px;margin-left: 15px;" type="primary">
-                                           恢复默认
-                                       </el-button>
-                                   </div>
+                                <el-form-item label="背景颜色">
+                                    <div flex="cross:center">
+                                        <el-color-picker v-model="form.form.bg.color"></el-color-picker>
+                                        <el-button size="mini" @click="form.form.bg.color = form.default_form.bg.color" style="height: 30px;margin-left: 15px;" type="primary">
+                                            恢复默认
+                                        </el-button>
+                                    </div>
                                 </el-form-item>
                             </div>
                         </div>
                     </div>
                 </el-tab-pane>
-            <el-button class="button-item" type="primary" size="small" :loading="submitLoading" @click="submit('form')">保存</el-button>
+                <el-button class="button-item" type="primary" size="small" :loading="submitLoading" @click="submit('form')">保存</el-button>
         </el-form>
     </el-card>
 </div>
@@ -220,11 +229,9 @@ Yii::$app->loadViewComponent('app-rich-text');
                 activeName: 'first',
                 loading: false,
                 form: {
-                    area_limit: [
-                        {
-                            list: []
-                        }
-                    ],
+                    area_limit: [{
+                        list: []
+                    }],
                     form: {
                         text: {
                             color: ''
@@ -236,8 +243,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                 },
                 submitLoading: false,
                 rules: {},
-                goodsComponent: [
-                    {
+                goodsComponent: [{
                         key: 'head',
                         icon_url: 'statics/img/mall/poster/icon_head.png',
                         title: '头像',
@@ -298,13 +304,11 @@ Yii::$app->loadViewComponent('app-rich-text');
                     method: 'get'
                 });
                 if (e.data.code === 0) {
-                    this.form =e.data.data;
+                    this.form = e.data.data;
                     if (!this.form.area_limit) {
-                        this.form.area_limit = [
-                            {
-                                list: []
-                            }
-                        ]
+                        this.form.area_limit = [{
+                            list: []
+                        }]
                     }
                 }
                 this.loading = false;

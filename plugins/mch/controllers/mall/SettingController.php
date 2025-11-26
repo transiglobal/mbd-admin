@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -39,7 +40,7 @@ class SettingController extends Controller
                 $form->mall = \Yii::$app->mall;
                 $add = \Yii::$app->request->get('add');
                 $platform = \Yii::$app->request->get('platform');
-                return $this->asJson($form->getDetail($add,$platform));
+                return $this->asJson($form->getDetail($add, $platform));
             }
             if (\Yii::$app->request->isPost) {
                 $form = new TemplateForm();

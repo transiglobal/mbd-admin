@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -22,13 +22,13 @@ class FacadeAdmin
     {
         $this->validate->setMallId($mall_id);
         $this->validate->setCodeModel($code);
-        $this->validate->hasCode();//是否存在码
-        $this->validate->hasExchange();//是否兑换
-        $this->validate->hasDisable();//是否禁用
+        $this->validate->hasCode(); //是否存在码
+        $this->validate->hasExchange(); //是否兑换
+        $this->validate->hasDisable(); //是否禁用
         $this->validate->setLibraryModel($this->validate->codeModel->library_id);
-        $this->validate->hasLibrary();//是否存在库
-        $this->validate->hasExpireBefore();//是否过期
-        $this->validate->hasExpireAfter();//是否到期
+        $this->validate->hasLibrary(); //是否存在库
+        $this->validate->hasExpireBefore(); //是否过期
+        $this->validate->hasExpireAfter(); //是否到期
     }
 
     public function cover($mall_id, $code)
@@ -36,16 +36,16 @@ class FacadeAdmin
         $this->validate->setMallId($mall_id);
         $this->validate->setCodeModel($code);
         $this->validate->hasCode();
-        $this->validate->hasExchangeUser();//用户是否合法
+        $this->validate->hasExchangeUser(); //用户是否合法
         $this->validate->setLibraryModel($this->validate->codeModel->library_id);
-        $this->validate->hasLibrary();//是否存在库
+        $this->validate->hasLibrary(); //是否存在库
     }
 
     public function library($mall_id, $library_id)
     {
         $this->validate->setMallId($mall_id);
         $this->validate->setLibraryModel($library_id);
-        $this->validate->hasLibrary();//是否存在库
+        $this->validate->hasLibrary(); //是否存在库
         $this->validate->hasDisableLibrary();
         $this->validate->hasExpireLibrary();
     }
@@ -53,19 +53,19 @@ class FacadeAdmin
     public function user($user_id, $has_imitate = false)
     {
         $this->validate->setUser($user_id, $has_imitate);
-        $this->validate->hasUser();//是否存在该用户
+        $this->validate->hasUser(); //是否存在该用户
     }
 
     public function token($rewards, $token, $type = '')
     {
-        $this->validate->hasToken($token);//token是否存在
-        $this->validate->hasTokenLegal($rewards, $token, $type);//token是否合法
+        $this->validate->hasToken($token); //token是否存在
+        $this->validate->hasTokenLegal($rewards, $token, $type); //token是否合法
         $this->validate->hasGoodsStock($rewards, $token);
     }
 
     public function hasExchangeSetting($setting)
     {
-        $this->validate->hasExchangeSetting($setting);//防刷检测
+        $this->validate->hasExchangeSetting($setting); //防刷检测
     }
 
     public function hasImitateUser($extra_info, $has_imitate = false)

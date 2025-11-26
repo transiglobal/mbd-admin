@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -33,28 +34,28 @@
         <el-dialog :title="title" :visible.sync="dialogVisible" width="30%" @close="closeDialog">
             <el-form>
                 <template v-if="order.cancel_data && cancelType != 2">
-                <div v-if="order.cancel_data.cause" flex="dir:left" class="div-item">
-                    <div flex-box="0">退款理由：</div>
-                    <div flex-box="1">{{order.cancel_data.cause}}</div>
-                </div>
-                <div flex="dir:left" class="div-item">
-                    <div flex-box="0">退款金额：</div>
-                    <div flex-box="1">￥{{order.total_pay_price}}</div>
-                </div>
-                <div v-if="order.cancel_data.remark" flex="dir:left" class="div-item">
-                    <div flex-box="0">备注信息：</div>
-                    <div flex-box="1">{{order.cancel_data.remark}}</div>
-                </div>
-                <div v-if="order.cancel_data.mobile" flex="dir:left" class="div-item">
-                    <div flex-box="0">联系方式：</div>
-                    <div flex-box="1">{{order.cancel_data.mobile}}</div>
-                </div>
-                <div v-if="order.cancel_data.image_list && order.cancel_data.image_list.length" flex="dir:left" class="div-item">
-                    <div flex-box="0">图片凭证：</div>
-                    <div flex-box="1">
-                        <img @click="openBig(item)" class="image" :src="item" v-for="(item, index) in order.cancel_data.image_list">
+                    <div v-if="order.cancel_data.cause" flex="dir:left" class="div-item">
+                        <div flex-box="0">退款理由：</div>
+                        <div flex-box="1">{{order.cancel_data.cause}}</div>
                     </div>
-                </div>
+                    <div flex="dir:left" class="div-item">
+                        <div flex-box="0">退款金额：</div>
+                        <div flex-box="1">￥{{order.total_pay_price}}</div>
+                    </div>
+                    <div v-if="order.cancel_data.remark" flex="dir:left" class="div-item">
+                        <div flex-box="0">备注信息：</div>
+                        <div flex-box="1">{{order.cancel_data.remark}}</div>
+                    </div>
+                    <div v-if="order.cancel_data.mobile" flex="dir:left" class="div-item">
+                        <div flex-box="0">联系方式：</div>
+                        <div flex-box="1">{{order.cancel_data.mobile}}</div>
+                    </div>
+                    <div v-if="order.cancel_data.image_list && order.cancel_data.image_list.length" flex="dir:left" class="div-item">
+                        <div flex-box="0">图片凭证：</div>
+                        <div flex-box="1">
+                            <img @click="openBig(item)" class="image" :src="item" v-for="(item, index) in order.cancel_data.image_list">
+                        </div>
+                    </div>
                 </template>
                 <el-form-item :label="content">
                     <el-input type="textarea" v-model="remark" autocomplete="off"></el-input>
@@ -84,7 +85,7 @@
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             },
@@ -94,7 +95,7 @@
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
@@ -156,8 +157,7 @@
                         this.$message.error(e.data.msg);
                     }
 
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             // 显示大图
             openBig(e) {

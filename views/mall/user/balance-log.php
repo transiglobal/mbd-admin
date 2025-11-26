@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -22,13 +23,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -50,10 +51,11 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
+
     .show-img {
         position: fixed;
         top: 0;
@@ -63,6 +65,7 @@
         width: 100%;
         height: 100%;
     }
+
     .show-img img {
         max-height: 100%;
         max-width: 100%;
@@ -76,8 +79,8 @@
             <div>
                 <span>余额收支</span>
                 <div style="float: right;margin: -5px 0">
-                    <app-new-export-dialog-2 
-                        :field_list='export_list' 
+                    <app-new-export-dialog-2
+                        :field_list='export_list'
                         :params="searchData"
                         action_url="mall/user/balance-log"
                         @selected="exportConfirm">
@@ -87,11 +90,11 @@
         </div>
         <div class="table-body">
             <el-date-picker size="small" v-model="date" type="datetimerange"
-                            style="float: left"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至" start-placeholder="开始日期"
-                            @change="selectDateTime"
-                            end-placeholder="结束日期">
+                style="float: left"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                range-separator="至" start-placeholder="开始日期"
+                @change="selectDateTime"
+                end-placeholder="结束日期">
             </el-date-picker>
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入昵称/订单号搜索" v-model="keyword" clearable @clear="search">
@@ -107,10 +110,9 @@
                 <el-table-column label="收支情况(元)" width="180">
                     <template slot-scope="scope">
                         <div style="font-size: 18px;"
-                        :style="{color: scope.row.type == 1 ? '#68CF3D' : scope.row.type == 2 ? '#F6AA5A' : ''}"
-                        >
-                        {{scope.row.type == 1 ? '+' : scope.row.type == 2 ? '-' : ''}}
-                        {{scope.row.money}}
+                            :style="{color: scope.row.type == 1 ? '#68CF3D' : scope.row.type == 2 ? '#F6AA5A' : ''}">
+                            {{scope.row.type == 1 ? '+' : scope.row.type == 2 ? '-' : ''}}
+                            {{scope.row.money}}
                         </div>
                     </template>
                 </el-table-column>
@@ -138,7 +140,7 @@
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination @current-change="pagination" background layout="prev, pager, next, jumper"
-                               :page-count="pageCount"></el-pagination>
+                    :page-count="pageCount"></el-pagination>
             </div>
         </div>
     </el-card>
@@ -181,7 +183,7 @@
             },
             search() {
                 this.page = 1;
-                if(this.date == null) {
+                if (this.date == null) {
                     this.searchData.start_date = '';
                     this.searchData.end_date = ''
                 }
@@ -201,7 +203,11 @@
                     },
                 }).then(e => {
                     if (e.data.code === 0) {
-                        let { list, export_list, pagination } = e.data.data;
+                        let {
+                            list,
+                            export_list,
+                            pagination
+                        } = e.data.data;
                         this.form = list;
                         this.export_list = export_list;
                         this.pageCount = pagination.page_count;
@@ -214,17 +220,17 @@
                 });
             },
             selectDateTime(e) {
-                if(e != null) {
+                if (e != null) {
                     this.searchData.start_date = e[0];
                     this.searchData.end_date = e[1];
-                }else {
+                } else {
                     this.searchData.start_date = '';
                     this.searchData.end_date = '';
                 }
                 this.search();
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -75,7 +76,6 @@ class OrderSubmitForm extends Model
                 'msg' => '请求成功',
                 'data' => $data
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -359,7 +359,6 @@ class OrderSubmitForm extends Model
             'coupon_money' => (float)$couponMoney,
             'coupon_id' => $couponId,
         ];
-
     }
 
     /**
@@ -496,7 +495,7 @@ class OrderSubmitForm extends Model
             $order->use_integral_num = $this->use_integral ? $data['use_integral_num'] : 0;
             $order->integral_deduction_price = $this->use_integral ? $data['integral_deduction'] : 0;
             $order->remark = $this->remark;
-            $order->send_type = 3;//自动发货
+            $order->send_type = 3; //自动发货
             $order->order_form = \Yii::$app->serializer->encode([]);
             $order->words = '';
 

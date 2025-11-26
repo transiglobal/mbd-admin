@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -9,7 +10,7 @@ $_currentPluginBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl(Yii::
 Yii::$app->loadViewComponent('diy/diy-bg');
 ?>
 <script>
-    const _currentPluginBaseUrl = '<?=$_currentPluginBaseUrl?>';
+    const _currentPluginBaseUrl = '<?= $_currentPluginBaseUrl ?>';
 </script>
 <?php
 $diyPath = \Yii::$app->viewPath . '/components/diy';
@@ -60,18 +61,21 @@ Yii::$app->loadViewComponent('app-radio');
     }
 
     .mobile-box .show-box {
-        height: calc(667px - 20px);;
+        height: calc(667px - 20px);
+        ;
         width: 375px;
         overflow: auto;
         font-size: 12px;
         overflow-x: hidden;
     }
 
-    .show-box::-webkit-scrollbar { /*滚动条整体样式*/
-        width: 1px; /*高宽分别对应横竖滚动条的尺寸*/
+    .show-box::-webkit-scrollbar {
+        /*滚动条整体样式*/
+        width: 1px;
+        /*高宽分别对应横竖滚动条的尺寸*/
     }
 
-    .account-box > div {
+    .account-box>div {
         background-color: #fff;
         border-radius: 4px;
         padding: 8px 0;
@@ -79,14 +83,14 @@ Yii::$app->loadViewComponent('app-radio');
     }
 
 
-    .order-bar-box > div {
+    .order-bar-box>div {
         background-color: #fff;
         border-radius: 8px;
         height: 100%;
     }
 
 
-    .mobile-menus-box > div {
+    .mobile-menus-box>div {
         background-color: #fff;
         border-radius: 8px;
         height: 100%;
@@ -163,6 +167,7 @@ Yii::$app->loadViewComponent('app-radio');
             height: 100%;
             margin-bottom: auto;
         }
+
         .mobile-framework .active .diy-component-preview {
             border: 2px dashed #409EFF;
             left: -2px;
@@ -210,13 +215,20 @@ Yii::$app->loadViewComponent('app-radio');
         width: calc(100% + 4px);
     }
 
-    .mobile-framework div, span {
-        -webkit-touch-callout: none; /* iOS Safari */
-        -webkit-user-select: none; /* Chrome/Safari/Opera */
-        -khtml-user-select: none; /* Konqueror */
-        -moz-user-select: none; /* Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-        user-select: none; /* Non-prefixed version, currently */
+    .mobile-framework div,
+    span {
+        -webkit-touch-callout: none;
+        /* iOS Safari */
+        -webkit-user-select: none;
+        /* Chrome/Safari/Opera */
+        -khtml-user-select: none;
+        /* Konqueror */
+        -moz-user-select: none;
+        /* Firefox */
+        -ms-user-select: none;
+        /* Internet Explorer/Edge */
+        user-select: none;
+        /* Non-prefixed version, currently */
     }
 </style>
 <div id="app" v-cloak>
@@ -233,20 +245,19 @@ Yii::$app->loadViewComponent('app-radio');
                     <div class="show-box">
                         <div v-if="components.length == 0" style="text-align: center;margin-top: 70px">
                             <img src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/images/icon_empty.png"
-                                 height="40px" width="40px">
+                                height="40px" width="40px">
                             <div style="color: #999999;padding-top: 10px;font-size: 14px">暂未装修首页</div>
                         </div>
                         <div v-else class="mobile-framework">
                             <div id="mobile-framework-body" class="mobile-framework-body"
-                                 :style="'background-color:'+ bg.backgroundColor+';background-image:url('+bg.backgroundPicUrl+');background-size:'+bg.backgroundWidth+'% '+bg.backgroundHeight+'%;background-repeat:'+repeat+';background-position:'+position">
+                                :style="'background-color:'+ bg.backgroundColor+';background-image:url('+bg.backgroundPicUrl+');background-size:'+bg.backgroundWidth+'% '+bg.backgroundHeight+'%;background-repeat:'+repeat+';background-position:'+position">
 
                                 <div v-for="(component, index) in components" :key="component.key">
                                     <?php foreach ($components as $component) : ?>
                                         <diy-<?= $component ?> v-if="component.id === '<?= $component ?>'"
-                                                               :active="component.active"
-                                                               :style="component.id == 'modal' ? 'pointer-events: none !important;cursor: pointer;' : ''"
-                                                               v-model="component.data"
-                                        ></diy-<?= $component ?>>
+                                            :active="component.active"
+                                            :style="component.id == 'modal' ? 'pointer-events: none !important;cursor: pointer;' : ''"
+                                            v-model="component.data"></diy-<?= $component ?>>
                                     <?php endforeach; ?>
                                 </div>
                             </div>
@@ -314,7 +325,12 @@ Yii::$app->loadViewComponent('app-radio');
                 }).then(response => {
                     this.loading = false;
                     if (response.data.code === 0) {
-                        let {allComponents, overrun, name, data} = response.data.data
+                        let {
+                            allComponents,
+                            overrun,
+                            name,
+                            data
+                        } = response.data.data
                         this.allComponents = allComponents;
                         this.overrun = overrun;
                         this.templateName = name;
@@ -339,7 +355,7 @@ Yii::$app->loadViewComponent('app-radio');
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getHome();
         }
     });

@@ -1,13 +1,15 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
 <style>
     .diy-composition .diy-component-edit .goods-list {
-        line-height: normal;display:flex;
+        line-height: normal;
+        display: flex;
         flex-wrap: wrap;
     }
 
@@ -259,6 +261,7 @@
         height: 48.8%;
         width: calc(24.4% - 4px);
     }
+
     .diy-composition .diy-component-preview .u-new-price {
         width: auto;
     }
@@ -267,21 +270,21 @@
     <div class="diy-composition">
         <div class="diy-component-preview" :style="cListStyle">
             <div class="goods-list" :class="'goods-list-'+data.listStyle" :flex="cListFlex"
-                 :style="goodsListStyle">
+                :style="goodsListStyle">
                 <div v-for="item in cList" :style="cItemStyle">
                     <div class="goods-item"
-                         :flex="cGoodsFlex"
-                         :class="'goods-cover-'+data.goodsCoverProportion"
-                         :style="cGoodsStyle">
+                        :flex="cGoodsFlex"
+                        :class="'goods-cover-'+data.goodsCoverProportion"
+                        :style="cGoodsStyle">
                         <div class="goods-pic" :class="coverPicClass(item)" :style="[styleB, picStyle]">
                             <!-- 336 -->
                             <el-image v-for="pic in item.cover_pic_list" :fit="data.fill === 1 ? 'cover': 'contain'"
-                                      :src="pic" alt="">
+                                :src="pic" alt="">
                                 <div slot="error" style="height: 100%;background-color: #e2e2e2"></div>
                             </el-image>
                         </div>
                         <div v-if="data.showGoodsTag" class="goods-tag"
-                             :style="'background-image: url('+data.goodsTagPicUrl+');border-top-left-radius:'+data.c_border_top+'px;'"></div>
+                            :style="'background-image: url('+data.goodsTagPicUrl+');border-top-left-radius:'+data.c_border_top+'px;'"></div>
                         <div :style="cGoodsInfoStyle">
                             <div class="goods-name goods-name-static">
                                 <span class="plugin-name">
@@ -292,7 +295,7 @@
                             </div>
                             <div flex="box:last cross:bottom">
                                 <div class="goods-price" :style="cPriceStyle">
-<!--                                     <div style="color: #ff4544;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;letter-spacing: -1px;">
+                                    <!--                                     <div style="color: #ff4544;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;letter-spacing: -1px;">
                                         <span>￥{{item.price}}</span>
                                     </div> -->
                                     <u-new-price v-if="item" :price-content="'￥' + item.price" :list-style="0"></u-new-price>
@@ -315,16 +318,16 @@
             <el-form label-width="150px" @submit.native.prevent style="padding: 20px 0">
                 <el-form-item label="套餐列表">
                     <draggable class="goods-list" flex
-                               v-model="data.list"
-                               ref="parentNode">
+                        v-model="data.list"
+                        ref="parentNode">
                         <div class="goods-item drag-drop" v-for="(goods,goodsIndex) in data.list"
-                             :style="'background-image: url('+goods.cover_pic_list[0]+');'">
+                            :style="'background-image: url('+goods.cover_pic_list[0]+');'">
                             <el-button @click="deleteGoods(goodsIndex)" class="goods-delete"
-                                       size="small" circle type="danger"
-                                       icon="el-icon-close"></el-button>
+                                size="small" circle type="danger"
+                                icon="el-icon-close"></el-button>
                         </div>
                         <div class="goods-add" flex="main:center cross:center"
-                             @click="goodsDialog.visible=true">
+                            @click="goodsDialog.visible=true">
                             <i class="el-icon-plus"></i>
                         </div>
                     </draggable>
@@ -348,7 +351,7 @@
                 <el-form-item label="商品样式">
                     <app-radio turn v-model="data.goodsStyle" :label="1">白底无边框</app-radio>
                     <app-radio turn v-model="data.goodsStyle" :label="2">白底有边框</app-radio>
-                    <app-radio turn v-model="data.goodsStyle" :label="3" v-if="false" >无底无边框</app-radio>
+                    <app-radio turn v-model="data.goodsStyle" :label="3" v-if="false">无底无边框</app-radio>
                 </el-form-item>
                 <el-form-item label="显示套餐名称">
                     <el-switch v-model="data.showGoodsName"></el-switch>
@@ -376,8 +379,8 @@
                 </el-form-item>
                 <el-form-item label="商品角标样式" v-if="data.showGoodsTag">
                     <app-radio turn v-model="data.goodsTagPicUrl" v-for="tag in goodsTags" :label="tag.picUrl"
-                               :key="tag.name"
-                               @change="goodsTagChange">
+                        :key="tag.name"
+                        @change="goodsTagChange">
                         {{tag.name}}
                     </app-radio>
                     <app-radio turn v-model="data.customizeGoodsTag" :label="true" @change="customizeGoodsTagChange">自定义
@@ -391,22 +394,22 @@
                         <el-form-item label="上边距">
                             <div flex="dir:left">
                                 <el-slider style="width: 50%;margin-right: 20px" input-size="mini"
-                                           v-model="data.c_padding_top"
-                                           :max="50" :min="0"
-                                           :show-tooltip="false"></el-slider>
+                                    v-model="data.c_padding_top"
+                                    :max="50" :min="0"
+                                    :show-tooltip="false"></el-slider>
                                 <el-input-number size="small" v-model="data.c_padding_top" :min="0"
-                                                 :max="50" label="按钮圆角"></el-input-number>
+                                    :max="50" label="按钮圆角"></el-input-number>
                                 <div style="margin-left: 10px">px</div>
                             </div>
                         </el-form-item>
                         <el-form-item label="下边距">
                             <div flex="dir:left">
                                 <el-slider style="width: 50%;margin-right: 20px" input-size="mini"
-                                           v-model="data.c_padding_bottom"
-                                           :max="50" :min="0"
-                                           :show-tooltip="false"></el-slider>
+                                    v-model="data.c_padding_bottom"
+                                    :max="50" :min="0"
+                                    :show-tooltip="false"></el-slider>
                                 <el-input-number size="small" v-model="data.c_padding_bottom" :min="0"
-                                                 :max="50" label="按钮圆角"></el-input-number>
+                                    :max="50" label="按钮圆角"></el-input-number>
                                 <div style="margin-left: 10px">px</div>
                             </div>
                         </el-form-item>
@@ -417,22 +420,22 @@
                         <el-form-item label="上圆角">
                             <div flex="dir:left">
                                 <el-slider style="width: 50%;margin-right: 20px" input-size="mini"
-                                           v-model="data.c_border_top"
-                                           :max="50" :min="0"
-                                           :show-tooltip="false"></el-slider>
+                                    v-model="data.c_border_top"
+                                    :max="50" :min="0"
+                                    :show-tooltip="false"></el-slider>
                                 <el-input-number size="small" v-model="data.c_border_top" :min="0"
-                                                 :max="50" label="按钮圆角"></el-input-number>
+                                    :max="50" label="按钮圆角"></el-input-number>
                                 <div style="margin-left: 10px">px</div>
                             </div>
                         </el-form-item>
                         <el-form-item label="下圆角">
                             <div flex="dir:left">
                                 <el-slider style="width: 50%;margin-right: 20px" input-size="mini"
-                                           v-model="data.c_border_bottom"
-                                           :max="50" :min="0"
-                                           :show-tooltip="false"></el-slider>
+                                    v-model="data.c_border_bottom"
+                                    :max="50" :min="0"
+                                    :show-tooltip="false"></el-slider>
                                 <el-input-number size="small" v-model="data.c_border_bottom" :min="0"
-                                                 :max="50" label="按钮圆角"></el-input-number>
+                                    :max="50" label="按钮圆角"></el-input-number>
                                 <div style="margin-left: 10px">px</div>
                             </div>
                         </el-form-item>
@@ -440,16 +443,16 @@
                 </el-form-item>
                 <el-form-item label="底部背景颜色">
                     <el-color-picker @change="(row) => {row == null ? data.backgroundColor = '#F7F7F7' : ''}"
-                                     size="small"
-                                     v-model="data.backgroundColor"></el-color-picker>
+                        size="small"
+                        v-model="data.backgroundColor"></el-color-picker>
                     <el-input size="small" class="c-input-big"
-                              v-model="data.backgroundColor"></el-input>
+                        v-model="data.backgroundColor"></el-input>
                 </el-form-item>
             </el-form>
         </div>
         <el-dialog title="选择套餐" :visible.sync="goodsDialog.visible" @open="goodsDialogOpened">
             <el-input size="mini" v-model="goodsDialog.keyword" placeholder="根据名称搜索" :clearable="true"
-                      @clear="goodsDialogPageChange(1)" @keyup.enter.native="goodsDialogPageChange(1)">
+                @clear="goodsDialogPageChange(1)" @keyup.enter.native="goodsDialogPageChange(1)">
                 <el-button slot="append" @click="goodsDialogPageChange(1)">搜索</el-button>
             </el-input>
             <el-table :data="goodsDialog.list" v-loading="goodsDialog.loading" @selection-change="goodsSelectionChange">
@@ -459,13 +462,13 @@
             </el-table>
             <div style="text-align: center">
                 <el-pagination
-                        v-if="goodsDialog.pagination"
-                        style="display: inline-block"
-                        background
-                        @current-change="goodsDialogPageChange"
-                        layout="prev, pager, next, jumper"
-                        :page-size.sync="goodsDialog.pagination.pageSize"
-                        :total="goodsDialog.pagination.totalCount">
+                    v-if="goodsDialog.pagination"
+                    style="display: inline-block"
+                    background
+                    @current-change="goodsDialogPageChange"
+                    layout="prev, pager, next, jumper"
+                    :page-size.sync="goodsDialog.pagination.pageSize"
+                    :total="goodsDialog.pagination.totalCount">
                 </el-pagination>
             </div>
             <div slot="footer">
@@ -491,8 +494,7 @@
                     pagination: null,
                     selected: null,
                 },
-                goodsTags: [
-                    {
+                goodsTags: [{
                         name: '热销',
                         picUrl: _currentPluginBaseUrl + '/images/goods-tag-rx.png',
                     },
@@ -626,10 +628,10 @@
                         originalPrice: '300.00',
                         rule_price: '100',
                         rule_num: '3',
-                        cover_pic_list: ['','',''],
+                        cover_pic_list: ['', '', ''],
                         composition_id: '',
                     };
-                    return [item, item,];
+                    return [item, item, ];
                 } else {
                     return this.data.list;
                 }
@@ -718,8 +720,8 @@
                 }
             },
             cShowBuyBtn() {
-                return this.data.textStyle !== 2
-                    && this.data.showBuyBtn;
+                return this.data.textStyle !== 2 &&
+                    this.data.showBuyBtn;
             },
             cShowEditBuyBtn() {
                 return this.data.textStyle !== 2 && this.data.listStyle !== 0 && this.data.listStyle !== 3
@@ -744,8 +746,8 @@
                 this.repeat = e;
             },
             cGoodsPicStyle(picUrl) {
-                let style = `background-image: url(${picUrl});`
-                    + `background-size: ${(this.data.fill === 1 ? 'cover' : 'contain')};`;
+                let style = `background-image: url(${picUrl});` +
+                    `background-size: ${(this.data.fill === 1 ? 'cover' : 'contain')};`;
                 return style;
             },
             listStyleChange(listStyle) {
@@ -771,8 +773,7 @@
                         this.goodsDialog.list = response.data.data.list;
                         this.goodsDialog.pagination = response.data.data.pagination;
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             goodsDialogPageChange(page) {
                 this.goodsDialog.page = page;

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 Yii::$app->loadViewComponent('app-dialog-template');
@@ -116,12 +117,12 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 </el-form-item>
                 <el-form-item v-if="isShow" label="登录密码" prop="password">
                     <el-input type="password" v-if="!show_password" class="common-width"
-                              v-model="form.password"></el-input>
+                        v-model="form.password"></el-input>
                     <el-input type="text" v-if="show_password" class="common-width" v-model="form.password"></el-input>
                     <img class="show-password" v-if="show_password" @click="show_password = !show_password"
-                         src="statics/img/admin/show.png" alt="">
+                        src="statics/img/admin/show.png" alt="">
                     <img class="show-password" v-if="!show_password" @click="show_password = !show_password"
-                         src="statics/img/admin/hide.png" alt="">
+                        src="statics/img/admin/hide.png" alt="">
                 </el-form-item>
                 <el-form-item label="手机号" prop="mobile">
                     <el-input class="common-width" v-model="form.mobile"></el-input>
@@ -131,7 +132,7 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 </el-form-item>
                 <el-form-item label="小程序数量" prop="adminInfo.app_max_count">
                     <el-input :disabled="isAppMaxCount" type="number" class="common-width"
-                              v-model="form.adminInfo.app_max_count">
+                        v-model="form.adminInfo.app_max_count">
                     </el-input>
                     <el-checkbox v-model="isAppMaxCount" @change="appMaxCount">无限制</el-checkbox>
                     <div class="common-width" style="color:#BBBBBB;font-size: 11px;line-height: 1;margin-top: 5px">
@@ -140,10 +141,10 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 </el-form-item>
                 <el-form-item label="账户有效期" prop="adminInfo.expired_at" ref="expired_at">
                     <el-date-picker :disabled='isExpiredDisabled' class="common-width"
-                                    type="datetime"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    placeholder="选择日期"
-                                    v-model="form.adminInfo.expired_at">
+                        type="datetime"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        placeholder="选择日期"
+                        v-model="form.adminInfo.expired_at">
                     </el-date-picker>
                     <el-checkbox v-model="isCheckExpired" @change="checkExpiredAt">永久</el-checkbox>
                 </el-form-item>
@@ -160,9 +161,8 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                             :cancel-show="false"
                             :mall-permissions="form.adminInfo.mall_permissions"
                             :plugin-permissions="form.adminInfo.plugin_permissions"
-                            :secondary-permissions="form.adminInfo.secondary_permissions"
-                        >
-                        查看历史权限
+                            :secondary-permissions="form.adminInfo.secondary_permissions">
+                            查看历史权限
                         </app-permissions-setting>
                     </div>
                 </el-form-item>
@@ -172,12 +172,11 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                         @submit="updateSubjoinPermissions"
                         :mall-permissions="form.subjoin_permissions.mall"
                         :plugin-permissions="form.subjoin_permissions.plugin"
-                        :secondary-permissions="form.subjoin_permissions.secondary"
-                    ></app-permissions-setting>
+                        :secondary-permissions="form.subjoin_permissions.secondary"></app-permissions-setting>
                     <div style="width: 400px;" v-if="form.subjoin_permissions.list">
-                        <el-tag 
+                        <el-tag
                             style="margin-right: 10px;margin-top: 10px;border-radius: 30px;height: 25px;line-height: 25px;"
-                            v-for="(item, index) in form.subjoin_permissions.list" 
+                            v-for="(item, index) in form.subjoin_permissions.list"
                             :index="index">
                             {{item}}
                         </el-tag>
@@ -199,11 +198,11 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 btnLoading: false,
                 cardLoading: false,
                 show_password: false,
-                isShow: true,//输入框是否显示
-                isDisabled: false,//输入框是否禁用
-                isExpiredDisabled: false,//日期选择框是否禁用
-                isCheckExpired: false,//有效期永久是否勾选
-                isAppMaxCount: false,//可创建小程序数量是否勾选
+                isShow: true, //输入框是否显示
+                isDisabled: false, //输入框是否禁用
+                isExpiredDisabled: false, //日期选择框是否禁用
+                isCheckExpired: false, //有效期永久是否勾选
+                isAppMaxCount: false, //可创建小程序数量是否勾选
                 cloudAccount: {},
                 form: {
                     adminInfo: {
@@ -219,25 +218,43 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                     }
                 },
                 rules: {
-                    username: [
-                        {required: true, message: '请输入用户名', trigger: 'change'},
-                        {min: 4, max: 15, message: '长度在 4 到 15 个字符', trigger: 'change'}
+                    username: [{
+                            required: true,
+                            message: '请输入用户名',
+                            trigger: 'change'
+                        },
+                        {
+                            min: 4,
+                            max: 15,
+                            message: '长度在 4 到 15 个字符',
+                            trigger: 'change'
+                        }
                     ],
-                    password: [
-                        {required: true, message: '请输入密码', trigger: 'change'},
-                    ],
-                    mobile: [
-                        {required: true, message: '请输入手机号', trigger: 'change'},
-                    ],
-                    user_group_name: [
-                        {required: true, message: '请选择用户组', trigger: 'change'},
-                    ],
-                    'adminInfo.expired_at': [
-                        {required: true, message: '请选择账户有效期', trigger: 'change'},
-                    ],
-                    'adminInfo.app_max_count': [
-                        {required: true, message: '请填写可创建小程序数量', trigger: 'change'},
-                    ]
+                    password: [{
+                        required: true,
+                        message: '请输入密码',
+                        trigger: 'change'
+                    }, ],
+                    mobile: [{
+                        required: true,
+                        message: '请输入手机号',
+                        trigger: 'change'
+                    }, ],
+                    user_group_name: [{
+                        required: true,
+                        message: '请选择用户组',
+                        trigger: 'change'
+                    }, ],
+                    'adminInfo.expired_at': [{
+                        required: true,
+                        message: '请选择账户有效期',
+                        trigger: 'change'
+                    }, ],
+                    'adminInfo.app_max_count': [{
+                        required: true,
+                        message: '请填写可创建小程序数量',
+                        trigger: 'change'
+                    }, ]
                 },
                 allIsCheck: false,
                 show: false,
@@ -400,7 +417,7 @@ Yii::$app->loadViewComponent('admin/app-permissions-setting');
                 console.log(this.form.subjoin_permissions.list);
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getCloudAccount();
             if (getQuery('id')) {
                 this.getDetail();

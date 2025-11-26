@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 ?>
@@ -15,15 +16,14 @@
         <!-- 核销员选择 -->
         <el-dialog title="选择核销员" :visible.sync="dialogVisible" width="30%" @close="closeDialog">
             <el-form v-loading="dialogLoading" label-position="left" :model="clerk_user" ref="clerk_user"
-                     :rules="clerkRules" label-width="90px">
+                :rules="clerkRules" label-width="90px">
                 <el-form-item label="核销员" prop="user.nickname">
                     <el-autocomplete
-                            size="small"
-                            v-model="clerk_user.user.nickname"
-                            :fetch-suggestions="clerkSearch"
-                            placeholder="请选择核销员"
-                            @select="dialogFormChooseClerk"
-                    ></el-autocomplete>
+                        size="small"
+                        v-model="clerk_user.user.nickname"
+                        :fetch-suggestions="clerkSearch"
+                        placeholder="请选择核销员"
+                        @select="dialogFormChooseClerk"></el-autocomplete>
                 </el-form-item>
                 <el-form-item label="所属门店" v-if="clerk_user.store.length > 0">
                     <div v-for="store in clerk_user.store" :key="store.id">{{ store.name }}</div>
@@ -51,17 +51,17 @@
                 default: false,
             },
             weekNumber: {
-                type: [String,Number],
+                type: [String, Number],
             },
             order: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {}
                 }
             }
         },
         watch: {
-            isShow: function (newVal) {
+            isShow: function(newVal) {
                 if (newVal) {
                     this.openDialog()
                 }
@@ -79,13 +79,15 @@
                 loading: false,
                 clerkRules: {
                     user: {
-                        nickname: [
-                            {required: true, message: '请选择核销员', trigger: 'change'},
-                        ]
+                        nickname: [{
+                            required: true,
+                            message: '请选择核销员',
+                            trigger: 'change'
+                        }, ]
                     },
                 },
                 keyword: '',
-                clerk_remark: '',// 核销备注
+                clerk_remark: '', // 核销备注
             }
         },
         methods: {
@@ -119,7 +121,7 @@
                     },
                     data: {
                         order_id: this.order.id,
-                        action_type: 2,// 后台确认收款
+                        action_type: 2, // 后台确认收款
                     },
                     method: 'post',
                 }).then(e => {
@@ -130,8 +132,7 @@
                     } else {
                         self.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             getClerkUser() {
                 request({
@@ -179,11 +180,11 @@
                         let para = {
                             order_id: this.order.id,
                             clerk_id: this.clerk_user.user.id,
-                            action_type: 2,// 后台确认核销
+                            action_type: 2, // 后台确认核销
                             clerk_remark: self.clerk_remark,
                             plugin: this.order.sign
                         }
-                        if(this.order.sign == 'weekly_buy' && this.order.plugin_data.extra.weekly_buy.now_express) {
+                        if (this.order.sign == 'weekly_buy' && this.order.plugin_data.extra.weekly_buy.now_express) {
                             para.week_number = this.weekNumber ? this.weekNumber : this.order.plugin_data.extra.weekly_buy.now_express.week_number;
                         }
                         request({
@@ -201,8 +202,7 @@
                             } else {
                                 self.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         console.log('error submit!!');
                         return false;

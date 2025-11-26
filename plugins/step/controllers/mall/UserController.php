@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -66,7 +67,7 @@ class UserController extends Controller
     //清空步数币
     public function actionDestroyCurrency()
     {
-        if(\Yii::$app->request->isPost) {
+        if (\Yii::$app->request->isPost) {
             $form = new UserForm();
             $form->attributes = \Yii::$app->request->post();
             return $this->asJson($form->destroyCurrency());

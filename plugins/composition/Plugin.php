@@ -1,8 +1,9 @@
 <?php
+
 /**
  * @copyright  ©2020 云南蘑菇云科技
  * @author 风哀伤
- * @link http://www.mgy.cn/
+ * @link https://www.transiglobal.com
  * Date Time: 2020/02/11 14:42
  */
 
@@ -105,7 +106,7 @@ class Plugin extends AppPlugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/composition/mall/index/list',
-//                        'pic_url' => $iconBaseUrl . '/example.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example.png',
                         'page_url_text' => '套餐组合'
                     ]
                 ]

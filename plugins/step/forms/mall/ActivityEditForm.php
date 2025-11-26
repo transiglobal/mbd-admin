@@ -1,9 +1,11 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
+
 namespace app\plugins\step\forms\mall;
 
 use app\models\Model;
@@ -78,12 +80,12 @@ class ActivityEditForm extends Model
         $model->mall_id = \Yii::$app->mall->id;
         if ($model->save()) {
 
-            $time = strtotime($model->end_at) - time() + 86400 > 0 ? strtotime($model->end_at) - time() + 86400 + 60: 0;
+            $time = strtotime($model->end_at) - time() + 86400 > 0 ? strtotime($model->end_at) - time() + 86400 + 60 : 0;
 
             $id = \Yii::$app->queue->delay($time)->push(new StepActivityJob([
                 'model' => $model,
             ]));
-                        
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'

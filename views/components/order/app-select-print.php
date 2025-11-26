@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 ?>
@@ -9,15 +10,15 @@
     <div class="app-select-print">
         <el-dialog width="25%" title="选择打印机" :visible.sync="printDialogVisible">
             <el-form label-width="120px" :model="printForm" ref="printForm" :rules="printFormRules"
-                     @submit.native.prevent>
+                @submit.native.prevent>
                 <el-form-item label="打印机" prop="print_id">
                     <el-select v-model="printForm.print_id" placeholder="请选择">
                         <el-option size="small"
-                                   v-for="item in printList"
-                                   :key="item.id"
-                                   :label="item.id + `-`+ (item.printer_name ? item.printer_name : item.printer.name)"
-                                   :value="item.id"
-                                   :disabled="item.status == 0">
+                            v-for="item in printList"
+                            :key="item.id"
+                            :label="item.id + `-`+ (item.printer_name ? item.printer_name : item.printer.name)"
+                            :value="item.id"
+                            :disabled="item.status == 0">
                         </el-option>
                     </el-select>
                 </el-form-item>
@@ -44,7 +45,7 @@
             },
             extraParams: {
                 type: Object,
-                default: function () {
+                default: function() {
                     return {};
                 },
             },
@@ -67,9 +68,10 @@
                     print_id: '',
                 },
                 printFormRules: {
-                    print_id: [
-                        {required: true, message: '请选择打印机',}
-                    ],
+                    print_id: [{
+                        required: true,
+                        message: '请选择打印机',
+                    }],
                 }
             }
         },

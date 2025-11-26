@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -53,7 +54,7 @@ class StepDailyForm extends Model
                 'AND',
                 ['mall_id' => \Yii::$app->mall->id],
                 ['parent_id' => $stepUser->id],
-                ['>','created_at',date("Y-m-d")]
+                ['>', 'created_at', date("Y-m-d")]
             ])->one();
 
             $ratio = $stepUser->ratio;
@@ -68,7 +69,7 @@ class StepDailyForm extends Model
             $log = StepDaily::find()->select("SUM(num) as num")->where([
                 'AND',
                 ['mall_id' => \Yii::$app->mall->id],
-                ['>','created_at',date("Y-m-d")],
+                ['>', 'created_at', date("Y-m-d")],
                 ['step_id' => $stepUser->id]
             ])->one();
 
@@ -102,7 +103,7 @@ class StepDailyForm extends Model
             $model->num = $num;
             $model->ratio = $ratio;
             if ($model->save()) {
-                (new CommonCurrencyModel())->setUser()->add($new_currency, '步数兑换', '每日兑换ID'. $model->id);
+                (new CommonCurrencyModel())->setUser()->add($new_currency, '步数兑换', '每日兑换ID' . $model->id);
                 $t->commit();
                 return [
                     'code' => ApiCode::CODE_SUCCESS,

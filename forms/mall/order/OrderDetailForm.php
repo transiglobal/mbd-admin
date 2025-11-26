@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -188,7 +189,7 @@ class OrderDetailForm extends Model
 
         $order['action_status'] = (new Order())->getOrderActionStatus($order);
         $order['cancel_data'] = $order['cancel_data'] ? json_decode($order['cancel_data'], true) : [];
-        $order['send_template_discount_price'] = price_format($order['total_goods_original_price'] + $order['express_price']- $order['total_pay_price']);
+        $order['send_template_discount_price'] = price_format($order['total_goods_original_price'] + $order['express_price'] - $order['total_pay_price']);
 
         if (\Yii::$app->user->identity->mch_id > 0) {
             $mchSettingForm = new MchSettingForm();

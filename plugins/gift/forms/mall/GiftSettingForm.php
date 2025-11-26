@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: jack_guo
  */
 
@@ -46,9 +47,20 @@ class GiftSettingForm extends Model
     public function rules()
     {
         return [
-            [['auto_refund', 'auto_remind', 'is_share', 'is_sms', 'is_mail', 'is_print',
-                'is_coupon', 'is_member_price', 'is_integral', 'svip_status', 'is_territorial_limitation',
-                'is_full_reduce'], 'integer'],
+            [[
+                'auto_refund',
+                'auto_remind',
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'is_territorial_limitation',
+                'is_full_reduce'
+            ], 'integer'],
             [['poster'], 'trim'],
             [['payment_type', 'type', 'theme', 'background', 'send_type'], 'safe'],
             [['title', 'bless_word', 'ask_gift', 'explain'], 'string']

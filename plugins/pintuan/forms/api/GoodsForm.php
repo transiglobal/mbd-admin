@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -61,7 +62,9 @@ class GoodsForm extends Model
         ])->groupBy('goods_id')->select('goods_id');
 
         $goodsIds = PintuanGoods::find()->andWhere([
-            '>', 'end_time', mysql_timestamp(),
+            '>',
+            'end_time',
+            mysql_timestamp(),
         ])->andWhere(['goods_id' => $groupGoodsIds, 'start_time' =>  '0000-00-00 00:00:00'])->select('goods_id');
 
         $query = Goods::find()->where([
@@ -172,7 +175,10 @@ class GoodsForm extends Model
     public function getCatGoods($id)
     {
         $goodsCats = GoodsCats::find()->where([
-            'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'mch_id' => 0, 'status' => 1
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id,
+            'mch_id' => 0,
+            'status' => 1
         ]);
         if ($id) {
             $goodsCats2 = (new Query())->from(['gc2' => $goodsCats])->where([
@@ -281,8 +287,23 @@ class GoodsForm extends Model
                     $newAttr_2[] = $newItem;
                 }
 
-                $res = $common->getAll(['goods_num', 'goods_no', 'goods_weight', 'attr_group', 'option', 'services',
-                    'cards', 'price_min', 'price_max', 'pic_url', 'share', 'sales', 'favorite', 'goods_marketing', 'goods_marketing_award','vip_card_appoint'
+                $res = $common->getAll([
+                    'goods_num',
+                    'goods_no',
+                    'goods_weight',
+                    'attr_group',
+                    'option',
+                    'services',
+                    'cards',
+                    'price_min',
+                    'price_max',
+                    'pic_url',
+                    'share',
+                    'sales',
+                    'favorite',
+                    'goods_marketing',
+                    'goods_marketing_award',
+                    'vip_card_appoint'
                 ]);
                 $res['attr'] = $this->getMemberPrice($newAttr_2, $common->goods);
             } else {

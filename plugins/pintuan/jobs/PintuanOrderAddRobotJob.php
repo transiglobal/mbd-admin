@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -81,7 +82,6 @@ class PintuanOrderAddRobotJob extends BaseJob implements JobInterface
                 \Yii::error('拼团添加机器人异常');
             }
             $transaction->commit();
-
         } catch (\Exception $e) {
             $transaction->rollBack();
             \Yii::warning($e);

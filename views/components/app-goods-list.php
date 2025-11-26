@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -44,18 +45,20 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
         background-color: #409EFF;
         border-color: #409EFF;
     }
+
     .el-table th {
         display: table-cell !important;
         width: 15px !important;
     }
+
     .app-goods-list .is_mch .el-table__fixed-body-wrapper {
-        top: 65px!important;
+        top: 65px !important;
     }
 </style>
 <template id="app-goods-list">
     <div class="app-goods-list">
         <el-card v-loading="listLoading" class="box-card" shadow="never" style="border:0"
-                 body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+            body-style="background-color: #f3f3f3;padding: 10px 0 0;">
             <div slot="header">
                 <span>{{header_title}}</span>
                 <div style="float: right; margin: -5px 0">
@@ -81,35 +84,35 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
             </div>
             <div class="table-body" :class="is_mch ? 'is_mch' : ''">
                 <app-search :tabs="tabs" :place-holder="placeholder" :is-show-cat="isShowCat" :new-search="search" :is-goods-type="isGoodsType" :is_mch="is_mch" :is_show_form_goods="hide_function.is_show_form_goods" :is_show_ecard="hide_function.is_show_ecard" @to-search="toSearch"
-                            :new-active-name="newActiveName"></app-search>
+                    :new-active-name="newActiveName"></app-search>
                 <app-batch :choose-list="choose_list"
-                           @to-search="getList"
-                           @get-all-checked="getAllChecked"
-                           :batch-update-status-url="batch_update_status_url"
-                           :status-change-text="status_change_text"
-                           :is-show-svip="isShowSvip"
-                           :is-show-express="isShowExpress"
-                           :is-show-shipping="false"
-                           :is-show-integral="isShowIntegral"
-                           :is-show-batch-button="isShowBatchButton"
-                           :is-show-goods-member="isShowGoodsMember"
-                           :batch-list="batchList">
+                    @to-search="getList"
+                    @get-all-checked="getAllChecked"
+                    :batch-update-status-url="batch_update_status_url"
+                    :status-change-text="status_change_text"
+                    :is-show-svip="isShowSvip"
+                    :is-show-express="isShowExpress"
+                    :is-show-shipping="false"
+                    :is-show-integral="isShowIntegral"
+                    :is-show-batch-button="isShowBatchButton"
+                    :is-show-goods-member="isShowGoodsMember"
+                    :batch-list="batchList">
                     <template slot="batch" slot-scope="item">
                         <slot name="batch" :item="item.item"></slot>
                     </template>
                 </app-batch>
                 <el-table
-                        ref="multipleTable"
-                        :data="list"
-                        border
-                        height="600"
-                        style="width: 100%;margin-bottom: 15px"
-                        @selection-change="handleSelectionChange"
-                        @sort-change="sortChange">
+                    ref="multipleTable"
+                    :data="list"
+                    border
+                    height="600"
+                    style="width: 100%;margin-bottom: 15px"
+                    @selection-change="handleSelectionChange"
+                    @sort-change="sortChange">
                     <el-table-column type="selection" align="center" width="40"></el-table-column>
                     <el-table-column prop="id" label="ID" width="120" :sortable="sign !== 'exchange' ? 'custom':false"></el-table-column>
                     <el-table-column v-if="!is_mch && sign !== 'exchange'" prop="sort" :width="sort_goods_id != id ? 150 : 100" label="排序"
-                                     sortable="false">
+                        sortable="false">
                         <template slot-scope="scope">
                             <div v-if="sort_goods_id != scope.row.id" flex="dir:left cross:center">
                                 <span>{{scope.row.sort}}</span>
@@ -119,36 +122,36 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                             </div>
                             <div style="display: flex;align-items: center" v-else>
                                 <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                          v-model="sort"
-                                          autocomplete="off"></el-input>
+                                    v-model="sort"
+                                    autocomplete="off"></el-input>
                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                           icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                    icon="el-icon-error"
+                                    circle @click="quit()"></el-button>
                                 <el-button class="change-success" type="text"
-                                           style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                           icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                    style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                    icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                 </el-button>
                             </div>
                         </template>
                     </el-table-column>
                     <el-table-column v-else-if="is_mch && sign !== 'exchange'" prop="mchGoods.sort" :width="sort_goods_id != id ? 150 : 100" label="排序"
-                                     sortable="false">
+                        sortable="false">
                         <template slot-scope="scope">
                             <div v-if="sort_goods_id != scope.row.id" flex="dir:left cross:center">
                                 <span>{{scope.row.mchGoods.sort}}</span>
                                 <img class="edit-sort-img" @click="editSort(scope.row)"
-                                     src="statics/img/mall/order/edit.png" alt="">
+                                    src="statics/img/mall/order/edit.png" alt="">
                             </div>
                             <div style="display: flex;align-items: center" v-else>
                                 <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                          v-model="sort"
-                                          autocomplete="off"></el-input>
+                                    v-model="sort"
+                                    autocomplete="off"></el-input>
                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                           icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                    icon="el-icon-error"
+                                    circle @click="quit()"></el-button>
                                 <el-button class="change-success" type="text"
-                                           style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                           icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                    style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                    icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                 </el-button>
                             </div>
                         </template>
@@ -156,9 +159,9 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                     <slot name="column-col-first"></slot>
                     <el-table-column v-if="sign !== 'exchange'" width="90" label="分类">
                         <template slot-scope="scope">
-                            <div class="goods-cat"  v-if="!is_mch">
+                            <div class="goods-cat" v-if="!is_mch">
                                 <el-tag v-if="scope.row.cats && scope.row.cats.length > 0"
-                                        size="mini">
+                                    size="mini">
                                     {{scope.row.cats[0].name}}
                                 </el-tag>
                                 <el-tooltip v-if="scope.row.cats && scope.row.cats.length > 1" placement="top">
@@ -168,14 +171,14 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                                     <span>...</span>
                                 </el-tooltip>
                             </div>
-                            <div class="goods-cat" v-if="is_mch" >
+                            <div class="goods-cat" v-if="is_mch">
                                 <el-tag v-if="scope.row.mchCats.length > 0" size="mini">
                                     {{scope.row.mchCats[0].name}}
                                 </el-tag>
                                 <el-tooltip v-if="scope.row.mchCats.length > 1" placement="top" effect="light">
                                     <div slot="content">
                                         <el-tag style="margin-right: 5px" size="mini"
-                                                v-for="item in scope.row.mchCats" :key="item.id">
+                                            v-for="item in scope.row.mchCats" :key="item.id">
                                             {{item.name}}
                                         </el-tag>
                                     </div>
@@ -197,8 +200,8 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                                     <div v-if="goodsId != scope.row.id" flex="dir:left" style="overflow:hidden;">
                                         <div style="position: absolute;width: 250px;height: 50px;overflow: hidden" flex="dir:left">
                                             <el-tooltip class="item"
-                                                        effect="dark"
-                                                        placement="top">
+                                                effect="dark"
+                                                placement="top">
                                                 <template slot="content">
                                                     <div style="width: 320px;" v-if="scope.row.goodsWarehouse.name.length < 30" flex="cross:center">{{scope.row.goodsWarehouse.name}}</div>
                                                     <div style="width: 320px;" v-else flex="cross:center">{{scope.row.goodsWarehouse.name}}</div>
@@ -207,29 +210,28 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                                                 <div v-line-clamp="2" v-else>{{scope.row.goodsWarehouse.name}}</div>
                                             </el-tooltip>
                                             <el-button v-if="is_edit_goods_name" style="padding: 0;margin-left: 5px;" type="text"
-                                                       @click="editGoodsName(scope.row)">
+                                                @click="editGoodsName(scope.row)">
                                                 <img src="statics/img/mall/order/edit.png" alt="">
                                             </el-button>
                                         </div>
                                     </div>
                                     <div style="display: flex;align-items: center" v-else>
                                         <el-input style="min-width: 70px"
-                                                  type="text"
-                                                  size="mini"
-                                                  class="change"
-                                                  v-model="goodsName"
-                                                  maxlength="100"
-                                                  show-word-limit
-                                                  autocomplete="off"
-                                        ></el-input>
+                                            type="text"
+                                            size="mini"
+                                            class="change"
+                                            v-model="goodsName"
+                                            maxlength="100"
+                                            show-word-limit
+                                            autocomplete="off"></el-input>
                                         <el-button class="change-quit" type="text"
-                                                   style="color: #F56C6C;padding: 0 5px"
-                                                   icon="el-icon-error"
-                                                   circle @click="quit()"></el-button>
+                                            style="color: #F56C6C;padding: 0 5px"
+                                            icon="el-icon-error"
+                                            circle @click="quit()"></el-button>
                                         <el-button class="change-success" type="text"
-                                                   style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                                   icon="el-icon-success" circle
-                                                   @click="changeGoodsName(scope.row)">
+                                            style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                            icon="el-icon-success" circle
+                                            @click="changeGoodsName(scope.row)">
                                         </el-button>
                                     </div>
                                 </div>
@@ -252,8 +254,8 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                         <template slot="header">
                             <div style="vertical-align: middle;">已出售量
                                 <el-tooltip class="item" effect="dark"
-                                            content="已出售量=实际销量+商品设置的已出售量，按实际销量排序"
-                                            placement="top">
+                                    content="已出售量=实际销量+商品设置的已出售量，按实际销量排序"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </div>
@@ -268,8 +270,8 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                         <template slot-scope="scope">
                             <div flex="main:center cross:center" style="height: 50px;">
                                 <el-button v-if="scope.row.mchGoods.status == 0 || scope.row.mchGoods.status == 3"
-                                           @click="applyStatus(scope.row.id)"
-                                           type="primary" size="mini">申请上架
+                                    @click="applyStatus(scope.row.id)"
+                                    type="primary" size="mini">申请上架
                                 </el-button>
                                 <div v-if="scope.row.mchGoods.status == 1">
                                     申请中
@@ -278,9 +280,9 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                                     已通过
                                 </div>
                                 <el-tooltip v-if="scope.row.mchGoods.status == 3 && scope.row.mchGoods.remark"
-                                            effect="dark"
-                                            :content="scope.row.mchGoods.remark"
-                                            placement="top">
+                                    effect="dark"
+                                    :content="scope.row.mchGoods.remark"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </div>
@@ -419,9 +421,8 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
             },
             tabs: {
                 type: Array,
-                default: function () {
-                    return [
-                        {
+                default: function() {
+                    return [{
                             name: '全部',
                             value: '-1'
                         },
@@ -445,7 +446,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
              * 具体参数看 app-batch 组件
              */
             batchList: Array,
-            isShowSvip: {// 批量设置超级会员卡是否显示
+            isShowSvip: { // 批量设置超级会员卡是否显示
                 type: Boolean,
                 default: true
             },
@@ -453,19 +454,19 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                 type: Boolean,
                 default: true
             },
-            isShowIntegral: {// 批量设置积分是否显示
+            isShowIntegral: { // 批量设置积分是否显示
                 type: Boolean,
                 default: true
             },
-            isShowBatchButton: {//批量设置按钮是否显示
+            isShowBatchButton: { //批量设置按钮是否显示
                 type: Boolean,
                 default: true
             },
-            isShowExportGoods: {//商品导出按钮
+            isShowExportGoods: { //商品导出按钮
                 type: Boolean,
                 default: false
             },
-            isShowUpdate: {//商品销量更新按钮,
+            isShowUpdate: { //商品销量更新按钮,
                 type: Boolean,
                 default: false
             },
@@ -476,7 +477,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
         },
         data() {
             return {
-                exchangeFields: ['id','name','price','cardGoods','goods_stock','sales','created_at','status'],
+                exchangeFields: ['id', 'name', 'price', 'cardGoods', 'goods_stock', 'sales', 'created_at', 'status'],
                 search: {
                     keyword: '',
                     status: '-1',
@@ -499,7 +500,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                 choose_list: [],
                 btnLoading: false,
                 sort: 0,
-                id: 0,// 应该无用了
+                id: 0, // 应该无用了
                 sort_goods_id: 0,
 
                 goodsId: 0,
@@ -529,7 +530,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
             if (getQuery('page') > 1) {
                 this.page = getQuery('page');
             }
-            this.placeholder = this.placeHolder ? this.placeHolder :'请输入'+this.text+'ID、货号或名称搜索'
+            this.placeholder = this.placeHolder ? this.placeHolder : '请输入' + this.text + 'ID、货号或名称搜索'
             // 搜索条件从缓存中获取
             let search = localStorage.getItem('GOODS_SEARCH');
             if (search) {
@@ -538,7 +539,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                 this.search.cats = newSearch.cats;
                 this.search.date_start = newSearch.date_start;
                 this.search.date_end = newSearch.date_end;
-                self.tabs.forEach(function (item) {
+                self.tabs.forEach(function(item) {
                     if (item.value == newSearch.status) {
                         self.search.status = newSearch.status;
                         self.newActiveName = newSearch.status;
@@ -579,7 +580,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
             handleSelectionChange(val) {
                 let self = this;
                 self.choose_list = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.choose_list.push(item.id);
                 })
             },
@@ -605,7 +606,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
                     self.pageCount = e.data.data.pagination.total_count;
                     self.pageSize = e.data.data.pagination.pageSize;
                     self.current_page = e.data.data.pagination.current_page;
-                    if(e.data.data.hide_function) {
+                    if (e.data.data.hide_function) {
                         self.hide_function = e.data.data.hide_function;
                     }
                 }).catch(e => {
@@ -630,7 +631,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
             destroy(row, index) {
                 let self = this;
                 let text = '删除该条数据, 是否继续?';
-                if(this.sign === 'exchange') {
+                if (this.sign === 'exchange') {
                     text = '确认删除此礼品卡？'
                 }
                 self.$confirm(text, '提示', {
@@ -825,4 +826,3 @@ Yii::$app->loadViewComponent('app-new-export-dialog');
         },
     });
 </script>
-

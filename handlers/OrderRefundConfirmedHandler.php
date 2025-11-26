@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -41,7 +42,7 @@ class OrderRefundConfirmedHandler extends HandlerBase
             $orderDetail = $event->order_refund->detail;
             $orderDetail->refund_status = 2;
             // 商家同意退款 销毁订单商品赠送的卡券
-            if (in_array($event->order_refund->type, [1,3]) && $event->order_refund->status == 2) {
+            if (in_array($event->order_refund->type, [1, 3]) && $event->order_refund->status == 2) {
                 $orderDetail->is_refund = 1;
                 if ($event->is_destroy_card) {
                     /* @var UserCard[] $userCards */
@@ -133,16 +134,16 @@ class OrderRefundConfirmedHandler extends HandlerBase
                     \Yii::error('订单过售后自动结束订单结束');
                 }
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('订单过售后自动结束订单异常');
             \Yii::error($exception->getMessage());
         }
     }
 
     /**
-    * 订单售后结束 自动确认收货
-    *
-    */
+     * 订单售后结束 自动确认收货
+     *
+     */
     private function confirmOrder($orderRefundId)
     {
         try {
@@ -190,7 +191,7 @@ class OrderRefundConfirmedHandler extends HandlerBase
                     \Yii::error('订单过售后自动确认收货结束');
                 }
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('订单过售后自动确认收货异常');
             \Yii::error($exception->getMessage());
         }

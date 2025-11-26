@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -37,7 +38,7 @@ class RechargeForm extends Model
                 }])
                 ->all();
 
-            $list = array_map(function($item) {
+            $list = array_map(function ($item) {
                 $member = [];
                 if ($item->member) {
                     $member = [
@@ -50,7 +51,7 @@ class RechargeForm extends Model
                 $coupons_num = 0;
                 if ($item['send_type'] & Recharge::R_COUPON) {
                     $send_coupon = \yii\helpers\BaseJson::decode($item['send_coupon'] ?: '{}');
-                    if(is_array($send_coupon)) {
+                    if (is_array($send_coupon)) {
                         foreach ($send_coupon as $i) {
                             $coupon = Coupon::find()->andWhere(['id' => $i['coupon_id']])->one();
                             $coupons_num += $i['send_num'];
@@ -63,7 +64,7 @@ class RechargeForm extends Model
                 $cards_num = 0;
                 if ($item['send_type'] & Recharge::R_CARD) {
                     $send_card = \yii\helpers\BaseJson::decode($item['send_card'] ?: '{}');
-                    if(is_array($send_card)) {     
+                    if (is_array($send_card)) {
                         foreach ($send_card as $i) {
                             $card = GoodsCards::find()->andWhere(['id' => $i['id']])->asArray()->one();
                             $cards_num += $i['num'];
@@ -86,7 +87,7 @@ class RechargeForm extends Model
                     'member' => $member
                 ];
             }, $list);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
@@ -94,7 +95,7 @@ class RechargeForm extends Model
                     'list' => $list
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -102,5 +103,4 @@ class RechargeForm extends Model
             ];
         }
     }
-
 }

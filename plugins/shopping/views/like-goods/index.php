@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -85,7 +86,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="listLoading" class="box-card" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <span>想买好物圈</span>
             <el-button style="float: right; margin: -5px 0" type="primary" size="small" @click="edit()">添加商品</el-button>
@@ -108,7 +109,7 @@
                         <div flex="box:first">
                             <div style="padding-right: 10px">
                                 <app-image mode="aspectFill"
-                                           :src="scope.row.goods.goodsWarehouse.cover_pic"></app-image>
+                                    :src="scope.row.goods.goodsWarehouse.cover_pic"></app-image>
                             </div>
                             <div>
                                 <!-- <el-tag size="mini" type="success">{{scope.row.plugin_name}}</el-tag> -->
@@ -123,7 +124,7 @@
                 <el-table-column prop="goods.price" label="售价"></el-table-column>
                 <el-table-column prop="like_user_count" label="想买人数"></el-table-column>
                 <el-table-column
-                        label="操作">
+                    label="操作">
                     <template slot-scope="scope">
                         <el-button @click="edit(scope.row.id)" type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -131,7 +132,7 @@
                             </el-tooltip>
                         </el-button>
                         <el-button v-if="scope.row.like_user_count == 0" @click="destroy(scope.row, scope.$index)"
-                                   type="text" circle size="mini">
+                            type="text" circle size="mini">
                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                 <img src="statics/img/mall/del.png" alt="">
                             </el-tooltip>
@@ -143,11 +144,11 @@
                 <div></div>
                 <div>
                     <el-pagination
-                            v-if="pageCount > 0"
-                            @current-change="pagination"
-                            background
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
+                        v-if="pageCount > 0"
+                        @current-change="pagination"
+                        background
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
                     </el-pagination>
                 </div>
             </div>

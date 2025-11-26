@@ -1,8 +1,8 @@
 <?php
 
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -84,7 +84,7 @@ class DiyCouponForm extends Model
                     'ucc.user_id' => $userId,
                     'ucc.template_id' => $template_id,
                 ])
-                        ->select('ucc.user_coupon_id');
+                ->select('ucc.user_coupon_id');
         }
         $receiveQuery = UserCoupon::find()->alias('uc')
             ->where(['uc.mall_id' => $mall_id, 'uc.is_delete' => 0, 'uc.user_id' => $userId])

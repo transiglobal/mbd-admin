@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @link:http://www.mgy.cn/
- * @copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * @link:https://www.transiglobal.com
+ * @copyright: Copyright (c) 2018 云南传米科技有限公司
  *
  * Created by PhpStorm.
  * User: 风哀伤
@@ -16,7 +17,7 @@
     }
 
     .table-body .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -30,13 +31,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -72,8 +73,8 @@
                 </el-input>
             </div>
             <el-table :data="list"
-                      border
-                      style="width: 100%;margin-bottom: 15px">
+                border
+                style="width: 100%;margin-bottom: 15px">
                 <el-table-column
                     prop="name"
                     label="规则名称">
@@ -117,7 +118,7 @@
                         :total="pagination.totalCount">
                     </el-pagination>
                 </div>
-            </div>            
+            </div>
         </div>
 
     </el-card>
@@ -137,14 +138,14 @@
                 pagination: null
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.load();
         },
         methods: {
             search() {
                 this.load();
             },
-            load(page){
+            load(page) {
                 let self = this;
                 this.listLoading = true;
                 this.list = [];
@@ -204,10 +205,10 @@
                     });
                 });
             },
-            pageChange(page){
+            pageChange(page) {
                 this.load(page);
             },
-            setStatus(param){
+            setStatus(param) {
                 for (let i in this.list) {
                     this.list[i].status = 0;
                 }
@@ -224,10 +225,8 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             }
         }
     });
 </script>
-

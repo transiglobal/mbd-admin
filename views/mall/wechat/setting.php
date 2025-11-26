@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 $baseUrl = Yii::$app->request->baseUrl;
@@ -17,6 +18,7 @@ $baseUrl = Yii::$app->request->baseUrl;
         margin-top: 12px;
         padding: 9px 25px;
     }
+
     .el-tabs__header {
         padding: 0 20px;
         height: 56px;
@@ -78,9 +80,9 @@ $baseUrl = Yii::$app->request->baseUrl;
                         </el-form-item>
                         <el-form-item v-if="is_third == 0" label="公众号appSecret" prop="appsecret">
                             <el-input @focus="hidden.appsecret = false"
-                                      v-if="hidden.appsecret"
-                                      readonly
-                                      placeholder="已隐藏内容，点击查看或编辑">
+                                v-if="hidden.appsecret"
+                                readonly
+                                placeholder="已隐藏内容，点击查看或编辑">
                             </el-input>
                             <el-input v-else v-model.trim="ruleForm.appsecret"></el-input>
                         </el-form-item>
@@ -124,12 +126,16 @@ $baseUrl = Yii::$app->request->baseUrl;
                     appsecret: '',
                 },
                 rules: {
-                    appid: [
-                        {required: true, message: '请输入appid', trigger: 'change'},
-                    ],
-                    appsecret: [
-                        {required: true, message: '请输入appsecret', trigger: 'change'},
-                    ]
+                    appid: [{
+                        required: true,
+                        message: '请输入appid',
+                        trigger: 'change'
+                    }, ],
+                    appsecret: [{
+                        required: true,
+                        message: '请输入appsecret',
+                        trigger: 'change'
+                    }, ]
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -138,7 +144,7 @@ $baseUrl = Yii::$app->request->baseUrl;
         methods: {
             // 授权弹窗
             auth() {
-                window.open('<?=$baseUrl?>/index.php?r=mall/wechat/authorizer');
+                window.open('<?= $baseUrl ?>/index.php?r=mall/wechat/authorizer');
                 this.$confirm('请在新窗口中完成微信公众号授权', '提示', {
                     confirmButtonText: '已成功授权',
                     cancelButtonText: '授权失败，重试',
@@ -149,8 +155,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         message: '已完成授权!'
                     });
                     this.getDetail();
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             store(formName) {
                 let self = this;
@@ -195,16 +200,16 @@ $baseUrl = Yii::$app->request->baseUrl;
                     self.cardLoading = false;
                     self.has_third_permission = e.data.data.has_third_permission;
                     self.third = e.data.data.third;
-                    if(!self.has_third_permission) {
+                    if (!self.has_third_permission) {
                         self.is_third = 0;
                     }
-                    if(self.third && self.has_third_permission) {
+                    if (self.third && self.has_third_permission) {
                         self.is_third = 1;
                     }
                     if (e.data.code == 0) {
                         self.ruleForm = e.data.data.detail;
                     } else {
-                        if(e.data.msg != '信息暂未配置') {
+                        if (e.data.msg != '信息暂未配置') {
                             self.$message.error(e.data.msg);
                         }
                         self.rules.appid[0].required = true;
@@ -214,7 +219,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
         }
     });

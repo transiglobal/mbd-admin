@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -95,14 +96,14 @@ class TellerGoodsListForm extends Model
                 ->page($pagination)
                 ->all();
 
-            $list = array_map(function($item) {
+            $list = array_map(function ($item) {
 
                 $goodsStock = 0;
                 $minPprice = 0;
                 foreach ($item->attr as $attr) {
                     $goodsStock += $attr->stock;
-                    $minPprice = $minPprice == 0 ? $attr->price : min($minPprice, $attr->price)
-;                }
+                    $minPprice = $minPprice == 0 ? $attr->price : min($minPprice, $attr->price);
+                }
 
                 return [
                     'id' => $item->id,
@@ -118,11 +119,11 @@ class TellerGoodsListForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
                 'data' => [
-                    'list'=> $list,
+                    'list' => $list,
                     'pagination' => $pagination
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
             return [
                 'code' => ApiCode::CODE_ERROR,

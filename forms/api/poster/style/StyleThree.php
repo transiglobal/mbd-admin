@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: xay
  */
 
@@ -31,13 +32,14 @@ class StyleThree extends StyleGrafika implements BaseStyle
     protected function getNickname(): StyleThree
     {
         $image_path = \Yii::$app->basePath . '/web/statics/img/mall/poster/icon/three-love.png';
-        array_push($this->poster_arr
-            , $this->setText('我看上了这款商品', 162, 46, 26, $this->color === '#000000' ? '#d9d9d9' : '#353535')
-            , $this->setText($this->defaultText['head_three_text'], 162, 82, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535')
-            , $this->setText('比心~', 162, 116, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535')
-            , $this->setImage($image_path, 24, 24, 230, 115)
-            , $this->setLine([24, 1052], [750 - 24, 1052], '#c9c9c9')
-            , $this->setText($this->defaultText['mark_three_text'], 318, 1182, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535')
+        array_push(
+            $this->poster_arr,
+            $this->setText('我看上了这款商品', 162, 46, 26, $this->color === '#000000' ? '#d9d9d9' : '#353535'),
+            $this->setText($this->defaultText['head_three_text'], 162, 82, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535'),
+            $this->setText('比心~', 162, 116, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535'),
+            $this->setImage($image_path, 24, 24, 230, 115),
+            $this->setLine([24, 1052], [750 - 24, 1052], '#c9c9c9'),
+            $this->setText($this->defaultText['mark_three_text'], 318, 1182, 28, $this->color === '#000000' ? '#d9d9d9' : '#353535')
         );
         return $this;
     }
@@ -52,8 +54,9 @@ class StyleThree extends StyleGrafika implements BaseStyle
         $g_width = $g[2] - $g[0];
         $goods['left'] = (750 - $g_width) / 2;
 
-        array_push($this->poster_arr
-            , $goods
+        array_push(
+            $this->poster_arr,
+            $goods
         );
         return $this;
     }
@@ -61,9 +64,10 @@ class StyleThree extends StyleGrafika implements BaseStyle
 
     protected function getDrawing(): StyleThree
     {
-        array_push($this->poster_arr
-            , $this->setImage(self::head($this), 97, 97, 35, 40)
-            , $this->setImage($this->takeQrcode($this), 230, 230, 50, 1080)
+        array_push(
+            $this->poster_arr,
+            $this->setImage(self::head($this), 97, 97, 35, 40),
+            $this->setImage($this->takeQrcode($this), 230, 230, 50, 1080)
         );
         return $this;
     }

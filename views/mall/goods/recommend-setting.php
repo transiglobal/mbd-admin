@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -129,7 +130,8 @@
     }
 
     .mobile-box .show-box {
-        height: calc(667px - 20px);;
+        height: calc(667px - 20px);
+        ;
         width: 375px;
         overflow: auto;
         font-size: 12px;
@@ -197,7 +199,7 @@
 
 <div id="app" v-cloak>
     <el-card v-loading="loading" v-if="is_show" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;" shadow="never">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;" shadow="never">
         <el-form @submit.native.prevent ref="form" :model="form" label-width="150px" size="small">
             <el-tabs v-model="activeName">
                 <el-tab-pane label="推荐设置" name="first"></el-tab-pane>
@@ -212,41 +214,41 @@
                         <el-col :span="12">
                             <el-form-item label="推荐商品状态">
                                 <el-switch :active-value="1" :inactive-value="0"
-                                           v-model="form[item.key].is_recommend_status"></el-switch>
+                                    v-model="form[item.key].is_recommend_status"></el-switch>
                             </el-form-item>
                             <template v-if="form[item.key].is_recommend_status">
-                            <el-form-item v-if="item.type == 2" label="自定义推荐商品">
-                                <el-switch :active-value="1" :inactive-value="0"
-                                           v-model="form[item.key].is_custom"></el-switch>
-                                <span>{{form[item.key].is_custom ? "最多添加20件商品" : "按商品列表排序显示前10件商品"}}</span>
-                                <div v-if="form[item.key].is_custom">
-                                    <draggable v-model="form[item.key].goods_list" flex class="goods-list">
-                                        <div class="goods-item"
-                                             v-for="(goods,goodsIndex) in form[item.key].goods_list">
-                                            <el-tooltip effect="dark" content="移除商品" placement="top">
-                                                <el-button @click="deleteGoods(goodsIndex, item.key)" circle
-                                                           class="goods-delete" type="danger"
-                                                           icon="el-icon-close"></el-button>
+                                <el-form-item v-if="item.type == 2" label="自定义推荐商品">
+                                    <el-switch :active-value="1" :inactive-value="0"
+                                        v-model="form[item.key].is_custom"></el-switch>
+                                    <span>{{form[item.key].is_custom ? "最多添加20件商品" : "按商品列表排序显示前10件商品"}}</span>
+                                    <div v-if="form[item.key].is_custom">
+                                        <draggable v-model="form[item.key].goods_list" flex class="goods-list">
+                                            <div class="goods-item"
+                                                v-for="(goods,goodsIndex) in form[item.key].goods_list">
+                                                <el-tooltip effect="dark" content="移除商品" placement="top">
+                                                    <el-button @click="deleteGoods(goodsIndex, item.key)" circle
+                                                        class="goods-delete" type="danger"
+                                                        icon="el-icon-close"></el-button>
+                                                </el-tooltip>
+                                                <div class="goods-pic"
+                                                    :style="'background-image:url('+goods.cover_pic+')'"></div>
+                                            </div>
+                                        </draggable>
+                                        <div v-if="form[item.key].goods_list.length < goodsDialog.max"
+                                            class="goods-add">
+                                            <el-tooltip effect="dark" content="添加商品" placement="top">
+                                                <el-button @click="showGoodsDialog(item.key)"
+                                                    icon="el-icon-plus"></el-button>
                                             </el-tooltip>
-                                            <div class="goods-pic"
-                                                 :style="'background-image:url('+goods.cover_pic+')'"></div>
                                         </div>
-                                    </draggable>
-                                    <div v-if="form[item.key].goods_list.length < goodsDialog.max"
-                                         class="goods-add">
-                                        <el-tooltip effect="dark" content="添加商品" placement="top">
-                                            <el-button @click="showGoodsDialog(item.key)"
-                                                       icon="el-icon-plus"></el-button>
-                                        </el-tooltip>
                                     </div>
-                                </div>
-                            </el-form-item>
-                            <el-form-item label="推荐商品显示数量" v-else>
-                                <el-input v-model="form[item.key].goods_num" type="number"
-                                          oninput="this.value = this.value.replace(/[^0-9]/g, '');">
-                                    <template slot="append">个</template>
-                                </el-input>
-                            </el-form-item>
+                                </el-form-item>
+                                <el-form-item label="推荐商品显示数量" v-else>
+                                    <el-input v-model="form[item.key].goods_num" type="number"
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                                        <template slot="append">个</template>
+                                    </el-input>
+                                </el-form-item>
                             </template>
                         </el-col>
                     </el-row>
@@ -265,18 +267,18 @@
                             <div style="height: 1px;width: 25px;background: #888888"></div>
                             <div style="padding-left: 12px">
                                 <app-image style="height: 12px;width: 12px"
-                                           :src="form.comment_style.pic_url"></app-image>
+                                    :src="form.comment_style.pic_url"></app-image>
                             </div>
                             <div style="font-size: 11px;padding-left: 6px;padding-right: 12px"
-                                 :style="{color:form.comment_style.text_color }">{{form.comment_style.text}}
+                                :style="{color:form.comment_style.text_color }">{{form.comment_style.text}}
                             </div>
                             <div style="height: 1px;width: 25px;background: #888888"></div>
                         </div>
                         <!-- 商品 -->
                         <div flex="main:center">
                             <app-image
-                                       :src="`statics/img/mall/goods/recommend/style${form.comment_style.list_style}.png`"
-                                       style="width: 353px;height: 317px"></app-image>
+                                :src="`statics/img/mall/goods/recommend/style${form.comment_style.list_style}.png`"
+                                style="width: 353px;height: 317px"></app-image>
                         </div>
                     </div>
                 </div>
@@ -284,47 +286,47 @@
                     <div style="background: #FFFFFF;padding: 40px 0">
                         <el-form-item label="图标" prop="pic_url">
                             <app-attachment style="margin-bottom:10px" :multiple="false" :max="1"
-                                            @selected="selectPicUrl">
+                                @selected="selectPicUrl">
                                 <el-tooltip effect="dark"
-                                            content="建议尺寸:24 * 24"
-                                            placement="top">
+                                    content="建议尺寸:24 * 24"
+                                    placement="top">
                                     <el-button size="mini">选择图标</el-button>
                                 </el-tooltip>
                             </app-attachment>
                             <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
                                 <app-attachment :multiple="false" :max="1"
-                                                @selected="selectPicUrl">
+                                    @selected="selectPicUrl">
                                     <app-image mode="aspectFill"
-                                               width="80px"
-                                               height='80px'
-                                               :src="form.comment_style.pic_url">
+                                        width="80px"
+                                        height='80px'
+                                        :src="form.comment_style.pic_url">
                                     </app-image>
                                 </app-attachment>
                                 <el-button v-if="form.comment_style.pic_url" class="del-btn"
-                                           size="mini" type="danger" icon="el-icon-close"
-                                           circle
-                                           @click="removePicUrl"></el-button>
+                                    size="mini" type="danger" icon="el-icon-close"
+                                    circle
+                                    @click="removePicUrl"></el-button>
                             </div>
                             <el-button size="mini" @click="resetImg('pic_url')" class="reset" type="primary">恢复默认
                             </el-button>
                         </el-form-item>
                         <el-form-item label="文字" prop="text">
                             <el-input size="small" style="width: 400px" v-model="form.comment_style.text" maxlength="20"
-                                      show-word-limit></el-input>
+                                show-word-limit></el-input>
                         </el-form-item>
                         <el-form-item label="文字颜色" prop="text_color">
                             <div flex="dir:left cross:center">
                                 <el-color-picker
-                                        @change="(row) => {row == null ? form.comment_style.text_color = '#999999' : ''}"
-                                        size="small"
-                                        v-model="form.comment_style.text_color"></el-color-picker>
+                                    @change="(row) => {row == null ? form.comment_style.text_color = '#999999' : ''}"
+                                    size="small"
+                                    v-model="form.comment_style.text_color"></el-color-picker>
                                 <el-input size="small" style="width: 80px;margin-left: 5px;"
-                                          v-model="form.comment_style.text_color"></el-input>
+                                    v-model="form.comment_style.text_color"></el-input>
                             </div>
                         </el-form-item>
                         <el-form-item label="列表样式" prop="list_style">
                             <el-radio v-for="(item, index) in list_style" :key="index"
-                                      v-model="form.comment_style.list_style" :label="item.key">{{item.name}}</el-radio>
+                                v-model="form.comment_style.list_style" :label="item.key">{{item.name}}</el-radio>
                         </el-form-item>
                     </div>
                     <div slot="footer" class="dialog-footer" style="margin-top: 12px">
@@ -340,8 +342,8 @@
             <el-form-item>
                 <div class="input-item">
                     <el-input @clear="toSearch" clearable @keyup.enter.native="toSearch" size="small"
-                              placeholder="请输入商品ID/名称搜索"
-                              v-model="search.keyword">
+                        placeholder="请输入商品ID/名称搜索"
+                        v-model="search.keyword">
                         <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
                     </el-input>
                 </div>
@@ -354,13 +356,13 @@
         </el-table>
         <div style="text-align: center; margin-top: 15px;">
             <el-pagination
-                    v-if="goodsDialog.pagination"
-                    style="display: inline-block"
-                    background
-                    @current-change="goodsDialogPageChange"
-                    layout="prev, pager, next, jumper"
-                    :page-size.sync="goodsDialog.pagination.pageSize"
-                    :total="goodsDialog.pagination.totalCount">
+                v-if="goodsDialog.pagination"
+                style="display: inline-block"
+                background
+                @current-change="goodsDialogPageChange"
+                layout="prev, pager, next, jumper"
+                :page-size.sync="goodsDialog.pagination.pageSize"
+                :total="goodsDialog.pagination.totalCount">
             </el-pagination>
         </div>
         <div slot="footer">
@@ -400,7 +402,7 @@
                     list: null,
                     index: null,
                     selectedList: null,
-                    max: 20,//添加商品最大数量
+                    max: 20, //添加商品最大数量
                 },
                 loading: false,
                 is_show: false,
@@ -409,8 +411,7 @@
                     keyword: '',
                 },
                 activeName: 'second',
-                list: [
-                    {
+                list: [{
                         key: 'goods',
                         name: '商品详情页推荐设置',
                         type: 1
@@ -431,8 +432,7 @@
                         type: 2
                     },
                 ],
-                list_style: [
-                    {
+                list_style: [{
                         key: '-1',
                         name: '列表模式',
                         icon: 'statics/img/mall/goods/recommend/style-1.png'

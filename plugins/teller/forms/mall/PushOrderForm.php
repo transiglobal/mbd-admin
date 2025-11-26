@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2020 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2020 云南传米科技有限公司
  * author: wxf
  */
 
@@ -85,11 +86,11 @@ class PushOrderForm extends Model
                     $query->andWhere(['cashier_id' => $cashierIds]);
                 } else {
                     $salesIds = TellerSales::find()->andWhere([
-                        'mall_id' => \Yii::$app->mall->id, 
+                        'mall_id' => \Yii::$app->mall->id,
                         'store_id' => $this->store_id
                     ])->select('id');
                     $query->andWhere(['sales_id' => $salesIds]);
-                }                
+                }
             }
 
             if ($this->start_date && $this->end_date) {
@@ -213,7 +214,7 @@ class PushOrderForm extends Model
                             ['re_order_id' => $reOrderIds]
                         ]);
                         break;
-                    
+
                     default:
                         # code...
                         break;
@@ -254,7 +255,7 @@ class PushOrderForm extends Model
                 ->page($pagination, 20, $this->page)
                 ->all();
 
-            $list = array_map(function($pushOrder) {
+            $list = array_map(function ($pushOrder) {
                 $data = [
                     'id' => $pushOrder->id,
                     'status' => $pushOrder->status == 'pending' ? '未完成' : '已完成',
@@ -297,7 +298,7 @@ class PushOrderForm extends Model
                     'pagination' => $pagination,
                 ],
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

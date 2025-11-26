@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -65,16 +66,16 @@ class VideoNumberEditForm extends Model
                 $content = (new CommonStyle())->getStyle($this->videoNumberSetting['video_number_template_list'][0]['id'], $this->goodsSetting);
 
                 $postData = [
-                    "articles"=> [
+                    "articles" => [
                         [
-                            "title"=> $this->goodsSetting['app_share_title'],
-                            "thumb_media_id"=> $this->goodsSetting['app_share_pic'],
-                            "author"=> \Yii::$app->user->identity->nickname,
-                            "show_cover_pic"=> 0,
-                            "content"=> $content,
-                            "content_source_url"=> '',
-                            "need_open_comment"=>0,
-                            "only_fans_can_comment"=>0
+                            "title" => $this->goodsSetting['app_share_title'],
+                            "thumb_media_id" => $this->goodsSetting['app_share_pic'],
+                            "author" => \Yii::$app->user->identity->nickname,
+                            "show_cover_pic" => 0,
+                            "content" => $content,
+                            "content_source_url" => '',
+                            "need_open_comment" => 0,
+                            "only_fans_can_comment" => 0
                         ]
                     ]
                 ];
@@ -111,8 +112,7 @@ class VideoNumberEditForm extends Model
                     'media_id' => $res['media_id'],
                 ]
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::warning('视频号操作异常');
             \Yii::warning($exception);
             return [
@@ -141,7 +141,7 @@ class VideoNumberEditForm extends Model
         if ($setting['is_video_number_member']) {
             $share = Share::find()->andWhere([
                 'mall_id' => \Yii::$app->mall->id,
-                'user_id' => \Yii::$app->user->id, 
+                'user_id' => \Yii::$app->user->id,
                 'is_delete' => 0
             ])->one();
 
@@ -168,16 +168,16 @@ class VideoNumberEditForm extends Model
     {
         $api = "https://api.weixin.qq.com/cgi-bin/message/mass/send?access_token={$this->accessToken}";
 
-        $postData= [
-           "touser"=>[
-              $this->videoNumberSetting['video_number_user_1'],
-              $this->videoNumberSetting['video_number_user_2']
-           ],
-           "mpnews"=>[
-              "media_id"=> $mediaId
-           ],
-            "msgtype"=>"mpnews",
-            "send_ignore_reprint"=>0,
+        $postData = [
+            "touser" => [
+                $this->videoNumberSetting['video_number_user_1'],
+                $this->videoNumberSetting['video_number_user_2']
+            ],
+            "mpnews" => [
+                "media_id" => $mediaId
+            ],
+            "msgtype" => "mpnews",
+            "send_ignore_reprint" => 0,
         ];
 
         $res = CommonVideoNumber::post($api, $postData);
@@ -307,7 +307,6 @@ class VideoNumberEditForm extends Model
             } else {
                 $pageUrl = '';
             }
-
         } catch (\Exception $exception) {
             $pageUrl = '';
         }
@@ -331,7 +330,7 @@ class VideoNumberEditForm extends Model
             $setting->mall_id = \Yii::$app->mall->id;
             $setting->type = $type;
             $setting->key = $md5;
-            $setting->value =$mediaId;
+            $setting->value = $mediaId;
             $setting->save();
         }
 
@@ -355,9 +354,8 @@ class VideoNumberEditForm extends Model
             $setting->mall_id = \Yii::$app->mall->id;
             $setting->type = $type;
             $setting->key = $md5;
-            $setting->url =$returnUrl;
+            $setting->url = $returnUrl;
             $setting->save();
-
         }
 
         return $setting->url;
@@ -388,8 +386,8 @@ class VideoNumberEditForm extends Model
             if (isset($extraAttributes['event_result']['ArticleUrlResult']['ResultList']['item']['ArticleUrl'])) {
                 $url = $extraAttributes['event_result']['ArticleUrlResult']['ResultList']['item']['ArticleUrl'];
 
-                if(strpos($url,'https') === false){ 
-                    $url = str_replace("http","https",$url);
+                if (strpos($url, 'https') === false) {
+                    $url = str_replace("http", "https", $url);
                 }
             }
 
@@ -400,8 +398,7 @@ class VideoNumberEditForm extends Model
                     'url' => $url
                 ]
             ];
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage()

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: wxf
  */
 
@@ -20,13 +21,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -61,10 +62,11 @@
     }
 
     .table-info .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
+
     .like-a {
         color: #3399ff;
         cursor: pointer;
@@ -75,7 +77,7 @@
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/exchange/mall/card-goods/index'})">礼品卡</span>
+                        @click="$navigate({r:'plugin/exchange/mall/card-goods/index'})">礼品卡</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>出售记录</el-breadcrumb-item>
             </el-breadcrumb>
@@ -83,13 +85,13 @@
         <div class="table-body">
             <div flex="wrap:wrap cross:center" style="margin-bottom: 30px;">
                 <div class="input-item">
-                    <el-input style="width: 360px" size="small" v-model="search.keyword" placeholder="请输入搜索内容"  clearable
-                              @clear="toSearch"
-                              @keyup.enter.native="toSearch">
+                    <el-input style="width: 360px" size="small" v-model="search.keyword" placeholder="请输入搜索内容" clearable
+                        @clear="toSearch"
+                        @keyup.enter.native="toSearch">
                         <el-select style="width: 100px" slot="prepend" v-model="search.keyword_1">
                             <el-option v-for="item in selectList" :key="item.value"
-                                       :label="item.name"
-                                       :value="item.value">
+                                :label="item.name"
+                                :value="item.value">
                             </el-option>
                         </el-select>
                         <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
@@ -122,14 +124,14 @@
                         <div class="like-a" @click="toOrder(scope.row)">{{scope.row.order_no}}</div>
                     </template>
                 </el-table-column>
-                <el-table-column prop="user_id"  width="80" label="用户ID"></el-table-column>
+                <el-table-column prop="user_id" width="80" label="用户ID"></el-table-column>
                 <el-table-column prop="nickname" label="下单用户">
                     <template slot-scope="scope">
                         <div flex="dir:left cross:center">
                             <app-image mode="aspectFill" style="margin-right: 8px;flex-shrink: 0" :src="scope.row.avatar"></app-image>
                             <div>
                                 <div>{{scope.row.nickname}}</div>
-                                <img :src="scope.row.platform_icon" height="24" width="24" alt=""/>
+                                <img :src="scope.row.platform_icon" height="24" width="24" alt="" />
                             </div>
                         </div>
                     </template>
@@ -149,11 +151,11 @@
             <div flex="main:right cross:center" style="margin-top: 20px;">
                 <div v-if="pagination.page_count > 0">
                     <el-pagination
-                            @current-change="changePage"
-                            background
-                            :current-page="pagination.current_page"
-                            layout="prev, pager, next, jumper"
-                            :page-count="pagination.page_count">
+                        @current-change="changePage"
+                        background
+                        :current-page="pagination.current_page"
+                        layout="prev, pager, next, jumper"
+                        :page-count="pagination.page_count">
                     </el-pagination>
                 </div>
             </div>
@@ -180,11 +182,22 @@
                     'msg',
                 ],
                 list: [],
-                selectList: [
-                    {value: '4', name: '用户ID'},
-                    {value: '2', name: '用户昵称'},
-                    {value: '1', name: '订单号'},
-                    {value: '8', name: '兑换码库'}
+                selectList: [{
+                        value: '4',
+                        name: '用户ID'
+                    },
+                    {
+                        value: '2',
+                        name: '用户昵称'
+                    },
+                    {
+                        value: '1',
+                        name: '订单号'
+                    },
+                    {
+                        value: '8',
+                        name: '兑换码库'
+                    }
                 ],
                 pagination: {
                     page_count: 0
@@ -209,7 +222,7 @@
                 this.$navigate({
                     r: 'mall/order/detail',
                     order_id: row.order_id
-                },true);
+                }, true);
             },
             changePage(page) {
                 this.search.page = page;

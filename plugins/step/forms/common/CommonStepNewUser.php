@@ -1,7 +1,8 @@
 <?php
+
 /**
- * link: http://www.mgy.cn/
- * copyright: Copyright (c) 2018 云南蘑菇云科技有限公司
+ * link: https://www.transiglobal.com
+ * copyright: Copyright (c) 2018 云南传米科技有限公司
  * author: xay
  */
 
@@ -26,7 +27,7 @@ class CommonStepNewUser extends Model
         if (!$this->validate()) {
             throw new \Exception($this->getErrorMsg());
         }
-        
+
         $t = \Yii::$app->db->beginTransaction();
         $model = new StepUser();
         if ($this->parent_id) {
@@ -41,7 +42,7 @@ class CommonStepNewUser extends Model
                 $parent->ratio = $parent->ratio + $invite_ratio;
                 $parent->save();
 
-                $model->invite_ratio = $invite_ratio ? : 0;
+                $model->invite_ratio = $invite_ratio ?: 0;
                 $model->parent_id = $parent->id;
             }
         }
@@ -54,7 +55,7 @@ class CommonStepNewUser extends Model
             throw new \Exception($this->getErrorMsg($model));
         }
 
-        $query = StepUser::find()->where(['mall_id' => \Yii::$app->mall->id,'user_id' => \Yii::$app->user->id,'is_delete' => 0]);
+        $query = StepUser::find()->where(['mall_id' => \Yii::$app->mall->id, 'user_id' => \Yii::$app->user->id, 'is_delete' => 0]);
         $count = $query->count();
         if ($count > 1) {
             $t->rollBack();
