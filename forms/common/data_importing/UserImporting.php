@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/9
  * Time: 17:28
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\data_importing;
@@ -214,8 +215,16 @@ class UserImporting extends BaseImporting
 
     private function checkData($datum)
     {
-        $required = ['access_token', 'auth_key', 'username', 'nickname', 'password', 'avatar_url',
-            'wechat_open_id', 'platform'];
+        $required = [
+            'access_token',
+            'auth_key',
+            'username',
+            'nickname',
+            'password',
+            'avatar_url',
+            'wechat_open_id',
+            'platform'
+        ];
         foreach ($required as $item) {
             if (!isset($datum[$item])) {
                 return false;

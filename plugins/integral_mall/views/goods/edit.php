@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -13,32 +14,32 @@ Yii::$app->loadViewComponent('app-goods');
     <div class="header-box">
         <el-breadcrumb separator="/">
             <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                      @click="$navigate({r:'plugin/integral_mall/mall/goods/index'})">商品管理</span></el-breadcrumb-item>
+                    @click="$navigate({r:'plugin/integral_mall/mall/goods/index'})">商品管理</span></el-breadcrumb-item>
             <el-breadcrumb-item v-if="form.id>0">编辑商品</el-breadcrumb-item>
             <el-breadcrumb-item v-else>添加商品</el-breadcrumb-item>
         </el-breadcrumb>
     </div>
     <app-goods
-            ref="appGoods"
-            :is_member="0"
-            :is_attr="1"
-            :is_show="0"
-            :is_info="0"
-            :is_detail="0"
-            :is_forehead_integral="0"
-            :form="form"
-            :rule="rule"
-            :is_cats="0"
-            sign="integral_mall"
-            :no_price="0"
-            :is_display_setting="0"
-            :extra_attr_require="extra_attr_require"
-            url="plugin/integral_mall/mall/goods/edit"
-            :preview-info="previewInfo"
-            @handle-preview="handlePreview"
-            @goods-success="childrenGoods"
-            get_goods_url="plugin/integral_mall/mall/goods/edit"
-            referrer="plugin/integral_mall/mall/goods/index">
+        ref="appGoods"
+        :is_member="0"
+        :is_attr="1"
+        :is_show="0"
+        :is_info="0"
+        :is_detail="0"
+        :is_forehead_integral="0"
+        :form="form"
+        :rule="rule"
+        :is_cats="0"
+        sign="integral_mall"
+        :no_price="0"
+        :is_display_setting="0"
+        :extra_attr_require="extra_attr_require"
+        url="plugin/integral_mall/mall/goods/edit"
+        :preview-info="previewInfo"
+        @handle-preview="handlePreview"
+        @goods-success="childrenGoods"
+        get_goods_url="plugin/integral_mall/mall/goods/edit"
+        referrer="plugin/integral_mall/mall/goods/index">
         <!-- 显示设置 -->
         <template slot="before_attr">
             <el-card shadow="never" class="mt-24">
@@ -49,11 +50,11 @@ Yii::$app->loadViewComponent('app-goods');
                     <el-col :xl="12" :lg="16">
                         <el-form-item label="放置首页">
                             <el-tooltip class="item" effect="dark" content="开启后,商品会在积分商城首页展示"
-                                        placement="top">
+                                placement="top">
                                 <el-switch
-                                        :active-value="1"
-                                        :inactive-value="0"
-                                        v-model="form.is_home">
+                                    :active-value="1"
+                                    :inactive-value="0"
+                                    v-model="form.is_home">
                                 </el-switch>
                             </el-tooltip>
                         </el-form-item>
@@ -64,19 +65,19 @@ Yii::$app->loadViewComponent('app-goods');
 
         <template slot="before_price">
             <!-- 兑换价格 -->
-            <el-form-item label="兑换价格" prop="price" >
+            <el-form-item label="兑换价格" prop="price">
                 <el-input type="number"
-                          oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                          v-model="form.price">
+                    oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                    v-model="form.price">
                     <template slot="append">元</template>
                 </el-input>
             </el-form-item>
 
             <!-- 兑换积分 -->
-            <el-form-item label="兑换积分" prop="integral_num" >
+            <el-form-item label="兑换积分" prop="integral_num">
                 <el-input type="number"
-                          oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                          v-model="form.integral_num">
+                    oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                    v-model="form.integral_num">
                     <template slot="append">分</template>
                 </el-input>
             </el-form-item>
@@ -119,12 +120,16 @@ Yii::$app->loadViewComponent('app-goods');
                 },
 
                 rule: {
-                    integral_num: [
-                        {required: true, message: '请输入兑换积分', trigger: 'change'},
-                    ],
-                    price: [
-                        {required: true, message: '请输入兑换价格', trigger: 'change'},
-                    ],
+                    integral_num: [{
+                        required: true,
+                        message: '请输入兑换积分',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请输入兑换价格',
+                        trigger: 'change'
+                    }, ],
                 },
                 extra_attr_require: ['integral_num'],
                 form: {

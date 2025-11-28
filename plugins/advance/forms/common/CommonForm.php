@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/6
@@ -29,7 +30,7 @@ class CommonForm extends Model
         $start = strtotime($advanceGoods['start_prepayment_at']);
         $end = strtotime($advanceGoods['end_prepayment_at']);
         if ($advanceGoods['pay_limit'] != -1) {
-            $payTime = $end + $advanceGoods['pay_limit']*24*60*60;
+            $payTime = $end + $advanceGoods['pay_limit'] * 24 * 60 * 60;
         } else {
             $payTime = -1;
         }
@@ -37,7 +38,7 @@ class CommonForm extends Model
             return 1;
         } elseif ($now >= $start && $now < $end) {
             return 2;
-        } elseif ($payTime == -1 || $payTime >= $now ) {
+        } elseif ($payTime == -1 || $payTime >= $now) {
             return 3;
         } else {
             return 4;

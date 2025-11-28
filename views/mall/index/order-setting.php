@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/12/18
  * Time: 3:19 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $permission = Yii::$app->branch->childPermission(Yii::$app->mall->user->adminInfo);
 $is_pond = array_search('pond', $permission) !== false;
@@ -75,6 +76,7 @@ Yii::$app->loadViewComponent('app-hotspot');
             height: 100%;
             margin-bottom: auto;
         }
+
         .mobile-framework .active .diy-component-preview {
             border: 2px dashed #409EFF;
             left: -2px;
@@ -138,13 +140,20 @@ Yii::$app->loadViewComponent('app-hotspot');
         min-width: 800px;
     }
 
-    #ggg div, span {
-        -webkit-touch-callout: none; /* iOS Safari */
-        -webkit-user-select: none; /* Chrome/Safari/Opera */
-        -khtml-user-select: none; /* Konqueror */
-        -moz-user-select: none; /* Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-        user-select: none; /* Non-prefixed version, currently */
+    #ggg div,
+    span {
+        -webkit-touch-callout: none;
+        /* iOS Safari */
+        -webkit-user-select: none;
+        /* Chrome/Safari/Opera */
+        -khtml-user-select: none;
+        /* Konqueror */
+        -moz-user-select: none;
+        /* Firefox */
+        -ms-user-select: none;
+        /* Internet Explorer/Edge */
+        user-select: none;
+        /* Non-prefixed version, currently */
     }
 </style>
 <style>
@@ -243,7 +252,7 @@ Yii::$app->loadViewComponent('app-hotspot');
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div slot="header">
             <span>订单设置</span>
         </div>
@@ -254,7 +263,7 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <template slot='label'>
                         <span>未支付订单超时时间</span>
                         <el-tooltip effect="dark" content="注意：如设置为0分，则未支付订单将不会被取消，不能超过999999"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -266,12 +275,12 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <template slot='label'>
                         <span>自动确认收货时间</span>
                         <el-tooltip effect="dark" content="从发货到自动确认收货的时间，不能超过30"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-input style="width: 150px;" v-model="ruleForm.setting.delivery_time"
-                              type="number">
+                        type="number">
                         <template slot="append">天</template>
                     </el-input>
                 </el-form-item>
@@ -279,14 +288,14 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <template slot='label'>
                         <span>售后时间</span>
                         <el-tooltip effect="dark" placement="top">
-                            <div slot="content">可以申请售后的时间<br/>
+                            <div slot="content">可以申请售后的时间<br />
                                 注意：分销订单中的已完成订单，只有订单已确认收货，并且时间超过设置的售后天数之后才计入其中！不能超过30
                             </div>
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
                     <el-input style="width: 150px;" v-model="ruleForm.setting.after_sale_time"
-                              type="number">
+                        type="number">
                         <template slot="append">天</template>
                     </el-input>
                 </el-form-item>
@@ -294,7 +303,7 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <template slot='label'>
                         <span>支付方式</span>
                         <el-tooltip effect="dark" content="若都不勾选，默认选中线上支付"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -308,7 +317,7 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <template slot='label'>
                         <span>发货方式</span>
                         <el-tooltip effect="dark" content="需添加门店，到店自提方可生效"
-                                    placement="top">
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -328,9 +337,8 @@ Yii::$app->loadViewComponent('app-hotspot');
                         </el-checkbox-group>
                         <div style="color: #CCCCCC;">注：手机端显示排序（<span v-for="(item, index) in send_type_list" :key="index">{{index + 1}}.{{item}} </span>）</div>
                         <el-dialog
-                                :visible.sync="send_type_dialogVisible"
-                                width="30%"
-                        >
+                            :visible.sync="send_type_dialogVisible"
+                            width="30%">
                             <el-row>
                                 <el-col :span="3">
                                     <span>{{send_type_item.item.origin}}</span>
@@ -344,30 +352,30 @@ Yii::$app->loadViewComponent('app-hotspot');
                             <span slot="footer" class="dialog-footer">
                                 <el-button @click="send_type_dialogVisible = false">取 消</el-button>
                                 <el-button type="primary" @click="sureSendType()">确 定</el-button>
-                              </span>
+                            </span>
                         </el-dialog>
                     </div>
                 </el-form-item>
                 <el-form-item label="余额功能" prop="status">
                     <el-switch v-model="ruleForm.recharge.status"
-                               :active-value="1" :inactive-value="0"></el-switch>
+                        :active-value="1" :inactive-value="0"></el-switch>
                 </el-form-item>
                 <el-form-item label="余额支付密码开关" prop="is_pay_password">
                     <el-switch v-model="ruleForm.recharge.is_pay_password"
-                               :active-value="1" :inactive-value="0"></el-switch>
+                        :active-value="1" :inactive-value="0"></el-switch>
                 </el-form-item>
                 <el-form-item v-if="ruleForm.recharge.is_pay_password == 1" label="修改余额密码客服" prop="list">
                     <el-button size="mini" @click="addWechat">选择</el-button>
                     <div flex="dir:left" style="flex-wrap:wrap">
                         <div v-for="(value,index) in ruleForm.setting.customer_service_list" style="margin-right: 24px;margin-top: 12px">
                             <div class="wechat-image" flex="dir:top"
-                                 @click="editWechat(value,index)">
+                                @click="editWechat(value,index)">
                                 <el-image :src="value.qrcode_url" style="height: 200px;width:100%"></el-image>
                                 <el-tooltip class="v" effect="dark" :content="'微信号'+ value.name" placement="top">
                                     <div class="wechat-end-box">微信号：{{value.name}}</div>
                                 </el-tooltip>
                                 <el-button class="del-btn" size="mini" type="danger"
-                                           icon="el-icon-close" circle @click.stop="picClose(index)"></el-button>
+                                    icon="el-icon-close" circle @click.stop="picClose(index)"></el-button>
                             </div>
                         </div>
                     </div>
@@ -375,14 +383,14 @@ Yii::$app->loadViewComponent('app-hotspot');
                 </el-form-item>
                 <el-form-item label="收货人手机号校验开关" prop="is_verify_mobile">
                     <el-switch v-model="ruleForm.setting.is_verify_mobile"
-                               :active-value="1" :inactive-value="0"></el-switch>
+                        :active-value="1" :inactive-value="0"></el-switch>
                     <div style="color: rgb(144, 147, 153);">开启后，则校验收货人手机号。校验规则：1开头的11位数字。</div>
                 </el-form-item>
                 <div class="order-label">下单后设置</div>
                 <template v-if="is_plugin_show">
                     <el-form-item prop="has_send" label="抽奖设置">
                         <el-switch v-model="ruleForm.setting.has_send" :active-value="1"
-                                   :inactive-value="0"></el-switch>
+                            :inactive-value="0"></el-switch>
                     </el-form-item>
                     <template v-if="ruleForm.setting.has_send == 1">
                         <el-form-item prop="give_type" label="抽奖类型">
@@ -390,31 +398,31 @@ Yii::$app->loadViewComponent('app-hotspot');
                                 九宫格
                             </app-radio>
                             <app-radio v-if="is_scratch" v-model="ruleForm.setting.give_type" label="scratch"
-                                       turn>刮刮卡
+                                turn>刮刮卡
                             </app-radio>
                         </el-form-item>
                         <el-form-item label="抽奖背景" prop="send_bg">
                             <app-attachment style="margin-bottom:10px" :multiple="false" :max="1"
-                                            @selected="selectSendBg">
+                                @selected="selectSendBg">
                                 <el-tooltip effect="dark"
-                                            content="建议尺寸:702 * 160"
-                                            placement="top">
+                                    content="建议尺寸:702 * 160"
+                                    placement="top">
                                     <el-button size="mini">选择图标</el-button>
                                 </el-tooltip>
                             </app-attachment>
                             <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
                                 <app-attachment :multiple="false" :max="1"
-                                                @selected="selectSendBg">
+                                    @selected="selectSendBg">
                                     <app-image mode="aspectFill"
-                                               width="80px"
-                                               height='80px'
-                                               :src="ruleForm.setting.send_bg">
+                                        width="80px"
+                                        height='80px'
+                                        :src="ruleForm.setting.send_bg">
                                     </app-image>
                                 </app-attachment>
                                 <el-button v-if="ruleForm.setting.send_bg" class="del-btn"
-                                           size="mini" type="danger" icon="el-icon-close"
-                                           circle
-                                           @click="removeSendBg"></el-button>
+                                    size="mini" type="danger" icon="el-icon-close"
+                                    circle
+                                    @click="removeSendBg"></el-button>
                             </div>
                             <el-button size="mini" @click="resetImg('send_bg')" class="reset" type="primary">
                                 恢复默认
@@ -423,10 +431,9 @@ Yii::$app->loadViewComponent('app-hotspot');
                         <el-form-item prop="send_text_color" label="抽奖文字颜色">
                             <div flex="dir:left cross:center">
                                 <el-color-picker size="small"
-                                                 v-model="ruleForm.setting.send_text_color"></el-color-picker>
+                                    v-model="ruleForm.setting.send_text_color"></el-color-picker>
                                 <el-input size="small" style="width: 85px;margin-left: 9px;"
-                                          v-model="ruleForm.setting.send_text_color"
-                                ></el-input>
+                                    v-model="ruleForm.setting.send_text_color"></el-input>
                             </div>
                         </el-form-item>
                         <el-form-item prop="send_num_type" label="抽奖赠送次数">
@@ -438,16 +445,16 @@ Yii::$app->loadViewComponent('app-hotspot');
                                 <div style="padding-right: 9px">满</div>
                                 <div>
                                     <el-input size="small" oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                              v-model="ruleForm.setting.send_num_money_max" style="width:150px">
+                                        v-model="ruleForm.setting.send_num_money_max" style="width:150px">
                                         <template slot="append">元</template>
                                     </el-input>
                                 </div>
                                 <div style="padding: 0 10px">赠送</div>
                                 <div>
                                     <el-input
-                                            oninput="this.value = this.value > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
-                                            size="small"
-                                            v-model="ruleForm.setting.send_num" style="width:150px">
+                                        oninput="this.value = this.value > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
+                                        size="small"
+                                        v-model="ruleForm.setting.send_num" style="width:150px">
                                         <template slot="append">次</template>
                                     </el-input>
                                 </div>
@@ -457,18 +464,18 @@ Yii::$app->loadViewComponent('app-hotspot');
                                 <div style="padding-right:10px">每个订单赠送</div>
                                 <div>
                                     <el-input
-                                            oninput="this.value = this.value  > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
-                                            size="small"
-                                            v-model="ruleForm.setting.send_num" style="width:150px">
+                                        oninput="this.value = this.value  > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
+                                        size="small"
+                                        v-model="ruleForm.setting.send_num" style="width:150px">
                                         <template slot="append">次</template>
                                     </el-input>
                                 </div>
                                 <div style="padding-left: 10px">抽奖机会</div>
                             </div>
                             <el-checkbox v-if="ruleForm.setting.send_num_type === 'money'"
-                                         style="margin-top: 5px" v-model="ruleForm.setting.send_num_overlapping"
-                                         :true-label="1"
-                                         :false-label="0">赠送次数可叠加
+                                style="margin-top: 5px" v-model="ruleForm.setting.send_num_overlapping"
+                                :true-label="1"
+                                :false-label="0">赠送次数可叠加
                             </el-checkbox>
                         </el-form-item>
                         <el-form-item prop="send_limit" label="抽奖赠送次数限制">
@@ -476,8 +483,8 @@ Yii::$app->loadViewComponent('app-hotspot');
                                 <div>每个账号每天最多赠送</div>
                                 <div style="padding:0 10px">
                                     <el-input size="small"
-                                              oninput="this.value = this.value  > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
-                                              v-model="ruleForm.setting.send_limit" style="width: 150px">
+                                        oninput="this.value = this.value  > 99 ? 99: this.value.match(/10|[1-9]\d?/)"
+                                        v-model="ruleForm.setting.send_limit" style="width: 150px">
                                         <template slot="append">次</template>
                                     </el-input>
                                 </div>
@@ -488,19 +495,19 @@ Yii::$app->loadViewComponent('app-hotspot');
                 </template>
                 <el-form-item prop="has_rubik" label="广告设置">
                     <el-switch v-model="ruleForm.setting.has_rubik" :active-value="1"
-                               :inactive-value="0"></el-switch>
+                        :inactive-value="0"></el-switch>
                     <div v-if="ruleForm.setting.has_rubik == 1" style="margin-top: 6px">
                         <el-button @click="openRubik" size="small" plain>设置图片魔方</el-button>
                     </div>
                 </el-form-item>
                 <el-form-item prop="has_order_evaluate" label="默认好评功能">
                     <el-switch v-model="ruleForm.setting.has_order_evaluate" :active-value="1"
-                               :inactive-value="0"></el-switch>
+                        :inactive-value="0"></el-switch>
                     <div v-if="ruleForm.setting.has_order_evaluate == 1" style="color:#606266">
                         <span style="flex-grow: 1">买家购买商品过售后</span>
                         <el-input size="small" style="width: 150px;margin: 0 5px"
-                                  oninput="this.value = this.value.match(/^\d{0,3}/g)"
-                                  v-model="ruleForm.setting.order_evaluate_day">
+                            oninput="this.value = this.value.match(/^\d{0,3}/g)"
+                            v-model="ruleForm.setting.order_evaluate_day">
                             <template slot="append">天</template>
                         </el-input>
                         <span style="flex-grow: 1">后，若没有主动评论，系统将自动默认好评</span>
@@ -508,7 +515,7 @@ Yii::$app->loadViewComponent('app-hotspot');
                 </el-form-item>
             </div>
             <el-button :loading="submitLoading" class="button-item" size="small" type="primary"
-                       @click="submit('ruleForm')">保存
+                @click="submit('ruleForm')">保存
             </el-button>
         </el-form>
 
@@ -518,8 +525,8 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <div id="ggg" style="overflow-y: auto;padding: 0 60px;height: 705px;">
                         <div class="mobile-framework" style="height: 705px;">
                             <div class="mobile-framework-header"
-                                 flex="dir:left main:center"
-                                 style="color: #242424;background-color: #FFFFFF">
+                                flex="dir:left main:center"
+                                style="color: #242424;background-color: #FFFFFF">
                                 <div flex="cross:center">
                                     <div style="font-size: 15px;font-weight: bold">
                                         商城首页
@@ -544,11 +551,11 @@ Yii::$app->loadViewComponent('app-hotspot');
         <!--客服微信-->
         <el-dialog title="客服微信" :visible.sync="wechatVisible" width="30%" :close-on-click-modal="false">
             <el-form :model="wechatForm" label-width="150px" :rules="wechatRules" ref="wechatForm"
-                     @submit.native.prevent>
+                @submit.native.prevent>
                 <el-form-item label="客服微信二维码" prop="qrcode_url">
                     <div style="margin-bottom:10px;">
                         <app-attachment style="display:inline-block;margin-right: 10px" :multiple="false" :max="1"
-                                        @selected="wechatSelect">
+                            @selected="wechatSelect">
                             <el-tooltip effect="dark" content="建议尺寸:360 * 360" placement="top">
                                 <el-button size="mini">选择文件</el-button>
                             </el-tooltip>
@@ -557,10 +564,10 @@ Yii::$app->loadViewComponent('app-hotspot');
                     <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
                         <app-attachment :multiple="false" :max="1" @selected="wechatSelect">
                             <app-image mode="aspectFill" width="80px" height='80px'
-                                       :src="wechatForm.qrcode_url"></app-image>
+                                :src="wechatForm.qrcode_url"></app-image>
                         </app-attachment>
                         <el-button v-if="wechatForm.qrcode_url" class="del-btn" size="mini" type="danger"
-                                   icon="el-icon-close" circle @click="wechatClose"></el-button>
+                            icon="el-icon-close" circle @click="wechatClose"></el-button>
                     </div>
                 </el-form-item>
                 <el-form-item label="客服微信号" prop="name">
@@ -634,12 +641,12 @@ Yii::$app->loadViewComponent('app-hotspot');
                         send_type: 'pond', //类型
                         send_bg: "<?= Yii::$app->request->hostInfo . Yii::$app->request->baseUrl . "/statics/img/mall/order/order-send_bg.gif" ?>",
                         send_text_color: '#FFFFFF',
-                        send_num_type: 'money',//次数
-                        send_num_money_max: 100,//满
-                        send_num_overlapping: 1,//是否叠加
-                        send_num: 1,//赠送次数
-                        send_limit: 10,//限制
-                        has_rubik: 0,//是否广告
+                        send_num_type: 'money', //次数
+                        send_num_money_max: 100, //满
+                        send_num_overlapping: 1, //是否叠加
+                        send_num: 1, //赠送次数
+                        send_limit: 10, //限制
+                        has_rubik: 0, //是否广告
                         rubik_data: {
                             style: -1,
                             space: 0,
@@ -648,21 +655,24 @@ Yii::$app->loadViewComponent('app-hotspot');
                             h: 1,
                             list: [],
                             hotspot: [],
-                        },//广告数据
+                        }, //广告数据
                     },
                     recharge: {},
                     permission: []
                 },
                 rules: {
-                    over_time: [
-                        {validator: noPay, trigger: 'blur'}
-                    ],
-                    delivery_time: [
-                        {validator: delivery, trigger: 'blur'}
-                    ],
-                    after_sale_time: [
-                        {validator: after_sale, trigger: 'blur'}
-                    ]
+                    over_time: [{
+                        validator: noPay,
+                        trigger: 'blur'
+                    }],
+                    delivery_time: [{
+                        validator: delivery,
+                        trigger: 'blur'
+                    }],
+                    after_sale_time: [{
+                        validator: after_sale,
+                        trigger: 'blur'
+                    }]
                 },
                 loading: false,
                 submitLoading: false,
@@ -679,9 +689,11 @@ Yii::$app->loadViewComponent('app-hotspot');
                     name: '',
                 },
                 wechatRules: {
-                    qrcode_url: [
-                        {required: true, message: '图片不能为空', trigger: 'blur'},
-                    ]
+                    qrcode_url: [{
+                        required: true,
+                        message: '图片不能为空',
+                        trigger: 'blur'
+                    }, ]
                 },
             };
         },
@@ -736,11 +748,10 @@ Yii::$app->loadViewComponent('app-hotspot');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             submit(formName) {
-                this.$refs[formName].validate((valid,mes) => {
+                this.$refs[formName].validate((valid, mes) => {
                     if (valid) {
                         this.submitLoading = true;
                         request({
@@ -758,8 +769,7 @@ Yii::$app->loadViewComponent('app-hotspot');
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         //test
                         this.$message.error(Object.values(mes).shift().shift().message);
@@ -769,7 +779,7 @@ Yii::$app->loadViewComponent('app-hotspot');
             set_send_type(data, index) {
                 this.send_type_dialogVisible = true;
                 this.send_type_item = {
-                    item : JSON.parse(JSON.stringify(data)),
+                    item: JSON.parse(JSON.stringify(data)),
                     index: index
                 };
             },
@@ -835,4 +845,3 @@ Yii::$app->loadViewComponent('app-hotspot');
         },
     });
 </script>
-

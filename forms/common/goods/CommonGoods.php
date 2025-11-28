@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/28
  * Time: 15:14
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\goods;
@@ -91,7 +92,9 @@ class CommonGoods extends Model
     public function getMallGoods($goodsId, $asArray = false)
     {
         $mallGoods = MallGoods::find()->where([
-            'goods_id' => $goodsId, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+            'goods_id' => $goodsId,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ])->asArray($asArray)->one();
         return $mallGoods;
     }
@@ -99,7 +102,10 @@ class CommonGoods extends Model
     public function getGoodsShare($goodsId, $asArray = false)
     {
         $goodsShare = GoodsShare::find()->select([
-            'share_commission_first', 'share_commission_second', 'share_commission_third', 'level'
+            'share_commission_first',
+            'share_commission_second',
+            'share_commission_third',
+            'level'
         ])->where(['goods_id' => $goodsId, 'goods_attr_id' => 0, 'is_delete' => 0])
             ->asArray($asArray)->all();
         return $goodsShare;
@@ -226,7 +232,9 @@ class CommonGoods extends Model
 
         if ($detail['form_id'] > 0) {
             $detail['form'] = Form::find()->where([
-                'mall_id' => $goods->mall_id, 'is_delete' => 0, 'id' => $detail['form_id']
+                'mall_id' => $goods->mall_id,
+                'is_delete' => 0,
+                'id' => $detail['form_id']
             ])->select('id,name')->one();
         } else {
             $detail['form'] = $detail['form_id'] < 0 ? null : ['id' => 0, 'name' => '默认表单'];

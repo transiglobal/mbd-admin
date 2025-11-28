@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-12
  * Time: 14:30
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-dialog-select');
 Yii::$app->loadViewComponent('goods/app-attr');
@@ -42,11 +43,11 @@ Yii::$app->loadViewComponent('goods/app-attr');
 </style>
 <div id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/composition/mall/index/list'})">套餐组合</span>
+                        @click="$navigate({r:'plugin/composition/mall/index/list'})">套餐组合</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item v-if="id > 0">编辑搭配套餐</el-breadcrumb-item>
                 <el-breadcrumb-item v-else>新建搭配套餐</el-breadcrumb-item>
@@ -54,7 +55,7 @@ Yii::$app->loadViewComponent('goods/app-attr');
         </div>
         <div style="background: #ffffff;padding: 20px;">
             <el-form @submit.native.prevent :model="ruleForm" :rules="rules" size="small"
-                     ref="ruleForm" label-width="120px">
+                ref="ruleForm" label-width="120px">
                 <el-card header="搭配套餐设置" shadow="never" style="margin-bottom: 10px;">
                     <div class="form-body">
                         <el-form-item label="套餐名称" prop="name">
@@ -64,14 +65,14 @@ Yii::$app->loadViewComponent('goods/app-attr');
                             <div>
                                 <div flex="dir:left">
                                     <app-dialog-select :default="ruleForm.list" title="选择主商品" :multiple="false" @selected="selectHostGoods"
-                                                       url="plugin/composition/mall/index/get-goods" :params="params">
+                                        url="plugin/composition/mall/index/get-goods" :params="params">
                                         <el-button size="mini">选择商品</el-button>
                                     </app-dialog-select>
                                     <div style="font-size: 10px;color: #b7b7b7;margin-left: 10px">最多选择1款商品</div>
                                 </div>
                                 <div class="list" v-if="ruleForm.host_list.length > 0">
                                     <div class="item" v-for="(item, index) in ruleForm.host_list" :key="index"
-                                         flex="dir:left cross:center">
+                                        flex="dir:left cross:center">
                                         <div style="flex-grow: 0">
                                             <el-image class="cover-pic" :src="item.goodsWarehouse.cover_pic"></el-image>
                                         </div>
@@ -95,7 +96,7 @@ Yii::$app->loadViewComponent('goods/app-attr');
                                         </div>
                                         <div style="flex-grow: 0;margin-left: 20px" flex="dir:left cross:center">
                                             <el-button class="button" type="text" @click="destroy(index,0)"
-                                                       size="small" circle>
+                                                size="small" circle>
                                                 <el-tooltip effect="dark" content="删除" placement="top">
                                                     <img src="statics/img/mall/del.png" alt="">
                                                 </el-tooltip>
@@ -112,14 +113,14 @@ Yii::$app->loadViewComponent('goods/app-attr');
                             <div>
                                 <div flex="dir:left">
                                     <app-dialog-select :default="ruleForm.list" title="选择搭配商品" :multiple="true" @selected="selectGoods" :max="max"
-                                                       url="plugin/composition/mall/index/get-goods" :params="params">
+                                        url="plugin/composition/mall/index/get-goods" :params="params">
                                         <el-button size="mini">选择商品</el-button>
                                     </app-dialog-select>
                                     <div style="font-size: 10px;color: #b7b7b7;margin-left: 10px">最多选择4款商品</div>
                                 </div>
                                 <div class="list" v-if="ruleForm.list.length > 0">
                                     <div class="item" v-for="(item, index) in ruleForm.list" :key="index"
-                                         flex="dir:left cross:center">
+                                        flex="dir:left cross:center">
                                         <div style="flex-grow: 0">
                                             <el-image class="cover-pic" :src="item.goodsWarehouse.cover_pic"></el-image>
                                         </div>
@@ -143,7 +144,7 @@ Yii::$app->loadViewComponent('goods/app-attr');
                                         </div>
                                         <div style="flex-grow: 0;margin-left: 20px" flex="dir:left cross:center">
                                             <el-button class="button" type="text" @click="destroy(index,1)"
-                                                       size="small" circle>
+                                                size="small" circle>
                                                 <el-tooltip effect="dark" content="删除" placement="top">
                                                     <img src="statics/img/mall/del.png" alt="">
                                                 </el-tooltip>
@@ -159,14 +160,14 @@ Yii::$app->loadViewComponent('goods/app-attr');
                     </div>
                 </el-card>
                 <el-button class="button-item" :loading="btnLoading" type="primary" @click="store('ruleForm')"
-                           size="small">保存
+                    size="small">保存
                 </el-button>
             </el-form>
             <el-dialog
-                    title="设置优惠金额"
-                    :visible.sync="dialogVisible"
-                    width="30%" :close-on-click-modal="false"
-                    :before-close="handleClose">
+                title="设置优惠金额"
+                :visible.sync="dialogVisible"
+                width="30%" :close-on-click-modal="false"
+                :before-close="handleClose">
                 <div v-if="goods">
                     <el-form @submit.native.prevent :model="goods" ref="goods" size="small" label-width="20%" :rules="discounts">
                         <el-form-item label="优惠金额" prop="discounts">
@@ -189,12 +190,12 @@ Yii::$app->loadViewComponent('goods/app-attr');
         el: '#app',
         data() {
             var validateRate = (rule, value, callback) => {
-                console.log(this.goods.discounts_price,this.goods.min_price)
+                console.log(this.goods.discounts_price, this.goods.min_price)
                 if (this.goods.discounts_price === '') {
                     callback(new Error('请输入优惠金额'));
-                } else if(this.goods.discounts_price < 0) {
+                } else if (this.goods.discounts_price < 0) {
                     callback(new Error('优惠金额不得为负数'));
-                } else if(this.goods.discounts_price > +this.goods.min_price) {
+                } else if (this.goods.discounts_price > +this.goods.min_price) {
                     callback(new Error('优惠金额不能大于商品最低价'));
                 } else {
                     callback();
@@ -213,20 +214,25 @@ Yii::$app->loadViewComponent('goods/app-attr');
                 },
                 id: '',
                 rules: {
-                    name: [
-                        {required: true, message: '请输入套餐名'}
-                    ],
-                    list: [
-                        {required: true, message: '请至少选择一个商品'}
-                    ],
-                    host_list: [
-                        {required: true, message: '主商品必须选择'}
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入套餐名'
+                    }],
+                    list: [{
+                        required: true,
+                        message: '请至少选择一个商品'
+                    }],
+                    host_list: [{
+                        required: true,
+                        message: '主商品必须选择'
+                    }],
                 },
                 discounts: {
-                    discounts: [
-                        {required: true, validator: validateRate,trigger: 'blur'},
-                    ]
+                    discounts: [{
+                        required: true,
+                        validator: validateRate,
+                        trigger: 'blur'
+                    }, ]
                 },
                 goods: null,
                 index: -1,
@@ -308,10 +314,10 @@ Yii::$app->loadViewComponent('goods/app-attr');
                     id: item.id
                 }, true);
             },
-            destroy(index,type) {
-                if(type == 0) {
+            destroy(index, type) {
+                if (type == 0) {
                     this.ruleForm.host_list.splice(index, 1);
-                }else {
+                } else {
                     this.ruleForm.list.splice(index, 1);
                 }
                 this.$refs['ruleForm'].validateField('list')
@@ -324,12 +330,12 @@ Yii::$app->loadViewComponent('goods/app-attr');
                 this.$refs[formName].validate((valid) => {
                     let self = this;
                     if (valid) {
-                        if(!self.ruleForm.host_list[0].discounts_price) {
+                        if (!self.ruleForm.host_list[0].discounts_price) {
                             self.$message.error('请设置主商品的优惠金额');
                             return false;
                         }
-                        for(let i in self.ruleForm.list) {
-                            if(!self.ruleForm.list[i].discounts_price) {
+                        for (let i in self.ruleForm.list) {
+                            if (!self.ruleForm.list[i].discounts_price) {
                                 self.$message.error('请设置搭配商品的优惠金额');
                                 return false;
                             }
@@ -392,4 +398,3 @@ Yii::$app->loadViewComponent('goods/app-attr');
         }
     });
 </script>
-

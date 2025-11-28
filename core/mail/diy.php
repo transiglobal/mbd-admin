@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/13
  * Time: 20:04
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <p>您好，您有一份新的表单提交信息，请及时处理</p>

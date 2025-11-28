@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/1
  * Time: 10:37
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 
@@ -13,17 +14,17 @@
     #app-shipping-rules .el-radio {
         width: 22%;
         overflow: hidden;
-        text-overflow:ellipsis;
+        text-overflow: ellipsis;
         white-space: nowrap;
     }
 </style>
 <template id="app-shipping-rules">
     <div class="app-shipping-rules">
         <el-tag @close="deleteValue" v-if="value"
-                :key="value.name"
-                :disable-transitions="true"
-                style="margin-right: 10px;"
-                closable>
+            :key="value.name"
+            :disable-transitions="true"
+            style="margin-right: 10px;"
+            closable>
             {{value.name}}
         </el-tag>
         <el-button type="button" size="mini" @click="open">选择包邮规则</el-button>
@@ -37,7 +38,7 @@
                 <el-scrollbar style="height: 500px">
                     <el-radio-group v-if="BYlist && BYlist.length" flex="dir:top" v-model="checked">
                         <el-radio style="padding: 10px;" v-for="item in BYlist"
-                                  :label="item" :key="item.id">{{item.name}}{{item.id !== 0 ? '(' + item.text +' )' :
+                            :label="item" :key="item.id">{{item.name}}{{item.id !== 0 ? '(' + item.text +' )' :
                             ''}}
                         </el-radio>
                     </el-radio-group>

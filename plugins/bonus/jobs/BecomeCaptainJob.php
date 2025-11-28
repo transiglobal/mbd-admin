@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/4
@@ -66,7 +67,7 @@ class BecomeCaptainJob extends BaseObject implements JobInterface
             $this->captain->status = CommonCaptain::STATUS_APPLYING;
             $this->captain->save();
             \Yii::error("成为队长:" . $e->getMessage());
-            CommonCaptainLog::create("成为队长".BonusCaptainLog::BONUS_EXCEPTION,0,[$e]);
+            CommonCaptainLog::create("成为队长" . BonusCaptainLog::BONUS_EXCEPTION, 0, [$e]);
             throw new \Exception($e->getMessage());
         };
     }
@@ -74,7 +75,7 @@ class BecomeCaptainJob extends BaseObject implements JobInterface
     public function handle($user_id)
     {
         $this->exists[] = $user_id;
-        $subQuery = BonusCaptain::find()->select('user_id')->where(['mall_id' => \Yii::$app->mall->id, 'status' => CommonCaptain::STATUS_BECOME,'is_delete'=>0]);
+        $subQuery = BonusCaptain::find()->select('user_id')->where(['mall_id' => \Yii::$app->mall->id, 'status' => CommonCaptain::STATUS_BECOME, 'is_delete' => 0]);
         $query = UserInfo::find()->alias('u')->where(['u.parent_id' => $user_id,])->with(['identity'])
             ->andWhere(['not in', 'user_id', $subQuery]);
         /**
@@ -174,7 +175,7 @@ class BecomeCaptainJob extends BaseObject implements JobInterface
             } else {
                 $log = [];
             }
-            CommonCaptainLog::create($temp.BonusCaptainLog::BECOME_CAPTAIN, $this->user_id, $log);
+            CommonCaptainLog::create($temp . BonusCaptainLog::BECOME_CAPTAIN, $this->user_id, $log);
         } catch (\Exception $exception) {
             \Yii::error('记录队长日志出错');
             \Yii::error($exception);
@@ -197,7 +198,9 @@ class BecomeCaptainJob extends BaseObject implements JobInterface
         // 判断当前队长是否存在上级
         if ($captain->userInfo->parent_id) {
             $parentCaptain = BonusCaptain::findOne([
-                'user_id' => $captain->userInfo->parent_id, 'status' => 1, 'is_delete' => 0,
+                'user_id' => $captain->userInfo->parent_id,
+                'status' => 1,
+                'is_delete' => 0,
                 'mall_id' => $this->mall->id
             ]);
             // 判断当前队长的上级是否是队长
@@ -206,11 +209,14 @@ class BecomeCaptainJob extends BaseObject implements JobInterface
             } else {
                 // 判断当前队长的上级是否是其他团队的队员
                 $relation = BonusCaptainRelation::findOne([
-                    'user_id' => $captain->userInfo->parent_id, 'is_delete' => 0
+                    'user_id' => $captain->userInfo->parent_id,
+                    'is_delete' => 0
                 ]);
                 if ($relation) {
                     $parentCaptain = BonusCaptain::findOne([
-                        'user_id' => $relation->captain_id, 'status' => 1, 'is_delete' => 0,
+                        'user_id' => $relation->captain_id,
+                        'status' => 1,
+                        'is_delete' => 0,
                         'mall_id' => $this->mall->id
                     ]);
                     $this->updateLevel($parentCaptain);

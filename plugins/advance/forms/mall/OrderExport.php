@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/29
@@ -33,9 +34,9 @@ class OrderExport extends \app\forms\mall\export\OrderExport
 
     protected function setPluginData($item)
     {
-    	$order = AdvanceOrder::findOne(['order_id' => $item->id]);
-    	return [
-    		'deposit' => $order ? $order->deposit : 0
-    	];
+        $order = AdvanceOrder::findOne(['order_id' => $item->id]);
+        return [
+            'deposit' => $order ? $order->deposit : 0
+        ];
     }
 }

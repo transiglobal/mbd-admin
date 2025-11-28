@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -27,7 +28,7 @@ class LevelForm extends Model
     //等级相关
     public $name;
     public $bonus_rate;
-    public $condition;//升级条件
+    public $condition; //升级条件
 
 
     public function rules()
@@ -177,6 +178,4 @@ class LevelForm extends Model
             ];
         }
     }
-
-
 }

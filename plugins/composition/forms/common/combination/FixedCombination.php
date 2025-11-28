@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-14
  * Time: 09:54
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\common\combination;

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/21
  * Time: 14:43
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api;
@@ -61,7 +62,9 @@ class CommentsForm extends Model
 
             $list = OrderComments::find()
                 ->where([
-                    'goods_warehouse_id' => $goods->goods_warehouse_id, 'mall_id' => $this->mall->id, 'is_delete' => 0,
+                    'goods_warehouse_id' => $goods->goods_warehouse_id,
+                    'mall_id' => $this->mall->id,
+                    'is_delete' => 0,
                     'is_show' => 1
                 ])
                 ->keyword($this->status, ['score' => $this->status])
@@ -112,7 +115,7 @@ class CommentsForm extends Model
                     'comment_count' => $this->countData($goods),
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::warning($exception);
         }
     }
@@ -121,12 +124,16 @@ class CommentsForm extends Model
     {
         $list = OrderComments::find()
             ->where([
-                'goods_warehouse_id' => $goods->goods_warehouse_id, 'mall_id' => $this->mall->id, 'is_delete' => 0,
+                'goods_warehouse_id' => $goods->goods_warehouse_id,
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0,
                 'is_show' => 1
             ])
             ->select([
-                'count(1) score_all', 'SUM(IF(score = 3, 1, 0)) score_3',
-                'SUM(IF(score = 2, 1, 0)) score_2', 'SUM(IF(score = 1, 1, 0)) score_1'
+                'count(1) score_all',
+                'SUM(IF(score = 3, 1, 0)) score_3',
+                'SUM(IF(score = 2, 1, 0)) score_2',
+                'SUM(IF(score = 1, 1, 0)) score_1'
             ])->asArray()->one();
         $list = array_map(function ($v) {
             if (!$v) {

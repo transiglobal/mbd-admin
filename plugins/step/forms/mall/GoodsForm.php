@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/13
  * Time: 17:17
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\step\forms\mall;
@@ -63,9 +64,9 @@ class GoodsForm extends Model
 
         $list = $form->search();
         //格式化
-        foreach($list as $key => $item) {
+        foreach ($list as $key => $item) {
             $num_count = 0;
-            foreach($item['attr'] as $key2 => $item2) {
+            foreach ($item['attr'] as $key2 => $item2) {
                 $list[$key]['attr'][$key2]['step_currency'] = $item2['stepGoods']['currency'];
                 $num_count += $item2['stock'];
             }
@@ -92,7 +93,7 @@ class GoodsForm extends Model
         try {
 
             $form = CommonStepGoods::getGoods($this->id);
-            if(!$form) {
+            if (!$form) {
                 throw new \Exception('数据为空');
             }
             $form->goods->sort = $this->sort;
@@ -101,7 +102,7 @@ class GoodsForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-        }catch(\Exception $e) {
+        } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $e->getMessage()
@@ -116,7 +117,7 @@ class GoodsForm extends Model
         }
 
         $form = CommonStepGoods::getGoods($this->id);
-        if(!$form) {
+        if (!$form) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => '数据为空'

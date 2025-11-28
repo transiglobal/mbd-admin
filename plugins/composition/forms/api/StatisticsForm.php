@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/3/4
  * Time: 13:58
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\api;
@@ -55,8 +56,11 @@ class StatisticsForm extends Model
             ->keyword($this->date_end, ['<=', 'created_at', date(' Y-m-d H:i:s', strtotime($this->date_end) + 86399)])
             ->orderBy($this->order ?: 'id DESC')
             ->select([
-                'sum(`payment_people`) as payment_people', 'sum(`payment_num`) as payment_num',
-                'sum(`payment_amount`) as payment_amount', 'goods_id', 'created_at'
+                'sum(`payment_people`) as payment_people',
+                'sum(`payment_num`) as payment_num',
+                'sum(`payment_amount`) as payment_amount',
+                'goods_id',
+                'created_at'
             ])
             ->groupBy('goods_id');
         if ($this->flag == "EXPORT") {

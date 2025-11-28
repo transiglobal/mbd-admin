@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/15
  * Time: 5:19 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\mall;
@@ -29,10 +30,25 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['bg_pic', 'custom', 'activity_bg_pic', 'activity_bg_color', 'activity_bg_style',
-                'activity_bg_gradient_color', 'poster', 'custom_color'], 'trim'],
-            [['bg_pic', 'custom', 'activity_bg_pic', 'activity_bg_color', 'activity_bg_style',
-                'activity_bg_gradient_color', 'custom_color'], 'string'],
+            [[
+                'bg_pic',
+                'custom',
+                'activity_bg_pic',
+                'activity_bg_color',
+                'activity_bg_style',
+                'activity_bg_gradient_color',
+                'poster',
+                'custom_color'
+            ], 'trim'],
+            [[
+                'bg_pic',
+                'custom',
+                'activity_bg_pic',
+                'activity_bg_color',
+                'activity_bg_style',
+                'activity_bg_gradient_color',
+                'custom_color'
+            ], 'string'],
             [['style'], 'integer'],
             [['contact_list'], 'safe'],
             ['style', 'in', 'range' => [1, 2, 3, 4]],

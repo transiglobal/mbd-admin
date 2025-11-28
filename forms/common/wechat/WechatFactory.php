@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/2/24
  * Time: 10:20 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\wechat;
@@ -105,12 +106,16 @@ class WechatFactory extends Model
         // 如果第二版数据为设置，则获取第一版的数据
         if (!$third) {
             $third = WechatWxmpprograms::findOne([
-                'authorizer_appid' => $authorizerAppid, 'is_delete' => 0, 'version' => 1
+                'authorizer_appid' => $authorizerAppid,
+                'is_delete' => 0,
+                'version' => 1
             ]);
         } else {
             // 如果第二版的数据已设置，但是被删除了，则返回null
             $third = WechatWxmpprograms::findOne([
-                'authorizer_appid' => $authorizerAppid, 'version' => 2, 'is_delete' => 0
+                'authorizer_appid' => $authorizerAppid,
+                'version' => 2,
+                'is_delete' => 0
             ]);
         }
         return $third;
@@ -127,7 +132,9 @@ class WechatFactory extends Model
         // 如果第二版数据为设置，则获取第一版的数据
         if (!$third) {
             $third = WechatWxmpprograms::findOne([
-                'mall_id' => $mallId, 'is_delete' => 0, 'version' => 1
+                'mall_id' => $mallId,
+                'is_delete' => 0,
+                'version' => 1
             ]);
         } else {
             // 如果第二版的数据已设置，但是被删除了，则返回null
@@ -147,7 +154,9 @@ class WechatFactory extends Model
         // 如果第二版数据为设置，则获取第一版的数据
         if (!$model) {
             $model = WechatConfig::findOne([
-                'mall_id' => $mallId, 'is_delete' => 0, 'version' => 1
+                'mall_id' => $mallId,
+                'is_delete' => 0,
+                'version' => 1
             ]);
         } else {
             // 如果第二版的数据已设置，但是被删除了，则返回null
@@ -231,7 +240,7 @@ class WechatFactory extends Model
         $option = CommonOption::get(Option::NAME_WX_PLATFORM, $this->mall->id, Option::GROUP_APP);
         if (
             !($option && isset($option['app_id'])
-            && isset($option['app_secret']) && $option['app_id'] && $option['app_secret'])
+                && isset($option['app_secret']) && $option['app_id'] && $option['app_secret'])
         ) {
             throw new \Exception('微信公众平台信息尚未配置。');
         }

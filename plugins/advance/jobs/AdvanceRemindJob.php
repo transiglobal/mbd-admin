@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/15
@@ -47,7 +48,7 @@ class AdvanceRemindJob extends BaseObject implements JobInterface
                 if ($this->goods->pay_limit == -1) {
                     $endTime = '无限制';
                 } else {
-                    $endTime = date('Y-m-d H:i:s',strtotime($this->goods->end_prepayment_at) + $this->goods->pay_limit*24*60*60);
+                    $endTime = date('Y-m-d H:i:s', strtotime($this->goods->end_prepayment_at) + $this->goods->pay_limit * 24 * 60 * 60);
                 }
 
                 //尾款计算
@@ -60,8 +61,8 @@ class AdvanceRemindJob extends BaseObject implements JobInterface
                     'is_delete' => 0
                 ]);
                 $advanceOrderCount = $orderModel->count();
-                $discount = 10;//初始10折，等于没有优惠折扣
-                $rules = json_decode($this->goods->ladder_rules,true);
+                $discount = 10; //初始10折，等于没有优惠折扣
+                $rules = json_decode($this->goods->ladder_rules, true);
                 if (is_array($rules)) {
                     foreach ($rules as $value) {
                         if ($advanceOrderCount >= $value['num']) {
@@ -72,12 +73,12 @@ class AdvanceRemindJob extends BaseObject implements JobInterface
                 $goodsInfo = json_decode($order->goods_info, true);
                 $price = $goodsInfo['goods_attr']['price'];
 
-                $price = bcmul(bcsub(bcdiv(bcmul($price, $discount), 10), $order->swell_deposit), $order->goods_num);//先阶梯折扣，后膨胀金优惠，再乘以数量
+                $price = bcmul(bcsub(bcdiv(bcmul($price, $discount), 10), $order->swell_deposit), $order->goods_num); //先阶梯折扣，后膨胀金优惠，再乘以数量
                 $price = ($price < 0) ? 0 : $price;
 
                 $this->sendTemplate($price, $user, $this->goods->goods->goodsWarehouse->name);
 
-                MsgService::sendSms($user,$this->goods->goods->goodsWarehouse->name);
+                MsgService::sendSms($user, $this->goods->goods->goodsWarehouse->name);
             }
         } catch (\Exception $exception) {
             \Yii::error("开始预售提醒失败:" . $exception->getMessage() . $exception->getFile() . $exception->getLine());

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/3
@@ -226,7 +227,7 @@ class CaptainForm extends Model
         }
 
         if ($this->level != 0) {
-            $level = BonusMembers::findOne(['id' => $this->level, 'is_delete'=>0,'status'=>1,'mall_id' => \Yii::$app->mall->id]);
+            $level = BonusMembers::findOne(['id' => $this->level, 'is_delete' => 0, 'status' => 1, 'mall_id' => \Yii::$app->mall->id]);
             if (!$level) {
                 return [
                     'code' => ApiCode::CODE_ERROR,

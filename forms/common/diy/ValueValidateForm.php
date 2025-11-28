@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/19
  * Time: 9:29 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\diy;
@@ -168,7 +169,7 @@ class ValueValidateForm extends BaseValidate
                     if ($value['id'] == 'radio') {
                         $newEavlCalc = $valueList[$value['ignore']] ? $dbValueList[$value['ignore']][$valueList[$value['ignore']]] : $dbValueList[$value['ignore']]['default_var'];
                         $newEavlCalcText = $value['label'];
-                    } else if($value['id'] == 'select') {
+                    } else if ($value['id'] == 'select') {
                         if ($valueList[$value['ignore']]) {
                             $selectValue = 0;
                             foreach ($valueList[$value['ignore']] as $ignoreItem) {
@@ -183,22 +184,18 @@ class ValueValidateForm extends BaseValidate
                         $newEavlCalc = $valueList[$value['ignore']] ?: $dbValueList[$value['ignore']]['default_var'];
                         $newEavlCalcText = $value['label'];
                     }
-
                 } else if (isset($value['ignore']) && $value['ignore'] == 'goods-price') {
                     $value['type'] = 'goods-price';
                     $newEavlCalc = $price;
                     $newEavlCalcText = '商品总价';
-                    
                 } else if (isset($value['ignore']) && $value['ignore'] == 'alone-price') {
                     $value['type'] = 'alone-price';
                     $newEavlCalc = $unitPrice;
                     $newEavlCalcText = '商品单价';
-                    
                 } else if (isset($value['ignore']) && $value['ignore'] == 'alone-num') {
                     $value['type'] = 'alone-num';
                     $newEavlCalc = $num;
                     $newEavlCalcText = '商品数量';
-                    
                 } else {
                     throw new \Exception('公式数据异常');
                 }
@@ -219,8 +216,7 @@ class ValueValidateForm extends BaseValidate
             } else {
                 $totalPrice = $price;
             }
-            
-        } catch(\Exception|\Error $exception) {
+        } catch (\Exception | \Error $exception) {
             throw new OrderException('公式计算异常:' . $eavlCalc);
         }
 

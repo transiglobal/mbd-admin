@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/8
  * Time: 10:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\order\customization;
@@ -97,7 +98,7 @@ class CustomizationOrderGoodsAttr extends OrderGoodsAttr
                     }
                 }
             } else {
-                // 百分比 
+                // 百分比
                 // 这个计算是在公式计算好后 再交计算分销价
                 if ($this->calc && $this->calc['total_price'] > 0) {
                     $totalPrice = 0;

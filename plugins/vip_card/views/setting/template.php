@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/22
@@ -10,10 +11,10 @@
 
 <div id="app" v-cloak>
     <app-template url="plugin/vip_card/mall/setting/template" add-url="plugin/vip_card/mall/setting/template"
-                  submit-url="plugin/vip_card/mall/setting/template"></app-template>
+        submit-url="plugin/vip_card/mall/setting/template"></app-template>
 </div>
 <script>
     const app = new Vue({
-    el: '#app'
+        el: '#app'
     });
 </script>

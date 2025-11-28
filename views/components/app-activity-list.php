@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2019/3/6
  * Time: 11:02
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-search');
 Yii::$app->loadViewComponent('goods/app-batch');
@@ -16,9 +17,11 @@ Yii::$app->loadViewComponent('goods/app-batch');
         padding: 20px;
         background-color: #fff;
     }
+
     .el-form-item--small.el-form-item {
         margin-bottom: 0;
     }
+
     .shelves {
         background-color: #f5f7fa;
         height: 50px;
@@ -29,8 +32,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
 </style>
 
 <div id="app-activity-list" v-cloak>
-    <el-card  class="box-card" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+    <el-card class="box-card" shadow="never" style="border:0"
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <span>{{activity_name}}活动</span>
             <el-button style="float: right; margin: -5px 0" type="primary" size="small" @click="edit">新建活动</el-button>
@@ -71,7 +74,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
 
 
                 <el-table-column prop="sort" :width="sort_goods_id != id ? 150 : 100" label="排序"
-                                 sortable="custom">
+                    sortable="custom">
                     <template slot-scope="scope">
                         <div v-if="sort_goods_id != scope.row.id" flex="dir:left cross:center">
                             <span>{{scope.row.sort}}</span>
@@ -81,14 +84,14 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                      v-model="sort"
-                                      autocomplete="off"></el-input>
+                                v-model="sort"
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                       icon="el-icon-error"
-                                       circle @click="quit()"></el-button>
+                                icon="el-icon-error"
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text"
-                                       style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                             </el-button>
                         </div>
                     </template>
@@ -133,12 +136,12 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             </div>
                             <div>{{scope.row.end_time}}</div>
                         </template>
-                       <template v-else>
-                           <div>
-                               {{scope.row.open_date}}至
-                           </div>
-                           <div > {{scope.row.end_date === '0000-00-00 00:00:00' ? '无期限' : scope.row.end_date}}</div>
-                       </template>
+                        <template v-else>
+                            <div>
+                                {{scope.row.open_date}}至
+                            </div>
+                            <div> {{scope.row.end_date === '0000-00-00 00:00:00' ? '无期限' : scope.row.end_date}}</div>
+                        </template>
                     </template>
                 </el-table-column>
                 <slot name="after_status"></slot>
@@ -151,15 +154,14 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <template slot-scope="scope">
                         <el-tag v-if="scope.row.status_cn === '未开始'" type="info">未开始</el-tag>
                         <el-tag v-if="scope.row.status_cn === '进行中'">进行中</el-tag>
-                        <el-tag  v-if="scope.row.status_cn === '下架中'" type="warning">下架中</el-tag>
+                        <el-tag v-if="scope.row.status_cn === '下架中'" type="warning">下架中</el-tag>
                         <el-tag v-if="scope.row.status_cn === '已结束'" type="danger">已结束</el-tag>
                     </template>
                 </el-table-column>
                 <el-table-column
                     label="操作"
                     fixed="right"
-                    :width="right_width"
-                    >
+                    :width="right_width">
                     <template slot-scope="scope">
                         <el-button type="text" circle size="mini" @click="edit(scope.row)" v-if="no_edit === 0 && (scope.row.status_cn !== '已结束' || sign == 'weekly_buy')">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -259,7 +261,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 selection_list: [],
                 choose_list: [],
                 newActiveName: '1',
-                id: 0,// 应该无用了
+                id: 0, // 应该无用了
                 sort: 0,
                 sort_goods_id: 0,
             }
@@ -347,14 +349,20 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     });
                     this.listLoading = false;
                     if (response.data.code === 0) {
-                        let {list, pagination} = response.data.data;
-                        let {page_count, current_page} = pagination;
+                        let {
+                            list,
+                            pagination
+                        } = response.data.data;
+                        let {
+                            page_count,
+                            current_page
+                        } = pagination;
 
                         this.list = list;
                         this.page_count = page_count;
                         this.current_page = current_page;
                     }
-                } catch(e) {
+                } catch (e) {
                     this.listLoading = false;
                     throw new Error(e);
                 }
@@ -407,7 +415,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         },
                         method: 'post',
                         data: {
-                            is_all:  0,
+                            is_all: 0,
                             batch_ids: row.id,
                         }
                     }).then(res => {
@@ -437,7 +445,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                                 activity_status: 1,
                             }
@@ -446,8 +454,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                 this.getList();
                             }
                         });
-                    }).catch(() => {
-                    });
+                    }).catch(() => {});
 
                 } else if (status === 1) {
                     this.$confirm('此操作将下架活动?', '提示', {
@@ -457,13 +464,13 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     }).then(() => {
                         request({
                             params: {
-                                r:  this.edit_activity_status_url,
+                                r: this.edit_activity_status_url,
                                 page: this.page,
                                 search: this.search
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                                 activity_status: 0,
                             }
@@ -472,8 +479,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                 this.getList();
                             }
                         });
-                    }).catch(() => {
-                    });
+                    }).catch(() => {});
                 } else if (status === 2) {
                     this.$confirm('此操作将删除活动?', '提示', {
                         confirmButtonText: '确定',
@@ -488,7 +494,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                             }
                         }).then(res => {

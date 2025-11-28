@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/10
  * Time: 15:39
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\jobs;
@@ -27,7 +28,7 @@ class ChangeParentJob extends BaseJob implements JobInterface
     public $mall;
     public $user;
     public $user_id;
-    public $beforeParentId;// 变更前的上级id
+    public $beforeParentId; // 变更前的上级id
     public $parentId; // 变更后的上级id
     private $level;
 

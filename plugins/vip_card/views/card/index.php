@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/26
@@ -165,43 +166,43 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 border
                 style="width: 100%">
                 <el-table-column
-                        label="子卡标题"
-                        width="200">
+                    label="子卡标题"
+                    width="200">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="价格"
-                        width="150">
+                    label="价格"
+                    width="150">
                     <template slot-scope="scope">
                         <div>￥{{scope.row.price}}</div>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="有效期"
-                        width="120">
+                    label="有效期"
+                    width="120">
                     <template slot-scope="scope">
                         <div>{{scope.row.expire_day}}天</div>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="折扣"
-                        width="120">
+                    label="折扣"
+                    width="120">
                     <template slot-scope="scope">
                         <div>{{list.discount == 0 ? '免费': list.discount + '折'}}</div>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="赠送">
+                    label="赠送">
                     <template slot-scope="scope">
                         <app-ellipsis style="height: 20px;" v-if="scope.row.send_integral_num > 0" :line="1">赠送积分{{scope.row.send_integral_num}}</app-ellipsis>
                         <app-ellipsis style="height: 20px;" v-if="scope.row.send_balance > 0" :line="1">赠送余额{{scope.row.send_balance}}</app-ellipsis>
-                        <app-ellipsis style="height: 20px;"  v-for="item in scope.row.coupons" :key="item.id" :line="1">赠送优惠券{{item.send_num}}张 {{item.name}}</app-ellipsis>
+                        <app-ellipsis style="height: 20px;" v-for="item in scope.row.coupons" :key="item.id" :line="1">赠送优惠券{{item.send_num}}张 {{item.name}}</app-ellipsis>
                         <app-ellipsis style="height: 20px;" v-for="item in scope.row.cards" :key="item.id" :line="1">赠送卡券{{item.send_num}}张 {{item.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
@@ -217,28 +218,28 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         </div>
                         <div style="display: flex;align-items: center" v-else>
                             <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                      v-model="sort"
-                                      autocomplete="off"></el-input>
+                                v-model="sort"
+                                autocomplete="off"></el-input>
                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                       icon="el-icon-error"
-                                       circle @click="quit()"></el-button>
+                                icon="el-icon-error"
+                                circle @click="quit()"></el-button>
                             <el-button class="change-success" type="text"
-                                       style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                       icon="el-icon-success" circle @click="change(scope.row)">
+                                style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                icon="el-icon-success" circle @click="change(scope.row)">
                             </el-button>
                         </div>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="库存">
+                    label="库存">
                     <template slot-scope="scope">
                         <div>{{scope.row.num != 0 ? scope.row.num : '告罄'}}</div>
                     </template>
                 </el-table-column>
 
                 <el-table-column
-                        label="显示开关"
-                        width="150">
+                    label="显示开关"
+                    width="150">
                     <template slot-scope="scope">
                         <el-switch @change="changeStatus(scope.row)" v-model="scope.row.status" active-value="0" inactive-value="1">
                         </el-switch>
@@ -246,8 +247,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 </el-table-column>
 
                 <el-table-column
-                        label="已出售"
-                        width="120">
+                    label="已出售"
+                    width="120">
                     <template slot-scope="scope">
                         <div>{{scope.row.sales}}</div>
                     </template>
@@ -271,15 +272,14 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     </template>
                 </el-table-column>
             </el-table>
-            <div  flex="dir:right" style="margin-top: 20px;">
+            <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
-                   :page-size="table_pagination.pageSize"
-                   background
-                   @current-change="tablePageChange"
-                   layout="prev, pager, next, jumper"
-                   hide-on-single-page
-                   :total="table_pagination.total_count"
-                >
+                    :page-size="table_pagination.pageSize"
+                    background
+                    @current-change="tablePageChange"
+                    layout="prev, pager, next, jumper"
+                    hide-on-single-page
+                    :total="table_pagination.total_count">
                 </el-pagination>
             </div>
         </div>
@@ -298,7 +298,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
             </el-table>
             <div flex="main:center" style="margin-top: 10px;">
                 <el-pagination
-                        :page-size="pagination.pageSize" hide-on-single-page style="display: inline-block;float: right;" background @current-change="pageChange" layout="prev, pager, next" :total="pagination.total_count">
+                    :page-size="pagination.pageSize" hide-on-single-page style="display: inline-block;float: right;" background @current-change="pageChange" layout="prev, pager, next" :total="pagination.total_count">
                 </el-pagination>
             </div>
             <span slot="footer" class="dialog-footer">
@@ -325,14 +325,14 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 keyword: '',
                 goods: [],
                 id: null,
-                showDialog:false,
+                showDialog: false,
                 dialogLoading: false,
                 lookGoods: false,
                 lookCat: false,
                 sort: 0,
                 pagination: {},
                 listLoading: false,
-                table_pagination:{}
+                table_pagination: {}
             };
         },
         methods: {
@@ -348,7 +348,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                         type: num
                     },
                 }).then(e => {
-                    let { code, data, msg } = e.data;
+                    let {
+                        code,
+                        data,
+                        msg
+                    } = e.data;
                     if (code === 0) {
                         this.dialogLoading = false;
                         this.goods = data.list;
@@ -367,12 +371,16 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 request({
                     params: {
                         r: 'plugin/vip_card/mall/card/right',
-                        type: this.lookGoods ? 1: 2,
+                        type: this.lookGoods ? 1 : 2,
                         keyword: this.keyword,
                         page: page
                     },
                 }).then(e => {
-                    let { code, data, msg } = e.data;
+                    let {
+                        code,
+                        data,
+                        msg
+                    } = e.data;
                     if (code === 0) {
                         this.dialogLoading = false;
                         this.goods = data.list;
@@ -395,11 +403,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
             change() {
                 if (!this.sort) {
                     this.$message.error('请输入排序值');
-                }else if (this.sort > 9999999) {
+                } else if (this.sort > 9999999) {
                     this.$message.error('排序值过长');
-                }else if (this.sort < 0) {
+                } else if (this.sort < 0) {
                     this.$message.error('排序值不能小于0');
-                }else {
+                } else {
                     request({
                         params: {
                             r: 'plugin/vip_card/mall/card/edit-sort'
@@ -529,9 +537,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 this.getList(page);
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });
 </script>
-

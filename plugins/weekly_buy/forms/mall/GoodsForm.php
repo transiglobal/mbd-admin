@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/10
  * Time: 4:34 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -50,7 +51,9 @@ class GoodsForm extends Model
 
             /** @var WeeklyBuyGoods $weeklyBuyGoods */
             $weeklyBuyGoods = WeeklyBuyGoods::findOne([
-                'goods_id' => $this->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                'goods_id' => $this->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0
             ]);
             if (!$weeklyBuyGoods) {
                 throw new WeeklyBuyException('商品不存在');
@@ -58,7 +61,9 @@ class GoodsForm extends Model
 
             $weeklyBuyGroups = WeeklyBuyGroups::find()->with(['goods.attr', 'goods.shareLevel'])
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'weekly_buy_goods_id' => $weeklyBuyGoods->id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'weekly_buy_goods_id' => $weeklyBuyGoods->id
                 ])->all();
             $groupList = [];
             /**  @var WeeklyBuyGroups[] $weeklyBuyGroups */
@@ -76,7 +81,11 @@ class GoodsForm extends Model
                 $groupList[] = $newItem;
             }
             $jsonArr = [
-                'week_status_day', 'week_status_week', 'week_status_month', 'week_status_customize', 'week_loop',
+                'week_status_day',
+                'week_status_week',
+                'week_status_month',
+                'week_status_customize',
+                'week_loop',
                 'month_loop'
             ];
             foreach ($jsonArr as $item) {

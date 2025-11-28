@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/3/10
  * Time: 16:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -24,13 +25,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -70,41 +71,41 @@
             </div>
             <el-table v-loading="listLoading" :data="list" border style="width: 100%">
                 <el-table-column
-                        prop="name"
-                        label="卡密名称">
+                    prop="name"
+                    label="卡密名称">
                 </el-table-column>
                 <el-table-column
-                        prop="sales"
-                        label="已售">
+                    prop="sales"
+                    label="已售">
                 </el-table-column>
                 <el-table-column
-                        prop="stock"
-                        sortable
-                        label="库存">
+                    prop="stock"
+                    sortable
+                    label="库存">
                     <template slot-scope="scope">
                         <span :style="{color: scope.row.stock<50 ? '#ff6363' : '#606266'}">{{scope.row.stock}}</span>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        prop="created_at"
-                        label="创建时间">
+                    prop="created_at"
+                    label="创建时间">
                 </el-table-column>
                 <el-table-column
-                        prop="address"
-                        fixed="right"
-                        label="操作">
+                    prop="address"
+                    fixed="right"
+                    label="操作">
                     <template slot-scope="scope">
-                        <el-button   type="text" circle size="mini" @click="editItem(scope.row.id)">
+                        <el-button type="text" circle size="mini" @click="editItem(scope.row.id)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img style="border: none;" src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
                         </el-button>
-                        <el-button  type="text" circle size="mini" @click="management(scope.row.id)">
+                        <el-button type="text" circle size="mini" @click="management(scope.row.id)">
                             <el-tooltip class="item" effect="dark" content="卡密管理" placement="top">
                                 <img style="border: none;" src="statics/img/plugins/setting.png" alt="">
                             </el-tooltip>
                         </el-button>
-                        <el-button  type="text" circle size="mini" @click="deleteItem(scope.row)">
+                        <el-button type="text" circle size="mini" @click="deleteItem(scope.row)">
                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                 <img style="border: none;" src="statics/img/mall/del.png" alt="">
                             </el-tooltip>
@@ -115,11 +116,11 @@
             <div flex="main:right cross:center" style="margin-top: 20px;">
                 <div v-if="page_count > 0">
                     <el-pagination
-                            @current-change="pagination"
-                            background
-                            :current-page="current_page"
-                            layout="prev, pager, next, jumper"
-                            :page-count="page_count">
+                        @current-change="pagination"
+                        background
+                        :current-page="current_page"
+                        layout="prev, pager, next, jumper"
+                        :page-count="page_count">
                     </el-pagination>
                 </div>
             </div>
@@ -154,7 +155,10 @@
                     }
                 });
                 if (e.data.code === 0) {
-                    let {list, pagination} = e.data.data;
+                    let {
+                        list,
+                        pagination
+                    } = e.data.data;
                     this.listLoading = false;
                     this.list = list;
                     this.page_count = pagination.page_count;
@@ -185,9 +189,7 @@
                         confirmButtonText: '我知道了',
                         showCancelButton: false,
                         type: 'warning'
-                    }).then(() => {
-                    }).catch(() => {
-                    });
+                    }).then(() => {}).catch(() => {});
                     return;
                 }
                 let that = this;
@@ -213,9 +215,7 @@
                                 confirmButtonText: '我知道了',
                                 showCancelButton: false,
                                 type: 'warning'
-                            }).then(() => {
-                            }).catch(() => {
-                            });
+                            }).then(() => {}).catch(() => {});
                         }
                     })
                 }).catch(() => {
@@ -242,7 +242,7 @@
                 this.$navigate(params);
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

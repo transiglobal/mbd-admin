@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/21
  * Time: 11:28
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\statistics;
@@ -45,7 +46,9 @@ class InitDataForm extends Model
     public function goods()
     {
         $query = Order::find()->with(['detail.goods'])->where([
-            'is_pay' => 1, 'cancel_status' => 0, 'mall_id' => \Yii::$app->mall->id
+            'is_pay' => 1,
+            'cancel_status' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ]);
 
         $count = $query->count();
@@ -147,15 +150,21 @@ class InitDataForm extends Model
             $offset += $limit;
             $shareUserId = array_column($shareList, 'user_id');
             $shareOrderList = ShareOrder::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_refund' => 0, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'is_refund' => 0,
+                'is_delete' => 0
             ])->andWhere([
                 'or',
                 ['first_parent_id' => $shareUserId],
                 ['second_parent_id' => $shareUserId],
                 ['third_parent_id' => $shareUserId],
             ])->select([
-                'SUM(first_price) as first_price_total', 'SUM(second_price) as second_price_total',
-                'SUM(third_price) as third_price_total', 'first_parent_id', 'second_parent_id', 'third_parent_id'
+                'SUM(first_price) as first_price_total',
+                'SUM(second_price) as second_price_total',
+                'SUM(third_price) as third_price_total',
+                'first_parent_id',
+                'second_parent_id',
+                'third_parent_id'
             ])->groupBy(['order_id'])->asArray()->all();
             $newList = [];
             /* @var Share[] $shareList */

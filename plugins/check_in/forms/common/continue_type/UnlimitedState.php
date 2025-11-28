@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/15
  * Time: 15:54
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\check_in\forms\common\continue_type;
@@ -13,9 +14,7 @@ namespace app\plugins\check_in\forms\common\continue_type;
 
 class UnlimitedState extends BaseState
 {
-    public function setJob()
-    {
-    }
+    public function setJob() {}
 
     public function clearContinue()
     {

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/21
  * Time: 4:12 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -47,9 +48,9 @@
                         <h3>一级分类</h3>
                         <div class="app-goods-cat-list active">
                             <div :class="{'active': current1 == option.value ? true : false}" class="cat-item"
-                                 flex="dir:left box:first"
-                                 v-for="(option,index) in catList"
-                                 :key="option.value">
+                                flex="dir:left box:first"
+                                v-for="(option,index) in catList"
+                                :key="option.value">
                                 <span style="display: none;">{{option.label}}</span>
                                 <div @click="selectCats(option,1)" flex="box:last cross:center">
                                     <span>{{option.label}}</span>
@@ -62,9 +63,9 @@
                         <h3>二级分类</h3>
                         <div class="app-goods-cat-list">
                             <div :class="{'active': current2 == option.value ? true : false}" class="cat-item"
-                                 flex="dir:left box:first"
-                                 v-for="(option,index) in children"
-                                 :key="option.value">
+                                flex="dir:left box:first"
+                                v-for="(option,index) in children"
+                                :key="option.value">
                                 <span style="display: none;">{{option.label}}</span>
                                 <div @click="selectCats(option,2)" flex="box:last cross:center">
                                     <span>{{option.label}}</span>
@@ -77,11 +78,11 @@
                         <h3>三级分类</h3>
                         <div class="app-goods-cat-list">
                             <div :class="{'active': current3 == option.value ? true : false}" class="cat-item"
-                                 flex="dir:left box:first"
-                                 v-for="(option,index) in third"
-                                 :key="option.value">
+                                flex="dir:left box:first"
+                                v-for="(option,index) in third"
+                                :key="option.value">
                                 <el-radio @change="optionClick(option)" v-model="select_cat.value"
-                                          :label="option.value" size="mini">
+                                    :label="option.value" size="mini">
                                     <span style="display: none;">{{option.label}}</span>
                                 </el-radio>
                                 <div @click="optionClick(option)" flex="box:last cross:center">
@@ -94,9 +95,9 @@
             </el-row>
         </div>
         <span slot="footer" class="dialog-footer">
-                <el-button size='small' @click="cancel">取 消</el-button>
-                <el-button size='small' type="primary" @click="dialogSubmit">确 定</el-button>
-            </span>
+            <el-button size='small' @click="cancel">取 消</el-button>
+            <el-button size='small' type="primary" @click="dialogSubmit">确 定</el-button>
+        </span>
     </el-dialog>
 </div>
 <script>
@@ -158,7 +159,7 @@
                     self.children = [];
                     self.third = [];
                     if (option.children) {
-                        option.children.forEach(function (item) {
+                        option.children.forEach(function(item) {
                             self.children.push(item);
                         })
                     }
@@ -168,7 +169,7 @@
                     self.current2 = option.value;
                     self.third = [];
                     if (option.children) {
-                        option.children.forEach(function (item) {
+                        option.children.forEach(function(item) {
                             self.third.push(item);
                         })
                     }

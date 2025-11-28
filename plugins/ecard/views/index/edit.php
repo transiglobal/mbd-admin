@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 符俊涛
  * Date: 2020/3/11
  * Time: 11:41
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-rich-text');
 
@@ -19,22 +20,25 @@ Yii::$app->loadViewComponent('app-rich-text');
     .card-name.el-input {
         width: 600px;
     }
+
     .poster-form-title {
         padding: 24px 25% 24px 32px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .explanation {
         background-color: rgba(255, 255, 204, 1);
         padding: 20px 20px 26px 20px;
         margin-bottom: 15px;
     }
+
     .el-popover.el-popper {
         padding: 0;
     }
+
     .input .el-input__inner {
         border-color: #ff4544;
     }
-
 </style>
 
 <section id="app" v-cloak>
@@ -61,13 +65,13 @@ Yii::$app->loadViewComponent('app-rich-text');
             </div>
             <div class="table-body">
                 <div class="poster-form-title" style="margin-bottom: 24px;">卡密数据结构
-                <span style="font-size: 10px;color: #ff6666;">创建后不可更改</span>
+                    <span style="font-size: 10px;color: #ff6666;">创建后不可更改</span>
                 </div>
                 <div style="padding:0 20px 20px 20px;">
                     <div class="explanation">
                         <p style="margin: 0;font-size: 21px;">什么是字段？</p>
                         <p style="font-size: 13px;margin: 0;">
-                            若出售的电子卡密仅有一条数据组成,例如"激活码",则此处只需设置1条字段,显示名称为"激活码"即可,此后在此卡密库中录入激活码一种数据;<br/>
+                            若出售的电子卡密仅有一条数据组成,例如"激活码",则此处只需设置1条字段,显示名称为"激活码"即可,此后在此卡密库中录入激活码一种数据;<br />
                             若出售的电子卡密由多条数据组成,例如"账号"密码""邮箱",则此处需要设置3条字段,显示名字逐一写入"账号""密码""邮箱",此后录入数据时,则需要由这3种数据共同组成一条虚拟卡密。
                         </p>
                     </div>
@@ -77,7 +81,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                         max-height="240px"
                         style="width: 45%">
                         <el-table-column
-                                width="150"
+                            width="150"
                             label="字段">
                             <template slot-scope="scope">
                                 字段{{scope.$index + 1}}
@@ -96,7 +100,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                             width="100"
                             label="操作">
                             <template slot-scope="scope">
-                                <el-button  type="text"  circle size="mini" @click="deleteItem(scope.$index)">
+                                <el-button type="text" circle size="mini" @click="deleteItem(scope.$index)">
                                     <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                         <img src="statics/img/mall/del.png" alt="">
                                     </el-tooltip>
@@ -129,9 +133,17 @@ Yii::$app->loadViewComponent('app-rich-text');
                 },
                 loading: false,
                 rules: {
-                    name: [
-                        { required: true, message: '请输入卡密名称', trigger: 'blur' },
-                        { min: 1, max: 10, message: '长度在 1 到 10 个字符', trigger: 'blur' }
+                    name: [{
+                            required: true,
+                            message: '请输入卡密名称',
+                            trigger: 'blur'
+                        },
+                        {
+                            min: 1,
+                            max: 10,
+                            message: '长度在 1 到 10 个字符',
+                            trigger: 'blur'
+                        }
                     ],
                 },
                 field_bool: true,
@@ -157,7 +169,12 @@ Yii::$app->loadViewComponent('app-rich-text');
             async save(formName) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
-                        let { name, content, is_unique, list }  = this.form;
+                        let {
+                            name,
+                            content,
+                            is_unique,
+                            list
+                        } = this.form;
                         if (list.length === 0) {
                             this.$message({
                                 message: '请至少添加一个字段',
@@ -242,7 +259,9 @@ Yii::$app->loadViewComponent('app-rich-text');
                                 title: '重复数据提示',
                                 message: h('p', null, [
                                     h('span', null, '新增的'),
-                                    h('span', { style: 'color: #409eff;font-weight: bold' }, next.key),
+                                    h('span', {
+                                        style: 'color: #409eff;font-weight: bold'
+                                    }, next.key),
                                     h('span', null, '是重复数据，请修改'),
                                 ]),
                                 showCancelButton: true,
@@ -256,9 +275,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                                         done();
                                     }
                                 }
-                            }).then(() => {
-                            }).catch(() => {
-                            })
+                            }).then(() => {}).catch(() => {})
                         }
                     }
                     return item;
@@ -272,20 +289,19 @@ Yii::$app->loadViewComponent('app-rich-text');
                         id: this.ecard_id
                     }
                 });
-                if (e.data.code === 0 ) {
+                if (e.data.code === 0) {
                     this.form = e.data.data;
                 }
             },
 
-            submit() {
-            },
+            submit() {},
             route() {
                 this.$navigate({
                     r: `plugin/ecard/mall/index/index`,
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.ecard_id = getQuery('id');
             if (this.ecard_id) {
                 this.getInform();

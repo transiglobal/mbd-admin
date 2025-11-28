@@ -1,11 +1,13 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/31
  * Time: 9:25
  */
+
 namespace app\plugins\vip_card\forms\mall;
 
 use app\core\response\ApiCode;
@@ -25,7 +27,7 @@ class GoodsForm extends Model
     {
         return [
             [['status', 'is_all'], 'integer'],
-            [['plugin_sign'],'string'],
+            [['plugin_sign'], 'string'],
             [['batch_ids'], 'safe']
         ];
     }
@@ -33,13 +35,13 @@ class GoodsForm extends Model
     public function batchUpdateAppoint()
     {
         if ($this->is_all) {
-            $this->batch_ids = Goods::find()->where(['mall_id' => \Yii::$app->mall->id,'sign'=> $this->plugin_sign,'is_delete' => 0])->select('id')->column();
+            $this->batch_ids = Goods::find()->where(['mall_id' => \Yii::$app->mall->id, 'sign' => $this->plugin_sign, 'is_delete' => 0])->select('id')->column();
         }
         if ($this->status == 1) {
             $appoint = VipCardAppointGoods::find()->select('goods_id')->where(['goods_id' => $this->batch_ids])->asArray()->all();
             if ($appoint) {
-                $goodsIds = array_column($appoint,'goods_id');
-                $deal = array_diff($this->batch_ids,$goodsIds);
+                $goodsIds = array_column($appoint, 'goods_id');
+                $deal = array_diff($this->batch_ids, $goodsIds);
             } else {
                 $deal = $this->batch_ids;
             }
@@ -50,7 +52,7 @@ class GoodsForm extends Model
                 $temp['created_at'] = $time;
                 $adds[] = $temp;
             }
-            $res = \Yii::$app->db->createCommand()->batchInsert(VipCardAppointGoods::tableName(), ['goods_id','created_at'], $adds)->execute();
+            $res = \Yii::$app->db->createCommand()->batchInsert(VipCardAppointGoods::tableName(), ['goods_id', 'created_at'], $adds)->execute();
         } else {
             $res = VipCardAppointGoods::deleteAll(['goods_id' => $this->batch_ids]);
         }

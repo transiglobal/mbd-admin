@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/7
@@ -95,7 +96,8 @@ class RsaSign
      * @param string $session_key   登录的code换得的
      * @return string | false
      */
-    public static function decrypt($ciphertext, $iv, $app_key, $session_key) {
+    public static function decrypt($ciphertext, $iv, $app_key, $session_key)
+    {
         $session_key = base64_decode($session_key);
         $iv = base64_decode($iv);
         $ciphertext = base64_decode($ciphertext);

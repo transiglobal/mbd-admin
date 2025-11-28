@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/30
@@ -18,8 +19,8 @@ class OrderCommentsController extends AdminController
     {
         $form = new OrderCommentsForm();
         $form->attributes = \Yii::$app->request->get();
-        $form->is_reply = \Yii::$app->request->get('is_reply',0);
-        $form->comment_type = \Yii::$app->request->get('score',3);
+        $form->is_reply = \Yii::$app->request->get('is_reply', 0);
+        $form->comment_type = \Yii::$app->request->get('score', 3);
         return $this->asJson($form->search());
     }
 
@@ -45,7 +46,8 @@ class OrderCommentsController extends AdminController
         }
     }
 
-    public function actionUpdateTop() {
+    public function actionUpdateTop()
+    {
         if (\Yii::$app->request->isAjax) {
             $form = new OrderCommentsForm();
             $form->attributes = \Yii::$app->request->post();

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/9/29
  * Time: 4:08 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $baseUrl = Yii::$app->request->baseUrl;
 Yii::$app->loadViewComponent('app-rich-text');
@@ -37,17 +38,17 @@ Yii::$app->loadViewComponent('app-rich-text');
             <span>其他设置</span>
         </div>
         <el-form @submit.native.prevent :model="form" label-width="150px" ref="form">
-	        <div class="title">
-	            <span>强制关注公众号</span>
-	        </div>
-	        <div class="form-body">
-	            <el-form-item class="switch" label="选择页面" prop="page">
-	            	<div style="width: 520px;">
+            <div class="title">
+                <span>强制关注公众号</span>
+            </div>
+            <div class="form-body">
+                <el-form-item class="switch" label="选择页面" prop="page">
+                    <div style="width: 520px;">
                         <el-checkbox v-for="(item,index) in form.list" :key="index" style="width: 140px;" :checked="item.check == 1" :label="item.key" @change="change(item,index)">{{item.name}}</el-checkbox>
-	            	</div>
-		        </el-form-item>
-	        </div>
-	    </el-form>
+                    </div>
+                </el-form-item>
+            </div>
+        </el-form>
         <el-button class='button-item' :loading="btnLoading" type="primary" @click="store" size="small">保存</el-button>
     </el-card>
 </div>
@@ -56,8 +57,8 @@ Yii::$app->loadViewComponent('app-rich-text');
         el: '#app',
         data() {
             return {
-            	cardLoading: false,
-            	btnLoading: false,
+                cardLoading: false,
+                btnLoading: false,
                 form: {
                     list: []
                 },
@@ -67,7 +68,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             this.getDetail();
         },
         methods: {
-            change(item,index) {
+            change(item, index) {
                 this.form.list[index].check = this.form.list[index].check == 0 ? 1 : 0
             },
             store(formName) {
@@ -79,7 +80,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                     },
                     method: 'post',
                     data: {
-                        list:self.form.list
+                        list: self.form.list
                     }
                 }).then(e => {
                     self.btnLoading = false;

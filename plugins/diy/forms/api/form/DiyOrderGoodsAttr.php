@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/8
  * Time: 17:08
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\api\form;
@@ -94,10 +95,10 @@ class DiyOrderGoodsAttr extends OrderGoodsAttr
                     throw new OrderException('支付价格异常');
                 }
                 break;
-            
+
             default:
                 throw new \Exception('未知价格类型');
-                
+
                 break;
         }
 

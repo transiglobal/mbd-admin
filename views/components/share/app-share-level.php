@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/3
  * Time: 15:36
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <template id="app-share-level">
@@ -15,7 +16,7 @@
                 <el-form-item label="等级名称">
                     <el-select size="small" v-model="edit.level" class="select">
                         <el-option :key="index" :label="item.name" :value="item.level" :disabled="share.level == item.level"
-                                   v-for="(item, index) in edit.list"></el-option>
+                            v-for="(item, index) in edit.list"></el-option>
                     </el-select>
                 </el-form-item>
             </el-form>
@@ -112,4 +113,3 @@
         }
     });
 </script>
-

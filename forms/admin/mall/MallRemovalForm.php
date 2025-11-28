@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/14
  * Time: 10:58
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\admin\mall;
@@ -41,7 +42,9 @@ class MallRemovalForm extends Model
                 throw new Exception('当前登录账号无权限');
             }
             $user = User::findOne([
-                'id' => $this->user_id, 'is_delete' => 0, 'mall_id' => 0
+                'id' => $this->user_id,
+                'is_delete' => 0,
+                'mall_id' => 0
             ]);
             if (!$user) {
                 throw new Exception('账户不存在');

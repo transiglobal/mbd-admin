@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/25
  * Time: 10:08
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\step\forms\mall;
@@ -29,7 +30,7 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'bdapp' => $iconUrlPrefix . 'bdapp/check_in_tpl.png',
                     'ttapp' => $iconUrlPrefix . 'ttapp/none.png',
                 ],
-                'platform' => ['wxapp', 'aliapp','bdapp'],
+                'platform' => ['wxapp', 'aliapp', 'bdapp'],
                 'tpl_number' => [
                     'wxapp' => '签到提醒(类目: 服装/鞋/箱包 )',
                     'aliapp' => '打卡提醒（模板编号：AT0051 )',

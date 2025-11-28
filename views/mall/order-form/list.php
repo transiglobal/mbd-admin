@@ -1,16 +1,17 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/31
  * Time: 15:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
     .set-el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -36,13 +37,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -68,13 +69,13 @@
         <div slot="header">
             <span>表单列表</span>
             <el-button style="float: right; margin: -5px 0" type="primary" size="small"
-                       @click="$navigate({r:'mall/order-form/setting'})">添加表单
+                @click="$navigate({r:'mall/order-form/setting'})">添加表单
             </el-button>
         </div>
         <div class="table-body">
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small" placeholder="请输入表单名称搜索" v-model="keyword"
-                          clearable @clear="search">
+                    clearable @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
@@ -83,25 +84,25 @@
                 <el-table-column width='200' prop="sub_price" label="是否默认">
                     <template slot-scope="scope">
                         <el-radio v-model="scope.row.is_default"
-                                  :label="1" @change="changeDefault(scope.row,scope.$index)">默认</el-radio>
+                            :label="1" @change="changeDefault(scope.row,scope.$index)">默认</el-radio>
                     </template>
                 </el-table-column>
                 <el-table-column width='200' prop="sub_price" label="状态">
                     <template slot-scope="scope">
                         <el-switch v-model="scope.row.status" :inactive-value="0" :active-value="1"
-                                   @change="changeStatus(scope.row,scope.$index)"></el-switch>
+                            @change="changeStatus(scope.row,scope.$index)"></el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column label="操作" width="220">
                     <template slot-scope="scope">
                         <el-button circle size="mini" type="text"
-                                   @click="$navigate({r:'mall/order-form/setting',id:scope.row.id})">
+                            @click="$navigate({r:'mall/order-form/setting',id:scope.row.id})">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
                         </el-button>
                         <el-button :loading="scope.row.loading" circle size="mini" type="text"
-                                   @click="deleteItem(scope.row,scope.$index)">
+                            @click="deleteItem(scope.row,scope.$index)">
                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                 <img src="statics/img/mall/del.png" alt="">
                             </el-tooltip>
@@ -110,8 +111,8 @@
                 </el-table-column>
             </el-table>
             <el-pagination v-if="pagination" :page-size="pagination.pageSize"
-                           style="display: inline-block;float: right;" background @current-change="pageChange"
-                           layout="prev, pager, next, jumper" :total="pagination.total_count">
+                style="display: inline-block;float: right;" background @current-change="pageChange"
+                layout="prev, pager, next, jumper" :total="pagination.total_count">
             </el-pagination>
         </div>
     </el-card>
@@ -179,10 +180,8 @@
                     item.is_delete = 1;
                     this.update(item).then(() => {
                         this.list.splice(index, 1);
-                    }).catch(() => {
-                    });
-                }).catch(() => {
-                });
+                    }).catch(() => {});
+                }).catch(() => {});
             },
             update(item) {
                 return new Promise(((resolve, reject) => {
@@ -200,8 +199,7 @@
                             this.$message.error(response.data.msg);
                             reject();
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 }));
             }
         }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/7
  * Time: 3:44 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\customer_service\forms\mall;
@@ -46,7 +47,9 @@ class CustomerForm extends Model
                 throw new \Exception($this->getErrorMsg());
             }
             $model = CustomerServiceRole::findOne([
-                'id' => $this->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                'id' => $this->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0
             ]);
             if (!$model) {
                 $model = new CustomerServiceRole();

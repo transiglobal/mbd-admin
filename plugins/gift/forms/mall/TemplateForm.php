@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/4
@@ -63,14 +64,14 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'wxapp' => $iconUrlPrefix . 'wxapp/gift_fail_tpl.png',
                     'aliapp' => $iconUrlPrefix . 'aliapp/gift_fail_tpl.png',
                     'bdapp' => $iconUrlPrefix . 'bdapp/gift_timeout_tpl.png',
-//                    'ttapp' => $iconUrlPrefix . 'ttapp/none.png',
+                    //                    'ttapp' => $iconUrlPrefix . 'ttapp/none.png',
                 ],
                 'platform' => ['aliapp', 'bdapp'],
                 'tpl_number' => [
                     'wxapp' => '（模板编号：AT0583）',
                     'aliapp' => '（模板编号：AT0056）',
                     'bdapp' => '（模板编号：BD0545）',
-//                    'ttapp' => '',
+                    //                    'ttapp' => '',
                 ]
             ]
         ];

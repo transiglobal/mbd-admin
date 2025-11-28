@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/19
  * Time: 14:35
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\share;
@@ -103,7 +104,10 @@ class CommonShareLevel extends Model
             throw new \Exception('所选择的分销商等级不存在或已删除，请刷新后重试');
         }
         $shareExists = Share::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'status' => 1, 'level' => $shareLevel->level
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'status' => 1,
+            'level' => $shareLevel->level
         ])->exists();
         if ($shareExists) {
             throw new \Exception('该分销商等级下还有分销商存在，暂时不能删除');
@@ -123,7 +127,10 @@ class CommonShareLevel extends Model
             throw new \Exception('所选择的分销商等级不存在或已删除，请刷新后重试');
         }
         $shareExists = Share::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'status' => 1, 'level' => $shareLevel->level
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'status' => 1,
+            'level' => $shareLevel->level
         ])->exists();
         if ($shareExists) {
             throw new \Exception('该分销商等级下还有分销商存在，暂时不能关闭');
@@ -198,15 +205,18 @@ class CommonShareLevel extends Model
      */
     private function getShare()
     {
-//        if ($this->share) {
-//            return $this->share;
-//        }
+        //        if ($this->share) {
+        //            return $this->share;
+        //        }
         $share = null;
         if ($this->user) {
             $share = $this->user->share;
         } elseif ($this->userId) {
             $share = Share::find()->with('firstChildren')->where([
-                'user_id' => $this->userId, 'is_delete' => 0, 'mall_id' => $this->mall->id, 'status' => 1
+                'user_id' => $this->userId,
+                'is_delete' => 0,
+                'mall_id' => $this->mall->id,
+                'status' => 1
             ])->one();
         } elseif ($this->share) {
             $share = $this->share;
@@ -214,7 +224,7 @@ class CommonShareLevel extends Model
         if (!$share) {
             throw new \Exception('不存在分销商');
         }
-//        $this->share = $share;
+        //        $this->share = $share;
         return $share;
     }
 
@@ -236,7 +246,10 @@ class CommonShareLevel extends Model
                 break;
             case self::TOTAL_CASH:
                 $condition = ShareCash::find()->where([
-                    'mall_id' => $this->mall->id, 'user_id' => $share->user_id, 'is_delete' => 0, 'status' => 2,
+                    'mall_id' => $this->mall->id,
+                    'user_id' => $share->user_id,
+                    'is_delete' => 0,
+                    'status' => 2,
                 ])->select('SUM(price)')->scalar() ?: 0;
                 break;
             case self::TOTAL_CONSUME:
@@ -336,7 +349,9 @@ class CommonShareLevel extends Model
     public function getList()
     {
         $shareLevelList = ShareLevel::find()->where([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'status' => 1,
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0,
+            'status' => 1,
         ])->select(['id', 'level', 'name'])->orderBy(['level' => SORT_ASC])->all();
         array_unshift($shareLevelList, [
             'id' => 0,
@@ -471,7 +486,9 @@ class CommonShareLevel extends Model
     {
         /* @var ShareLevel $temp */
         $temp = ShareLevel::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'status' => 1,
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'status' => 1,
             'is_auto_level' => 1
         ])->andWhere([
             'or',

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/19
  * Time: 9:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 
@@ -28,7 +29,7 @@
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -41,7 +42,7 @@
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'mall/share/level'})">
+                        @click="$navigate({r:'mall/share/level'})">
                         分销商等级
                     </span>
                 </el-breadcrumb-item>
@@ -68,17 +69,17 @@
                         </el-form-item>
                         <el-form-item label="是否启用自动升级" prop="is_auto_level">
                             <el-switch
-                                    v-model="ruleForm.is_auto_level"
-                                    :active-value="1"
-                                    :inactive-value="0">
+                                v-model="ruleForm.is_auto_level"
+                                :active-value="1"
+                                :inactive-value="0">
                             </el-switch>
                         </el-form-item>
                         <template v-if="ruleForm.is_auto_level == 1">
                             <el-form-item label="升级条件" prop="new_condition_type">
                                 <label slot="label">升级条件
                                     <el-tooltip class="item" effect="dark"
-                                                content="满足任一条件即可升级分销商"
-                                                placement="top">
+                                        content="满足任一条件即可升级分销商"
+                                        placement="top">
                                         <i class="el-icon-info"></i>
                                     </el-tooltip>
                                 </label>
@@ -96,24 +97,24 @@
                                 </el-input>
                             </el-form-item>
                             <el-form-item prop="condition_total_share_money" label="累计佣金" required v-if="ruleForm.new_condition_type.indexOf(2) > -1">
-                                    <el-input placeholder="请输入累计佣金" type="number" v-model="ruleForm.condition_total_share_money">
-                                        <template slot="append">元</template>
-                                    </el-input>
+                                <el-input placeholder="请输入累计佣金" type="number" v-model="ruleForm.condition_total_share_money">
+                                    <template slot="append">元</template>
+                                </el-input>
                             </el-form-item>
                             <el-form-item prop="condition_cash" label="已提现佣金" required v-if="ruleForm.new_condition_type.indexOf(3) > -1">
-                                    <el-input placeholder="请输入已提现佣金" type="number" v-model="ruleForm.condition_cash">
-                                        <template slot="append">元</template>
-                                    </el-input>
+                                <el-input placeholder="请输入已提现佣金" type="number" v-model="ruleForm.condition_cash">
+                                    <template slot="append">元</template>
+                                </el-input>
                             </el-form-item>
                             <el-form-item prop="condition_total_consume" label="累计消费金额" required v-if="ruleForm.new_condition_type.indexOf(4) > -1">
-                                    <el-input placeholder="请输入累计消费金额" type="number" v-model="ruleForm.condition_total_consume">
-                                        <template slot="append">元</template>
-                                    </el-input>
+                                <el-input placeholder="请输入累计消费金额" type="number" v-model="ruleForm.condition_total_consume">
+                                    <template slot="append">元</template>
+                                </el-input>
                             </el-form-item>
                             <el-form-item prop="condition_share" label="下线分销商数" required v-if="ruleForm.new_condition_type.indexOf(5) > -1">
-                                    <el-input placeholder="请输入下线分销商数" type="number" v-model="ruleForm.condition_share">
-                                        <template slot="append">人</template>
-                                    </el-input>
+                                <el-input placeholder="请输入下线分销商数" type="number" v-model="ruleForm.condition_share">
+                                    <template slot="append">人</template>
+                                </el-input>
                             </el-form-item>
                         </template>
                         <el-form-item label="分销佣金类型" prop="price_type" required>
@@ -149,7 +150,7 @@
                         </el-form-item>
                         <el-form-item label="等级说明" prop="rule">
                             <el-input type="textarea" :rows="3" placeholder="请输入等级说明"
-                                      v-model="ruleForm.rule" maxlength="80" show-word-limit></el-input>
+                                v-model="ruleForm.rule" maxlength="80" show-word-limit></el-input>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -163,7 +164,7 @@
         el: '#app',
         data() {
             return {
-                options: [],//会员等级列表
+                options: [], //会员等级列表
                 level: 0,
                 ruleForm: {
                     level: '',
@@ -184,18 +185,26 @@
                     condition_share: '',
                 },
                 rules: {
-                    level: [
-                        {required: true, message: '请选择分销商等级', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '请输入分销商等级名称', trigger: 'change'},
-                    ],
-                    status: [
-                        {required: true, message: '请选择分销商等级状态', trigger: 'change'},
-                    ],
-                    rule: [
-                        {required: true, message: '等级说明不能为空', trigger: 'change'},
-                    ],
+                    level: [{
+                        required: true,
+                        message: '请选择分销商等级',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '请输入分销商等级名称',
+                        trigger: 'change'
+                    }, ],
+                    status: [{
+                        required: true,
+                        message: '请选择分销商等级状态',
+                        trigger: 'change'
+                    }, ],
+                    rule: [{
+                        required: true,
+                        message: '等级说明不能为空',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,

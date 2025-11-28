@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/15
  * Time: 14:58
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\card;
@@ -66,7 +67,7 @@ class UserCardForm extends Model
 
             $otherWhere = [];
             if ($this->is_clerk && $this->is_clerk == 1) {
-                $otherWhere[] = ['is_use' => 1]; 
+                $otherWhere[] = ['is_use' => 1];
             }
 
             if ($this->is_clerk && $this->is_clerk == 2) {
@@ -97,12 +98,12 @@ class UserCardForm extends Model
                     'mch_id' => \Yii::$app->user->identity->mch_id,
                 ])->select('card_id');
 
-               $cardIds = GoodsCards::find()->andWhere([
+                $cardIds = GoodsCards::find()->andWhere([
                     'or',
                     ['use_type' => 0],
                     ['id' => $cardIds]
                 ])->select('id');
-               $query->andWhere(['card_id' => $cardIds, 'receive_id' => 0]);
+                $query->andWhere(['card_id' => $cardIds, 'receive_id' => 0]);
 
                 array_unshift($otherWhere, 'and');
                 $query->andWhere($otherWhere);
@@ -114,7 +115,7 @@ class UserCardForm extends Model
                     ['>', 'receive_id', 0]
                 ]);
             }
-            
+
             if ($this->keyword) {
                 $userIds = UserInfo::find()->andWhere(['like', 'remark_name', $this->keyword])->select('user_id');
                 $userIds = User::find()
@@ -301,14 +302,14 @@ class UserCardForm extends Model
                 'mch_id' => \Yii::$app->user->identity->mch_id,
             ])->select('card_id');
 
-           $card = GoodsCards::find()->andWhere([
+            $card = GoodsCards::find()->andWhere([
                 'or',
                 ['use_type' => 0],
                 ['id' => $cardIds]
             ])->andWhere(['id' => $card->card_id])->one();
 
-           $isTrue = $card ? 1 : 0;
-        }catch(\Exception $exception) {
+            $isTrue = $card ? 1 : 0;
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
 
@@ -435,7 +436,7 @@ class UserCardForm extends Model
                 foreach ($card->storeRelation as $item) {
                     $storeIds[] = $item->store_id;
                 }
-                $query->andWhere(['id' => $storeIds]); 
+                $query->andWhere(['id' => $storeIds]);
             }
 
             $storeList = $query->orderBy(['created_at' => SORT_DESC])->select(['*', "(st_distance(point(longitude, latitude), point($this->longitude, $this->latitude)) * 111195) as distance"])
@@ -471,7 +472,7 @@ class UserCardForm extends Model
                     'pagination' => $pagination
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return $this->failByException($exception);
         }
     }

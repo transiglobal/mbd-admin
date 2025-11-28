@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/22
  * Time: 11:27 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\mall;
@@ -58,7 +59,9 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         /** @var FissionRewardLog $rewardLog */
         $rewardLog = FissionRewardLog::find()
             ->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'user_id' => $this->getUser()->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'user_id' => $this->getUser()->id,
                 'id' => $rewardLogId
             ])->one();
         if (!$rewardLog) {
@@ -183,7 +186,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
         }
         return $address;
     }
-    
+
     protected function changeData($data)
     {
         return $data;
@@ -198,7 +201,7 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     protected function getSendType($mchItem)
     {
         // 线下兑换直接全发货方式
-        return ['express','offline','city'];
+        return ['express', 'offline', 'city'];
     }
 
     public function getGoodsSendType($mchItem, $sendType)

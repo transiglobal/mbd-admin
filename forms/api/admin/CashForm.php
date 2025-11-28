@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/6/3
@@ -28,7 +29,7 @@ class CashForm extends Model
     public $transfer_type;
     public $model_type;
 
-    public $mch_per = false;//多商户权限
+    public $mch_per = false; //多商户权限
 
     public $tabs = [
         ['typeid' => 1, 'type' => 'mch'],
@@ -55,7 +56,7 @@ class CashForm extends Model
 
     public function validate($attributeNames = null, $clearErrors = true)
     {
-        $permission_arr = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);//直接取商城所属账户权限，对应绑定管理员账户方法修改只给于app_admin权限
+        $permission_arr = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo); //直接取商城所属账户权限，对应绑定管理员账户方法修改只给于app_admin权限
         if (!is_array($permission_arr) && $permission_arr) {
             $this->mch_per = true;
         } else {

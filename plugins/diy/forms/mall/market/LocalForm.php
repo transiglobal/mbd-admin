@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/15
  * Time: 17:23
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall\market;
@@ -206,9 +207,9 @@ class LocalForm extends Model
                         'id' => $id,
                     ];
                     break;
-//                case 'home':
-//                    $data = $this->saveHome($coreTemplate);
-//                    break;
+                //                case 'home':
+                //                    $data = $this->saveHome($coreTemplate);
+                //                    break;
                 default:
                     throw new \Exception('错误的模板信息，请刷新重试');
             }

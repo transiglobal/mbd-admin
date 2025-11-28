@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2019/12/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -13,9 +14,11 @@ Yii::$app->loadViewComponent('app-goods');
     .active-color {
         color: #409eff;
     }
+
     .no-active-color {
         color: #cfd0d1;
     }
+
     .el-date-editor .el-range-separator {
         padding: 0;
     }
@@ -30,23 +33,23 @@ Yii::$app->loadViewComponent('app-goods');
             </el-breadcrumb>
         </div>
         <app-goods ref="appGoods"
-                   :is_edit="is_edit"
-                   :is_info="0"
-                   :is_show="0"
-                   :is_cats="0"
-                   sign="miaosha"
-                   :is_detail="0"
-                   :url="url"
-                   :is_virtual_sales="0"
-                   :form="form"
-                   :rule="rule"
-                   :no_price="0"
-                   :is_display_setting="0"
-                   :referrer="referrerUrl"
-                   :get_goods_url="get_goods_url"
-                   :preview-info="previewInfo"
-                   @handle-preview="handlePreview"
-                   @goods-success="childrenGoods">
+            :is_edit="is_edit"
+            :is_info="0"
+            :is_show="0"
+            :is_cats="0"
+            sign="miaosha"
+            :is_detail="0"
+            :url="url"
+            :is_virtual_sales="0"
+            :form="form"
+            :rule="rule"
+            :no_price="0"
+            :is_display_setting="0"
+            :referrer="referrerUrl"
+            :get_goods_url="get_goods_url"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview"
+            @goods-success="childrenGoods">
             <template slot="before_info">
                 <el-card shadow="never" style="margin-bottom: 24px">
                     <div slot="header">活动设置</div>
@@ -71,15 +74,15 @@ Yii::$app->loadViewComponent('app-goods');
                     <el-col v-if="is_add == 1" :span="24">
                         <el-form-item label="开放时间">
                             <template v-if="!form.id > 0">
-                                <el-checkbox  :indeterminate="isIndeterminate" v-model="checkAll"
-                                             @change="handleCheckAllChange">
+                                <el-checkbox :indeterminate="isIndeterminate" v-model="checkAll"
+                                    @change="handleCheckAllChange">
                                     全选
                                 </el-checkbox>
-                                <div  style="margin: 15px 0;"></div>
+                                <div style="margin: 15px 0;"></div>
                                 <el-checkbox-group style="width: 1000px" v-model="form.open_time" @change="handleCheckedCitiesChange">
-                                        <el-checkbox :label="option.value" style="width: 120px; display: inline-block" v-for="option in options" :key="option.value">
-                                            {{option.label}}
-                                        </el-checkbox>
+                                    <el-checkbox :label="option.value" style="width: 120px; display: inline-block" v-for="option in options" :key="option.value">
+                                        {{option.label}}
+                                    </el-checkbox>
                                 </el-checkbox-group>
                             </template>
                             <template v-else>
@@ -98,11 +101,11 @@ Yii::$app->loadViewComponent('app-goods');
             <template slot="before_price">
                 <el-form-item label="秒杀价" prop="price">
                     <el-input type="number"
-                              placeholder="请输入商品秒杀价"
-                              :disabled="use_attr == 1"
-                              oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');"
-                              min="0"
-                              v-model="form.price">
+                        placeholder="请输入商品秒杀价"
+                        :disabled="use_attr == 1"
+                        oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');"
+                        min="0"
+                        v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
@@ -124,7 +127,7 @@ Yii::$app->loadViewComponent('app-goods');
             </template>
 
             <template slot="member_route_setting">
-                 <span class="red">注：必须在“
+                <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/miaosha/mall/index'}, true)">秒杀设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
@@ -133,7 +136,7 @@ Yii::$app->loadViewComponent('app-goods');
             <template slot="preview">
                 <div v-if="previewData" flex="dir:top">
                     <el-image style="height:44px"
-                              src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/453.png"></el-image>
+                        src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/453.png"></el-image>
                     <div class="goods">
                         <div class="goods-name">{{previewData.name}}</div>
                         <div flex="dir:left" style="font-size:14px">
@@ -185,19 +188,22 @@ Yii::$app->loadViewComponent('app-goods');
                 },
                 use_attr: 0,
                 rule: {
-                    is_alone_buy: [
-                        {required: true, message: '请选择是否允许单独购买', trigger: 'change'},
-                    ],
-                    price: [
-                        {required: true, message: '请输入商品价格', trigger: 'change'}
-                    ]
+                    is_alone_buy: [{
+                        required: true,
+                        message: '请选择是否允许单独购买',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请输入商品价格',
+                        trigger: 'change'
+                    }]
                 },
                 referrerUrl: 'plugin/miaosha/mall/activity/index',
                 url: 'plugin/miaosha/mall/activity/edit',
                 get_goods_url: 'plugin/miaosha/mall/goods/edit',
                 checkAll: false,
-                options: [
-                    {
+                options: [{
                         label: '00:00~00:59',
                         value: 0
                     },
@@ -329,8 +335,7 @@ Yii::$app->loadViewComponent('app-goods');
                 is_edit: 0
             };
         },
-        created() {
-        },
+        created() {},
         methods: {
             // 预览
             handlePreview(e) {
@@ -356,15 +361,15 @@ Yii::$app->loadViewComponent('app-goods');
                     type = '';
                 }
 
-                this.previewData = Object.assign({},e,{
+                this.previewData = Object.assign({}, e, {
                     actualPrice,
-                    t_type:type,
+                    t_type: type,
                 });
             },
 
             handleCheckAllChange(val) {
                 let arr = [];
-                this.options.forEach(function (item) {
+                this.options.forEach(function(item) {
                     arr.push(item.value)
                 });
                 this.form.open_time = val ? arr : [];

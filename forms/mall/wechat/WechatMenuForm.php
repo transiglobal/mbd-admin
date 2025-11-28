@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/1
  * Time: 2:36 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\wechat;
@@ -88,17 +89,17 @@ class WechatMenuForm extends Model
      */
     protected function check($item)
     {
-//        [
-//            'type' => '菜单类型 click, view, miniprogram',
-//            'name' => '菜单名称',
-//            'reply_type' => 'click菜单时，消息类型0--文字 1--图片',
-//            'key' => 'click菜单时，消息id',
-//            'content' => 'click菜单，text消息类型时，消息内容',
-//            'picurl' => 'click菜单、image消息类型时，图片链接',
-//            'url' => '跳转网页链接|小程序无法跳转时链接',
-//            'appid' => '小程序的appid',
-//            'page' => '小程序路径'
-//        ]
+        //        [
+        //            'type' => '菜单类型 click, view, miniprogram',
+        //            'name' => '菜单名称',
+        //            'reply_type' => 'click菜单时，消息类型0--文字 1--图片',
+        //            'key' => 'click菜单时，消息id',
+        //            'content' => 'click菜单，text消息类型时，消息内容',
+        //            'picurl' => 'click菜单、image消息类型时，图片链接',
+        //            'url' => '跳转网页链接|小程序无法跳转时链接',
+        //            'appid' => '小程序的appid',
+        //            'page' => '小程序路径'
+        //        ]
         switch ($item['type']) {
             case 'click':
                 $model = null;

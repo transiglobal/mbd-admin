@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/6/30
@@ -112,7 +113,10 @@ abstract class BaseFinanceCashForm extends Model
 
         $exists = Finance::find()->where(
             [
-                'is_delete' => 0, 'mall_id' => $this->mall->id, 'status' => 0, 'user_id' => $this->user->id
+                'is_delete' => 0,
+                'mall_id' => $this->mall->id,
+                'status' => 0,
+                'user_id' => $this->user->id
             ]
         )->exists();
 

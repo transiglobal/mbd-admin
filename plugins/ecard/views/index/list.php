@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2020/3/11
  * Time: 11:41
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-rich-text');
 Yii::$app->loadViewComponent('app-new-export-dialog-2');
@@ -21,39 +22,48 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
     .card-name.el-input {
         width: 350px;
     }
+
     .poster-form-title {
         padding: 24px 25% 24px 32px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .explanation {
         background-color: rgba(255, 255, 204, 1);
         padding: 20px 20px 26px 20px;
         margin-bottom: 15px;
     }
+
     .el-popover.el-popper {
         padding: 0;
     }
+
     .input .el-input__inner {
         border-color: #ff4544;
     }
+
     .input-item {
         display: inline-block;
         width: 250px;
         margin: 0 0 20px;
     }
-     .label {
+
+    .label {
         margin-right: 10px;
         line-height: 32px;
     }
+
     .el-form {
         border-bottom: 1px solid #e2e2e2;
         margin-bottom: 17px;
         margin-left: 20px;
         margin-right: 20px;
     }
+
     #app .export-dialog .el-dialog {
         min-width: 350px;
     }
+
     #app.export-dialog .el-dialog__body {
         padding: 20px 20px;
     }
@@ -63,12 +73,13 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
         background-color: #409EFF;
         border-color: #409EFF;
     }
+
     .edit .el-dialog {
         min-width: 450px;
     }
-    .edit .el-dialog__body {
 
-    }
+    .edit .el-dialog__body {}
+
     .export-dialog .el-dialog__body {
         padding: 30px 20px 0 20px;
     }
@@ -76,21 +87,19 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
 
 <div id="app" v-cloak>
     <el-dialog
-            title="编辑卡密"
-            :visible.sync="dialogVisible"
-            width="20%"
-            class="edit"
-            >
+        title="编辑卡密"
+        :visible.sync="dialogVisible"
+        width="20%"
+        class="edit">
         <div flex="wrap:nowrap cross:center" style="margin-bottom: 15px;">
-            <div class="item-box"  style="width: 100%;max-height: 400px;overflow: auto" flex="dir:top cross:center">
+            <div class="item-box" style="width: 100%;max-height: 400px;overflow: auto" flex="dir:top cross:center">
                 <div flex="main:justify" v-for="(item, index) in form.ecard.list" style="margin-bottom: 30px;width: 100%" flex="dir: left">
                     <div class="label" style="width: 90px;text-align: right;">
                         {{item.key}}
                     </div>
                     <div style="width: 300px;">
                         <el-input style="width: 280px" size="small" v-model="editItem['key' + (index + 1)]"
-                                  maxlength="50"
-                                  >
+                            maxlength="50">
                         </el-input>
                     </div>
                 </div>
@@ -102,10 +111,9 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
         </span>
     </el-dialog>
     <el-dialog
-            title="批量导入卡密数据"
-            :visible.sync="updateDialogVisible"
-            width="20%"
-    >
+        title="批量导入卡密数据"
+        :visible.sync="updateDialogVisible"
+        width="20%">
         <div>
             <div style="margin-bottom: 15px;">文件大小：{{sizeM}}</div>
             <div flex="">
@@ -121,7 +129,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     <image style="width: 29px;height: 29px;margin-right:5px" src="statics/img/mall/pass.png"></image>
                     <span>成功导入{{updateData.success}}条数据</span>
                 </div>
-                <div flex="cross:center main:center" style="margin-top: 15px;" >
+                <div flex="cross:center main:center" style="margin-top: 15px;">
                     <span style="margin-right: 5px;">
                         未导入
                         <span style="color: #ff5d5d">{{updateData.fail}}</span>
@@ -140,11 +148,11 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
         </div>
     </el-dialog>
     <el-dialog
-            flex="cross:center"
-            class="export-dialog"
-            title="提示"
-            :visible.sync="exportDialogVisible"
-            width="20%">
+        flex="cross:center"
+        class="export-dialog"
+        title="提示"
+        :visible.sync="exportDialogVisible"
+        width="20%">
         <template>
             <div>
                 <div class="el-message-box__content">
@@ -159,7 +167,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     <div class="modal-body">
 
                         <input name="_csrf" type="hidden" id="_csrf"
-                               value="<?= Yii::$app->request->csrfToken ?>">
+                            value="<?= Yii::$app->request->csrfToken ?>">
                         <input name="ecard_id" :value="search.ecard_id" type="hidden">
                         <input name="status" :value="search.status" type="hidden">
                         <input name="date_satrt" :value="search.date_satrt" type="hidden">
@@ -169,7 +177,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     </div>
                     <div flex="dir:right" style="margin-top: 20px;">
                         <button type="submit"
-                                class="el-button el-button--primary el-button--small">点击下载</button>
+                            class="el-button el-button--primary el-button--small">点击下载</button>
                     </div>
                 </form>
             </span>
@@ -184,151 +192,150 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
             <span>请导入不大于2M的Excel文件</span>
         </p>
         <span slot="footer" class="dialog-footer">
-             <el-upload
-                 style="margin-right: 10px;"
-                 action=""
-                 :multiple="false"
-                 :http-request="handleFile"
-                 accept=".xls,.csv"
-                 :on-change="excelChange"
-                 :show-file-list="false">
-                <el-button type="primary" >点击导入</el-button>
+            <el-upload
+                style="margin-right: 10px;"
+                action=""
+                :multiple="false"
+                :http-request="handleFile"
+                accept=".xls,.csv"
+                :on-change="excelChange"
+                :show-file-list="false">
+                <el-button type="primary">点击导入</el-button>
             </el-upload>
         </span>
     </el-dialog>
     <el-card class="box-card" shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;" v-loading="loading">
         <div slot="header">
-           <div>
-               <span @click="route" style="cursor: pointer;color: #409eff;">卡密列表</span>
-               <span>/卡密管理</span>
-               <div style="float: right;margin-top: -5px" flex="">
-                   <el-button style="margin-right: 10px;" type="primary" @click="newEdit" size="small">添加卡密数据</el-button>
-                   <el-button type="primary" @click="uploadVisible = true" size="small">批量导入卡密数据</el-button>
-                   <el-button type="primary" @click="exportEmpty" size="small">下载模板</el-button>
-                   <div style="margin-left: 10px;margin-top: 5px">
-                       <app-new-export-dialog-2
-                               action_url="plugin/ecard/mall/index/export"
-                               style="float: right;margin-top: -5px"
-                               :field_list="invite_export_list"
-                               :params="search"
-                               :directly="true"
-                               text="导出卡密数据"
-                               @selected="invite_confirmSubmit">
-                       </app-new-export-dialog-2>
-                   </div>
-<!--                   <el-button type="primary" @click="exportData" size="small">导出卡密数据</el-button>-->
-               </div>
-           </div>
+            <div>
+                <span @click="route" style="cursor: pointer;color: #409eff;">卡密列表</span>
+                <span>/卡密管理</span>
+                <div style="float: right;margin-top: -5px" flex="">
+                    <el-button style="margin-right: 10px;" type="primary" @click="newEdit" size="small">添加卡密数据</el-button>
+                    <el-button type="primary" @click="uploadVisible = true" size="small">批量导入卡密数据</el-button>
+                    <el-button type="primary" @click="exportEmpty" size="small">下载模板</el-button>
+                    <div style="margin-left: 10px;margin-top: 5px">
+                        <app-new-export-dialog-2
+                            action_url="plugin/ecard/mall/index/export"
+                            style="float: right;margin-top: -5px"
+                            :field_list="invite_export_list"
+                            :params="search"
+                            :directly="true"
+                            text="导出卡密数据"
+                            @selected="invite_confirmSubmit">
+                        </app-new-export-dialog-2>
+                    </div>
+                    <!--                   <el-button type="primary" @click="exportData" size="small">导出卡密数据</el-button>-->
+                </div>
+            </div>
         </div>
         <div style="background-color: #ffffff;">
-           <div class="poster-form-title" style="margin-bottom: 24px;">卡密信息</div>
-           <el-form>
-               <div style="margin-left: 50px;padding: 20px;">
-                   <el-form-item label="卡密名称" >
-                       <el-input disabled class="card-name" v-model="form.ecard.name" placeholder="最多输入10个字" maxlength="10"></el-input>
-                   </el-form-item>
-               </div>
-           </el-form>
-           <div class="table-body">
+            <div class="poster-form-title" style="margin-bottom: 24px;">卡密信息</div>
+            <el-form>
+                <div style="margin-left: 50px;padding: 20px;">
+                    <el-form-item label="卡密名称">
+                        <el-input disabled class="card-name" v-model="form.ecard.name" placeholder="最多输入10个字" maxlength="10"></el-input>
+                    </el-form-item>
+                </div>
+            </el-form>
+            <div class="table-body">
 
-               <div flex="wrap:nowrap cross:center" style="margin-bottom: 15px;">
-                   <div class="item-box" style="margin-right: 15px;" flex="dir:left cross:center">
-                       <div class="label">
-                           {{form.ecard.key}}
-                       </div>
-                       <div>
-                           <el-input style="width: 350px" size="small"
-                                     v-model="search.keyword"
-                                     :placeholder="'请输入'+ form.ecard.key"
-                                     clearable
-                                     @clear="toSearch"
-                                     @keyup.enter.native="toSearch">
-                               <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
-                           </el-input>
-                       </div>
-                   </div>
-                   <div class="label">添加时间：</div>
-                   <el-date-picker
-                       class="item-box"
-                       size="small"
-                       @change="toSearch"
-                       v-model="search.date"
-                       type="datetimerange"
-                       value-format="yyyy-MM-dd HH:mm:ss"
-                       range-separator="至"
-                       start-placeholder="开始日期"
-                       end-placeholder="结束日期">
-                   </el-date-picker>
-                   <el-button class="item-box" style="margin-left: 20px;" @click="deleteList" size="small">批量删除</el-button>
-               </div>
-               <el-tabs v-model="search.status" @tab-click="toSearch">
-                   <el-tab-pane label="全部" name="-1"></el-tab-pane>
-                   <el-tab-pane label="已售出" name="1"></el-tab-pane>
-                   <el-tab-pane label="未售出" name="0"></el-tab-pane>
-               </el-tabs>
-               <el-table v-loading="listLoading" :data="form.list" border
-                         @selection-change="handleSelectionChange"
-                         style="width: 100%">
-                   <el-table-column
-                           type="selection"
-                           fixed="left"
-                           :selectable="checkSelectable"
-                           width="60">
-                   </el-table-column>
-                   <el-table-column
-                           v-for="(item, index) in form.ecard.list"
-                           :key="index"
-                           :prop="'key' + (index + 1)"
-                           :label="item.key"
-                   >
-                   </el-table-column>
-                   <el-table-column
-                           fixed="right"
-                           width="230"
-                           label="状态">
-                       <template slot-scope="scope">
-                           <el-tag type="success" v-if="scope.row.is_sales === 0">未售出</el-tag>
-                           <el-tag type="warning" v-else-if="scope.row.is_sales === 1">已售出</el-tag>
-                       </template>
-                   </el-table-column>
-                   <el-table-column
-                           prop="created_at"
-                           fixed="right"
-                           width="265"
-                           label="添加时间">
-                   </el-table-column>
-                   <el-table-column
-                           prop="address"
-                           fixed="right"
-                           width="240"
-                           label="操作">
-                       <template slot-scope="scope">
-                           <el-button type="text" v-if="scope.row.is_sales === 0" circle size="mini" @click="edit(scope.row)">
-                               <el-tooltip class="item" effect="dark" content="编辑" placement="top">
-                                   <img src="statics/img/mall/edit.png" alt="">
-                               </el-tooltip>
-                           </el-button>
-                           <el-button  type="text" circle size="mini" v-if="scope.row.is_sales === 0" @click="deleteItem([{token: scope.row.token}])">
-                               <el-tooltip class="item" effect="dark" content="删除" placement="top">
-                                   <img src="statics/img/mall/del.png" alt="">
-                               </el-tooltip>
-                           </el-button>
-                       </template>
-                   </el-table-column>
-               </el-table>
-               <div flex="main:right cross:center" style="margin-top: 20px;">
-                   <div v-if="page_count > 0">
-                       <el-pagination
-                           @current-change="pagination"
-                           background
-                           :current-page="current_page"
-                           layout="prev, pager, next, jumper"
-                           :page-count="page_count">
-                       </el-pagination>
-                   </div>
-               </div>
-           </div>
-       </div>
+                <div flex="wrap:nowrap cross:center" style="margin-bottom: 15px;">
+                    <div class="item-box" style="margin-right: 15px;" flex="dir:left cross:center">
+                        <div class="label">
+                            {{form.ecard.key}}
+                        </div>
+                        <div>
+                            <el-input style="width: 350px" size="small"
+                                v-model="search.keyword"
+                                :placeholder="'请输入'+ form.ecard.key"
+                                clearable
+                                @clear="toSearch"
+                                @keyup.enter.native="toSearch">
+                                <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
+                            </el-input>
+                        </div>
+                    </div>
+                    <div class="label">添加时间：</div>
+                    <el-date-picker
+                        class="item-box"
+                        size="small"
+                        @change="toSearch"
+                        v-model="search.date"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期">
+                    </el-date-picker>
+                    <el-button class="item-box" style="margin-left: 20px;" @click="deleteList" size="small">批量删除</el-button>
+                </div>
+                <el-tabs v-model="search.status" @tab-click="toSearch">
+                    <el-tab-pane label="全部" name="-1"></el-tab-pane>
+                    <el-tab-pane label="已售出" name="1"></el-tab-pane>
+                    <el-tab-pane label="未售出" name="0"></el-tab-pane>
+                </el-tabs>
+                <el-table v-loading="listLoading" :data="form.list" border
+                    @selection-change="handleSelectionChange"
+                    style="width: 100%">
+                    <el-table-column
+                        type="selection"
+                        fixed="left"
+                        :selectable="checkSelectable"
+                        width="60">
+                    </el-table-column>
+                    <el-table-column
+                        v-for="(item, index) in form.ecard.list"
+                        :key="index"
+                        :prop="'key' + (index + 1)"
+                        :label="item.key">
+                    </el-table-column>
+                    <el-table-column
+                        fixed="right"
+                        width="230"
+                        label="状态">
+                        <template slot-scope="scope">
+                            <el-tag type="success" v-if="scope.row.is_sales === 0">未售出</el-tag>
+                            <el-tag type="warning" v-else-if="scope.row.is_sales === 1">已售出</el-tag>
+                        </template>
+                    </el-table-column>
+                    <el-table-column
+                        prop="created_at"
+                        fixed="right"
+                        width="265"
+                        label="添加时间">
+                    </el-table-column>
+                    <el-table-column
+                        prop="address"
+                        fixed="right"
+                        width="240"
+                        label="操作">
+                        <template slot-scope="scope">
+                            <el-button type="text" v-if="scope.row.is_sales === 0" circle size="mini" @click="edit(scope.row)">
+                                <el-tooltip class="item" effect="dark" content="编辑" placement="top">
+                                    <img src="statics/img/mall/edit.png" alt="">
+                                </el-tooltip>
+                            </el-button>
+                            <el-button type="text" circle size="mini" v-if="scope.row.is_sales === 0" @click="deleteItem([{token: scope.row.token}])">
+                                <el-tooltip class="item" effect="dark" content="删除" placement="top">
+                                    <img src="statics/img/mall/del.png" alt="">
+                                </el-tooltip>
+                            </el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+                <div flex="main:right cross:center" style="margin-top: 20px;">
+                    <div v-if="page_count > 0">
+                        <el-pagination
+                            @current-change="pagination"
+                            background
+                            :current-page="current_page"
+                            layout="prev, pager, next, jumper"
+                            :page-count="page_count">
+                        </el-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
     </el-card>
 </div>
 
@@ -359,8 +366,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                 page_count: 1,
                 current_page: 1,
                 dialogVisible: false,
-                editItem: {
-                },
+                editItem: {},
                 selectList: [],
                 exportParams: {
                     action_url: `<?= Yii::$app->urlManager->createUrl('/plugin/ecard/mall/index/export') ?>`,
@@ -444,7 +450,14 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     this.search.date_start = '';
                     this.search.date_end = '';
                 }
-                let { ecard_id, status, keyword, page, date_start, date_end } = this.search;
+                let {
+                    ecard_id,
+                    status,
+                    keyword,
+                    page,
+                    date_start,
+                    date_end
+                } = this.search;
                 const e = await request({
                     params: {
                         r: `plugin/ecard/mall/index/list`,
@@ -457,7 +470,11 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     }
                 });
                 if (e.data.code === 0) {
-                    let {pagination, list, ecard} = e.data.data;
+                    let {
+                        pagination,
+                        list,
+                        ecard
+                    } = e.data.data;
                     this.form = {
                         list,
                         ecard
@@ -492,7 +509,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
 
             deleteList() {
                 let that = this;
-                if(that.selectList.length === 0) {
+                if (that.selectList.length === 0) {
                     that.$message({
                         type: 'warning',
                         message: '请先选择数据'
@@ -640,8 +657,7 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                             r: 'plugin/ecard/mall/index/edit',
                             id: this.form.ecard.id
                         });
-                    }).catch(() => {
-                    });
+                    }).catch(() => {});
                 }
             },
 
@@ -662,11 +678,10 @@ Yii::$app->loadViewComponent('app-new-export-dialog-2');
                     return true;
                 }
             },
-            invite_confirmSubmit() {
-            }
+            invite_confirmSubmit() {}
 
         },
-        mounted: function () {
+        mounted: function() {
             this.loading = true;
             this.search.ecard_id = getQuery('id');
             this.getInform().then(() => {

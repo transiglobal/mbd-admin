@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/27
@@ -119,10 +120,13 @@ class DepositOrderForm extends Model
                 ['o.is_pay' => 1, 'o.is_recycle' => 0, 'o.is_delete' => 0],
                 ['not', ['o.is_cancel' => 1]],
             ])
-            ->keyword($this->status == 2,
+            ->keyword(
+                $this->status == 2,
                 ['o.is_refund' => 1, 'o.is_recycle' => 0, 'o.is_delete' => 0, 'o.is_pay' => 1]
             )
-            ->keyword($this->status == 3, [
+            ->keyword(
+                $this->status == 3,
+                [
                     'AND',
                     ['o.is_recycle' => 0, 'o.is_delete' => 0, 'o.is_pay' => 1, 'o.is_refund' => 0, 'o.is_cancel' => 0],
                     ['not', ['o.order_id' => '0']],
@@ -166,7 +170,6 @@ class DepositOrderForm extends Model
                     break;
                 default:
             }
-
         }
 
         return $query;
@@ -299,7 +302,6 @@ class DepositOrderForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-
         } catch (\Exception $exception) {
             $t->rollBack();
             return [

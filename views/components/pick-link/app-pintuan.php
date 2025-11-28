@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/17
  * Time: 3:10 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-pintuan">
     <div style="display: inline-block">
         <app-pick-link-demo title="商品选择" placeholder="根据商品ID、商品名称搜索"
-                            list-url="plugin/pintuan/mall/activity/index" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="plugin/pintuan/mall/activity/index" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -33,9 +34,9 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="name"
-                            label="商品名称"
-                            width="320">
+                        prop="name"
+                        label="商品名称"
+                        width="320">
                         <template slot-scope="scope">
                             <div flex="box:first">
                                 <div style="padding-right: 10px;">
@@ -48,23 +49,23 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="groups"
-                            label="拼团组/拼团价"
-                            width="200"
-                    >
-                        <template slot-scope="scope"><div flex="dir:top"  >
+                        prop="groups"
+                        label="拼团组/拼团价"
+                        width="200">
+                        <template slot-scope="scope">
+                            <div flex="dir:top">
                                 <div v-for="(it, i) in scope.row.groups.slice(0,2)">
-                                    <el-tag  style="margin-bottom: 10px">
+                                    <el-tag style="margin-bottom: 10px">
                                         {{it.people_num}}人|￥{{it.price}}
                                     </el-tag>
                                 </div>
                             </div>
                             <el-popover
-                                    placement="top-start"
-                                    width="200"
-                                    trigger="hover">
+                                placement="top-start"
+                                width="200"
+                                trigger="hover">
                                 <div v-for="(it, i) in scope.row.groups">
-                                    <el-tag  style="margin-bottom: 10px">
+                                    <el-tag style="margin-bottom: 10px">
                                         {{it.people_num}}人|￥{{it.price}}
                                     </el-tag>
                                 </div>
@@ -73,8 +74,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="goods_stock"
-                            label="库存">
+                        prop="goods_stock"
+                        label="库存">
                     </el-table-column>
                 </el-table>
             </template>
@@ -121,4 +122,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

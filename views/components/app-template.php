@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/3
  * Time: 9:30
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -50,12 +51,12 @@
 <template id="app-template">
     <div class="app-template" v-cloak>
         <el-card style="border:0" v-loading="cardLoading" shadow="never"
-                 body-style="background-color: #f3f3f3;padding: 0 0;position: relative;">
+            body-style="background-color: #f3f3f3;padding: 0 0;position: relative;">
             <el-form size="small" class="export-btn" :inline="true">
                 <el-form-item>
                     <template v-if="showOneKey">
                         <el-button type="primary" size="small"
-                                   @click="getTemplate">一键添加{{labelTitle}}
+                            @click="getTemplate">一键添加{{labelTitle}}
                         </el-button>
                     </template>
                 </el-form-item>
@@ -63,7 +64,7 @@
             <el-form @submit.native.prevent size="small" label-width="300px">
                 <el-tabs v-model="activeName" @tab-click="handleClick">
                     <el-tab-pane v-for="(item, index) in list" v-if="item.list.length > 0" :key="index"
-                                 :label="item.name" :name="item.key">
+                        :label="item.name" :name="item.key">
                         <el-row class="form-body">
                             <div style="margin: 0 20px 20px;background-color: #F4F4F5;padding: 10px 15px;color: #909399;display: inline-block;font-size: 15px">
                                 温馨提示：获取前请先确认您已获得{{labelTitle}}的使用权限，并且{{labelTitle}}中没有任何数据。获取后请不要到小程序后台
@@ -90,10 +91,10 @@
                     </div>
                     <div>
                         <el-tag v-for="(item, index) in selectUsers"
-                                style="margin: 0 5px"
-                                :key="index"
-                                closable
-                                @close="deleteUser(index)">
+                            style="margin: 0 5px"
+                            :key="index"
+                            closable
+                            @close="deleteUser(index)">
                             {{item.nickname}}
                         </el-tag>
                         <el-button v-if="selectUsers.length < 3" size="small" type="primary" @click="getUsers">添加用户
@@ -114,39 +115,39 @@
             <el-dialog title="用户列表" :visible.sync="dialogUsersVisible">
                 <template>
                     <el-input style="width: 260px;margin-bottom: 20px;" size="small"
-                              v-model="ruleForm.keyword"
-                              clearable
-                              @clear="getUsers"
-                              @keyup.enter.native="getUsers"
-                              placeholder="输入用户ID、昵称搜索">
+                        v-model="ruleForm.keyword"
+                        clearable
+                        @clear="getUsers"
+                        @keyup.enter.native="getUsers"
+                        placeholder="输入用户ID、昵称搜索">
                         <template slot="append">
                             <el-button @click="getUsers">搜索</el-button>
                         </template>
                     </el-input>
                     <el-table
-                            v-loading="tableLoading"
-                            ref="multipleTable"
-                            :data="users"
-                            tooltip-effect="dark"
-                            style="width: 100%"
-                            @selection-change="handleSelectionChange">
+                        v-loading="tableLoading"
+                        ref="multipleTable"
+                        :data="users"
+                        tooltip-effect="dark"
+                        style="width: 100%"
+                        @selection-change="handleSelectionChange">
                         <el-table-column
-                                type="selection"
-                                width="60">
+                            type="selection"
+                            width="60">
                         </el-table-column>
                         <el-table-column
-                                prop="id"
-                                label="ID"
-                                width="80">
+                            prop="id"
+                            label="ID"
+                            width="80">
                         </el-table-column>
                         <el-table-column
-                                prop="nickname"
-                                label="昵称"
-                                width="120">
+                            prop="nickname"
+                            label="昵称"
+                            width="120">
                         </el-table-column>
                         <el-table-column
-                                label="FormId"
-                                prop="oneFormId.form_id">
+                            label="FormId"
+                            prop="oneFormId.form_id">
                         </el-table-column>
                     </el-table>
                 </template>
@@ -188,14 +189,14 @@
             url: String, // 获取信息的地址
             submitUrl: String, // 表单提交的地址
             addUrl: String, // 一键添加的地址
-            oneKey: {  //是否显示一键获取模板
+            oneKey: { //是否显示一键获取模板
                 type: Boolean,
                 default: true
             },
             sign: String,
         },
         computed: {
-            labelTitle: function () {
+            labelTitle: function() {
                 let arr = ['wxapp'];
                 if (arr.indexOf(this.sign) === -1 && arr.indexOf(this.activeName) === -1) {
                     return '模板消息';
@@ -229,7 +230,7 @@
 
                 platform: '',
 
-                showOneKey:'',
+                showOneKey: '',
                 templateVisible: false,
                 qrcode: '',
             };
@@ -246,7 +247,7 @@
                 let count = 100;
                 let usersCount = self.selectUsers.length;
                 let progressItem = (count / usersCount).toFixed(0);
-                self.selectUsers.forEach(function (item, index) {
+                self.selectUsers.forEach(function(item, index) {
                     request({
                         params: {
                             r: 'mall/template-msg/test-send'
@@ -258,7 +259,7 @@
                         }
                     }).then(e => {
                         self.progressBtnLoading = false;
-                        self.progressSendCount += 1;// 发送总数
+                        self.progressSendCount += 1; // 发送总数
                         if (e.data.code == 0) {
                             self.progressCount = self.progressCount + parseInt(progressItem);
                             if (e.data.data.template_record && e.data.data.template_record.status === 0) {
@@ -331,11 +332,10 @@
                 }).catch(e => {
                     console.log(e);
                 });
-            }
-            ,
+            },
             handleClick(tab, event) {
-                if (['wxapp','bdapp','aliapp','ttapp', 'wechat'].indexOf(tab.name) >= 0) {
-                    if (['wxapp','bdapp', 'wechat'].indexOf(tab.name) >= 0) {
+                if (['wxapp', 'bdapp', 'aliapp', 'ttapp', 'wechat'].indexOf(tab.name) >= 0) {
+                    if (['wxapp', 'bdapp', 'wechat'].indexOf(tab.name) >= 0) {
                         this.showOneKey = true;
                     } else {
                         this.showOneKey = false;
@@ -355,7 +355,7 @@
                     params: {
                         r: this.addUrl,
                         add: true,
-                        platform:this.platform,
+                        platform: this.platform,
                     },
                     method: 'get',
                 }).then(e => {
@@ -400,11 +400,11 @@
             selectUserSubmit() {
                 let self = this;
                 self.btnLoading = true;
-                self.waitSelectUsers.forEach(function (item, index) {
+                self.waitSelectUsers.forEach(function(item, index) {
                     if (self.selectUsers.length > 0) {
                         try {
                             // 循环查询、如果是重复用户则不添加
-                            self.selectUsers.forEach(function (item2, index2) {
+                            self.selectUsers.forEach(function(item2, index2) {
                                 if (item2.id == item.id) {
                                     throw new Error('finish')
                                 }
@@ -440,8 +440,7 @@
                 }).then(e => {
                     this.dialogUsersVisible = false;
                     this.btnLoading = false;
-                    if (e.data.code == 0) {
-                    } else {
+                    if (e.data.code == 0) {} else {
                         this.$message.error(e.data.msg);
                     }
                 }).catch(e => {
@@ -467,8 +466,8 @@
             },
             isChecked() {
                 let self = this;
-                self.users.forEach(function (item, index) {
-                    self.selectUsers.forEach(function (item2, index2) {
+                self.users.forEach(function(item, index) {
+                    self.selectUsers.forEach(function(item2, index2) {
                         if (item.id === item2.id) {
                             self.$nextTick(() => {
                                 self.$refs.multipleTable.toggleRowSelection(self.users[index], true);
@@ -481,7 +480,7 @@
                 let vars = getQuery('r').split("/");
                 let p = vars[1];
                 this.showOneKey = this.oneKey;
-                if (['wxapp','bdapp','aliapp','ttapp'].indexOf(p) >= 0) {
+                if (['wxapp', 'bdapp', 'aliapp', 'ttapp'].indexOf(p) >= 0) {
                     this.platform = p;
                 } else {
                     this.platform = 'wxapp';
@@ -490,7 +489,7 @@
             testQrcode() {
                 this.templateVisible = true;
                 if (this.qrcode) {
-                    return ;
+                    return;
                 }
                 this.$request({
                     params: {
@@ -509,7 +508,7 @@
                 });
             }
         },
-        mounted: function () {
+        mounted: function() {
             this.getPlatform();
             this.getDetail();
             this.getTestUser();

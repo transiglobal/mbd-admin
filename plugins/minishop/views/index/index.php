@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/9
  * Time: 5:17 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-select-goods');
 Yii::$app->loadViewComponent('goods/app-attr');
@@ -36,7 +37,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
 </style>
 <div id="app" v-cloak>
     <app-contain :loading="loading" edit-button-name="添加商品" head-name="交易组件" :edit-button="form.can_use"
-                 @edit-click="edit.dialogVisible = true">
+        @edit-click="edit.dialogVisible = true">
         <template v-if="!loading">
             <div v-if="!form.can_use">
                 <el-card shadow="never" body-style="background-color: #e1f0ff; color: #409EFF; padding: 14px 20px">
@@ -53,11 +54,11 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                         <el-button size="mini" @click="clickRefresh">同步刷新</el-button>
                     </div>
                     <el-table
-                            ref="multipleTable"
-                            :data="form.list"
-                            border
-                            style="width: 100%;margin-bottom: 15px"
-                            @sort-change="sortChange" v-loading="listLoading">
+                        ref="multipleTable"
+                        :data="form.list"
+                        border
+                        style="width: 100%;margin-bottom: 15px"
+                        @sort-change="sortChange" v-loading="listLoading">
                         <el-table-column width='110' prop="goods_id" label="ID" :sortable="true"></el-table-column>
                         <el-table-column prop="cat" label="分类" width="160">
                             <template slot-scope="scope">
@@ -84,11 +85,11 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <el-tag v-else-if="scope.row.apply_status == 2" type="success" size="mini">审核通过</el-tag>
                                 <template v-else>
                                     <div style="color: #FA706C;font-size: 12px;cursor: pointer"
-                                         @click="reject(scope.row)">
+                                        @click="reject(scope.row)">
                                         <el-tag type="danger" size="mini">审核驳回</el-tag>
                                         <div flex="dir:left cross:center">
                                             <img src="statics/img/plugins/minishop/error.png" alt=""
-                                                 style="width: 16px;height: 16px;margin: 0 2px 0 0;">
+                                                style="width: 16px;height: 16px;margin: 0 2px 0 0;">
                                             <div>查看失败原因</div>
                                         </div>
                                     </div>
@@ -110,19 +111,19 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                         </el-tooltip>
                                     </el-button>
                                     <el-button @click="up(scope.row.id)" type="text" circle size="mini"
-                                               v-if="scope.row.status === 0 && scope.row.apply_status === 2">
+                                        v-if="scope.row.status === 0 && scope.row.apply_status === 2">
                                         <el-tooltip class="item" effect="dark" content="上架" placement="top">
                                             <img src="statics/img/plugins/minishop/up.png" alt="">
                                         </el-tooltip>
                                     </el-button>
                                     <el-button @click="down(scope.row.id)" type="text" circle size="mini"
-                                               v-if="scope.row.status === 1 && scope.row.apply_status === 2">
+                                        v-if="scope.row.status === 1 && scope.row.apply_status === 2">
                                         <el-tooltip class="item" effect="dark" content="下架" placement="top">
                                             <img src="statics/img/plugins/minishop/down.png" alt="">
                                         </el-tooltip>
                                     </el-button>
                                     <el-button @click="updateClick(scope.row)" type="text" circle size="mini"
-                                               v-if="scope.row.apply_status === 2">
+                                        v-if="scope.row.apply_status === 2">
                                         <el-tooltip class="item" effect="dark" content="免审核更新" placement="top">
                                             <img src="statics/img/plugins/minishop/refresh.png" alt="">
                                         </el-tooltip>
@@ -138,13 +139,13 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     </el-table>
                     <div flex="dir:right" style="margin-top: 20px;">
                         <el-pagination
-                                @current-change="pagination"
-                                background
-                                hide-on-single-page
-                                :page-size="pageSize"
-                                :current-page="current_page"
-                                layout="total, prev, pager, next, jumper"
-                                :total="pageCount">
+                            @current-change="pagination"
+                            background
+                            hide-on-single-page
+                            :page-size="pageSize"
+                            :current-page="current_page"
+                            layout="total, prev, pager, next, jumper"
+                            :total="pageCount">
                         </el-pagination>
                     </div>
                 </el-card>
@@ -154,12 +155,12 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                             <el-form-item label="商品分类" required>
                                 <div>
                                     <el-tag v-if="edit.cat_info" type="warning" closable
-                                            @close="removeCat">{{edit.cat_info.label}}</el-tag>
+                                        @close="removeCat">{{edit.cat_info.label}}</el-tag>
                                     <el-button type="primary" size="mini" @click="openCat">选择分类</el-button>
                                     <div v-if="edit.cat_info && edit.cat_info.qualification_type != 0">
                                         <span style="color: #ff4544; font-size: 12px;">注：该类目分类需要提供相应的资质验证，立即申请"
-                                        <el-button type="text" @click="$navigate({r:'plugin/minishop/mall/cat/index'}, true)">类目验证</el-button>
-                                        "</span>
+                                            <el-button type="text" @click="$navigate({r:'plugin/minishop/mall/cat/index'}, true)">类目验证</el-button>
+                                            "</span>
                                     </div>
                                 </div>
                             </el-form-item>
@@ -167,13 +168,13 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <div>
                                     <el-select v-model="edit.form.brand_id" style="width: 100%">
                                         <el-option v-for="(item, index) in form.brand_list" :key="index"
-                                                   :value="item.brand_id" :label="item.brand_wording">
+                                            :value="item.brand_id" :label="item.brand_wording">
                                         </el-option>
                                     </el-select>
                                     <div>
                                         <span style="color: #ff4544; font-size: 12px;">注：如该商品还未添加品牌，立即申请"
-                                        <el-button type="text" @click="$navigate({r:'plugin/minishop/mall/brand/index'}, true)">品牌验证</el-button>
-                                        "</span>
+                                            <el-button type="text" @click="$navigate({r:'plugin/minishop/mall/brand/index'}, true)">品牌验证</el-button>
+                                            "</span>
                                     </div>
                                 </div>
                             </el-form-item>
@@ -181,7 +182,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <div>
                                     <el-button type="primary" @click="select_goods_dialog" size="mini" v-if="edit.is_update == 0">选择商品</el-button>
                                     <div flex="dir:left" v-if="edit.goods_info"
-                                         style="padding: 5px;border: 1px #eeeeee solid;margin-top: 10px">
+                                        style="padding: 5px;border: 1px #eeeeee solid;margin-top: 10px">
                                         <div style="padding-right: 10px;flex-grow: 0">
                                             <app-image mode="aspectFill" :src="edit.goods_info.cover_pic"></app-image>
                                         </div>
@@ -203,20 +204,20 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <div>
                                     <div style="margin-top: 7px; flex-wrap: wrap" flex>
                                         <app-image style="margin: 0 20px 20px 0" :show-delete="true"
-                                                   mode="aspectFill" width='80px' height='80px'
-                                                   v-if="edit.form.qualification_pics.length > 0"
-                                                   v-for="(item, index) in edit.form.qualification_pics"
-                                                   :key="index"
-                                                   @image-delete="imgDelete(index)"
-                                                   :src="item"></app-image>
+                                            mode="aspectFill" width='80px' height='80px'
+                                            v-if="edit.form.qualification_pics.length > 0"
+                                            v-for="(item, index) in edit.form.qualification_pics"
+                                            :key="index"
+                                            @image-delete="imgDelete(index)"
+                                            :src="item"></app-image>
                                         <app-attachment :multiple="true" @selected="editQualificationPics">
                                             <app-image mode="aspectFill" width='80px' height='80px'
-                                                       :show-tips="true"
-                                                       :src="''"></app-image>
+                                                :show-tips="true"
+                                                :src="''"></app-image>
                                         </app-attachment>
                                     </div>
                                     <div v-if="edit.cat_info && edit.cat_info.product_qualification_type != 0"
-                                         style="font-size: 12px;color: #909399;line-height: 1.5;margin-top: 7px">
+                                        style="font-size: 12px;color: #909399;line-height: 1.5;margin-top: 7px">
                                         {{edit.cat_info.product_qualification}}
                                     </div>
                                 </div>
@@ -229,10 +230,10 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     </span>
                 </el-dialog>
                 <app-select-goods :multiple="false" sign="mall" :is_cancel="true" ref="edit_goods"
-                                  @selected="selectGoods" url="plugin/minishop/mall/index/get-goods">
+                    @selected="selectGoods" url="plugin/minishop/mall/index/get-goods">
                 </app-select-goods>
                 <app-select-cat url="plugin/minishop/mall/index/cat" @cat-cancel="catCancel" @cat-submit="catSubmit"
-                                :cat-dialog-visible="edit.catDialogVisible"></app-select-cat>
+                    :cat-dialog-visible="edit.catDialogVisible"></app-select-cat>
                 <el-dialog title="免审核更新" width="1100px" :visible.sync="update.dialogVisible">
                     <div v-loading="update.loading">
                         <el-form label-width="180px" size="small">
@@ -242,7 +243,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     <div slot="footer" class="dialog-footer">
                         <el-button size='small' @click="update.dialogVisible = false">取 消</el-button>
                         <el-button size='small' type="primary"
-                                   :loading="update.submitLoading" @click="updateSubmit">确 定</el-button>
+                            :loading="update.submitLoading" @click="updateSubmit">确 定</el-button>
                     </div>
                 </el-dialog>
                 <div class="refreshModal" v-if="refreshDialogVisible">
@@ -311,7 +312,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
         },
         watch: {
             'edit.dialogVisible': {
-                handler: function (to) {
+                handler: function(to) {
                     if (this.edit.dialogVisible === false) {
                         this.edit.goods_info = null
                         this.edit.cat_info = null

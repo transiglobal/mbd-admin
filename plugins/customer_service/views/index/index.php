@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/4
  * Time: 5:27 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('layout/app-contain');
 Yii::$app->loadViewComponent('layout/app-search-input');
@@ -13,15 +14,15 @@ Yii::$app->loadViewComponent('layout/app-pagination');
 ?>
 <div id="app" v-cloak>
     <app-contain edit-button-name="新增企业" head-name="企业列表" :edit-button="true"
-                 @edit-click="editClick">
+        @edit-click="editClick">
         <el-card shadow="never">
             <app-search-input placeholder="请输入企业id或者企业名称搜索" @search="searchFunc"></app-search-input>
             <el-table
-                    ref="multipleTable"
-                    :data="form.list"
-                    border
-                    style="width: 100%;margin-bottom: 15px"
-                    v-loading="listLoading">
+                ref="multipleTable"
+                :data="form.list"
+                border
+                style="width: 100%;margin-bottom: 15px"
+                v-loading="listLoading">
                 <el-table-column prop="enterprise_id" label="企业id"></el-table-column>
                 <el-table-column prop="name" label="企业名称"></el-table-column>
                 <el-table-column label="操作" width="200" fixed="right">
@@ -46,27 +47,27 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             </el-table>
             <app-pagination :pagination="pagination" @change="pageChange"></app-pagination>
             <el-dialog :title="edit.title" :visible.sync="edit.dialogVisible" width="30%"
-                       :close-on-click-modal="false"
-                       :close-on-press-escape="false">
-                    <span>
-                        <el-form :model="edit.form" size="small" label-width="100px" ref="form" :rules="edit.rules">
-                            <el-form-item label="企业id" prop="enterprise_id">
-                                <div>
-                                    <el-input v-model="edit.form.enterprise_id" placeholder="请输入企业id"></el-input>
-                                    <div style="color: #ff4544">注：在小程序中使用，则企业微信跟小程序主体必须一致</div>
-                                </div>
-                            </el-form-item>
-                            <el-form-item label="企业名称" prop="name">
-                                <div>
-                                    <el-input v-model="edit.form.name" placeholder="请输入企业名称"></el-input>
-                                </div>
-                            </el-form-item>
-                        </el-form>
-                    </span>
+                :close-on-click-modal="false"
+                :close-on-press-escape="false">
+                <span>
+                    <el-form :model="edit.form" size="small" label-width="100px" ref="form" :rules="edit.rules">
+                        <el-form-item label="企业id" prop="enterprise_id">
+                            <div>
+                                <el-input v-model="edit.form.enterprise_id" placeholder="请输入企业id"></el-input>
+                                <div style="color: #ff4544">注：在小程序中使用，则企业微信跟小程序主体必须一致</div>
+                            </div>
+                        </el-form-item>
+                        <el-form-item label="企业名称" prop="name">
+                            <div>
+                                <el-input v-model="edit.form.name" placeholder="请输入企业名称"></el-input>
+                            </div>
+                        </el-form-item>
+                    </el-form>
+                </span>
                 <span slot="footer" class="dialog-footer">
-                        <el-button @click="edit.dialogVisible = false" size="mini">取 消</el-button>
-                        <el-button type="primary" @click="add" size="mini" :loading="edit.editLoading">确 定</el-button>
-                    </span>
+                    <el-button @click="edit.dialogVisible = false" size="mini">取 消</el-button>
+                    <el-button type="primary" @click="add" size="mini" :loading="edit.editLoading">确 定</el-button>
+                </span>
             </el-dialog>
         </el-card>
     </app-contain>
@@ -94,12 +95,16 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                         id: '',
                     },
                     rules: {
-                        enterprise_id: [
-                            { required: true, message: '请输入企业id', trigger: 'blur' }
-                        ],
-                        name: [
-                            { required: true, message: '请输入企业名称', trigger: 'blur' }
-                        ],
+                        enterprise_id: [{
+                            required: true,
+                            message: '请输入企业id',
+                            trigger: 'blur'
+                        }],
+                        name: [{
+                            required: true,
+                            message: '请输入企业名称',
+                            trigger: 'blur'
+                        }],
                     }
                 }
             }
@@ -110,7 +115,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
         },
         methods: {
             editClick() {
-                this.edit.form ={
+                this.edit.form = {
                     enterprise_id: '',
                     name: '',
                     id: '',

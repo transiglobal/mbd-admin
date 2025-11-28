@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/2/28
  * Time: 9:16
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\handlers;
@@ -26,7 +27,9 @@ class GoodsDestroyHandler extends HandlerBase
                 /* @var Goods $goods */
                 $goods = $event->goods;
                 $compositionIds = CompositionGoods::find()->where([
-                    'mall_id' => $goods->mall_id, 'is_delete' => 0, 'goods_id' => $goods->id
+                    'mall_id' => $goods->mall_id,
+                    'is_delete' => 0,
+                    'goods_id' => $goods->id
                 ])->select('model_id')->column();
                 $res = Composition::updateAll(['status' => 0], ['mall_id' => $goods->mall_id, 'id' => $compositionIds]);
                 \Yii::warning('共有' . $res . '个套餐因商品' . $goods->id . '被下架');

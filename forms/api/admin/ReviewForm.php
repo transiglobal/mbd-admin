@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/6/1
@@ -26,7 +27,7 @@ class ReviewForm extends Model
     public $keyword;
     public $queue_id;
 
-    public $mch_per = false;//多商户权限
+    public $mch_per = false; //多商户权限
 
     public $tabs = [
         ['typeid' => 1, 'type' => 'mch'],
@@ -56,7 +57,7 @@ class ReviewForm extends Model
     {
         $permission_arr = \Yii::$app->branch->childPermission(
             \Yii::$app->mall->user->adminInfo
-        );//直接取商城所属账户权限，对应绑定管理员账户方法修改只给于app_admin权限
+        ); //直接取商城所属账户权限，对应绑定管理员账户方法修改只给于app_admin权限
         if (!is_array($permission_arr) && $permission_arr) {
             $this->mch_per = true;
         } else {
@@ -78,8 +79,8 @@ class ReviewForm extends Model
     {
         foreach ($this->tabs as $key => $item) {
             if (!\Yii::$app->plugin->getInstalledPlugin($item['type']) || !\Yii::$app->plugin->getPlugin(
-                    $item['type']
-                )) {
+                $item['type']
+            )) {
                 unset($this->tabs[$key]);
             }
         }
@@ -115,20 +116,20 @@ class ReviewForm extends Model
         } elseif ($this->type == 3) {
             $form = $this->getBonusReview();
             $form->attributes = $this->attributes;
-            $form->status = 0;//固定未审核状态
-            $form->search_type = 1;//固定昵称搜索
+            $form->status = 0; //固定未审核状态
+            $form->search_type = 1; //固定昵称搜索
             return $form->getList();
         } elseif ($this->type == 4) {
             $form = $this->getStockReview();
             $form->attributes = $this->attributes;
-            $form->status = 0;//固定未审核状态
-            $form->search_type = 1;//固定昵称搜索
+            $form->status = 0; //固定未审核状态
+            $form->search_type = 1; //固定昵称搜索
             return $form->getList();
         } elseif ($this->type == 5) {
             $form = $this->getRegionReview();
             $form->attributes = $this->attributes;
-            $form->status = 0;//固定未审核状态
-            $form->search_type = 1;//固定昵称搜索
+            $form->status = 0; //固定未审核状态
+            $form->search_type = 1; //固定昵称搜索
             return $form->getList();
         }
     }

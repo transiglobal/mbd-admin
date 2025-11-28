@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/21
@@ -145,7 +146,6 @@ class SettingForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => "保存成功"
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,

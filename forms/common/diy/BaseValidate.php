@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/19
  * Time: 9:29 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\diy;
@@ -16,41 +17,41 @@ class BaseValidate extends Model
 {
     public function symbol()
     {
-    	return [
-	        'bracket-left' => [
-	            'label' => '左括号',
-	            'value' => '(',
-	        ],
-	        'bracket-right' => [
-	            'label' => '右括号',
-	            'value' => ')'
-	        ],
-	        'add' => [
-	            'label' => '加',
-	            'value' => '+'
-	        ],
-	        'sub' => [
-	            'label' => '减',
-	            'value' => '-'
-	        ],
-	        'multiply' => [
-	            'label' => '乘',
-	            'value' => '*'
-	        ],
-	        'except' => [
-	            'label' => '除',
-	            'value' => '/'
-	        ],
-	    ];
+        return [
+            'bracket-left' => [
+                'label' => '左括号',
+                'value' => '(',
+            ],
+            'bracket-right' => [
+                'label' => '右括号',
+                'value' => ')'
+            ],
+            'add' => [
+                'label' => '加',
+                'value' => '+'
+            ],
+            'sub' => [
+                'label' => '减',
+                'value' => '-'
+            ],
+            'multiply' => [
+                'label' => '乘',
+                'value' => '*'
+            ],
+            'except' => [
+                'label' => '除',
+                'value' => '/'
+            ],
+        ];
     }
 
     /**
-    * 将按钮公式与公式计算组件 拼接组装
-    */
+     * 将按钮公式与公式计算组件 拼接组装
+     */
     public function getNewCalc($formData)
     {
         // TODO 是否开启组件
-    	$allCalc = [];
+        $allCalc = [];
         $button = null;
         foreach ($formData as $item) {
             if ($item['id'] == 'calc') {

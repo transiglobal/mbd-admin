@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/9
@@ -94,9 +95,9 @@ class IndexForm extends Model
 
             case self::TOTAL_BONUS:
                 $count = ShareOrder::find()->alias('so')->leftJoin(['od' => OrderDetail::tableName()], 'od.id = so.order_detail_id')
-                        ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
-                        ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
-                        ->sum('od.total_price') ?? 0;
+                    ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
+                    ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
+                    ->sum('od.total_price') ?? 0;
                 $info['all_money'] = $count ?: 0;
                 $info['pass'] = $info['all_money'] >= $this->condition ? true : false;
                 return $info;
@@ -104,6 +105,5 @@ class IndexForm extends Model
             default:
                 throw new \Exception('未知的条件');
         }
-
     }
 }

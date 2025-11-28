@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/15
@@ -184,7 +185,7 @@ class CashApplyForm extends Model
         $form = new CommonStockCash();
         $form->bonusCash = $stockCash;
         $remit = $form->remit();
-        
+
         try {
             $serviceCharge = $stockCash->price * $stockCash->service_charge / 100;
             TemplateList::getInstance()->getTemplateClass(WithdrawSuccessInfo::TPL_NAME)->send([
@@ -224,7 +225,7 @@ class CashApplyForm extends Model
         $form = new CommonStockCash();
         $form->bonusCash = $stockCash;
         $reject = $form->reject();
-        
+
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $stockCash->price,

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/26
  * Time: 18:07
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\share;
@@ -78,7 +79,10 @@ class CommonShareOrder extends Model
         $query = Order::find()
             ->with(['detail.share', 'detail.goodsWarehouse', 'refund', 'user.userInfo', 'store', 'user.userPlatform'])
             ->where([
-                'mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $shareOrder, 'is_recycle' => 0
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0,
+                'id' => $shareOrder,
+                'is_recycle' => 0
             ])->andWhere(['!=', 'cancel_status', 1])
             ->keyword($status == 1, ['is_pay' => 0])
             ->keyword($status == 2, ['is_pay' => 1, 'is_sale' => 0])

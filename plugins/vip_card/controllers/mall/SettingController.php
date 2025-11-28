@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/21
@@ -41,7 +42,7 @@ class SettingController extends Controller
                 $form->mall = \Yii::$app->mall;
                 $add = \Yii::$app->request->get('add');
                 $platform = \Yii::$app->request->get('platform');
-                return $this->asJson($form->getDetail($add,$platform));
+                return $this->asJson($form->getDetail($add, $platform));
             }
             if (\Yii::$app->request->isPost) {
                 $form = new TemplateForm();

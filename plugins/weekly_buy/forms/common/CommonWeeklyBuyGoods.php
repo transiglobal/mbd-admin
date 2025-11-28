@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/14
  * Time: 3:09 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\common;
@@ -135,7 +136,9 @@ class CommonWeeklyBuyGoods extends Model
             $sendTime = $weekStatus->leastTime($this, $weekKey);
         } else {
             $last = WeeklyBuyExpress::findOne([
-                'order_id' => $this->order->id, 'week_number' => $weekNumber - 1, 'is_delete' => 0
+                'order_id' => $this->order->id,
+                'week_number' => $weekNumber - 1,
+                'is_delete' => 0
             ]);
             $sendTime = $weekStatus->nextTime(strtotime($last->send_time), $weekKey, $this);
         }
@@ -157,7 +160,9 @@ class CommonWeeklyBuyGoods extends Model
     public function getDelayCount()
     {
         return WeeklyBuyExpress::find()->where([
-            'order_id' => $this->order->id, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+            'order_id' => $this->order->id,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ])->andWhere(['>', 'is_delay', 0])
             ->count();
     }
@@ -169,7 +174,9 @@ class CommonWeeklyBuyGoods extends Model
     public function getDelayCountSuccess()
     {
         return WeeklyBuyExpress::find()->where([
-            'order_id' => $this->order->id, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+            'order_id' => $this->order->id,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ])->andWhere(['>', 'is_delay', 0])->andWhere(['<', 'send_time', date('Y-m-d')])
             ->count();
     }
@@ -181,7 +188,10 @@ class CommonWeeklyBuyGoods extends Model
     public function getDelayCountByUser()
     {
         return WeeklyBuyExpress::find()->where([
-            'order_id' => $this->order->id, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'is_delay' => 1
+            'order_id' => $this->order->id,
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delay' => 1
         ])->andWhere(['<', 'send_time', date('Y-m-d')])
             ->andWhere(['MONTH(delay_time)' => date('m')])
             ->count();
@@ -220,7 +230,9 @@ class CommonWeeklyBuyGoods extends Model
         $sendTime = $weekStatus->orderText($this, $goodsAttr['week_key']);
         $this->week_number = $goodsAttr['week_number'];
         $expressList = WeeklyBuyExpress::find()->with(['orderDetailExpress', 'orderClerk', 'clerkUser'])->where([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'order_id' => $this->order['id']
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0,
+            'order_id' => $this->order['id']
         ])->orderBy(['week_number' => SORT_DESC])->limit(3)->all();
         krsort($expressList);
         $expressList = array_values($expressList);
@@ -313,12 +325,17 @@ class CommonWeeklyBuyGoods extends Model
     {
         /** @var WeeklyBuyExpress $nowExpress */
         $nowExpress = WeeklyBuyExpress::find()->where([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'order_id' => $this->order->id, 'is_confirm' => 0
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0,
+            'order_id' => $this->order->id,
+            'is_confirm' => 0
         ])->andWhere(['>=', 'send_time', date('Y-m-d', time())])->orderBy(['week_number' => SORT_ASC])
             ->limit(1)->one();
         if (!$nowExpress) {
             $nowExpress = WeeklyBuyExpress::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'order_id' => $this->order->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'order_id' => $this->order->id,
             ])->orderBy(['week_number' => SORT_DESC])
                 ->limit(1)->one();
         }
@@ -400,7 +417,9 @@ class CommonWeeklyBuyGoods extends Model
             throw new WeeklyBuyException('超过可取消顺延时间，当前无法取消');
         }
         $delayExpress = WeeklyBuyExpress::findOne([
-            'order_id' => $this->order->id, 'week_number' => $express->delay_week_number, 'is_delete' => 0,
+            'order_id' => $this->order->id,
+            'week_number' => $express->delay_week_number,
+            'is_delete' => 0,
             'mall_id' => \Yii::$app->mall->id
         ]);
         if ($delayExpress) {
@@ -424,7 +443,9 @@ class CommonWeeklyBuyGoods extends Model
         $result = false;
         if ($this->getDelayCount() + $this->week_number >= $next) {
             $nextExpress = WeeklyBuyExpress::findOne([
-                'order_id' => $this->order->id, 'week_number' => $next, 'is_delete' => 0,
+                'order_id' => $this->order->id,
+                'week_number' => $next,
+                'is_delete' => 0,
                 'mall_id' => \Yii::$app->mall->id
             ]);
             if (!$nextExpress) {
@@ -449,7 +470,9 @@ class CommonWeeklyBuyGoods extends Model
     public function getCurrentExpress($current)
     {
         return WeeklyBuyExpress::findOne([
-            'order_id' => $this->order->id, 'week_number' => $current, 'is_delete' => 0,
+            'order_id' => $this->order->id,
+            'week_number' => $current,
+            'is_delete' => 0,
             'mall_id' => \Yii::$app->mall->id
         ]);
     }

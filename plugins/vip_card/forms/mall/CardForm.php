@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/21
@@ -41,9 +42,7 @@ class CardForm extends Model
 
     public function attributeLabels()
     {
-        return [
-
-        ];
+        return [];
     }
 
     public function search()
@@ -72,7 +71,7 @@ class CardForm extends Model
                 ->all();
 
             foreach ($list['detail'] as &$v) {
-                $query = VipCardOrder::find()->where(['mall_id' => \Yii::$app->mall->id, 'detail_id' => $v['id'] ,'status' => 1])
+                $query = VipCardOrder::find()->where(['mall_id' => \Yii::$app->mall->id, 'detail_id' => $v['id'], 'status' => 1])
                     ->count();
                 $v['sales'] = $query;
 
@@ -98,9 +97,9 @@ class CardForm extends Model
             }
             unset($v);
 
-            $types = json_decode($list['type_info'],true);
+            $types = json_decode($list['type_info'], true);
             $list['type_info'] = $types;
-            $list['type_info_detail']['goods'] = GoodsWarehouse::find()->where(['id' => $types['goods'],'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0])->all();
+            $list['type_info_detail']['goods'] = GoodsWarehouse::find()->where(['id' => $types['goods'], 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0])->all();
             $list['type_info_detail']['cats'] = GoodsCats::find()->where(['mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $types['cats']])->asArray()->all();
             foreach ($list['type_info_detail']['cats'] as &$item) {
                 $item['value'] = $item['id'];
@@ -252,7 +251,7 @@ class CardForm extends Model
     public function right()
     {
         $card = CommonVip::getCommon()->getMainCard();
-        $type = json_decode($card->type_info,true);
+        $type = json_decode($card->type_info, true);
         if ($this->type == 1) {
             $count = count($type['goods']);
             $page = \Yii::$app->request->get('page', 1);

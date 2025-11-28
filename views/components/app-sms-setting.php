@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/16
  * Time: 15:18
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $mchId = Yii::$app->user->identity->mch_id;
 ?>
@@ -60,10 +61,10 @@ $mchId = Yii::$app->user->identity->mch_id;
                     <div style="background-color: #fff;padding: 20px 50% 20px 20px">
                         <el-form-item label="短信提醒" prop="status">
                             <el-switch
-                                    v-model="ruleForm.status"
-                                    active-value="1"
-                                    inactive-value="0"
-                                    active-color="#409EFF">
+                                v-model="ruleForm.status"
+                                active-value="1"
+                                inactive-value="0"
+                                active-color="#409EFF">
                             </el-switch>
                         </el-form-item>
                     </div>
@@ -74,21 +75,21 @@ $mchId = Yii::$app->user->identity->mch_id;
                             </el-form-item>
                             <el-form-item label="access_key_id">
                                 <el-input @focus="updateHideStatus(1)"
-                                          v-if="hideStatus_1"
-                                          readonly
-                                          placeholder="access_key_id 被隐藏,点击查看">
+                                    v-if="hideStatus_1"
+                                    readonly
+                                    placeholder="access_key_id 被隐藏,点击查看">
                                 </el-input>
                                 <el-input v-else v-model="ruleForm.access_key_id"
-                                          placeholder="请填写 access_key_id"></el-input>
+                                    placeholder="请填写 access_key_id"></el-input>
                             </el-form-item>
                             <el-form-item label="access_key_secret">
                                 <el-input @focus="updateHideStatus(2)"
-                                          v-if="hideStatus_2"
-                                          readonly
-                                          placeholder="access_key_secret 被隐藏,点击查看">
+                                    v-if="hideStatus_2"
+                                    readonly
+                                    placeholder="access_key_secret 被隐藏,点击查看">
                                 </el-input>
                                 <el-input v-else v-model="ruleForm.access_key_secret"
-                                          placeholder="请填写 access_key_secret"></el-input>
+                                    placeholder="请填写 access_key_secret"></el-input>
                             </el-form-item>
                             <el-form-item label="模板签名">
                                 <el-input v-model="ruleForm.template_name" placeholder="模板签名"></el-input>
@@ -104,28 +105,28 @@ $mchId = Yii::$app->user->identity->mch_id;
                                         <template slot="label">
                                             <span>接收短信手机号</span>
                                             <el-tooltip effect="dark" content="请输入手机号后,按回车键"
-                                                        placement="top">
+                                                placement="top">
                                                 <i class="el-icon-info"></i>
                                             </el-tooltip>
                                         </template>
                                         <el-tag v-if="ruleForm.mobile_list.length"
-                                                style="margin-right: 5px;"
-                                                v-for="(item, index) in ruleForm.mobile_list"
-                                                @close="deleteMobile(index)"
-                                                :key="item.id"
-                                                closable>
+                                            style="margin-right: 5px;"
+                                            v-for="(item, index) in ruleForm.mobile_list"
+                                            @close="deleteMobile(index)"
+                                            :key="item.id"
+                                            closable>
                                             {{item}}
                                         </el-tag>
                                         <el-input style="width: 200px"
-                                                  @keyup.enter.native="addMobile"
-                                                  type="number"
-                                                  v-model="mobile"
-                                                  placeholder="请输入手机号后,按回车键">
+                                            @keyup.enter.native="addMobile"
+                                            type="number"
+                                            v-model="mobile"
+                                            placeholder="请输入手机号后,按回车键">
                                         </el-input>
                                     </el-form-item>
                                 </div>
                                 <template v-for="(item, index) in setting"
-                                          v-if="(item.support_mch || mch_id == 0) && item.key === 'admin'">
+                                    v-if="(item.support_mch || mch_id == 0) && item.key === 'admin'">
                                     <div class="title">
                                         <span>{{item.title}}</span>
                                         <span style="color: #999;margin-left: 10px;">{{item.tip}}</span>
@@ -133,18 +134,18 @@ $mchId = Yii::$app->user->identity->mch_id;
                                     <div class="setting">
                                         <el-form-item>
                                             <el-alert
-                                                    title=""
-                                                    type="info"
-                                                    :closable=false
-                                                    :description="item.content">
+                                                title=""
+                                                type="info"
+                                                :closable=false
+                                                :description="item.content">
                                             </el-alert>
                                         </el-form-item>
                                         <el-form-item label="模板ID">
                                             <div style="width: 115%;display: flex;justify-content: space-between">
                                                 <el-input style="width: 87%" v-model="ruleForm[index].template_id"
-                                                          placeholder="请输入模板ID"></el-input>
+                                                    placeholder="请输入模板ID"></el-input>
                                                 <el-button size="small" class="send-btn"
-                                                           @click="testSms(index)" :loading="item.loading">测试发送
+                                                    @click="testSms(index)" :loading="item.loading">测试发送
                                                 </el-button>
                                             </div>
                                         </el-form-item>
@@ -152,12 +153,12 @@ $mchId = Yii::$app->user->identity->mch_id;
                                             <template slot='label'>
                                                 <span>{{value.value}}</span>
                                                 <el-tooltip effect="dark" :content="value.desc"
-                                                            placement="top">
+                                                    placement="top">
                                                     <i class="el-icon-info"></i>
                                                 </el-tooltip>
                                             </template>
                                             <el-input v-model="ruleForm[index][value.key]"
-                                                      :placeholder="'请输入' + value.value"></el-input>
+                                                :placeholder="'请输入' + value.value"></el-input>
                                         </el-form-item>
                                     </div>
                                 </template>
@@ -173,7 +174,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                                         </template>
                                         <el-checkbox-group v-model="ruleForm.allow_platform" size="mini">
                                             <el-checkbox :key="item.key" :label="item.key"
-                                                         size="mini" v-for="(item, index) in platformList">
+                                                size="mini" v-for="(item, index) in platformList">
                                                 {{item.name}}
                                             </el-checkbox>
                                         </el-checkbox-group>
@@ -181,7 +182,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                                     </el-form-item>
                                 </div>
                                 <template v-for="(item, index) in setting"
-                                          v-if="(item.support_mch || mch_id == 0) && item.key === 'user'">
+                                    v-if="(item.support_mch || mch_id == 0) && item.key === 'user'">
                                     <div class="title">
                                         <span>{{item.title}}</span>
                                         <span style="color: #999;margin-left: 10px;">{{item.tip}}</span>
@@ -189,18 +190,18 @@ $mchId = Yii::$app->user->identity->mch_id;
                                     <div class="setting">
                                         <el-form-item>
                                             <el-alert
-                                                    title=""
-                                                    type="info"
-                                                    :closable=false
-                                                    :description="item.content">
+                                                title=""
+                                                type="info"
+                                                :closable=false
+                                                :description="item.content">
                                             </el-alert>
                                         </el-form-item>
                                         <el-form-item label="模板ID">
                                             <div style="width: 115%;display: flex;justify-content: space-between">
                                                 <el-input style="width: 87%" v-model="ruleForm[index].template_id"
-                                                          placeholder="请输入模板ID"></el-input>
+                                                    placeholder="请输入模板ID"></el-input>
                                                 <el-button size="small" class="send-btn"
-                                                           @click="testSms(index)" :loading="item.loading">测试发送
+                                                    @click="testSms(index)" :loading="item.loading">测试发送
                                                 </el-button>
                                             </div>
                                         </el-form-item>
@@ -208,12 +209,12 @@ $mchId = Yii::$app->user->identity->mch_id;
                                             <template slot='label'>
                                                 <span>{{value.value}}</span>
                                                 <el-tooltip effect="dark" :content="value.desc"
-                                                            placement="top">
+                                                    placement="top">
                                                     <i class="el-icon-info"></i>
                                                 </el-tooltip>
                                             </template>
                                             <el-input v-model="ruleForm[index][value.key]"
-                                                      :placeholder="'请输入' + value.value"></el-input>
+                                                :placeholder="'请输入' + value.value"></el-input>
                                         </el-form-item>
                                     </div>
                                 </template>
@@ -223,7 +224,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                 </el-col>
             </el-row>
             <el-button :loading="btnLoading" style="margin-top: 20px;padding: 9px 25px" type="primary" @click="store"
-                       size="small">保存
+                size="small">保存
             </el-button>
         </el-form>
     </el-card>
@@ -299,7 +300,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                     if (self.ruleForm.mobile_list === undefined) {
                         Vue.set(self.ruleForm, 'mobile_list', [])
                     }
-                    self.ruleForm.mobile_list.forEach(function (item, index) {
+                    self.ruleForm.mobile_list.forEach(function(item, index) {
                         if (self.mobile == item) {
                             sign = false
                             return
@@ -352,7 +353,7 @@ $mchId = Yii::$app->user->identity->mch_id;
                     },
                     method: 'get',
                 }).then(e => {
-                    if(e.data.code === 0) {
+                    if (e.data.code === 0) {
                         this.platformList = e.data.data
                     }
                 }).catch(e => {
@@ -360,10 +361,9 @@ $mchId = Yii::$app->user->identity->mch_id;
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getDetail();
             this.getPlatform();
         }
     });
 </script>
-

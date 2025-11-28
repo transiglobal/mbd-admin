@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/17
  * Time: 2:30 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-coupon">
     <div style="display: inline-block">
         <app-pick-link-demo title="优惠券" placeholder="根据ID、优惠券名称搜索"
-                            list-url="mall/coupon/index" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="mall/coupon/index" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -51,12 +52,12 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                     </el-table-column>
                     <el-table-column width='170' prop="expire_type" label="有效时间">
                         <template slot-scope="scope">
-                        <span v-if="scope.row.expire_type == 1">
-                        领取{{scope.row.expire_day}}天后过期
-                    </span>
+                            <span v-if="scope.row.expire_type == 1">
+                                领取{{scope.row.expire_day}}天后过期
+                            </span>
                             <span v-else-if="scope.row.expire_type == 2">
-                        {{scope.row.begin_time}} - {{scope.row.end_time}}
-                    </span>
+                                {{scope.row.begin_time}} - {{scope.row.end_time}}
+                            </span>
                         </template>
                     </el-table-column>
                     <el-table-column width='150' prop="total_count" label="数量">
@@ -113,4 +114,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -50,12 +50,14 @@ class CommonActivity extends Model
             'mall_id' => \Yii::$app->mall->id,
             'id' => $activity_id,
             'is_delete' => 0
-        ])->andWhere(['or',
+        ])->andWhere([
+            'or',
             ['area_limit' => '0,'],
             ['like', 'area_limit', ',' . $address->district_id . ','],
             ['like', 'area_limit', ',' . $address->city_id . ','],
-            ['like', 'area_limit', ',' . $address->province_id . ',']])//前后逗号作为分隔，默认数据0逗号
-        ->with('middlemanActivity')->asArray()->one();
+            ['like', 'area_limit', ',' . $address->province_id . ',']
+        ]) //前后逗号作为分隔，默认数据0逗号
+            ->with('middlemanActivity')->asArray()->one();
 
         if (!$data) {
             throw new \Exception('周边没有活动可参加');
@@ -74,19 +76,19 @@ class CommonActivity extends Model
         switch ($data['condition']) {
             case 1:
                 $data['condition_count'] = CommunityOrder::find()->alias('co')
-                        ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                        ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                        ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id'], 'co.is_delete' => 0])
-                        ->groupBy('co.user_id')->count() ?? 0;
+                    ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                    ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                    ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id'], 'co.is_delete' => 0])
+                    ->groupBy('co.user_id')->count() ?? 0;
                 break;
             case 2:
                 $data['condition_count'] = CommunityOrder::find()->alias('co')
-                        ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id'], 'co.is_delete' => 0])
-                        ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                        ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
-                        ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                        ->andWhere(['od.is_delete' => 0])
-                        ->sum('od.num') ?? 0;
+                    ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id'], 'co.is_delete' => 0])
+                    ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                    ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
+                    ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                    ->andWhere(['od.is_delete' => 0])
+                    ->sum('od.num') ?? 0;
                 break;
             default:
                 $data['condition_count'] = 0;
@@ -111,7 +113,7 @@ class CommonActivity extends Model
             }
         }
 
-        $data['time'] = strtotime($data['start_at']) - time();//距离开始时间倒计时
+        $data['time'] = strtotime($data['start_at']) - time(); //距离开始时间倒计时
 
         $setting = CommonSetting::getCommon()->getSetting();
 
@@ -196,7 +198,7 @@ class CommonActivity extends Model
                     break;
             }
 
-            $data['all_stock'] += ($item['goods_stock'] + $item['virtual_sales']);//库存加上虚拟销量，防止销量大于库存
+            $data['all_stock'] += ($item['goods_stock'] + $item['virtual_sales']); //库存加上虚拟销量，防止销量大于库存
 
             //商品开关，0关，1开
             if ($type == 2) {
@@ -208,21 +210,36 @@ class CommonActivity extends Model
             $item['goods_stock'] = intval($item['goods_stock']);
             $item['use_attr'] = intval($item['use_attr']);
             $item = ArrayHelper::filter($item, [
-                'activity_id', 'attr', 'attr_groups', 'cover_pic', 'goodsWarehouse', 'goods_stock', 'id', 'min_price',
-                'name', 'page_url', 'price', 'profit_price', 'sales', 'virtual_sales', 'use_attr', 'type', 'sign',
+                'activity_id',
+                'attr',
+                'attr_groups',
+                'cover_pic',
+                'goodsWarehouse',
+                'goods_stock',
+                'id',
+                'min_price',
+                'name',
+                'page_url',
+                'price',
+                'profit_price',
+                'sales',
+                'virtual_sales',
+                'use_attr',
+                'type',
+                'sign',
                 'switch'
             ]);
         }
         unset($item);
         $data['all_sales'] = intval(CommunityOrder::find()->alias('co')
-                ->where(['co.activity_id' => $activity_id, 'co.middleman_id' => $middleman_id, 'co.is_delete' => 0])
-                ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                ->andWhere(['and', ['o.is_delete' => 0, 'is_recycle' => 0], ['!=', 'o.cancel_status', 1]])
-                ->sum('co.num')) ?? 0;
+            ->where(['co.activity_id' => $activity_id, 'co.middleman_id' => $middleman_id, 'co.is_delete' => 0])
+            ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+            ->andWhere(['and', ['o.is_delete' => 0, 'is_recycle' => 0], ['!=', 'o.cancel_status', 1]])
+            ->sum('co.num')) ?? 0;
         if ($type == 1) {
             $data['all_sales'] += $all_virtual_sales;
         }
-//        $data['rate'] = $data['all_stock'] == 0 ? 100 : bcdiv($data['all_sales'], $data['all_stock'], 4) * 100;//比例
+        //        $data['rate'] = $data['all_stock'] == 0 ? 100 : bcdiv($data['all_sales'], $data['all_stock'], 4) * 100;//比例
 
         //参与的用户，多退少补，根据销量补机器人，只查询7个
         $user_model = CommunityOrder::find()->alias('co')
@@ -235,12 +252,12 @@ class CommonActivity extends Model
         $user_arr = [];
         if ($count != 0) {
             foreach ($user_list as $k => $value) {
-//                $user_arr[$k]['nickname'] = $value['user']['nickname'];
+                //                $user_arr[$k]['nickname'] = $value['user']['nickname'];
                 $user_arr[$k]['avatar'] = $value['user']['userInfo']['avatar'];
                 $user_arr[$k]['time'] = time() - strtotime($value['created_at']);
             }
         }
-        $robot_count = ceil(bcmul($all_virtual_sales, 0.95, 2));//虚拟销量95%转换成人数
+        $robot_count = ceil(bcmul($all_virtual_sales, 0.95, 2)); //虚拟销量95%转换成人数
         $data['user_num'] = $count;
         if ($type == 1) {
             $data['user_num'] += $robot_count;
@@ -286,7 +303,7 @@ class CommonActivity extends Model
                 $data['num'] += $all_virtual_sales;
             }
         }
-        $data['rate'] = $data['num'] == 0 ? 0 : bcdiv($data['condition_count'], $data['num'], 4) * 100;//比例
+        $data['rate'] = $data['num'] == 0 ? 0 : bcdiv($data['condition_count'], $data['num'], 4) * 100; //比例
         $data['rate'] = $data['rate'] <= 100 ? $data['rate'] : 100;
         //推荐活动
         $model = CommunityActivity::find()->alias('ca')->where([
@@ -294,8 +311,13 @@ class CommonActivity extends Model
             'ca.is_delete' => 0
         ]);
         $address = CommunityAddress::findOne(['user_id' => $middleman_id, 'is_default' => 1, 'is_delete' => 0]);
-        $model->andWhere(['or', ['ca.area_limit' => '0,'], ['like', 'ca.area_limit', ',' . $address->district_id . ','],
-            ['like', 'ca.area_limit', ',' . $address->city_id . ','], ['like', 'ca.area_limit', ',' . $address->province_id . ',']])
+        $model->andWhere([
+            'or',
+            ['ca.area_limit' => '0,'],
+            ['like', 'ca.area_limit', ',' . $address->district_id . ','],
+            ['like', 'ca.area_limit', ',' . $address->city_id . ','],
+            ['like', 'ca.area_limit', ',' . $address->province_id . ',']
+        ])
             ->andWhere(['<=', 'ca.start_at', mysql_timestamp()])
             ->andWhere(['>=', 'ca.end_at', mysql_timestamp()])
             ->andWhere(['ca.status' => 1])
@@ -320,10 +342,23 @@ class CommonActivity extends Model
 
         return [
             'activity' => ArrayHelper::filter($data, [
-                'id', 'activity_status', 'all_sales', 'all_stock', 'condition', 'condition_count', 'full_price', 'num',
-                'rate', 'start_at', 'end_at', 'time', 'title', 'user_num', 'is_success'
+                'id',
+                'activity_status',
+                'all_sales',
+                'all_stock',
+                'condition',
+                'condition_count',
+                'full_price',
+                'num',
+                'rate',
+                'start_at',
+                'end_at',
+                'time',
+                'title',
+                'user_num',
+                'is_success'
             ]),
-            'user_list' => array_reverse($user_arr),//倒序输出
+            'user_list' => array_reverse($user_arr), //倒序输出
             'list' => $list,
             'pagination' => $pagination,
             'recommend_activity' => [
@@ -332,7 +367,7 @@ class CommonActivity extends Model
                 'goods_list' => $goods_list
             ],
             'last_mobile' => Order::find()->andWhere(['user_id' => \Yii::$app->user->id, 'sign' => (new Plugin())->getName()])
-                    ->limit(1)->orderBy('created_at desc')->select('mobile')->column()[0] ?? '',
+                ->limit(1)->orderBy('created_at desc')->select('mobile')->column()[0] ?? '',
             'template_message_list' => self::getTemplateMessage(),
         ];
     }
@@ -380,12 +415,14 @@ class CommonActivity extends Model
             'mall_id' => \Yii::$app->mall->id,
             'id' => $activity_id,
             'is_delete' => 0
-        ])->andWhere(['or',
+        ])->andWhere([
+            'or',
             ['area_limit' => '0,'],
             ['like', 'area_limit', ',' . $address->district_id . ','],
             ['like', 'area_limit', ',' . $address->city_id . ','],
-            ['like', 'area_limit', ',' . $address->province_id . ',']])//前后逗号作为分隔，默认数据0逗号
-        ->with('middlemanActivity')->asArray()->one();
+            ['like', 'area_limit', ',' . $address->province_id . ',']
+        ]) //前后逗号作为分隔，默认数据0逗号
+            ->with('middlemanActivity')->asArray()->one();
 
         if (!$data) {
             throw new \Exception('周边没有活动可参加');
@@ -404,21 +441,21 @@ class CommonActivity extends Model
         switch ($data['condition']) {
             case 1:
                 $data['condition_count'] = CommunityOrder::find()->alias('co')
-                        ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                        ->andWhere(['!=', 'o.cancel_status', 1])
-                        ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0, 'co.is_delete' => 0])
-                        ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id']])
-                        ->groupBy('co.user_id')->count() ?? 0;
+                    ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                    ->andWhere(['!=', 'o.cancel_status', 1])
+                    ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0, 'co.is_delete' => 0])
+                    ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id']])
+                    ->groupBy('co.user_id')->count() ?? 0;
                 break;
             case 2:
                 $data['condition_count'] = CommunityOrder::find()->alias('co')
-                        ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id']])
-                        ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                        ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
-                        ->andWhere(['!=', 'o.cancel_status', 1])
-                        ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0, 'co.is_delete' => 0])
-                        ->andWhere(['od.is_delete' => 0])
-                        ->sum('od.num') ?? 0;
+                    ->andWhere(['co.middleman_id' => $middleman_id, 'co.activity_id' => $data['id']])
+                    ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                    ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
+                    ->andWhere(['!=', 'o.cancel_status', 1])
+                    ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0, 'co.is_delete' => 0])
+                    ->andWhere(['od.is_delete' => 0])
+                    ->sum('od.num') ?? 0;
                 break;
             default:
                 $data['condition_count'] = 0;
@@ -427,8 +464,11 @@ class CommonActivity extends Model
         $data['is_success'] = 0;
         //锁定成团
         if (
-        !empty(CommunityActivityLocking::findOne([
-            'middleman_id' => $middleman_id, 'activity_id' => $data['id'], 'is_delete' => 0]))
+            !empty(CommunityActivityLocking::findOne([
+                'middleman_id' => $middleman_id,
+                'activity_id' => $data['id'],
+                'is_delete' => 0
+            ]))
         ) {
             $data['is_success'] = 1;
         }
@@ -446,7 +486,7 @@ class CommonActivity extends Model
             }
         }
 
-        $data['time'] = strtotime($data['start_at']) - time();//距离开始时间倒计时
+        $data['time'] = strtotime($data['start_at']) - time(); //距离开始时间倒计时
 
         $setting = CommonSetting::getCommon()->getSetting();
 
@@ -486,10 +526,10 @@ class CommonActivity extends Model
         $allVirtualSales = $query->select('sum(`g`.`virtual_sales`)')->scalar();
 
         $data['all_sales'] = intval(CommunityOrder::find()->alias('co')
-                ->where(['co.activity_id' => $activity_id, 'co.middleman_id' => $middleman_id, 'co.is_delete' => 0])
-                ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                ->andWhere(['and', ['o.is_delete' => 0, 'is_recycle' => 0], ['!=', 'o.cancel_status', 1]])
-                ->sum('co.num')) ?? 0;
+            ->where(['co.activity_id' => $activity_id, 'co.middleman_id' => $middleman_id, 'co.is_delete' => 0])
+            ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+            ->andWhere(['and', ['o.is_delete' => 0, 'is_recycle' => 0], ['!=', 'o.cancel_status', 1]])
+            ->sum('co.num')) ?? 0;
         if ($type == 1) {
             $data['all_sales'] += $allVirtualSales;
         }
@@ -509,14 +549,16 @@ class CommonActivity extends Model
                 $user_arr[$k]['time'] = time() - strtotime($value['created_at']);
             }
         }
-        $robot_count = ceil(bcmul($allVirtualSales, 0.95, 2));//虚拟销量95%转换成人数
+        $robot_count = ceil(bcmul($allVirtualSales, 0.95, 2)); //虚拟销量95%转换成人数
         $data['user_num'] = $count;
         if ($type == 1) {
             $data['user_num'] += $robot_count;
         }
         //补充机器人
         $robots_info = CommunityActivityRobots::findOne([
-            'activity_id' => $activity_id, 'middleman_id' => $middleman_id, 'is_delete' => 0
+            'activity_id' => $activity_id,
+            'middleman_id' => $middleman_id,
+            'is_delete' => 0
         ]);
         if (empty($robots_info)) {
             $ids_arr = [];
@@ -564,15 +606,27 @@ class CommonActivity extends Model
                 $data['num'] += $allVirtualSales;
             }
         }
-        $data['rate'] = $data['num'] == 0 ? 0 : bcdiv($data['condition_count'], $data['num'], 4) * 100;//比例
+        $data['rate'] = $data['num'] == 0 ? 0 : bcdiv($data['condition_count'], $data['num'], 4) * 100; //比例
         $data['rate'] = $data['rate'] <= 100 ? $data['rate'] : 100;
 
         return [
             'activity' => ArrayHelper::filter($data, [
-                'id', 'activity_status', 'all_sales', 'condition', 'condition_count', 'full_price', 'num',
-                'rate', 'start_at', 'end_at', 'time', 'title', 'user_num', 'is_success'
+                'id',
+                'activity_status',
+                'all_sales',
+                'condition',
+                'condition_count',
+                'full_price',
+                'num',
+                'rate',
+                'start_at',
+                'end_at',
+                'time',
+                'title',
+                'user_num',
+                'is_success'
             ]),
-            'user_list' => array_reverse($user_arr),//倒序输出
+            'user_list' => array_reverse($user_arr), //倒序输出
         ];
     }
 }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/24
  * Time: 9:50
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\attachment;
@@ -39,7 +40,10 @@ class AttachmentForm extends Model
                 throw new \Exception('该账户没有设置存储方式');
             }
             $attachment = AttachmentStorage::findOne([
-                'id' => $this->id, 'user_id' => \Yii::$app->user->id, 'mall_id' => 0, 'type' => $auth
+                'id' => $this->id,
+                'user_id' => \Yii::$app->user->id,
+                'mall_id' => 0,
+                'type' => $auth
             ]);
             if (!$attachment) {
                 throw new \Exception('该账户下不存在id为' . $this->id . '的上传设置');

@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/18
  * Time: 3:49 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-link-composition">
     <div style="display: inline-block">
         <app-pick-link-demo title="商品选择" placeholder="根据商品ID、套餐名称搜索"
-                            list-url="plugin/composition/mall/index/list" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="plugin/composition/mall/index/list" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -94,4 +95,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

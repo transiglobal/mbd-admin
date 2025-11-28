@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/4/2
@@ -65,7 +66,9 @@ class FinanceFactory extends Model
         }
         $token = \Yii::$app->request->get('token');
         $cash = Finance::find()->where([
-            'order_no' => $token, 'is_delete' => 0, 'user_id' => \Yii::$app->user->id
+            'order_no' => $token,
+            'is_delete' => 0,
+            'user_id' => \Yii::$app->user->id
         ])->one();
         if (!$cash) {
             $result = OrderSubmitResult::findOne([

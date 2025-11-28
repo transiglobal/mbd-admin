@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/22
  * Time: 11:05
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -125,7 +126,7 @@
             </el-form>
         </el-dialog>
         <div style="line-height: normal;" @click="handleEdit()"
-             :style="'display:'+(display?display:'inline-block')">
+            :style="'display:'+(display?display:'inline-block')">
             <slot></slot>
         </div>
     </div>
@@ -144,7 +145,10 @@
         },
         data() {
             return {
-                requiredRules: [{required: true, message: '不能为空'}],
+                requiredRules: [{
+                    required: true,
+                    message: '不能为空'
+                }],
                 dialogVisible: false,
                 form: {
                     id: null,
@@ -152,9 +156,10 @@
                     config: {},
                 },
                 rules: {
-                    type: [
-                        {required: true, message: '请选择存储位置',},
-                    ]
+                    type: [{
+                        required: true,
+                        message: '请选择存储位置',
+                    }, ]
                 }
             };
         },
@@ -176,8 +181,7 @@
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         this.$message.error('提交内容有误，请仔细检查后提交。');
                     }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/26
  * Time: 10:04 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\form_goods\forms\mall;
@@ -78,7 +79,7 @@ class TemplateForm extends Model
                 ->page($pagination)
                 ->all();
 
-            $newList = array_map(function($item) {
+            $newList = array_map(function ($item) {
                 return [
                     'id' => $item->id,
                     'name' => $item->default_version ? sprintf('%s（系统模板）', $item->name) : $item->name,
@@ -133,7 +134,7 @@ class TemplateForm extends Model
 
             $common = CommonTemplate::getCommon();
             $removeList = ['phone', 'button', 'time', 'banner', 'video', 'copyright'];
-            
+
             return $this->success([
                 'info' => $info,
                 'allComponents' => $common->allFormComponents($removeList),
@@ -335,8 +336,7 @@ class TemplateForm extends Model
                 'msg' => '请求成功',
                 'id' =>  $template->id
             ]);
-
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return $this->failByException($exception);
         }
     }
@@ -360,7 +360,7 @@ class TemplateForm extends Model
 
             $template->form_data = json_decode($template->form_data, true);
             $template->logic_data = json_decode($template->logic_data, true);
-            
+
             return $this->success([
                 'template' => $template,
             ]);
@@ -421,7 +421,8 @@ class TemplateForm extends Model
         file_put_contents($localUrl, json_encode($data, JSON_UNESCAPED_UNICODE));
     }
 
-    private function setData($list) {
+    private function setData($list)
+    {
         foreach ($list as $key => $value) {
             if (is_array($value)) {
                 $list[$key] = $this->setData($value);
@@ -463,9 +464,9 @@ class TemplateForm extends Model
             $host = \Yii::$app->defaultDomain . $this->path . $filename;
 
             return $host;
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             dd($exception);
-        } catch(\Error $error) {
+        } catch (\Error $error) {
             dd($error);
         }
     }

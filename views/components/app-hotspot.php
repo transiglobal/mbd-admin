@@ -5,87 +5,87 @@
  * User: 风哀伤
  * Date: 2019/4/16
  * Time: 11:03
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $static = Yii::$app->request->hostInfo . Yii::$app->request->baseUrl;
 ?>
 <style>
-.app-hotspot .shadow {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0);
-    border: 1px solid #2E9FFF;
-}
+    .app-hotspot .shadow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0);
+        border: 1px solid #2E9FFF;
+    }
 
-.app-hotspot .hotspot {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 100;
-}
+    .app-hotspot .hotspot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 100;
+    }
 
-.app-hotspot .hotspot .close {
-    position: absolute;
-    right: -16px;
-    top: -16px;
-    z-index: 101
-}
+    .app-hotspot .hotspot .close {
+        position: absolute;
+        right: -16px;
+        top: -16px;
+        z-index: 101
+    }
 
-.app-hotspot .el-input {
-    width: 70px;
-}
+    .app-hotspot .el-input {
+        width: 70px;
+    }
 
-.app-hotspot .right label {
-    padding: 0 10px;
-}
+    .app-hotspot .right label {
+        padding: 0 10px;
+    }
 
-.app-hotspot .inside {
-    position: relative;
-    width: 750px;
-    min-height: 1334px;
-    background-color: #eee;
-    zoom: 0.5;
-}
+    .app-hotspot .inside {
+        position: relative;
+        width: 750px;
+        min-height: 1334px;
+        background-color: #eee;
+        zoom: 0.5;
+    }
 
-.app-hotspot .pic {
-    width: auto;
-    height: auto;
-    max-width: 750px;
-    max-height: 1334px;
-    transform: scale(0.5);
-}
+    .app-hotspot .pic {
+        width: auto;
+        height: auto;
+        max-width: 750px;
+        max-height: 1334px;
+        transform: scale(0.5);
+    }
 
-.app-hotspot .pic-list {
-    position: relative;
-}
+    .app-hotspot .pic-list {
+        position: relative;
+    }
 
-.app-hotspot .pic-list div {
-    position: absolute;
-    left: 0;
-    top: 0;
-}
+    .app-hotspot .pic-list div {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
 
-.app-hotspot {
-    -moz-user-select: none;
-    -khtml-user-select: none;
-    user-select: none;
-}
+    .app-hotspot {
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        user-select: none;
+    }
 
-.app-hotspot .el-input-group__append {
-    background-color: #fff;
-}
+    .app-hotspot .el-input-group__append {
+        background-color: #fff;
+    }
 
-.app-hotspot .input-with-select {
-    width: 80%;
-}
+    .app-hotspot .input-with-select {
+        width: 80%;
+    }
 
-.app-hotspot .el-radio {
-    padding: 10px !important;
-}
+    .app-hotspot .el-radio {
+        padding: 10px !important;
+    }
 </style>
 <template id="app-hotspot">
     <div class="app-hotspot">
@@ -213,232 +213,232 @@ $static = Yii::$app->request->hostInfo . Yii::$app->request->baseUrl;
     </div>
 </template>
 <script>
-Vue.component('app-hotspot', {
-    template: '#app-hotspot',
-    props: {
-        multiple: Boolean,
-        picUrl: String,
-        width: {
-            type: String,
-            default: '750px'
-        },
-        height: {
-            type: String,
-            default: '1334px'
-        },
-        hotspotArray: {
-            type: Array,
-            default: []
-        },
-        isLink: Boolean,
-        picList: Array,
-        max: Number,
-        mode: String
-    },
-    data() {
-        return {
-            dialogVisible: false,
-            is_mousedown: false,
-            is_mousemove: false,
-            is_close: false,
-            hotspot: {
-                height: 0,
-                width: 0,
-                left: 0,
-                top: 0,
-                defaultX: 0,
-                defaultY: 0,
-                is_close: false,
-                link: '',
-                open_type: '',
-                border_color: '#5CB3FD'
+    Vue.component('app-hotspot', {
+        template: '#app-hotspot',
+        props: {
+            multiple: Boolean,
+            picUrl: String,
+            width: {
+                type: String,
+                default: '750px'
             },
-            hotspotList: [],
-            index: -1,
-            zIndex: 99,
-            tempIndex: 0,
-        }
-    },
-    watch: {
-        dialogVisible(oldVal, newVal) {
-            this.hotspotList = JSON.parse(JSON.stringify(this.hotspotArray))
-            this.index = -1;
+            height: {
+                type: String,
+                default: '1334px'
+            },
+            hotspotArray: {
+                type: Array,
+                default: []
+            },
+            isLink: Boolean,
+            picList: Array,
+            max: Number,
+            mode: String
         },
-        hotspotList(newD, oldD) {
-            //console.log(newD);
-        },
-    },
-    computed: {
-        style() {
+        data() {
             return {
-                width: this.width,
-                height: this.height
-            };
-        },
-        maxWidth() {
-            return parseFloat(this.width) - this.hotspotList[this.index].left;
-        },
-        maxHeight() {
-            return parseFloat(this.height) - this.hotspotList[this.index].top;
-        },
-    },
-    methods: {
-        searchIndex(index) {
-            this.tempIndex = index;
-        },
-        selectPageUrl(e) {
-            for (let item of e) {
-                this.hotspotList[this.tempIndex].link = {
-                    url: item.new_link_url,
-                    openType: item.open_type,
-                    params: item.params ? item.params : [],
-                    data: item
-                }
+                dialogVisible: false,
+                is_mousedown: false,
+                is_mousemove: false,
+                is_close: false,
+                hotspot: {
+                    height: 0,
+                    width: 0,
+                    left: 0,
+                    top: 0,
+                    defaultX: 0,
+                    defaultY: 0,
+                    is_close: false,
+                    link: '',
+                    open_type: '',
+                    border_color: '#5CB3FD'
+                },
+                hotspotList: [],
+                index: -1,
+                zIndex: 99,
+                tempIndex: 0,
             }
         },
-        click(e) {
-            this.is_mousedown = false;
+        watch: {
+            dialogVisible(oldVal, newVal) {
+                this.hotspotList = JSON.parse(JSON.stringify(this.hotspotArray))
+                this.index = -1;
+            },
+            hotspotList(newD, oldD) {
+                //console.log(newD);
+            },
         },
-        position(e) {
-            function getElementPosition(e) {
-                var x = 0,
-                    y = 0;
-                while (e != null) {
-                    x += e.offsetLeft;
-                    y += e.offsetTop;
-                    e = e.offsetParent;
-                }
+        computed: {
+            style() {
                 return {
-                    x: x,
-                    y: y
+                    width: this.width,
+                    height: this.height
                 };
-            }
+            },
+            maxWidth() {
+                return parseFloat(this.width) - this.hotspotList[this.index].left;
+            },
+            maxHeight() {
+                return parseFloat(this.height) - this.hotspotList[this.index].top;
+            },
+        },
+        methods: {
+            searchIndex(index) {
+                this.tempIndex = index;
+            },
+            selectPageUrl(e) {
+                for (let item of e) {
+                    this.hotspotList[this.tempIndex].link = {
+                        url: item.new_link_url,
+                        openType: item.open_type,
+                        params: item.params ? item.params : [],
+                        data: item
+                    }
+                }
+            },
+            click(e) {
+                this.is_mousedown = false;
+            },
+            position(e) {
+                function getElementPosition(e) {
+                    var x = 0,
+                        y = 0;
+                    while (e != null) {
+                        x += e.offsetLeft;
+                        y += e.offsetTop;
+                        e = e.offsetParent;
+                    }
+                    return {
+                        x: x,
+                        y: y
+                    };
+                }
 
-            // 缩放比例
-            let zoom = 2;
-            // 获取图片距离浏览器的x/y（真实的尺寸，不受zoom属性影响）
-            // let position = getElementPosition(this.$refs.box);
-            // 获取父容器距离浏览器的x/y（真实的尺寸，不受zoom属性影响）
-            // let inside = getElementPosition(this.$refs.inside);
-            // 图片距离缩放容器左边和顶部
-            // let picX = (position.x - inside.x) / zoom;
-            // let picY = (position.y - inside.y) / zoom;
-            // 鼠标点下时距离浏览器的x/y（需要计算zoom属性的影响）
-            // position.x = e.clientX + (e.offsetX + picX) * (zoom - 1) - position.x;
-            // position.y = e.clientY + (e.offsetY + picY) * (zoom - 1) - position.y;
-            // position.x = (e.clientX - inside.x) * zoom - (position.x - inside.x);
-            // position.y = (e.clientY - inside.y) * zoom - (position.y - inside.y);
-            let position = {
-                x: e.offsetX * zoom,
-                y: e.offsetY * zoom
-            };
-            return position;
-        },
-        mousedown(e) {
-            if (!this.multiple) {
-                if (this.hotspotList.length > 0) {
-                    return;
+                // 缩放比例
+                let zoom = 2;
+                // 获取图片距离浏览器的x/y（真实的尺寸，不受zoom属性影响）
+                // let position = getElementPosition(this.$refs.box);
+                // 获取父容器距离浏览器的x/y（真实的尺寸，不受zoom属性影响）
+                // let inside = getElementPosition(this.$refs.inside);
+                // 图片距离缩放容器左边和顶部
+                // let picX = (position.x - inside.x) / zoom;
+                // let picY = (position.y - inside.y) / zoom;
+                // 鼠标点下时距离浏览器的x/y（需要计算zoom属性的影响）
+                // position.x = e.clientX + (e.offsetX + picX) * (zoom - 1) - position.x;
+                // position.y = e.clientY + (e.offsetY + picY) * (zoom - 1) - position.y;
+                // position.x = (e.clientX - inside.x) * zoom - (position.x - inside.x);
+                // position.y = (e.clientY - inside.y) * zoom - (position.y - inside.y);
+                let position = {
+                    x: e.offsetX * zoom,
+                    y: e.offsetY * zoom
+                };
+                return position;
+            },
+            mousedown(e) {
+                if (!this.multiple) {
+                    if (this.hotspotList.length > 0) {
+                        return;
+                    }
+                } else {
+                    if (this.max && this.hotspotList.length === this.max) {
+                        return;
+                    }
                 }
-            } else {
-                if (this.max && this.hotspotList.length === this.max) {
-                    return;
+                let position = this.position(e);
+                this.is_mousedown = true;
+                let hotspot = JSON.parse(JSON.stringify(this.hotspot));
+                hotspot.left = position.x;
+                hotspot.top = position.y;
+                hotspot.defaultX = position.x;
+                hotspot.defaultY = position.y;
+                hotspot.border_color = this.hotspot.border_color;
+                this.hotspotList.push(hotspot);
+                this.index = this.hotspotList.length - 1;
+                this.zIndex = 102;
+            },
+            mousemove(e) {
+                if (this.is_mousedown) {
+                    if (this.index === -1) {
+                        return;
+                    }
+                    let position = this.position(e);
+                    let hotspot = this.hotspotList[this.index];
+                    this.hotspotList[this.index].left = Math.min(position.x, hotspot.defaultX);
+                    this.hotspotList[this.index].top = Math.min(position.y, hotspot.defaultY);
+                    this.hotspotList[this.index].width = Math.abs(hotspot.defaultX - position.x);
+                    this.hotspotList[this.index].height = Math.abs(hotspot.defaultY - position.y);
+                    this.is_mousemove = true;
                 }
-            }
-            let position = this.position(e);
-            this.is_mousedown = true;
-            let hotspot = JSON.parse(JSON.stringify(this.hotspot));
-            hotspot.left = position.x;
-            hotspot.top = position.y;
-            hotspot.defaultX = position.x;
-            hotspot.defaultY = position.y;
-            hotspot.border_color = this.hotspot.border_color;
-            this.hotspotList.push(hotspot);
-            this.index = this.hotspotList.length - 1;
-            this.zIndex = 102;
-        },
-        mousemove(e) {
-            if (this.is_mousedown) {
+            },
+            mouseout(e) {
                 if (this.index === -1) {
                     return;
                 }
-                let position = this.position(e);
-                let hotspot = this.hotspotList[this.index];
-                this.hotspotList[this.index].left = Math.min(position.x, hotspot.defaultX);
-                this.hotspotList[this.index].top = Math.min(position.y, hotspot.defaultY);
-                this.hotspotList[this.index].width = Math.abs(hotspot.defaultX - position.x);
-                this.hotspotList[this.index].height = Math.abs(hotspot.defaultY - position.y);
-                this.is_mousemove = true;
-            }
-        },
-        mouseout(e) {
-            if (this.index === -1) {
-                return;
-            }
-            this.is_mousedown = false;
-            this.hotspotList[this.index].is_close = true;
-            this.is_mousemove = false;
-            this.zIndex = 99;
-        },
-        mouseup(e) {
-            if (this.index === -1) {
-                return;
-            }
-            this.is_mousedown = false;
-            this.hotspotList[this.index].is_close = true;
-            this.is_mousemove = false;
-            this.zIndex = 99;
-        },
-        del(index) {
-            this.hotspotList.splice(index, 1);
-            this.index = -1;
-        },
-        select(index) {
-            if (this.is_mousemove) {
-                return;
-            }
-            this.index = index;
-        },
-        clearAll() {
-            this.index = -1;
-            this.hotspotList = [];
-        },
-        selectLink(e) {
-            if (this.index > -1 && this.hotspotList.length > 0) {
-                this.hotspotList[this.index].link = e[0]
-            }
-        },
-        confirm() {
-            this.dialogVisible = false;
-            this.index = -1;
-            this.$emit('confirm', this.hotspotList);
-        },
-        radioDisabled(name) {
-            for (let i in this.hotspotList) {
-                if (this.hotspotList[i].open_type && this.hotspotList[i].open_type == name && i != this.index) {
-                    return true;
+                this.is_mousedown = false;
+                this.hotspotList[this.index].is_close = true;
+                this.is_mousemove = false;
+                this.zIndex = 99;
+            },
+            mouseup(e) {
+                if (this.index === -1) {
+                    return;
                 }
-            }
-            return false;
-        },
-        getHotspotStyle(item, key) {
-            const isAgreeOrDisagree = item.open_type == 'agree' || item.open_type == 'disagree';
-            const hasCustomColor = item.border_color && item.border_color != '#5CB3FD';
+                this.is_mousedown = false;
+                this.hotspotList[this.index].is_close = true;
+                this.is_mousemove = false;
+                this.zIndex = 99;
+            },
+            del(index) {
+                this.hotspotList.splice(index, 1);
+                this.index = -1;
+            },
+            select(index) {
+                if (this.is_mousemove) {
+                    return;
+                }
+                this.index = index;
+            },
+            clearAll() {
+                this.index = -1;
+                this.hotspotList = [];
+            },
+            selectLink(e) {
+                if (this.index > -1 && this.hotspotList.length > 0) {
+                    this.hotspotList[this.index].link = e[0]
+                }
+            },
+            confirm() {
+                this.dialogVisible = false;
+                this.index = -1;
+                this.$emit('confirm', this.hotspotList);
+            },
+            radioDisabled(name) {
+                for (let i in this.hotspotList) {
+                    if (this.hotspotList[i].open_type && this.hotspotList[i].open_type == name && i != this.index) {
+                        return true;
+                    }
+                }
+                return false;
+            },
+            getHotspotStyle(item, key) {
+                const isAgreeOrDisagree = item.open_type == 'agree' || item.open_type == 'disagree';
+                const hasCustomColor = item.border_color && item.border_color != '#5CB3FD';
 
-            return {
-                width: item.width + 'px',
-                height: item.height + 'px',
-                left: item.left + 'px',
-                top: item.top + 'px',
-                maxWidth: 'calc(' + this.width + ' - ' + item.left + 'px)',
-                maxHeight: 'calc(' + this.height + ' - ' + item.top + 'px)',
-                backgroundColor: this.index == key ? 'rgba(92, 179, 253, 0.2)' : '',
-                border: (isAgreeOrDisagree && hasCustomColor ?
-                        '3px solid ' :
-                        (isAgreeOrDisagree ? '1px dashed ' : '1px dashed ')) +
-                    (item.border_color || '#5CB3FD'),
-                borderRadius: (isAgreeOrDisagree && hasCustomColor) ? '8px' : '0'
-            };
+                return {
+                    width: item.width + 'px',
+                    height: item.height + 'px',
+                    left: item.left + 'px',
+                    top: item.top + 'px',
+                    maxWidth: 'calc(' + this.width + ' - ' + item.left + 'px)',
+                    maxHeight: 'calc(' + this.height + ' - ' + item.top + 'px)',
+                    backgroundColor: this.index == key ? 'rgba(92, 179, 253, 0.2)' : '',
+                    border: (isAgreeOrDisagree && hasCustomColor ?
+                            '3px solid ' :
+                            (isAgreeOrDisagree ? '1px dashed ' : '1px dashed ')) +
+                        (item.border_color || '#5CB3FD'),
+                    borderRadius: (isAgreeOrDisagree && hasCustomColor) ? '8px' : '0'
+                };
+            }
         }
-    }
-})
+    })
 </script>

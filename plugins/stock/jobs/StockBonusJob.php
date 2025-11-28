@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/8
@@ -58,7 +59,7 @@ class StockBonusJob extends BaseObject implements JobInterface
             if (empty($user_list)) {
                 throw new \Exception('股东人数小于0，不分红');
             }
-            $level_arr = [];//记录等级，分红比例，人数，对应用户ids
+            $level_arr = []; //记录等级，分红比例，人数，对应用户ids
             foreach ($user_list as $item) {
                 //第一个
                 if (empty($level_arr)) {
@@ -78,7 +79,7 @@ class StockBonusJob extends BaseObject implements JobInterface
                         if ($value['level_id'] === $item['level']['id']) {
                             array_push($value['user'], $item['user_id']);
                             $value['num']++;
-                            $is_have = true;//已存在
+                            $is_have = true; //已存在
                         }
                     }
                     //不存在，则新增
@@ -96,20 +97,20 @@ class StockBonusJob extends BaseObject implements JobInterface
                 }
             }
             //计算每个股东分红
-            bcscale(6);//为了更精确
+            bcscale(6); //为了更精确
             $all_rate = 0;
             foreach ($level_arr as &$a) {
                 $num = count($a['user']) ?? 0;
 
-                $all_rate = bcadd($all_rate, bcmul($a['bonus_rate'] / 100, $num));//记录每个等级分红比例  10%*2+20%*5+30%*10
-                $a['bonus_price'] = bcmul(bcmul($time_data['total_pay_price'], $setting['stock_rate'] / 100), $a['bonus_rate'] / 100);//第一次记录  10%*100元
+                $all_rate = bcadd($all_rate, bcmul($a['bonus_rate'] / 100, $num)); //记录每个等级分红比例  10%*2+20%*5+30%*10
+                $a['bonus_price'] = bcmul(bcmul($time_data['total_pay_price'], $setting['stock_rate'] / 100), $a['bonus_rate'] / 100); //第一次记录  10%*100元
             }
-//            var_dump($level_arr, $all_rate);die;
-//等级1每个股东可得：10%*100元/（10%*2+20%*5+30%*10）=2.38元
-//
-//等级2每个股东可得： 20%*100元/（10%*2+20%*5+30%*10）=4.76元
-//
-//等级3每个股东可得： 30%*100元/（10%*2+20%*5+30%*10）=7.14元
+            //            var_dump($level_arr, $all_rate);die;
+            //等级1每个股东可得：10%*100元/（10%*2+20%*5+30%*10）=2.38元
+            //
+            //等级2每个股东可得： 20%*100元/（10%*2+20%*5+30%*10）=4.76元
+            //
+            //等级3每个股东可得： 30%*100元/（10%*2+20%*5+30%*10）=7.14元
             //记录分红
             $bonus_model = new StockBonusLog();
             $bonus_model->mall_id = $this->mall_id;
@@ -126,7 +127,7 @@ class StockBonusJob extends BaseObject implements JobInterface
             //记录每个股东分红
             foreach ($level_arr as $c) {
                 foreach ($c['user'] as $d) {
-                    bcscale(2);//四舍五入，不至于最后分红大于总分红
+                    bcscale(2); //四舍五入，不至于最后分红大于总分红
                     $price = bcdiv($c['bonus_price'], $all_rate) ?? 0;
                     //流水记录
                     $cash_log = new StockCashLog();
@@ -153,8 +154,10 @@ class StockBonusJob extends BaseObject implements JobInterface
             }
 
             //分红后订单状态更新
-            if (StockOrder::updateAll(['is_bonus' => 1, 'bonus_time' => mysql_timestamp(), 'bonus_id' => $bonus_model->id],
-                    ['and', ['>=', 'created_at', $this->first_day], ['<=', 'created_at', $this->last_day], ['mall_id' => $this->mall_id]]) <= 0) {
+            if (StockOrder::updateAll(
+                ['is_bonus' => 1, 'bonus_time' => mysql_timestamp(), 'bonus_id' => $bonus_model->id],
+                ['and', ['>=', 'created_at', $this->first_day], ['<=', 'created_at', $this->last_day], ['mall_id' => $this->mall_id]]
+            ) <= 0) {
                 throw new \Exception('分红订单状态更新失败');
             }
 

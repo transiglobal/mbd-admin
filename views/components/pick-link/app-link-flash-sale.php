@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/18
  * Time: 5:47 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-link-flash-sale">
     <div style="display: inline-block">
         <app-pick-link-demo title="商品选择" placeholder="根据商品名称搜索"
-                            list-url="/plugin/flash_sale/mall/activity/link" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="/plugin/flash_sale/mall/activity/link" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -33,8 +34,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            prop="name"
-                            label="商品名称">
+                        prop="name"
+                        label="商品名称">
                         <template slot-scope="scope">
                             <div>
                                 <div v-line-clamp="2" v-if="scope.row.name.length < 30" flex="cross:center">{{scope.row.name}}</div>
@@ -43,8 +44,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            label="活动时间"
-                            show-overflow-tooltip>
+                        label="活动时间"
+                        show-overflow-tooltip>
                         <template slot-scope="scope">
                             <template>
                                 <p>{{scope.row.start_at}} 至</p>
@@ -94,4 +95,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

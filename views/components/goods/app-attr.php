@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/28
  * Time: 17:14
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <?php
@@ -44,9 +45,11 @@
         line-height: 1;
         white-space: normal;
     }
+
     ._margin .el-form-item__label {
         width: 106px !important;
     }
+
     ._margin .el-form-item__content {
         margin-left: 106px !important;
     }
@@ -56,21 +59,21 @@
 <template id="app-attr">
     <div class="app-attr">
         <div v-if="showtype === 'text' && $attrs.goods_type === 'form-goods'" flex="dir:left cross:center"
-             style="background: #F9F9F9;border: 1px solid #DCDFE6;border-bottom-width: 0px;height: 44px;padding:0 16px;color:#909399;font-size: 14px;border-radius: 3px 3px 0px 0px;">
+            style="background: #F9F9F9;border: 1px solid #DCDFE6;border-bottom-width: 0px;height: 44px;padding:0 16px;color:#909399;font-size: 14px;border-radius: 3px 3px 0px 0px;">
             注：该设置为日历中数据默认值
         </div>
         <div class="box">
-<!--            <el-checkbox v-model="attrBatch" @change="selectClick" :disabled="!cData || cData.length == 0"-->
-<!--                         style="position:absolute">全选-->
-<!--            </el-checkbox>-->
+            <!--            <el-checkbox v-model="attrBatch" @change="selectClick" :disabled="!cData || cData.length == 0"-->
+            <!--                         style="position:absolute">全选-->
+            <!--            </el-checkbox>-->
             <el-form-item label="批量设置" class="_margin" style="margin-bottom:0;padding:18px 0">
                 <el-input @keyup.enter.native="batchAttr(selectData)"
-                          :type="selectData == 'no' ? 'text' : 'number'" v-model="batch">
+                    :type="selectData == 'no' ? 'text' : 'number'" v-model="batch">
                     <el-select v-model="selectData" slot="prepend">
                         <el-option
-                                v-for="(item, index) in showtype === 'basic' ? {price: '价格',stock: '库存'} : cList"
-                                :value="index" :key="item" v-if="index!='pic_url'"
-                                :label="item">{{item}}
+                            v-for="(item, index) in showtype === 'basic' ? {price: '价格',stock: '库存'} : cList"
+                            :value="index" :key="item" v-if="index!='pic_url'"
+                            :label="item">{{item}}
                         </el-option>
                     </el-select>
                     <template slot="append">
@@ -83,26 +86,25 @@
         </div>
         <div>
             <u-table ref="multipleTable" border stripe style="width: 100%;"
-                     use-virtual
-                     show-header-overflow
-                     show-body-overflow
-                     big-data-checkbox
-                     row-key="id"
-                     :max-height="700"
-            >
+                use-virtual
+                show-header-overflow
+                show-body-overflow
+                big-data-checkbox
+                row-key="id"
+                :max-height="700">
                 <u-table-column type="selection" width="50"></u-table-column>
                 <u-table-column
-                        v-for="(item, index) in attrGroups"
-                        :key="item.id"
-                        :prop="'attr_list['+index+'].attr_name'"
-                        :label="item.attr_group_name">
+                    v-for="(item, index) in attrGroups"
+                    :key="item.id"
+                    :prop="'attr_list['+index+'].attr_name'"
+                    :label="item.attr_group_name">
                 </u-table-column>
 
                 <u-table-column v-if="cList"
-                                v-for="(item, key, index) in cList"
-                                :key="item.id"
-                                :property="key"
-                                :label="item + (append ? '(' + append + ')' : '')">
+                    v-for="(item, key, index) in cList"
+                    :key="item.id"
+                    :property="key"
+                    :label="item + (append ? '(' + append + ')' : '')">
                     <template slot="header" v-if="requiredArray.indexOf(key) !== -1">
                         <div class="header-require" :class="{'long-header' : item.length > 6}">{{item}}</div>
                     </template>
@@ -111,21 +113,21 @@
                             <div flex="box:first" v-if="scope.column.property == 'pic_url'" style="padding: 10px;">
                                 <div flex="cross:center" style="margin-right: 10px;position: relative;">
                                     <app-attachment :multiple="false" :params="scope.row" :max="1"
-                                                    v-model="scope.row[scope.column.property]">
+                                        v-model="scope.row[scope.column.property]">
                                         <app-gallery :url="scope.row[scope.column.property]"
-                                                     width="50px" height="50px"></app-gallery>
+                                            width="50px" height="50px"></app-gallery>
                                     </app-attachment>
                                     <el-button v-if="scope.row[scope.column.property]"
-                                               style="position: absolute; right: -8px; top: -8px; padding: 4px 4px;"
-                                               size="mini" type="danger" icon="el-icon-close" circle
-                                               @click="scope.row[scope.column.property] = ''"></el-button>
+                                        style="position: absolute; right: -8px; top: -8px; padding: 4px 4px;"
+                                        size="mini" type="danger" icon="el-icon-close" circle
+                                        @click="scope.row[scope.column.property] = ''"></el-button>
                                 </div>
                             </div>
                             <template v-if="showtype === 'basic'">
                                 <div v-if="scope.column.property == 'pic_url'"></div>
                                 <el-input v-else-if="scope.column.property == 'stock'"
-                                          oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="scope.row[scope.column.property]"></el-input>
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                    v-model="scope.row[scope.column.property]"></el-input>
                                 <div v-else-if="scope.column.property == 'no'">
                                     {{calendarOld(scope.row.attr_list).no}}
                                 </div>
@@ -139,66 +141,66 @@
                                     {{calendarOld(scope.row.attr_list).weight}}
                                 </div>
                                 <el-input
-                                        v-else-if="scope.column.property == 'price' || scope.column.property == 'level'"
-                                        :style="{'width': price_width}"
-                                        type="number" v-model="scope.row[scope.column.property]">
+                                    v-else-if="scope.column.property == 'price' || scope.column.property == 'level'"
+                                    :style="{'width': price_width}"
+                                    type="number" v-model="scope.row[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                                 <el-input v-else oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="scope.row[scope.column.property]">
+                                    v-model="scope.row[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                             </template>
                             <template v-else-if="showtype === 'before'">
                                 <div v-if="scope.column.property == 'pic_url'"></div>
                                 <el-input v-else-if="scope.column.property == 'no'"
-                                          v-model="scope.row[scope.column.property]"></el-input>
+                                    v-model="scope.row[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property == 'stock'"
-                                          oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="scope.row[scope.column.property]"></el-input>
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                    v-model="scope.row[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property == 'bar_code'"
-                                          oninput="this.value = this.value.replace(/[^\w_]/g,'');"
-                                          v-model="scope.row[scope.column.property]"></el-input>
+                                    oninput="this.value = this.value.replace(/[^\w_]/g,'');"
+                                    v-model="scope.row[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property.indexOf('cost_price')"
-                                          type="number" v-model="scope.row[scope.column.property]"></el-input>
+                                    type="number" v-model="scope.row[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property.indexOf('price') > -1 || scope.column.property.indexOf('level')"
-                                          :style="{'width': price_width}"
-                                          type="number" v-model="scope.row[scope.column.property]">
+                                    :style="{'width': price_width}"
+                                    type="number" v-model="scope.row[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                                 <el-input v-else oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="scope.row[scope.column.property]">
+                                    v-model="scope.row[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                             </template>
                             <template v-else>
                                 <div v-if="scope.column.property == 'pic_url'"></div>
                                 <el-input v-else-if="scope.column.property == 'no'"
-                                          v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
+                                    v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property == 'stock'"
-                                          oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                    v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property == 'bar_code'"
-                                          oninput="this.value = this.value.replace(/[^\w_]/g,'');"
-                                          v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
+                                    oninput="this.value = this.value.replace(/[^\w_]/g,'');"
+                                    v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
                                 <el-input v-else-if="scope.column.property.indexOf('cost_price')"
-                                          type="number"
-                                          v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
+                                    type="number"
+                                    v-model="attrInfo(scope.row)[scope.column.property]"></el-input>
                                 <el-input
-                                        v-else-if="scope.column.property.indexOf('price') > -1 || scope.column.property.indexOf('level')"
-                                        :style="{'width': price_width}"
-                                        type="number" v-model="attrInfo(scope.row)[scope.column.property]">
+                                    v-else-if="scope.column.property.indexOf('price') > -1 || scope.column.property.indexOf('level')"
+                                    :style="{'width': price_width}"
+                                    type="number" v-model="attrInfo(scope.row)[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                                 <el-input v-else oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                          v-model="attrInfo(scope.row)[scope.column.property]">
+                                    v-model="attrInfo(scope.row)[scope.column.property]">
                                     <template v-if="append" slot="append">{{append}}</template>
                                 </el-input>
                             </template>
                         </template>
                         <template v-else>
                             <el-input :data-id="scope.row[scope.column.label]" type="number"
-                                      v-model="scope.row[paramKey][scope.column.property]">
+                                v-model="scope.row[paramKey][scope.column.property]">
                             </el-input>
                         </template>
                     </template>
@@ -226,13 +228,13 @@
             price_append: String, // 输入框后缀
             requiredExtra: {
                 type: Array,
-                default() {
+                default () {
                     return []
                 }
             },
             price_width: {
                 type: String,
-                default() {
+                default () {
                     return '100%'
                 }
             },
@@ -240,7 +242,7 @@
             default_param: String,
             paramKey: {
                 type: String,
-                default() {
+                default () {
                     return 'member_price';
                 }
             },
@@ -272,7 +274,7 @@
                     }
                     let members = JSON.parse(JSON.stringify(this.members));
                     let obj = {};
-                    members.forEach(function (memberLevelItem, memberLevelIndex) {
+                    members.forEach(function(memberLevelItem, memberLevelIndex) {
                         let key = 'level' + memberLevelItem.level;
                         obj[key] = '';
                     });
@@ -284,7 +286,7 @@
             }
         },
         watch: {
-            'attrData': function (newData) {
+            'attrData': function(newData) {
                 this.$emit('upattr', newData)
             },
             'value': {
@@ -296,11 +298,11 @@
                 },
                 immediate: true,
             },
-            'selectList': function () {
+            'selectList': function() {
                 return;
                 const self = this;
                 let sign = 0;
-                this.value.forEach(function (item, index) {
+                this.value.forEach(function(item, index) {
                     self.selectList.map((item1) => {
                         if (JSON.stringify(item1.attr_list) === JSON.stringify(item.attr_list)) {
                             sign++;

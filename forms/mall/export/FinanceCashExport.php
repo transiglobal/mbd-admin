@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/3/23
@@ -184,7 +185,7 @@ class FinanceCashExport extends BaseExport
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 

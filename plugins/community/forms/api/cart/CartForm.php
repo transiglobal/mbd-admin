@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/8
  * Time: 16:15
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\api\cart;
@@ -69,8 +70,12 @@ class CartForm extends Model
     public function getCart()
     {
         $cart = CommunityCart::findOne([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'user_id' => \Yii::$app->user->id,
-            'mch_id' => 0, 'activity_id' => $this->activity_id, 'goods_id' => $this->goods_id,
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0,
+            'user_id' => \Yii::$app->user->id,
+            'mch_id' => 0,
+            'activity_id' => $this->activity_id,
+            'goods_id' => $this->goods_id,
             'goods_attr_id' => $this->goods_attr_id
         ]);
         return $cart;

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -19,34 +20,34 @@ Yii::$app->loadViewComponent('app-goods');
             </el-breadcrumb>
         </div>
         <app-goods ref="appGoods"
-                   :is_info="0"
-                   :is_show="0"
-                   sign="miaosha"
-                   :is_detail="0"
-                   :url="url"
-                   :form="form"
-                   :rule="rule"
-                   :is_price="3"
-                   :referrer="referrerUrl"
-                   :get_goods_url="get_goods_url"
-                   :preview-info="previewInfo"
-                   @handle-preview="handlePreview"
-                   @goods-success="childrenGoods">
+            :is_info="0"
+            :is_show="0"
+            sign="miaosha"
+            :is_detail="0"
+            :url="url"
+            :form="form"
+            :rule="rule"
+            :is_price="3"
+            :referrer="referrerUrl"
+            :get_goods_url="get_goods_url"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview"
+            @goods-success="childrenGoods">
             <template slot="before_info">
                 <el-card shadow="never" style="margin-bottom: 24px">
                     <div slot="header">活动设置</div>
                     <el-col :span="24">
                         <el-form-item v-if="is_add == 1" label="开放日期">
                             <el-date-picker
-                                    v-model="form.open_date"
-                                    type="datetimerange"
-                                    align="left"
-                                    unlink-panels
-                                    value-format="yyyy-MM-dd"
-                                    range-separator="至"
-                                    start-placeholder="开始日期"
-                                    end-placeholder="结束日期"
-                                    :picker-options="pickerOptions">
+                                v-model="form.open_date"
+                                type="datetimerange"
+                                align="left"
+                                unlink-panels
+                                value-format="yyyy-MM-dd"
+                                range-separator="至"
+                                start-placeholder="开始日期"
+                                end-placeholder="结束日期"
+                                :picker-options="pickerOptions">
                             </el-date-picker>
                         </el-form-item>
                     </el-col>
@@ -54,7 +55,7 @@ Yii::$app->loadViewComponent('app-goods');
                         <el-form-item label="开放时间">
                             <template v-if="options.length > 0">
                                 <el-checkbox :indeterminate="isIndeterminate" v-model="checkAll"
-                                             @change="handleCheckAllChange">
+                                    @change="handleCheckAllChange">
                                     全选
                                 </el-checkbox>
                                 <div style="margin: 15px 0;"></div>
@@ -71,29 +72,29 @@ Yii::$app->loadViewComponent('app-goods');
                             </template>
                         </el-form-item>
                     </el-col>
-<!--                    <el-col :span="12">-->
-<!---->
-<!--                        <el-form-item label="限单数量" prop="buy_limit">-->
-<!--                            <div flex="dir:left">-->
-<!--                                <el-input :disabled="isBuyLimit" type="number" placeholder="请输入限单数量"-->
-<!--                                          v-model="form.buy_limit">-->
-<!--                                </el-input>-->
-<!--                                <el-checkbox style="margin-left: 5px;" @change="itemChecked(1)" v-model="isBuyLimit">无限制-->
-<!--                                </el-checkbox>-->
-<!--                            </div>-->
-<!--                        </el-form-item>-->
-<!--                        <el-form-item label="已秒杀数">-->
-<!--                            <el-input type="number" placeholder="请输入已秒杀数"-->
-<!--                                      v-model="form.virtual_miaosha_num">-->
-<!--                            </el-input>-->
-<!--                        </el-form-item>-->
-<!--                    </el-col>-->
+                    <!--                    <el-col :span="12">-->
+                    <!---->
+                    <!--                        <el-form-item label="限单数量" prop="buy_limit">-->
+                    <!--                            <div flex="dir:left">-->
+                    <!--                                <el-input :disabled="isBuyLimit" type="number" placeholder="请输入限单数量"-->
+                    <!--                                          v-model="form.buy_limit">-->
+                    <!--                                </el-input>-->
+                    <!--                                <el-checkbox style="margin-left: 5px;" @change="itemChecked(1)" v-model="isBuyLimit">无限制-->
+                    <!--                                </el-checkbox>-->
+                    <!--                            </div>-->
+                    <!--                        </el-form-item>-->
+                    <!--                        <el-form-item label="已秒杀数">-->
+                    <!--                            <el-input type="number" placeholder="请输入已秒杀数"-->
+                    <!--                                      v-model="form.virtual_miaosha_num">-->
+                    <!--                            </el-input>-->
+                    <!--                        </el-form-item>-->
+                    <!--                    </el-col>-->
                 </el-card>
             </template>
             <template slot="preview">
                 <div v-if="previewData" flex="dir:top">
                     <el-image style="height:44px"
-                              src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/453.png"></el-image>
+                        src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/453.png"></el-image>
                     <div class="goods">
                         <div class="goods-name">{{previewData.name}}</div>
                         <div flex="dir:left" style="font-size:14px">
@@ -137,9 +138,11 @@ Yii::$app->loadViewComponent('app-goods');
                     },
                 },
                 rule: {
-                    is_alone_buy: [
-                        {required: true, message: '请选择是否允许单独购买', trigger: 'change'},
-                    ],
+                    is_alone_buy: [{
+                        required: true,
+                        message: '请选择是否允许单独购买',
+                        trigger: 'change'
+                    }, ],
                 },
                 referrerUrl: 'plugin/miaosha/mall/goods/index',
                 url: 'plugin/miaosha/mall/activity/edit',
@@ -188,9 +191,9 @@ Yii::$app->loadViewComponent('app-goods');
                     type = '';
                 }
 
-                this.previewData = Object.assign({},e,{
+                this.previewData = Object.assign({}, e, {
                     actualPrice,
-                    t_type:type,
+                    t_type: type,
                 });
             },
             // 暂时无用
@@ -209,7 +212,7 @@ Yii::$app->loadViewComponent('app-goods');
                 let dateArr = self.diffTime();
                 self.$refs.appGoods.btnLoading = true;
                 let sign = 0;
-                dateArr.forEach(function (item) {
+                dateArr.forEach(function(item) {
                     self.form.open_date = [item, item];
                     request({
                         params: {
@@ -283,7 +286,7 @@ Yii::$app->loadViewComponent('app-goods');
             },
             handleCheckAllChange(val) {
                 let arr = [];
-                this.options.forEach(function (item) {
+                this.options.forEach(function(item) {
                     arr.push(item.value)
                 });
                 this.form.open_time = val ? arr : [];
@@ -318,8 +321,7 @@ Yii::$app->loadViewComponent('app-goods');
             itemChecked(type) {
                 if (type === 1) {
                     Vue.set(this.form, 'buy_limit', this.isBuyLimit ? -1 : 0);
-                } else {
-                }
+                } else {}
             },
         },
         mounted() {

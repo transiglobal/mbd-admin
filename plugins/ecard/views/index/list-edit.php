@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2020/3/11
  * Time: 11:41
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-rich-text');
 
@@ -20,18 +21,22 @@ Yii::$app->loadViewComponent('app-rich-text');
     .card-name.el-input {
         width: 350px;
     }
+
     .poster-form-title {
         padding: 24px 25% 24px 32px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .explanation {
         background-color: rgba(255, 255, 204, 1);
         padding: 20px 20px 26px 20px;
         margin-bottom: 15px;
     }
+
     .el-popover.el-popper {
         padding: 0;
     }
+
     .input .el-input__inner {
         border-color: #ff4544;
     }
@@ -40,6 +45,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         color: #409eff;
         font-size: 16px;
     }
+
     .route .el-breadcrumb__inner {
         color: #409eff;
         cursor: pointer;
@@ -51,7 +57,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item class="route" @click.native="route('plugin/ecard/mall/index/index')">卡密列表</el-breadcrumb-item>
-                <el-breadcrumb-item class="route"  @click.native="route('plugin/ecard/mall/index/list', {id: ecard_id})">卡密管理</el-breadcrumb-item>
+                <el-breadcrumb-item class="route" @click.native="route('plugin/ecard/mall/index/list', {id: ecard_id})">卡密管理</el-breadcrumb-item>
                 <el-breadcrumb-item>添加卡密数据</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
@@ -67,14 +73,12 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-table
                         :data="form.list"
                         border
-                        v-loading="tableLoading"
-                    >
+                        v-loading="tableLoading">
                         <el-table-column
                             v-for="(item, index) in form.ecard.list"
                             :key="index"
                             :prop="'key' + (index + 1)"
-                            :label="item.key"
-                        >
+                            :label="item.key">
                             <template slot-scope="scope">
                                 <el-input maxlength="50" @focus="input(scope.row)" :class="scope.row.is_repeat ? 'input' : ''" v-model="scope.row['key' + (index + 1)]"></el-input>
                                 <span v-if="scope.row.is_repeat" style="color: #ff4544;font-size: 10px;">重复数据，请修改</span>
@@ -94,15 +98,15 @@ Yii::$app->loadViewComponent('app-rich-text');
                             </template>
                         </el-table-column>
                     </el-table>
-                   <div flex="main:justify">
-                       <el-button type="primary" size="small" @click="addField" style="margin-top: 20px;" >
-                           <i class="el-icon-plus" style="font-weight: bolder;margin-left: 5px;"></i>
-                           <span style="font-size: 14px">新增一条数据</span>
-                       </el-button>
-                   </div>
+                    <div flex="main:justify">
+                        <el-button type="primary" size="small" @click="addField" style="margin-top: 20px;">
+                            <i class="el-icon-plus" style="font-weight: bolder;margin-left: 5px;"></i>
+                            <span style="font-size: 14px">新增一条数据</span>
+                        </el-button>
+                    </div>
                 </div>
             </div>
-            <el-button @click="save" type="primary" size="small" >保存</el-button>
+            <el-button @click="save" type="primary" size="small">保存</el-button>
         </el-form>
     </el-card>
 </section>
@@ -120,8 +124,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                     }
                 },
                 loading: false,
-                rules: {
-                },
+                rules: {},
                 field_bool: true,
                 ecard_id: 0,
                 tableLoading: false
@@ -137,14 +140,16 @@ Yii::$app->loadViewComponent('app-rich-text');
                     disabled: false
                 };
                 for (let i = 0; i < this.form.ecard.list.length; i++) {
-                    obj['key' + (i+1)] = '';
+                    obj['key' + (i + 1)] = '';
                 }
                 this.form.list.push(obj);
             },
 
             async save() {
                 this.loading = true;
-                let {list}  = this.form;
+                let {
+                    list
+                } = this.form;
                 const e = await request({
                     params: {
                         r: 'plugin/ecard/mall/index/list-edit'
@@ -187,8 +192,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                         ecard_id: this.ecard_id
                     }
                 });
-                if (e.data.code === 0 ) {
-                    let {  ecard,  } = e.data.data;
+                if (e.data.code === 0) {
+                    let {
+                        ecard,
+                    } = e.data.data;
                     this.form.list = [];
                     this.form.ecard = ecard;
                 }
@@ -213,7 +220,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             }
 
         },
-        mounted: function () {
+        mounted: function() {
             this.ecard_id = getQuery('id');
             if (this.ecard_id) {
                 this.getInform();

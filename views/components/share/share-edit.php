@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/3
  * Time: 15:24
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <template id="share-edit">
@@ -14,8 +15,8 @@
             <el-form @submit.native.prevent size="small" label-width="150px">
                 <el-form-item label="用户昵称">
                     <el-autocomplete size="small" v-model="edit.nickname" value-key="nickname" @keyup.enter.native="keyUp"
-                                     :fetch-suggestions="querySearchAsync" placeholder="请输入用户昵称"
-                                     @select="shareClick"></el-autocomplete>
+                        :fetch-suggestions="querySearchAsync" placeholder="请输入用户昵称"
+                        @select="shareClick"></el-autocomplete>
                 </el-form-item>
             </el-form>
         </div>

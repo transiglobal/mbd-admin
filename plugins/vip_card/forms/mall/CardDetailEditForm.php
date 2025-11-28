@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/9
@@ -38,10 +39,10 @@ class CardDetailEditForm extends Model
     public function rules()
     {
         return [
-            [['vip_id', 'expire_day', 'price', 'title', 'content'] , 'required'],
+            [['vip_id', 'expire_day', 'price', 'title', 'content'], 'required'],
             [['id'], 'integer'],
             [['send_integral_num', 'send_integral_type', 'send_balance', 'vip_id', 'price', 'num'], 'number', 'min' => 0],
-            [['expire_day'], 'number', 'min' => 1,'tooSmall' => '{attribute}不能小于{min}天'],
+            [['expire_day'], 'number', 'min' => 1, 'tooSmall' => '{attribute}不能小于{min}天'],
             [['detail', 'cards', 'coupons',], 'safe'],
             [['status'], 'default', 'value' => 0],
             [['name', 'title', 'content'], 'string', 'max' => 255],
@@ -72,7 +73,7 @@ class CardDetailEditForm extends Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             if ($this->id) {
-                $detail = VipCardDetail::findOne(['mall_id' => \Yii::$app->mall->id,'id' => $this->id, 'vip_id' => $this->vip_id, 'is_delete' => 0]);
+                $detail = VipCardDetail::findOne(['mall_id' => \Yii::$app->mall->id, 'id' => $this->id, 'vip_id' => $this->vip_id, 'is_delete' => 0]);
 
                 if (!$detail) {
                     throw new \Exception('数据异常,该条数据不存在');
@@ -133,7 +134,7 @@ class CardDetailEditForm extends Model
 
     private function saveCards()
     {
-        $this->cards = json_decode($this->cards,true);
+        $this->cards = json_decode($this->cards, true);
         foreach ($this->cards as $card) {
 
             $dataRuleCards = VipCardCards::find()->where(['detail_id' => $this->detail_id])->all();
@@ -163,7 +164,7 @@ class CardDetailEditForm extends Model
 
     private function saveCoupons()
     {
-        $this->coupons = json_decode($this->coupons,true);
+        $this->coupons = json_decode($this->coupons, true);
         foreach ($this->coupons as $coupon) {
 
             $dataRuleCoupons = VipCardCoupons::find()->where(['detail_id' => $this->detail_id])->all();

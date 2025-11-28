@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/21
  * Time: 11:04
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fxhb\forms\api;
@@ -30,8 +31,17 @@ class IndexForm extends ApiModel
     {
         $common = CommonFxhbDb::getCommon($this->mall);
         $config = $common->getActivity([
-            'id', 'number', 'count_price', 'share_title', 'share_pic_url', 'pic_url', 'remark', 'start_time',
-            'end_time', 'sponsor_count_type', 'sponsor_count'
+            'id',
+            'number',
+            'count_price',
+            'share_title',
+            'share_pic_url',
+            'pic_url',
+            'remark',
+            'start_time',
+            'end_time',
+            'sponsor_count_type',
+            'sponsor_count'
         ]);
         if (!$config) {
             return [

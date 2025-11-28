@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/2/12
@@ -182,7 +183,8 @@ class Plugin extends \app\plugins\Plugin
             }
             if (!empty($res) && $res['activity']) {
                 $activity = ArrayHelper::filter(ArrayHelper::toArray($res['activity']), [
-                    'rule_price', 'rule_num'
+                    'rule_price',
+                    'rule_num'
                 ]);
             }
             return [

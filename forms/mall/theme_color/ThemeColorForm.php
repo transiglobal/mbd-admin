@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/15
  * Time: 10:17
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\theme_color;
@@ -180,7 +181,7 @@ class ThemeColorForm extends Model
     public function getList()
     {
         $list = $this->getThemeData();
-        
+
         return [
             'code' => ApiCode::CODE_SUCCESS,
             'msg' => '',
@@ -274,7 +275,6 @@ class ThemeColorForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-
         } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,

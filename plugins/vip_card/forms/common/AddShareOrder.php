@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/1/20
@@ -52,9 +53,11 @@ class AddShareOrder extends BaseObject
         }
 
         // 查询出3个级别的用户
-        if ($shareSetting[ShareSetting::IS_REBATE] == 1 && $user->share && $user->share->status == 1
+        if (
+            $shareSetting[ShareSetting::IS_REBATE] == 1 && $user->share && $user->share->status == 1
             && $user->identity->is_distributor == 1
-            && $user->share->is_delete == 0) {
+            && $user->share->is_delete == 0
+        ) {
             // 自购返利 下单用户必须是分销商
             $firstParentUser = $user->share;
         } else {
@@ -64,19 +67,27 @@ class AddShareOrder extends BaseObject
             return;
         }
 
-        if ($firstParentUser && $firstParentUser->userInfo
-            && $firstParentUser->userInfo->parent_id && $shareSetting[ShareSetting::LEVEL] > 1) {
+        if (
+            $firstParentUser && $firstParentUser->userInfo
+            && $firstParentUser->userInfo->parent_id && $shareSetting[ShareSetting::LEVEL] > 1
+        ) {
             $secondParentUser = Share::findOne([
-                'user_id' => $firstParentUser->userInfo->parent_id, 'is_delete' => 0, 'status' => 1
+                'user_id' => $firstParentUser->userInfo->parent_id,
+                'is_delete' => 0,
+                'status' => 1
             ]);
         } else {
             $secondParentUser = null;
         }
 
-        if ($secondParentUser && $secondParentUser->userInfo
-            && $secondParentUser->userInfo->parent_id && $shareSetting[ShareSetting::LEVEL] > 2) {
+        if (
+            $secondParentUser && $secondParentUser->userInfo
+            && $secondParentUser->userInfo->parent_id && $shareSetting[ShareSetting::LEVEL] > 2
+        ) {
             $thirdParentUser = Share::findOne([
-                'user_id' => $secondParentUser->userInfo->parent_id, 'is_delete' => 0, 'status' => 1
+                'user_id' => $secondParentUser->userInfo->parent_id,
+                'is_delete' => 0,
+                'status' => 1
             ]);
         } else {
             $thirdParentUser = null;

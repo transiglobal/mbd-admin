@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/14
  * Time: 16:41
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <?php
@@ -70,9 +71,7 @@ $baseUrl = Yii::$app->request->baseUrl;
         /*border: 1px solid #eee;*/
     }
 
-    .all-components .component-list .component-name {
-
-    }
+    .all-components .component-list .component-name {}
 
     .mobile-framework {
         width: 420px;
@@ -120,6 +119,7 @@ $baseUrl = Yii::$app->request->baseUrl;
             height: 100%;
             margin-bottom: auto;
         }
+
         .mobile-framework .active .diy-component-preview {
             border: 2px dashed #409EFF;
             left: -2px;
@@ -212,42 +212,42 @@ $baseUrl = Yii::$app->request->baseUrl;
                     <div class="mobile-framework-header"></div>
                     <div class="mobile-framework-body">
                         <draggable v-model="components" :options="{filter:'.active',preventOnFilter:false}"
-                                   v-if="components && components.length">
+                            v-if="components && components.length">
                             <div v-for="(component, index) in components" :key="component.key"
-                                 @click="showComponentEdit(component,index)"
-                                 :class="(component.active?'active':'')">
+                                @click="showComponentEdit(component,index)"
+                                :class="(component.active?'active':'')">
                                 <div class="diy-component-options" v-if="component.active">
                                     <el-button type="primary"
-                                               icon="el-icon-delete"
-                                               @click.stop="deleteComponent(index)"
-                                               style="left: -25px;top:0;"></el-button>
+                                        icon="el-icon-delete"
+                                        @click.stop="deleteComponent(index)"
+                                        style="left: -25px;top:0;"></el-button>
                                     <el-button type="primary"
-                                               icon="el-icon-document-copy"
-                                               @click.stop="copyComponent(index)"
-                                               style="left: -25px;top:30px;"></el-button>
+                                        icon="el-icon-document-copy"
+                                        @click.stop="copyComponent(index)"
+                                        style="left: -25px;top:30px;"></el-button>
                                     <el-button v-if="index > 0 && components.length > 1"
-                                               type="primary"
-                                               icon="el-icon-arrow-up"
-                                               @click.stop="moveUpComponent(index)"
-                                               style="right: -25px;top:0;"></el-button>
+                                        type="primary"
+                                        icon="el-icon-arrow-up"
+                                        @click.stop="moveUpComponent(index)"
+                                        style="right: -25px;top:0;"></el-button>
                                     <el-button v-if="components.length > 1 && index < components.length-1"
-                                               type="primary"
-                                               icon="el-icon-arrow-down"
-                                               @click.stop="moveDownComponent(index)"
-                                               style="right: -25px;top:30px;"></el-button>
+                                        type="primary"
+                                        icon="el-icon-arrow-down"
+                                        @click.stop="moveDownComponent(index)"
+                                        style="right: -25px;top:30px;"></el-button>
                                 </div>
                                 <?php foreach ($components as $component) : ?>
                                     <diy-<?= $component ?> v-if="component.id === '<?= $component ?>'"
-                                                           :active="component.active"
-                                                           v-model="component.data"></diy-<?= $component ?>>
+                                        :active="component.active"
+                                        v-model="component.data"></diy-<?= $component ?>>
                                 <?php endforeach; ?>
                             </div>
                         </draggable>
                         <div v-else flex="main:center cross:center"
-                             style="height: 200px;color: #adb1b8;text-align: center;">
+                            style="height: 200px;color: #adb1b8;text-align: center;">
                             <div>
                                 <i class="el-icon-folder-opened"
-                                   style="font-size: 32px;margin-bottom: 10px"></i>
+                                    style="font-size: 32px;margin-bottom: 10px"></i>
                                 <div>空空如也</div>
                                 <div>请从上方组件库添加组件</div>
                             </div>
@@ -266,33 +266,29 @@ $baseUrl = Yii::$app->request->baseUrl;
         },
         data() {
             return {
-                allComponents: [
-                    {
-                        list: [
-                            {
-                                id: 'rubik',
-                                name: '图片广告',
-                                icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik.png',
-                            },
-                            {
-                                id: 'video',
-                                name: '视频',
-                                icon: '<?=$baseUrl?>/statics/img/mall/diy/video.png',
-                            },
-                            {
-                                id: 'image-text',
-                                name: '图文详情',
-                                icon: '<?=$baseUrl?>/statics/img/mall/diy/image-text.png',
-                            },
-                        ]
-                    }
-                ],
+                allComponents: [{
+                    list: [{
+                            id: 'rubik',
+                            name: '图片广告',
+                            icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik.png',
+                        },
+                        {
+                            id: 'video',
+                            name: '视频',
+                            icon: '<?= $baseUrl ?>/statics/img/mall/diy/video.png',
+                        },
+                        {
+                            id: 'image-text',
+                            name: '图文详情',
+                            icon: '<?= $baseUrl ?>/statics/img/mall/diy/image-text.png',
+                        },
+                    ]
+                }],
                 components: this.value ? this.value : [],
             };
         },
         created() {
-            if (!this.value) {
-            } else {
+            if (!this.value) {} else {
                 this.components = JSON.parse(JSON.stringify(this.value));
             }
         },
@@ -379,4 +375,3 @@ $baseUrl = Yii::$app->request->baseUrl;
         },
     });
 </script>
-

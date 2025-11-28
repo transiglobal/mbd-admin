@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/9
@@ -150,7 +151,7 @@ class RegionForm extends Model
                 rui.phone,
                 i.avatar,
                 rui.reason,
-                (CASE WHEN ru.level = 1 THEN ra.province_rate WHEN ru.level = 2 
+                (CASE WHEN ru.level = 1 THEN ra.province_rate WHEN ru.level = 2
                 THEN ra.city_rate ELSE ra.district_rate END) AS bonus_rate
                 "
             )

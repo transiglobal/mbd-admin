@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/24
  * Time: 3:48 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\scrm\forms\api;
@@ -83,7 +84,7 @@ class OrderDetailForm extends Model
                     $res['goods_type'] = $goodsAttr['goods_attr']['goods_type'];
                 }
                 //兼容
-                if(is_string($goodsAttr['goods_attr']['pic_list'])){
+                if (is_string($goodsAttr['goods_attr']['pic_list'])) {
                     $goodsAttr['goods_attr']['pic_list'] = Json::decode($goodsAttr['goods_attr']['pic_list'], true);
                 }
                 $detailTemp['attr_list'] = $goodsAttr['attr_list'];

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -21,46 +22,46 @@ Yii::$app->loadViewComponent('app-goods');
         <div slot="header" style="justify-content:space-between;display: flex">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/step/mall/goods/index'})">商品管理</span>
+                        @click="$navigate({r:'plugin/step/mall/goods/index'})">商品管理</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item v-if="form.goods_id > 0">详情</el-breadcrumb-item>
                 <el-breadcrumb-item v-else>添加商品</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <app-goods ref="appGoods"
-                   :is_member="0"
-                   :is_attr="1"
-                   :is_show="0"
-                   :form="form"
-                   sign="step"
-                   :is_cats="0"
-                   :no_price="0"
-                   :rule="rule"
-                   :is_display_setting="0"
-                   :extra_attr_require="extra_attr_require"
-                   :preview-info="previewInfo"
-                   @handle-preview="handlePreview"
-                   @goods-success="childrenGoods"
-                   url="plugin/step/mall/goods/edit"
-                   get_goods_url="plugin/step/mall/goods/edit"
-                   referrer="plugin/step/mall/goods/index">
+            :is_member="0"
+            :is_attr="1"
+            :is_show="0"
+            :form="form"
+            sign="step"
+            :is_cats="0"
+            :no_price="0"
+            :rule="rule"
+            :is_display_setting="0"
+            :extra_attr_require="extra_attr_require"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview"
+            @goods-success="childrenGoods"
+            url="plugin/step/mall/goods/edit"
+            get_goods_url="plugin/step/mall/goods/edit"
+            referrer="plugin/step/mall/goods/index">
             <template slot="before_price">
 
                 <!-- 售价 -->
                 <el-form-item label="售价" prop="price">
                     <el-input type="number"
-                              oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                              :disabled="user_attr === 1"
-                              v-model="form.price">
+                        oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                        :disabled="user_attr === 1"
+                        v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
 
                 <!-- 活力币 -->
-                <el-form-item label="活力币" prop="step_currency"  >
+                <el-form-item label="活力币" prop="step_currency">
                     <el-input type="number"
-                              oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                              v-model="form.step_currency">
+                        oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                        v-model="form.step_currency">
                     </el-input>
                 </el-form-item>
 
@@ -72,7 +73,7 @@ Yii::$app->loadViewComponent('app-goods');
                         <div flex="dir:left" style="font-size:14px">
                             <div flex="dir:left" style="font-size: 18px;height:22px;color:#ff4544;margin-top:15px">
                                 <el-image style="height:22px;width:22px;margin-right:8px"
-                                          src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/detail-price.png"></el-image>
+                                    src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/detail-price.png"></el-image>
                                 <div>{{previewData.min_currency}}</div>
                                 <div class="end" v-if="previewData.max_currency > previewData.min_currency">起</div>
                                 <div class="end" style="padding:0 3px">+</div>
@@ -104,12 +105,16 @@ Yii::$app->loadViewComponent('app-goods');
                 extra_attr_require: ['step_currency'],
                 is_add: 1,
                 rule: {
-                    price: [
-                        {required: true, message: '请输入售价', trigger: 'change'},
-                    ],
-                    step_currency: [
-                        {required: true, message: '请输入活力币', trigger: 'change'},
-                    ],
+                    price: [{
+                        required: true,
+                        message: '请输入售价',
+                        trigger: 'change'
+                    }, ],
+                    step_currency: [{
+                        required: true,
+                        message: '请输入活力币',
+                        trigger: 'change'
+                    }, ],
                 },
                 form: {
                     price: '0',
@@ -125,7 +130,7 @@ Yii::$app->loadViewComponent('app-goods');
             let id = getQuery('id');
             if (id) {
                 this.is_add = 0;
-               // this.getDetail();
+                // this.getDetail();
                 this.form.id = getQuery('id');
             }
         },
@@ -155,7 +160,7 @@ Yii::$app->loadViewComponent('app-goods');
             },
             getDetail() {
                 let self = this;
-                setTimeout(function () {
+                setTimeout(function() {
                     self.$refs.appGoods.getDetail(getQuery('id'));
                 }, 1000)
             },

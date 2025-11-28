@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/10/29
  * Time: 3:22 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\mobile\forms\common;
@@ -25,7 +26,5 @@ class TemplateSend extends TemplateSender
         $this->plugin = new Plugin();
     }
 
-    public function sendTemplate($arg = [])
-    {
-    }
+    public function sendTemplate($arg = []) {}
 }

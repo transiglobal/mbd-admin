@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/25
  * Time: 20:09
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-select-coupon-two');
 $pluginUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl();
@@ -24,7 +25,7 @@ $mallUrl = Yii::$app->request->hostInfo
         padding: 0 12px;
     }
 
-    .diy-component-edit .coupon-box > div {
+    .diy-component-edit .coupon-box>div {
         display: block;
         white-space: nowrap;
         width: 100%;
@@ -42,8 +43,6 @@ $mallUrl = Yii::$app->request->hostInfo
         padding: 0;
         border-radius: 0;
     }
-
-
 </style>
 
 <style>
@@ -54,6 +53,7 @@ $mallUrl = Yii::$app->request->hostInfo
         overflow-x: auto;
         background: #FFFFFF;
     }
+
     .diy-coupon .coupon-bg {
         position: absolute;
         top: 0;
@@ -61,6 +61,7 @@ $mallUrl = Yii::$app->request->hostInfo
         width: 100%;
         height: 100%;
     }
+
     .diy-coupon .right {
         width: 1.6rem;
         font-size: 26px;
@@ -69,13 +70,15 @@ $mallUrl = Yii::$app->request->hostInfo
         margin-right: 2px;
         writing-mode: vertical-rl;
     }
+
     .diy-coupon .receive {
         background: #b4b4b4 !important;
     }
 
     .diy-component-edit .add-btn.el-button--primary.is-plain {
         color: #409EFF;
-        background: #FFFFFF !important;;
+        background: #FFFFFF !important;
+        ;
         border-color: #b3d8ff;
     }
 </style>
@@ -136,16 +139,15 @@ $mallUrl = Yii::$app->request->hostInfo
                             </div>
                             <span style="position: absolute;right: -25px;top: -22px;" @click="couponDelete(index)">
                                 <el-button class="icon-delete"
-                                           size="mini"
-                                           type="primary"
-                                           icon="el-icon-delete"
-                                ></el-button>
+                                    size="mini"
+                                    type="primary"
+                                    icon="el-icon-delete"></el-button>
                             </span>
                         </div>
                         <app-select-coupon-two v-model="data.coupons"
-                                               @change="couponChange"
-                                               :is-join="1"
-                                               :max-num="10">
+                            @change="couponChange"
+                            :is-join="1"
+                            :max-num="10">
                             <el-button style="width: 385px" size="mini" type="primary" plain class="add-btn">+ 添加优惠券</el-button>
                         </app-select-coupon-two>
                         <span style="margin-top: 10px;color:#666666;font-size: 12px">最多添加10张优惠券</span>
@@ -155,22 +157,22 @@ $mallUrl = Yii::$app->request->hostInfo
                     <app-radio turn v-model="data.has_limit" label="">全部</app-radio>
                     <app-radio turn v-model="data.has_limit" label="limit">
                         <el-input placeholder="请输入优惠券数量" oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                  maxlength="10"
-                                  v-model.number="data.limit_num" style="width: 150px"
-                                  size="small" :disabled="data.has_limit==''"></el-input>
+                            maxlength="10"
+                            v-model.number="data.limit_num" style="width: 150px"
+                            size="small" :disabled="data.has_limit==''"></el-input>
                     </app-radio>
                 </el-form-item>
                 <el-form-item label="文字颜色">
                     <el-color-picker @change="(row) => {row == null ? data.textColor = '#FFFFFF' : ''}" size="small"
-                                     v-model="data.textColor"></el-color-picker>
+                        v-model="data.textColor"></el-color-picker>
                     <el-input size="small" style="width: 64px;margin-right: 25px;"
-                              v-model="data.textColor"></el-input>
+                        v-model="data.textColor"></el-input>
                 </el-form-item>
                 <el-form-item label="背景颜色">
                     <el-color-picker @change="(row) => {row == null ? data.couponBg = '#D9BC8B' : ''}" size="small"
-                                     v-model="data.couponBg"></el-color-picker>
+                        v-model="data.couponBg"></el-color-picker>
                     <el-input size="small" style="width: 64px;margin-right: 25px;"
-                              v-model="data.couponBg"></el-input>
+                        v-model="data.couponBg"></el-input>
                 </el-form-item>
                 <el-form-item label="背景效果">
                     <app-radio turn v-model="data.couponBgType" label="pure">纯色</app-radio>
@@ -181,27 +183,27 @@ $mallUrl = Yii::$app->request->hostInfo
                 </el-form-item>
                 <el-form-item v-if="false" label="不可领取">
                     <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                    v-model="data.receiveBg">
+                        v-model="data.receiveBg">
                         <el-tooltip class="item" effect="dark"
-                                    content="建议尺寸256*130"
-                                    placement="top">
+                            content="建议尺寸256*130"
+                            placement="top">
                             <el-button size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="data.receiveBg" :show-delete="true"
-                                 @deleted="deletePic('receiveBg')"></app-gallery>
+                        @deleted="deletePic('receiveBg')"></app-gallery>
                 </el-form-item>
                 <el-form-item v-if="false" label="可领取">
                     <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                    v-model="data.unclaimedBg">
+                        v-model="data.unclaimedBg">
                         <el-tooltip class="item" effect="dark"
-                                    content="建议尺寸256*130"
-                                    placement="top">
+                            content="建议尺寸256*130"
+                            placement="top">
                             <el-button size="mini">选择图片</el-button>
                         </el-tooltip>
                     </app-attachment>
                     <app-gallery :url="data.unclaimedBg" :show-delete="true"
-                                 @deleted="deletePic('unclaimedBg')"></app-gallery>
+                        @deleted="deletePic('unclaimedBg')"></app-gallery>
                 </el-form-item>
             </el-form>
         </div>
@@ -223,8 +225,8 @@ $mallUrl = Yii::$app->request->hostInfo
                     couponBgType: 'pure',
 
                     textColor: '#ffffff',
-                    receiveBg: '<?= $mallUrl?>/coupon/icon-coupon-no.png',
-                    unclaimedBg: '<?= $mallUrl?>/coupon/icon-coupon-index.png',
+                    receiveBg: '<?= $mallUrl ?>/coupon/icon-coupon-no.png',
+                    unclaimedBg: '<?= $mallUrl ?>/coupon/icon-coupon-index.png',
                     showImg: false,
                     backgroundColor: '#fff',
                     backgroundPicUrl: '',
@@ -253,18 +255,36 @@ $mallUrl = Yii::$app->request->hostInfo
             couponList() {
                 if (this.data.addType === 'manual') {
                     if (this.data.coupons.length > 3 && this.data.has_hide) {
-                        return [[], [], []];
+                        return [
+                            [],
+                            [],
+                            []
+                        ];
                     }
                     if (this.data.coupons.length == 0) {
-                        return [[], [], [], []]
+                        return [
+                            [],
+                            [],
+                            [],
+                            []
+                        ]
                     }
                     return this.data.coupons;
                 } else if (this.data.has_limit === 'limit' && this.data.limit_num) {
                     return new Array(parseInt(this.data.limit_num) > 20 ? 20 : parseInt(this.data.limit_num));
                 } else if (this.data.has_hide) {
-                    return [[], [], []];
+                    return [
+                        [],
+                        [],
+                        []
+                    ];
                 } else {
-                    return [[], [], [], []];
+                    return [
+                        [],
+                        [],
+                        [],
+                        []
+                    ];
                 }
             },
             couponBgImg() {
@@ -296,9 +316,8 @@ $mallUrl = Yii::$app->request->hostInfo
                         break;
                 };
                 return {
-                    background: this.data.couponBgType === 'gradient'
-                        ? 'linear-gradient(to left, ' + this.data.couponBg + ',' + this.colorRgba(this.data.couponBg, 0.5) + ')'
-                        : this.data.couponBg,
+                    background: this.data.couponBgType === 'gradient' ?
+                        'linear-gradient(to left, ' + this.data.couponBg + ',' + this.colorRgba(this.data.couponBg, 0.5) + ')' : this.data.couponBg,
                     width: width,
                     color: this.data.textColor,
                     // margin: '0 auto',
@@ -316,12 +335,12 @@ $mallUrl = Yii::$app->request->hostInfo
                 }
             },
             cStyle1() {
-                return `background-image: url('${this.data.unclaimedBg}');`
-                    + `color: ${this.data.textColor}`;
+                return `background-image: url('${this.data.unclaimedBg}');` +
+                    `color: ${this.data.textColor}`;
             },
             cStyle2() {
-                return `background-image: url('${this.data.receiveBg}');`
-                    + `color: ${this.data.textColor}`;
+                return `background-image: url('${this.data.receiveBg}');` +
+                    `color: ${this.data.textColor}`;
             },
         },
         watch: {

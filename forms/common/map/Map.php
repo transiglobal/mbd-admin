@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/9/25
  * Time: 10:35
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\map;
@@ -82,12 +83,16 @@ class Map extends BaseObject
         if (!$this->key) {
             throw new \Exception('请先配置高德地图');
         }
-        if (!$this->origins || empty($this->origins)
-            || !isset($this->origins['lng']) || !isset($this->origins['lat'])) {
+        if (
+            !$this->origins || empty($this->origins)
+            || !isset($this->origins['lng']) || !isset($this->origins['lat'])
+        ) {
             throw new \Exception('商家地址未配置');
         }
-        if (!$this->destination || empty($this->destination)
-            || !isset($this->destination['lng']) || !isset($this->destination['lat'])) {
+        if (
+            !$this->destination || empty($this->destination)
+            || !isset($this->destination['lng']) || !isset($this->destination['lat'])
+        ) {
             throw new \Exception('用户定位地址未选择');
         }
         if (!is_point_in_polygon($this->destination, $this->range)) {

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -60,10 +61,10 @@ class ActivityGoodsEditForm extends Model
             if (!$this->community || !is_array($this->community) || count($this->community) < 1) {
                 throw new \Exception('请选择商品');
             }
-//            $activity = CommunityActivity::findOne($this->activity_id);
-//            if ($this->type == 'edit' && strtotime($activity->start_at) < time() && strtotime($activity->end_at) > time()) {
-//                throw new \Exception('活动进行中，无法编辑商品');
-//            }
+            //            $activity = CommunityActivity::findOne($this->activity_id);
+            //            if ($this->type == 'edit' && strtotime($activity->start_at) < time() && strtotime($activity->end_at) > time()) {
+            //                throw new \Exception('活动进行中，无法编辑商品');
+            //            }
             $func = $this->type;
             $this->$func();
 
@@ -116,7 +117,7 @@ class ActivityGoodsEditForm extends Model
             $common = CommonGoods::getCommon();
             $goodsDetail = $common->getGoodsDetail($item['goods_id']);
             $goods->attributes = $goodsDetail;
-            $goods->status = 0;//添加商品，默认下架状态
+            $goods->status = 0; //添加商品，默认下架状态
             $goods->attrGroups = ArrayHelper::toArray($goodsDetail['attr_groups']);
             $goods->attr = $item['attr'] ?? ArrayHelper::toArray($goodsDetail['attr']);
             $goods->member_price = [];
@@ -172,7 +173,7 @@ class ActivityGoodsEditForm extends Model
             throw new \Exception($goods_res['msg']);
         }
         if ($item['use_attr'] == 0) {
-            CommunityGoodsAttr::updateAll(['supply_price' => $item['supply_price']], ['goods_id' => $goods->goods_id, 'is_delete' => 0]);//单规格商品更新供货价
+            CommunityGoodsAttr::updateAll(['supply_price' => $item['supply_price']], ['goods_id' => $goods->goods_id, 'is_delete' => 0]); //单规格商品更新供货价
         }
         $communityGoods->goods_id = $goods->goods_id;
         $communityGoods->mall_id = \Yii::$app->mall->id;
@@ -219,7 +220,6 @@ class ActivityGoodsEditForm extends Model
                 'id' => array_column($this->community, 'id')
             ]
         );
-
     }
 
     public function getGoods()

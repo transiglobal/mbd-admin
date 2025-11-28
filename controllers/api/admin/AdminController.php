@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/30
@@ -60,11 +61,10 @@ class AdminController extends ApiController
 
         $permission = \Yii::$app->role->permission;
 
-        if (!in_array('app_admin',$permission)) {
+        if (!in_array('app_admin', $permission)) {
             throw new NotFoundHttpException('该帐号无此插件权限');
         }
 
         return parent::beforeAction($action);
     }
-
 }

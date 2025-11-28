@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/23
@@ -110,7 +111,8 @@ class OrderForm extends BaseOrderForm
             ])
             ->keyword($this->status == 4, [
                 'AND',
-                ['o.cancel_status' => 2, 'o.is_recycle' => 0], ['not', ['o.cancel_status' => 1]]
+                ['o.cancel_status' => 2, 'o.is_recycle' => 0],
+                ['not', ['o.cancel_status' => 1]]
             ])
             ->keyword($this->status == 5, ['o.is_recycle' => 0, 'o.cancel_status' => 1])
             ->keyword($this->status == 7, ['o.is_recycle' => 1])->keyword($this->sign, ['o.sign' => $this->sign]);

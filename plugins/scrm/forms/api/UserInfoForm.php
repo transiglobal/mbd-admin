@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/22
  * Time: 10:24 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\scrm\forms\api;
@@ -48,7 +49,8 @@ class UserInfoForm extends Model
                 $level = MallMembers::findOne([
                     'mall_id' => \Yii::$app->mall->id,
                     'level' => $userPlatform->user->identity->member_level,
-                    'status' => 1, 'is_delete' => 0
+                    'status' => 1,
+                    'is_delete' => 0
                 ]);
                 if ($level) {
                     $levelName = $level->name;

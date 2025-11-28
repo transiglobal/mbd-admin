@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/14
  * Time: 10:50
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\controllers\api;
@@ -41,7 +42,8 @@ class GoodsController extends ApiController
         return $this->asJson($form->poster());
     }
 
-    public function actionSwitch(){
+    public function actionSwitch()
+    {
         $form = new SwitchForm();
         $form->attributes = \Yii::$app->request->post();
         return $this->asJson($form->save());

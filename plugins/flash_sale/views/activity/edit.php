@@ -1,12 +1,13 @@
 <?php
+
 /**
  * Created by : PhpStorm
  * File name: edit.php
  * User: fujuntao
  * Date: 2020/9/18
  * Time: 17:17
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 
@@ -16,17 +17,20 @@
         background-color: #fff;
         margin-bottom: 100px;
     }
+
     .activity-body .item-cont {
         width: 100%;
         border-radius: 5px;
         border: 1px solid #ebeef5;
         margin-bottom: 20px;
     }
+
     .item-title {
         font-size: 14px;
         padding: 20px;
         border-bottom: 1px solid #ebeef5;
     }
+
     .item-body {
         padding: 20px;
     }
@@ -38,6 +42,7 @@
 
         z-index: 1000;
     }
+
     .selectionTab .tab {
         width: 100%;
         height: 50px;
@@ -45,18 +50,23 @@
         background: #ffffff;
         padding: 0 10px;
     }
+
     .selectionTab .tab>div {
         line-height: 50px;
     }
+
     .batch_n_0 {
         left: 160px;
     }
+
     .batch_n_1 {
         left: 255px;
     }
+
     .batch_n_2 {
         left: 340px;
     }
+
     .triangle {
         width: 8px;
         height: 8px;
@@ -68,55 +78,66 @@
         transform: rotate(45deg);
         background: white;
     }
+
     .el-tabs__content {
         padding-bottom: 30px;
     }
+
     .el-table /deep/.DisabledSelection .cell .el-checkbox__inner {
         display: none;
         position: relative;
     }
+
     .el-table /deep/.DisabledSelection .cell:before {
         content: '选择';
         position: absolute;
         right: 11px;
     }
+
     .attr-name {
         padding: 17px 10px 17px 10px;
-        border-top:1px solid #ebeef5;
-        border-left:1px solid #ebeef5;
-        border-right:1px solid #ebeef5;
+        border-top: 1px solid #ebeef5;
+        border-left: 1px solid #ebeef5;
+        border-right: 1px solid #ebeef5;
     }
+
     .goods_page {
         border-bottom: 1px solid #ebeef5;
         border-left: 1px solid #ebeef5;
         border-right: 1px solid #ebeef5;
         padding: 10px;
     }
+
     .add-goods {
         color: #409eff;
         cursor: pointer;
         margin: 0;
     }
+
     .el-form-item__content .el-radio {
         width: 300px;
     }
+
     .goods-visible-title {
         font-size: 21px;
     }
+
     .example-visible .el-dialog {
         min-width: 500px;
     }
+
     .example-visible .el-dialog__body {
         padding: 10px 20px 30px 20px;
     }
+
     .input-red input {
         border-color: #ff7b7b;
     }
 </style>
 
 <div id="app" v-cloak>
-    <el-card style="border:0"  shadow="never" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+    <el-card style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
+        v-loading="loading">
         <div slot="header">
             <span style="color: #3399ff;cursor: pointer;" @click="routeGo('plugin/flash_sale/mall/activity/index')">限时抢购/</span>
             <span>{{header_name}}</span>
@@ -127,33 +148,33 @@
                 <span class="goods-visible-title" style="font-size: 23px;">选择商品</span>
             </div>
             <div style="margin-bottom: 27px;">
-                <el-input v-model="goodsSearch.keyword"  @change="selectGood" @clear="selectGood" placeholder="根据名称搜索" clearable autocomplete="off">
+                <el-input v-model="goodsSearch.keyword" @change="selectGood" @clear="selectGood" placeholder="根据名称搜索" clearable autocomplete="off">
                     <template slot="append">
                         <el-button @click="selectGood">搜索</el-button>
                     </template>
                 </el-input>
             </div>
             <el-table
-                    :data="goodsList"
-                    height="500"
-                    border
-                    v-loading="goodsLoading"
-                    @selection-change="selectionItem"
-                    style="width: 100%">
+                :data="goodsList"
+                height="500"
+                border
+                v-loading="goodsLoading"
+                @selection-change="selectionItem"
+                style="width: 100%">
                 <el-table-column
-                        type="selection"
-                        :selectable='isDisabled'
-                        width="45">
+                    type="selection"
+                    :selectable='isDisabled'
+                    width="45">
                 </el-table-column>
                 <el-table-column
-                        prop="goods_warehouse_id"
-                        label="ID"
-                        width="99"
-                        width="180">
+                    prop="goods_warehouse_id"
+                    label="ID"
+                    width="99"
+                    width="180">
                 </el-table-column>
                 <el-table-column
-                        prop="name"
-                        label="名称">
+                    prop="name"
+                    label="名称">
                     <template slot-scope="scope">
                         <div flex="first">
                             <div style="padding-right: 10px;">
@@ -161,10 +182,9 @@
                             </div>
                             <div flex="cross:center">
                                 <el-tooltip
-                                        effect="dark"
-                                        placement="top"
-                                        :content="scope.row.goodsWarehouse.name"
-                                >
+                                    effect="dark"
+                                    placement="top"
+                                    :content="scope.row.goodsWarehouse.name">
                                     <app-ellipsis :line="2">{{scope.row.goodsWarehouse.name}}</app-ellipsis>
                                 </el-tooltip>
                             </div>
@@ -174,11 +194,11 @@
             </el-table>
             <div slot="footer" class="dialog-footer" flex="main:justify">
                 <el-pagination
-                        @current-change="goodsPagination"
-                        background
-                        :current-page="goodsSearch.current_page"
-                        layout="prev, pager, next"
-                        :page-count="goodsSearch.page_count">
+                    @current-change="goodsPagination"
+                    background
+                    :current-page="goodsSearch.current_page"
+                    layout="prev, pager, next"
+                    :page-count="goodsSearch.page_count">
                 </el-pagination>
                 <el-button type="primary" size="small" @click="addGoods()">确 定</el-button>
             </div>
@@ -188,9 +208,9 @@
             <div slot="title">
                 <span class="goods-visible-title">查看活动预告图例</span>
             </div>
-           <div flex="main:center" style="padding-top: 36px;border-top: 1px solid #e2e2e2">
-               <image style="width: 308px; height: 353px;" :src="example_url"></image>
-           </div>
+            <div flex="main:center" style="padding-top: 36px;border-top: 1px solid #e2e2e2">
+                <image style="width: 308px; height: 353px;" :src="example_url"></image>
+            </div>
             <div slot="footer" class="dialog-footer" flex="main:right">
                 <el-button type="primary" size="small" @click="exampleVisible = false">我知道了</el-button>
             </div>
@@ -202,11 +222,11 @@
                     <div class="item-cont">
                         <div class="item-title">活动设置</div>
                         <div class="item-body">
-                            <el-form-item  label="活动名称" prop="title">
+                            <el-form-item label="活动名称" prop="title">
                                 <div style="width: 350px">
                                     <el-input type="text" maxlength="10"
-                                              :disabled="title_disabled"
-                                              show-word-limit v-model="form.title"></el-input>
+                                        :disabled="title_disabled"
+                                        show-word-limit v-model="form.title"></el-input>
                                 </div>
                             </el-form-item>
                             <el-form-item label="开始时间" prop="start_at">
@@ -234,37 +254,33 @@
                                     <el-radio
                                         :label="0"
                                         :disabled="notice_disabled"
-                                        v-model="form.notice"
-                                    >不进行预告
+                                        v-model="form.notice">不进行预告
                                     </el-radio>
                                     <el-radio
                                         style="margin-top: 15px;"
                                         :label="1"
                                         :disabled="notice_disabled"
-                                        v-model="form.notice"
-                                    >创建后就进行活动预告
+                                        v-model="form.notice">创建后就进行活动预告
                                     </el-radio>
                                     <el-radio
                                         style="margin-top: 10px;"
                                         :label="2"
                                         :disabled="notice_disabled"
-                                        v-model="form.notice"
-                                    >
+                                        v-model="form.notice">
                                         <span>活动开始前</span>
                                         <el-input
                                             v-model="form.notice_hours"
                                             :disabled="notice_disabled"
                                             placeholder="请输入大于0的整数"
                                             @input.native="inputhandle"
-                                            style="width: 180px"
-                                        ></el-input>
+                                            style="width: 180px"></el-input>
                                         <span>小时进行预告</span>
                                     </el-radio>
                                     <div v-if="notice_hours" style="font-size: 11px;color: #ff7b7b;line-height: 1.5;padding-left: 100px;">请输入大于0的整数</div>
                                 </div>
                                 <div style="color: #999999;font-size: 14px;">
                                     活动预告期间，商品详情页将会展示开始时间和折扣力度
-                                    <span style="color: #409eff;cursor: pointer;"  @click="exampleVisible = true">查看图例</span>
+                                    <span style="color: #409eff;cursor: pointer;" @click="exampleVisible = true">查看图例</span>
                                 </div>
                             </el-form-item>
                         </div>
@@ -276,7 +292,7 @@
                         <div class="item-body">
                             <el-form-item label="选择商品" required>
                                 <div style="margin-bottom: 15px;">
-                                    <el-button  @click="getGood">选择商品</el-button>
+                                    <el-button @click="getGood">选择商品</el-button>
                                     <p class="add-goods" v-if="list.length === 0" @click="routeGo('mall/goods/edit')">商城还未添加商品？点击前往</p>
                                 </div>
                             </el-form-item>
@@ -286,29 +302,28 @@
                                 border :data="list"
                                 :header-cell-class-name="cellCalss"
                                 v-loading="tabLoading"
-                                @selection-change="handleSelectionChange"
-                            >
+                                @selection-change="handleSelectionChange">
                                 <el-table-column
-                                        type="selection"
-                                        width="45">
+                                    type="selection"
+                                    width="45">
                                 </el-table-column>
                                 <el-table-column
-                                        prop="id"
-                                        label="ID"
-                                        width="99">
+                                    prop="id"
+                                    label="ID"
+                                    width="99">
                                 </el-table-column>
                                 <el-table-column
                                     label="商品">
                                     <template slot-scope="scope">
-                                        <div flex="first" >
+                                        <div flex="first">
                                             <div style="margin-right: 10px;">
                                                 <app-image mode="aspectFill" :src="scope.row.goodsWarehouse.cover_pic"></app-image>
                                             </div>
                                             <div style="position: relative;width:200px;">
                                                 <div style="position:absolute;">
                                                     <el-tooltip class="item"
-                                                                effect="dark"
-                                                                placement="top">
+                                                        effect="dark"
+                                                        placement="top">
                                                         <template slot="content">
                                                             <div style="width: 320px;">{{scope.row.goodsWarehouse.name}}</div>
                                                         </template>
@@ -322,14 +337,14 @@
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        label="售价">
+                                    label="售价">
                                     <template slot-scope="scope">
                                         {{scope.row | getPrice}}
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        width="185"
-                                        label="折扣">
+                                    width="185"
+                                    label="折扣">
                                     <template slot-scope="scope">
                                         <div style="height: 60px;">
                                             <div flex="main:center cross: center" style="margin-top: 8px;">
@@ -340,16 +355,14 @@
                                                     @input="cut_dis_in(scope.row)"
                                                     :class="scope.row.is_discount ? 'input-red' : ''"
                                                     v-if="scope.row.flashSaleGoods.type == 1"
-                                                    v-model="scope.row.discount"
-                                                ></el-input>
+                                                    v-model="scope.row.discount"></el-input>
                                                 <el-input
 
                                                     style="width: 120px;margin-right: 11px;"
                                                     :class="scope.row.is_discount ? 'input-red' : ''"
                                                     v-if="scope.row.flashSaleGoods.type == 2"
                                                     :placeholder="scope.row.discount"
-                                                    @focus="focus_change(scope.row, 1)"
-                                                ></el-input>
+                                                    @focus="focus_change(scope.row, 1)"></el-input>
                                                 <div flex="cross:center">折</div>
                                             </div>
                                             <div v-if="scope.row.is_discount" style="font-size: 11px;color: #ff7b7b;">请输入0.1-10之间的折扣</div>
@@ -357,29 +370,28 @@
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        width="185"
-                                        label="减钱（元）">
+                                    width="185"
+                                    label="减钱（元）">
                                     <template slot-scope="scope">
                                         <div style="height: 60px;">
                                             <div flex="main:center cross: center" style="margin-top: 8px;">
                                                 <div flex="cross:center">减</div>
                                                 <el-input v-if="scope.row.flashSaleGoods.type == 2"
-                                                          :class="scope.row.is_cut ? 'input-red' : ''"
-                                                          @change="cut_money(scope.row)"
+                                                    :class="scope.row.is_cut ? 'input-red' : ''"
+                                                    @change="cut_money(scope.row)"
 
-                                                          @input="cut_money_in(scope.row)"
-                                                          style="width: 150px;margin-left: 12px;"
-                                                          v-model="scope.row.cut"
-                                                          :placeholder="scope.row.cut"></el-input>
+                                                    @input="cut_money_in(scope.row)"
+                                                    style="width: 150px;margin-left: 12px;"
+                                                    v-model="scope.row.cut"
+                                                    :placeholder="scope.row.cut"></el-input>
                                                 <el-input v-if="scope.row.flashSaleGoods.type == 1"
-                                                          @focus="focus_change(scope.row, 2)"
+                                                    @focus="focus_change(scope.row, 2)"
 
-                                                          style="width: 150px;margin-left: 12px;"
-                                                          :placeholder="scope.row.cut"></el-input>
+                                                    style="width: 150px;margin-left: 12px;"
+                                                    :placeholder="scope.row.cut"></el-input>
                                             </div>
                                             <div v-if="scope.row.is_cut"
-                                                 style="font-size: 11px;color: #ff7b7b;"
-                                            >减钱金额须小于售价</div>
+                                                style="font-size: 11px;color: #ff7b7b;">减钱金额须小于售价</div>
                                         </div>
                                     </template>
                                 </el-table-column>
@@ -392,8 +404,8 @@
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        width="130"
-                                        label="排序">
+                                    width="130"
+                                    label="排序">
                                     <template slot-scope="scope">
                                         <div flex="dir:left cross:center" v-if="sort_goods_id != scope.row.id">
                                             <span>{{scope.row.sort}}</span>
@@ -403,29 +415,29 @@
                                         </div>
                                         <div style="display: flex;align-items: center" v-else>
                                             <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                                      v-model="sort"
-                                                      autocomplete="off"></el-input>
+                                                v-model="sort"
+                                                autocomplete="off"></el-input>
                                             <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                                       icon="el-icon-error"
-                                                       circle @click="quit()"></el-button>
+                                                icon="el-icon-error"
+                                                circle @click="quit()"></el-button>
                                             <el-button class="change-success" type="text"
-                                                       style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                                       icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                                style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                                icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                             </el-button>
                                         </div>
                                     </template>
                                 </el-table-column>
                                 <el-table-column
-                                        v-if="!goods_disabled_edit"
-                                        fixed="right"
+                                    v-if="!goods_disabled_edit"
+                                    fixed="right"
                                     label="操作">
                                     <template slot-scope="scope">
-                                        <el-button type="text" circle size="mini" @click="edit(scope.row)" >
+                                        <el-button type="text" circle size="mini" @click="edit(scope.row)">
                                             <el-tooltip class="" effect="dark" content="编辑" placement="top">
                                                 <img src="statics/img/mall/edit.png">
                                             </el-tooltip>
                                         </el-button>
-                                        <el-button type="text" circle size="mini" @click="deleteGoods(scope.row)" >
+                                        <el-button type="text" circle size="mini" @click="deleteGoods(scope.row)">
                                             <el-tooltip class="" effect="dark" content="删除" placement="top">
                                                 <img src="statics/img/mall/del.png">
                                             </el-tooltip>
@@ -433,7 +445,7 @@
                                     </template>
                                 </el-table-column>
                             </el-table>
-                            <div flex="main:justify cross:center"  class="goods_page" v-if="list.length > 0">
+                            <div flex="main:justify cross:center" class="goods_page" v-if="list.length > 0">
                                 <div style="position: relative;">
                                     <el-checkbox v-model="all" @change="toggleSelection" :disabled="goods_disabled" style="margin-right: 32px;">
                                         全选当前页
@@ -443,11 +455,11 @@
                                 </div>
                                 <div>
                                     <el-pagination
-                                            v-if="listGoods.page_count > 0"
-                                            @current-change="pagination"
-                                            background
-                                            layout="prev, pager, next"
-                                            :page-count="listGoods.page_count">
+                                        v-if="listGoods.page_count > 0"
+                                        @current-change="pagination"
+                                        background
+                                        layout="prev, pager, next"
+                                        :page-count="listGoods.page_count">
                                     </el-pagination>
                                 </div>
                             </div>
@@ -458,17 +470,17 @@
                         <div class="tab" flex="cross: center">
                             <div flex="cross: center" v-if="batchN === 1">减</div>
                             <div style="margin-left: 10px;">
-                               <div>
-                                   <el-input style="width: 132px" size="small" @change="batchInput" v-model="batch">
-                                       <span slot="append">{{batchN == 0 ? '折' : '元'}}</span>
-                                   </el-input>
-                               </div>
+                                <div>
+                                    <el-input style="width: 132px" size="small" @change="batchInput" v-model="batch">
+                                        <span slot="append">{{batchN == 0 ? '折' : '元'}}</span>
+                                    </el-input>
+                                </div>
                             </div>
                             <div style="margin-left: 21px;">
                                 <el-button size="small" @click="is_batch = false">取消</el-button>
                             </div>
                             <div style="margin-left: 7px;">
-                                <el-button size="small" @click="sureBatch"  type="primary">确定</el-button>
+                                <el-button size="small" @click="sureBatch" type="primary">确定</el-button>
                             </div>
                         </div>
                     </div>
@@ -498,15 +510,21 @@
                     id: null
                 },
                 rule: {
-                    title: [
-                        {required: true, message: '请输入活动名称', trigger: 'change'}
-                    ],
-                    start_at: [
-                        {required: true, message: '请输入开始时间', trigger: 'change'}
-                    ],
-                    end_at: [
-                        {required: true, message: '请输入结束时间', trigger: 'change'}
-                    ]
+                    title: [{
+                        required: true,
+                        message: '请输入活动名称',
+                        trigger: 'change'
+                    }],
+                    start_at: [{
+                        required: true,
+                        message: '请输入开始时间',
+                        trigger: 'change'
+                    }],
+                    end_at: [{
+                        required: true,
+                        message: '请输入结束时间',
+                        trigger: 'change'
+                    }]
                 },
                 activeName: 'first',
                 list: [],
@@ -640,9 +658,16 @@
                     },
                     method: 'get'
                 });
-                let { code , data } = g.data;
+                let {
+                    code,
+                    data
+                } = g.data;
                 if (code === 0) {
-                    let {goods, list, pagination } = data;
+                    let {
+                        goods,
+                        list,
+                        pagination
+                    } = data;
                     this.listGoods.page_count = pagination.page_count;
                     this.oldGoods = goods;
                     for (let i = 0; i < list.length; i++) {
@@ -652,7 +677,11 @@
                         list[i].is_discount = false;
                         list[i].is_cut = false;
                         if (list[i].use_attr === 0) {
-                            let {cut, discount, type} = list[i].attr[0].extra;
+                            let {
+                                cut,
+                                discount,
+                                type
+                            } = list[i].attr[0].extra;
                             list[i].cut = cut;
                             list[i].discount = discount;
                             list[i].flashSaleGoods.type = type;
@@ -676,14 +705,17 @@
                                     list[i].discount = `${minDiscount.toFixed(1)}~${maxDiscount.toFixed(1)}`;
                                 }
                             } else {
-                                let { cut, discount } = list[i].attr[0].extra;
+                                let {
+                                    cut,
+                                    discount
+                                } = list[i].attr[0].extra;
                                 list[i].discount = discount;
                                 list[i].cut = cut;
                             }
                         }
                     }
                     for (let i = 0; i < list.length; i++) {
-                        if (Number(list[i].attr[0].extra.cut) > Number(list[i].attr[0].price) ) {
+                        if (Number(list[i].attr[0].extra.cut) > Number(list[i].attr[0].price)) {
                             list[i].is_cut = true;
                             list[i].is_discount = true;
                         }
@@ -705,9 +737,9 @@
                     this.loading = false;
                     if (e.data.code === 0) {
                         this.form = e.data.data.detail;
-                        this.example_url =e.data.example_url;
+                        this.example_url = e.data.example_url;
                     } else {
-                        this.example_url =e.data.example_url;
+                        this.example_url = e.data.example_url;
                     }
                     await this.getList();
                 } catch (e) {
@@ -796,8 +828,7 @@
                 });
             },
 
-            handleClick(e) {
-            },
+            handleClick(e) {},
 
             pagination(e) {
                 this.listGoods.page = e;
@@ -902,7 +933,7 @@
                         for (let j = 0; j < this.selectList[i].attr.length; j++) {
                             this.selectList[i].attr[j].extra.discount = this.batch;
                             this.selectList[i].attr[j].extra.type = type;
-                            this.selectList[i].attr[j].extra.cut = (this.selectList[i].attr[j].price - this.selectList[i].attr[j].price * (this.batch/10)).toFixed(2);
+                            this.selectList[i].attr[j].extra.cut = (this.selectList[i].attr[j].price - this.selectList[i].attr[j].price * (this.batch / 10)).toFixed(2);
                         }
                         if (this.selectList[i].use_attr === 1) {
                             if (this.selectList[i].attr.length === 1) {
@@ -997,7 +1028,7 @@
                 row.discount = discount;
                 for (let i = 0; i < row.attr.length; i++) {
                     row.attr[i].extra.discount = discount;
-                    row.attr[i].extra.cut = (row.attr[i].price - row.attr[i].price * (discount/10)).toFixed(2);
+                    row.attr[i].extra.cut = (row.attr[i].price - row.attr[i].price * (discount / 10)).toFixed(2);
                     row.attr[i].extra.type = 1;
                 }
 
@@ -1141,7 +1172,9 @@
                 row.flashSaleGoods.type = i;
             },
 
-            inputhandle({ target }) {
+            inputhandle({
+                target
+            }) {
                 target.value = target.value.replace(/[^0-9]/g, "");
                 target.value = Number(target.value);
                 if (target.value <= 0 && this.form.notice == 2) {
@@ -1230,7 +1263,7 @@
             'selectList': function() {
                 const self = this;
                 let sign = 0;
-                this.list.forEach(function (item, index) {
+                this.list.forEach(function(item, index) {
                     self.selectList.map((item1) => {
                         if (JSON.stringify(item1.id) === JSON.stringify(item.id)) {
                             sign++;

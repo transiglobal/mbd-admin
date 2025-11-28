@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -26,8 +27,7 @@ class LevelForm extends Model
 {
     public function rules()
     {
-        return [
-        ];
+        return [];
     }
 
     public function search()
@@ -49,10 +49,10 @@ class LevelForm extends Model
 
         $share = Share::findOne(['user_id' => Yii::$app->user->id]);
         $condition = 0;
-        $is_big_rate = 1;//是否是最高分红等级，1是，0否
+        $is_big_rate = 1; //是否是最高分红等级，1是，0否
         foreach ($list as &$item) {
-            $item['is_this'] = 0;//当前对应的等级
-            $item['is_up'] = 0;//可以升级的等级
+            $item['is_this'] = 0; //当前对应的等级
+            $item['is_up'] = 0; //可以升级的等级
             if ($user->level_id == $item['id']) {
                 $item['is_this'] = 1;
             }
@@ -69,17 +69,17 @@ class LevelForm extends Model
                     break;
                 case 3:
                     $condition = ShareCash::find()
-                            ->where(['mall_id' => Yii::$app->mall->id, 'user_id' => Yii::$app->user->id, 'is_delete' => 0, 'status' => 2])
-                            ->sum('price') ?? 0;
+                        ->where(['mall_id' => Yii::$app->mall->id, 'user_id' => Yii::$app->user->id, 'is_delete' => 0, 'status' => 2])
+                        ->sum('price') ?? 0;
                     break;
                 case 4:
                     $condition = $share->all_order;
                     break;
                 case 5:
                     $condition = ShareOrder::find()->alias('so')->leftJoin(['od' => OrderDetail::tableName()], 'od.id = so.order_detail_id')
-                            ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
-                            ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
-                            ->sum('od.total_price') ?? 0;
+                        ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
+                        ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
+                        ->sum('od.total_price') ?? 0;
                     break;
             }
             if ($item['condition'] > 0 && $condition >= $item['condition']) {
@@ -123,7 +123,7 @@ class LevelForm extends Model
             $share = Share::findOne(['user_id' => Yii::$app->user->id]);
 
             $model = StockLevel::find()->where(['is_delete' => 0, 'mall_id' => Yii::$app->mall->id]);
-            $condition = 0;//条件值
+            $condition = 0; //条件值
             switch ($up_info->type) {
                 //1下线总人数，2累计佣金总额，3已提现佣金总额，4分销订单总数，5分销订单总金额
                 case 1:
@@ -133,19 +133,19 @@ class LevelForm extends Model
                     $condition = $share->total_money;
                     break;
                 case 3:
-//                    $condition = $share->total_money - $share->money;
+                    //                    $condition = $share->total_money - $share->money;
                     $condition = ShareCash::find()
-                            ->where(['mall_id' => Yii::$app->mall->id, 'user_id' => Yii::$app->user->id, 'is_delete' => 0, 'status' => 2])
-                            ->sum('price') ?? 0;
+                        ->where(['mall_id' => Yii::$app->mall->id, 'user_id' => Yii::$app->user->id, 'is_delete' => 0, 'status' => 2])
+                        ->sum('price') ?? 0;
                     break;
                 case 4:
                     $condition = $share->all_order;
                     break;
                 case 5:
                     $condition = ShareOrder::find()->alias('so')->leftJoin(['od' => OrderDetail::tableName()], 'od.id = so.order_detail_id')
-                            ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
-                            ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
-                            ->sum('od.total_price') ?? 0;
+                        ->andWhere(['so.is_delete' => 0, 'so.is_refund' => 0])
+                        ->andWhere(['or', ['first_parent_id' => Yii::$app->user->id], ['second_parent_id' => Yii::$app->user->id], ['third_parent_id' => Yii::$app->user->id]])
+                        ->sum('od.total_price') ?? 0;
                     break;
             }
             if ($condition <= 0) {
@@ -186,5 +186,4 @@ class LevelForm extends Model
             ];
         }
     }
-
 }

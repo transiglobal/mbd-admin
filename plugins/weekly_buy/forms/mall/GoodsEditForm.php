@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/8
  * Time: 4:21 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -77,16 +78,43 @@ class GoodsEditForm extends BaseGoodsEdit
             [['shipping_number', 'city_shipping_number'], 'integer', 'max' => 999999],
             [['before_day'], 'integer', 'max' => 999999],
             [['delay_limit_number'], 'integer', 'max' => 31],
-            [['delay_limit_number', 'shipping_number', 'freight_price', 'city_freight_price', 'shipping_price',
-                'before_day', 'city_freight_type', 'shipping_type', 'city_shipping_type', 'city_shipping_number',
-                'city_shipping_price', 'is_no_end_time'], 'default', 'value' => 0],
-            [['freight_price', 'city_freight_price', 'shipping_price', 'city_shipping_price'],
-                'number', 'min' => 0, 'max' => 999999],
+            [[
+                'delay_limit_number',
+                'shipping_number',
+                'freight_price',
+                'city_freight_price',
+                'shipping_price',
+                'before_day',
+                'city_freight_type',
+                'shipping_type',
+                'city_shipping_type',
+                'city_shipping_number',
+                'city_shipping_price',
+                'is_no_end_time'
+            ], 'default', 'value' => 0],
+            [
+                ['freight_price', 'city_freight_price', 'shipping_price', 'city_shipping_price'],
+                'number',
+                'min' => 0,
+                'max' => 999999
+            ],
             [['shipping_type', 'city_shipping_type'], 'in', 'range' => [0, 1, 2]],
-            [['delay_limit_type', 'freight_type', 'city_freight_type', 'is_no_end_time',
-                'week_mode'], 'in', 'range' => [0, 1]],
-            [['group_list', 'week_status_day', 'week_status_month', 'week_status_customize',
-                'week_status_week', 'week_loop', 'month_loop'], 'safe']
+            [[
+                'delay_limit_type',
+                'freight_type',
+                'city_freight_type',
+                'is_no_end_time',
+                'week_mode'
+            ], 'in', 'range' => [0, 1]],
+            [[
+                'group_list',
+                'week_status_day',
+                'week_status_month',
+                'week_status_customize',
+                'week_status_week',
+                'week_loop',
+                'month_loop'
+            ], 'safe']
         ]);
     }
 
@@ -148,8 +176,10 @@ class GoodsEditForm extends BaseGoodsEdit
             foreach ($this->group_list as $item) {
                 $this->isAddGroups = true;
                 $groupData = WeeklyBuyGroups::findOne([
-                    'mall_id' => \Yii::$app->mall->id, 'weekly_buy_goods_id' => $this->weeklyBuyGoods->id,
-                    'number' => $item['number'], 'is_delete' => 0
+                    'mall_id' => \Yii::$app->mall->id,
+                    'weekly_buy_goods_id' => $this->weeklyBuyGoods->id,
+                    'number' => $item['number'],
+                    'is_delete' => 0
                 ]);
                 $this->id = $groupData ? $groupData->goods_id : 0;
 
@@ -209,7 +239,9 @@ class GoodsEditForm extends BaseGoodsEdit
     {
         // 主商品
         $weeklyBuyGoods = WeeklyBuyGoods::findOne([
-            'goods_id' => $goods->id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+            'goods_id' => $goods->id,
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0
         ]);
         if (!$weeklyBuyGoods) {
             $weeklyBuyGoods = new WeeklyBuyGoods();
@@ -266,7 +298,8 @@ class GoodsEditForm extends BaseGoodsEdit
         if (!$this->isAddGroups) {
             $time = strtotime($this->end_time) - time();
             \Yii::$app->queue3->delay($time > 0 ? $time : 0)->push(new GoodsJob([
-                'goodsId' => $goods->id, 'mall_id' => \Yii::$app->mall->id
+                'goodsId' => $goods->id,
+                'mall_id' => \Yii::$app->mall->id
             ]));
 
             $this->weeklyBuyGoods = $weeklyBuyGoods;
@@ -355,7 +388,8 @@ class GoodsEditForm extends BaseGoodsEdit
         if ($this->id) {
             // 编辑时先删除原先设置的附属商品及相应的规格
             $goodsIds = WeeklyBuyGroups::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'weekly_buy_goods_id' => $this->weeklyBuyGoods->id,
+                'mall_id' => \Yii::$app->mall->id,
+                'weekly_buy_goods_id' => $this->weeklyBuyGoods->id,
                 'is_delete' => 0
             ])->select('goods_id')->column();
             $goodsIds = array_values(array_diff($goodsIds, $actualGoodsIds));

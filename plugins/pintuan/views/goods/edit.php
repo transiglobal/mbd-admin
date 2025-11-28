@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -28,47 +29,47 @@ Yii::$app->loadViewComponent('app-goods');
         <app-goods
             sign="pintuan"
             ref="appGoods"
-           :is_attr="1"
-           :is_show="0"
-           url="plugin/pintuan/mall/goods/edit"
-           @goods-success="goodsSuccess"
-           get_goods_url="plugin/pintuan/mall/goods/edit"
-           :form="form"
-           :rule="rule"
-           referrer="plugin/pintuan/mall/goods/index"
-           :goods-head="false"
-           :status_change_text="statusChangeText"
-           :preview-info="previewInfo"
-           @handle-preview="handlePreview">
+            :is_attr="1"
+            :is_show="0"
+            url="plugin/pintuan/mall/goods/edit"
+            @goods-success="goodsSuccess"
+            get_goods_url="plugin/pintuan/mall/goods/edit"
+            :form="form"
+            :rule="rule"
+            referrer="plugin/pintuan/mall/goods/index"
+            :goods-head="false"
+            :status_change_text="statusChangeText"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview">
 
             <template slot="before_detail">
                 <el-card shadow="never" style="margin-top: 24px">
                     <el-form-item label-width="120px" label="阶梯团设置" prop="desc">
                         <el-table
-                                style="margin-bottom: 15px;"
-                                v-if="pintuan.length > 0"
-                                :data="pintuan"
-                                border
-                                style="width: 100%">
+                            style="margin-bottom: 15px;"
+                            v-if="pintuan.length > 0"
+                            :data="pintuan"
+                            border
+                            style="width: 100%">
                             <el-table-column
-                                    label="拼团人数"
-                                    width="200">
+                                label="拼团人数"
+                                width="200">
                                 <template slot-scope="scope">
                                     <el-input v-model.number="scope.row.people_num"
-                                              placeholder="请输入拼团人数"></el-input>
+                                        placeholder="请输入拼团人数"></el-input>
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="团长优惠"
-                                    width="200">
+                                label="团长优惠"
+                                width="200">
                                 <template slot-scope="scope">
                                     <el-input type="number" v-model="scope.row.preferential_price"
-                                              placeholder="请输入团长优惠"></el-input>
+                                        placeholder="请输入团长优惠"></el-input>
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="拼团时间"
-                                    width="400">
+                                label="拼团时间"
+                                width="400">
                                 <template slot-scope="scope">
                                     <el-input v-model.number="scope.row.pintuan_time" placeholder="请输入拼团时间">
                                         <template slot="append">小时</template>
@@ -76,9 +77,9 @@ Yii::$app->loadViewComponent('app-goods');
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="团长数量"
-                                    :render-header="renderHeader"
-                                    width="200">
+                                label="团长数量"
+                                :render-header="renderHeader"
+                                width="200">
                                 <template slot-scope="scope">
                                     <el-input v-model.number="scope.row.group_num" placeholder="请输入团长数量">
                                         <template slot="append">人</template>
@@ -86,10 +87,10 @@ Yii::$app->loadViewComponent('app-goods');
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="操作">
+                                label="操作">
                                 <template slot-scope="scope">
                                     <el-button size="small" @click="destroyPintuan(scope.$index)" circle
-                                               type="text">
+                                        type="text">
                                         <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                             <img src="statics/img/mall/del.png" alt="">
                                         </el-tooltip>
@@ -102,49 +103,49 @@ Yii::$app->loadViewComponent('app-goods');
                             <span style="color: #353535;font-size: 14px">新增阶梯团</span>
                         </el-button>
                     </el-form-item>
-<!--                    <div slot="header">拼团设置</div>-->
-<!--                    <el-col :span="12">-->
-<!--                        <el-form-item label="是否允许单独购买" prop="is_alone_buy">-->
-<!--                            <el-switch-->
-<!--                                    :active-value="1"-->
-<!--                                    :inactive-value="0"-->
-<!--                                    v-model="form.is_alone_buy">-->
-<!--                            </el-switch>-->
-<!--                        </el-form-item>-->
-<!--                        <el-form-item label="是否热销" prop="is_sell_well">-->
-<!--                            <el-switch-->
-<!--                                    :active-value="1"-->
-<!--                                    :inactive-value="0"-->
-<!--                                    v-model="form.is_sell_well">-->
-<!--                            </el-switch>-->
-<!--                        </el-form-item>-->
-<!--                        <el-form-item label="拼团结束时间" prop="end_time">-->
-<!--                            <el-date-picker-->
-<!--                                    v-model="form.end_time"-->
-<!--                                    type="datetime"-->
-<!--                                    value-format="yyyy-MM-dd HH:mm:ss"-->
-<!--                                    placeholder="选择拼团结束时间">-->
-<!--                            </el-date-picker>-->
-<!--                        </el-form-item>-->
-<!--                        <el-form-item label="拼团次数限制" prop="groups_restrictions">-->
-<!--                            <div flex="dir:left">-->
-<!--                                <el-input :disabled="isGroupsRestrictions"-->
-<!--                                          type="number"-->
-<!--                                          v-model.number="form.groups_restrictions">-->
-<!--                                </el-input>-->
-<!--                                <el-checkbox style="margin-left: 5px;" @change="itemChecked(1)"-->
-<!--                                             v-model="isGroupsRestrictions">无限制-->
-<!--                                </el-checkbox>-->
-<!--                            </div>-->
-<!--                        </el-form-item>-->
-<!--                    </el-col>-->
+                    <!--                    <div slot="header">拼团设置</div>-->
+                    <!--                    <el-col :span="12">-->
+                    <!--                        <el-form-item label="是否允许单独购买" prop="is_alone_buy">-->
+                    <!--                            <el-switch-->
+                    <!--                                    :active-value="1"-->
+                    <!--                                    :inactive-value="0"-->
+                    <!--                                    v-model="form.is_alone_buy">-->
+                    <!--                            </el-switch>-->
+                    <!--                        </el-form-item>-->
+                    <!--                        <el-form-item label="是否热销" prop="is_sell_well">-->
+                    <!--                            <el-switch-->
+                    <!--                                    :active-value="1"-->
+                    <!--                                    :inactive-value="0"-->
+                    <!--                                    v-model="form.is_sell_well">-->
+                    <!--                            </el-switch>-->
+                    <!--                        </el-form-item>-->
+                    <!--                        <el-form-item label="拼团结束时间" prop="end_time">-->
+                    <!--                            <el-date-picker-->
+                    <!--                                    v-model="form.end_time"-->
+                    <!--                                    type="datetime"-->
+                    <!--                                    value-format="yyyy-MM-dd HH:mm:ss"-->
+                    <!--                                    placeholder="选择拼团结束时间">-->
+                    <!--                            </el-date-picker>-->
+                    <!--                        </el-form-item>-->
+                    <!--                        <el-form-item label="拼团次数限制" prop="groups_restrictions">-->
+                    <!--                            <div flex="dir:left">-->
+                    <!--                                <el-input :disabled="isGroupsRestrictions"-->
+                    <!--                                          type="number"-->
+                    <!--                                          v-model.number="form.groups_restrictions">-->
+                    <!--                                </el-input>-->
+                    <!--                                <el-checkbox style="margin-left: 5px;" @change="itemChecked(1)"-->
+                    <!--                                             v-model="isGroupsRestrictions">无限制-->
+                    <!--                                </el-checkbox>-->
+                    <!--                            </div>-->
+                    <!--                        </el-form-item>-->
+                    <!--                    </el-col>-->
                 </el-card>
             </template>
 
             <template slot="preview">
                 <div v-if="previewData" flex="dir:top">
                     <el-image style="margin-bottom:12px;height:40px"
-                              src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/56.png"></el-image>
+                        src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/56.png"></el-image>
                     <div class="goods">
                         <div style="font-size:18px">{{previewData.name}}</div>
                         <div flex="dir:left" style="font-size:14px">
@@ -167,7 +168,7 @@ Yii::$app->loadViewComponent('app-goods');
             </template>
 
             <template slot="member_route_setting">
-                 <span class="red">注：必须在“
+                <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/pintuan/mall/index'}, true)">拼团设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
@@ -195,15 +196,21 @@ Yii::$app->loadViewComponent('app-goods');
                 cats: [],
                 attrGroups: [],
                 rule: {
-                    is_alone_buy: [
-                        {required: true, message: '请选择是否允许单独购买', trigger: 'change'},
-                    ],
-                    end_time: [
-                        {required: true, message: '请选择拼团结束时间', trigger: 'change'},
-                    ],
-                    groups_restrictions: [
-                        {required: true, message: '请输入拼团次数限制', trigger: 'change'},
-                    ],
+                    is_alone_buy: [{
+                        required: true,
+                        message: '请选择是否允许单独购买',
+                        trigger: 'change'
+                    }, ],
+                    end_time: [{
+                        required: true,
+                        message: '请选择拼团结束时间',
+                        trigger: 'change'
+                    }, ],
+                    groups_restrictions: [{
+                        required: true,
+                        message: '请输入拼团次数限制',
+                        trigger: 'change'
+                    }, ],
                 },
                 isGroupsRestrictions: true,
                 isBuyNumRestrictions: true,
@@ -243,9 +250,9 @@ Yii::$app->loadViewComponent('app-goods');
                     type = '';
                 }
 
-                this.previewData = Object.assign({},e,{
+                this.previewData = Object.assign({}, e, {
                     actualPrice,
-                    tType:type,
+                    tType: type,
                 });
             },
             goodsSuccess(detail) {

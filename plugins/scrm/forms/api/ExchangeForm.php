@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/28
  * Time: 11:23 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\scrm\forms\api;
@@ -101,7 +102,7 @@ class ExchangeForm extends Model
             if (!$libraryModel) {
                 throw new \Exception('兑换库不合法');
             }
-            $create = new class ($libraryModel, \Yii::$app->mall->id) extends CreateCode {
+            $create = new class($libraryModel, \Yii::$app->mall->id) extends CreateCode {
                 public function copy_getTime()
                 {
                     $library = $this->libraryModel;
@@ -151,7 +152,7 @@ class ExchangeForm extends Model
                     $codeModel = new ExchangeCode();
                     $codeModel->mall_id = $this->mall_id;
                     $codeModel->library_id = $libraryModel->id;
-                    $codeModel->type = 2;/////////////////CONST 问题重写  新加类型
+                    $codeModel->type = 2; /////////////////CONST 问题重写  新加类型
                     $codeModel->code = current($code);
                     $codeModel->status = 1;
                     $codeModel->validity_type = $libraryModel->expire_type;

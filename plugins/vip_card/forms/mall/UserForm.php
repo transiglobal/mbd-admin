@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/23
@@ -114,7 +115,7 @@ class UserForm extends Model
                                 $temp['card_id'] = $values['card_id'];
                                 $temp['name'] = $card->name;
                                 $temp['num'] = $values['send_num'];
-                                if (!in_array($values['card_id'],array_column($value['send_cards'],'card_id'))) {
+                                if (!in_array($values['card_id'], array_column($value['send_cards'], 'card_id'))) {
                                     $value['send_cards'][] = $temp;
                                 } else {
                                     foreach ($value['send_cards'] as &$card) {
@@ -134,7 +135,7 @@ class UserForm extends Model
                                 $temp['coupon_id'] = $values['coupon_id'];
                                 $temp['name'] = $coupon->name;
                                 $temp['num'] = $values['send_num'];
-                                if (!in_array($values['coupon_id'],array_column($value['send_coupons'],'coupon_id'))) {
+                                if (!in_array($values['coupon_id'], array_column($value['send_coupons'], 'coupon_id'))) {
                                     $value['send_coupons'][] = $temp;
                                 } else {
                                     foreach ($value['send_coupons'] as &$card) {
@@ -150,9 +151,9 @@ class UserForm extends Model
                 }
             }
             unset($value['all_send']);
-            $value['start_time'] = date('Y-m-d',strtotime($value['start_time']));
-            $value['end_time'] = date('Y-m-d',strtotime($value['end_time']));
-            $value['intro'] = $this->parseRights($value['image_discount'],$value['image_is_free_delivery']);
+            $value['start_time'] = date('Y-m-d', strtotime($value['start_time']));
+            $value['end_time'] = date('Y-m-d', strtotime($value['end_time']));
+            $value['intro'] = $this->parseRights($value['image_discount'], $value['image_is_free_delivery']);
             $value['rights'] = $this->parseRightsDetail($value);
         }
         unset($value);
@@ -212,16 +213,16 @@ class UserForm extends Model
         return $query;
     }
 
-    private function parseRights($discount,$type)
+    private function parseRights($discount, $type)
     {
         $discount = "会员折扣{$discount}折";
         $text = $type == 1 ? '自营商品包邮,' : '';
-        return $text.$discount;
+        return $text . $discount;
     }
 
     private function parseRightsDetail($value)
     {
-        $type = json_decode($value['image_type_info'],true);
+        $type = json_decode($value['image_type_info'], true);
 
         $goods = GoodsWarehouse::find()
             ->select('id,cost_price,cover_pic,created_at,name,original_price,pic_url,unit')
@@ -231,7 +232,7 @@ class UserForm extends Model
         $right = [
             'discount' => $value['image_discount'],
             'is_delivery' => $value['image_is_free_delivery'],
-            'all' => $type['all'] ? 1 : 0 ,
+            'all' => $type['all'] ? 1 : 0,
         ];
 
         if ($right['all'] == 0) {
@@ -342,7 +343,7 @@ class UserForm extends Model
     public function right()
     {
         $userCard = VipCardUser::find()->where(['user_id' => $this->user_id, 'is_delete' => 0])->one();
-        $type = json_decode($userCard->image_type_info,true);
+        $type = json_decode($userCard->image_type_info, true);
         if ($this->type == 1) {
             $count = count($type['goods']);
             $page = \Yii::$app->request->get('page', 1);
@@ -354,7 +355,7 @@ class UserForm extends Model
             }
             $query = GoodsWarehouse::find()
                 ->select('id,cost_price,cover_pic,created_at,name,original_price,pic_url,unit')
-                ->where(['id' => $type['goods'],'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]);
+                ->where(['id' => $type['goods'], 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]);
             if ($this->keyword) {
                 $query->andWhere(['like', 'name', $this->keyword]);
             }

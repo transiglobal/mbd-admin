@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -25,26 +26,26 @@ Yii::$app->loadViewComponent('app-goods');
         <div slot="header">
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item><span style="color: #409EFF;cursor: pointer"
-                                          @click="$navigate({r:'plugin/bargain/mall/goods/index'})">砍价活动</span>
+                        @click="$navigate({r:'plugin/bargain/mall/goods/index'})">砍价活动</span>
                 </el-breadcrumb-item>
                 <el-breadcrumb-item v-if="form.goods_id > 0">详情</el-breadcrumb-item>
                 <el-breadcrumb-item v-else>新建活动</el-breadcrumb-item>
             </el-breadcrumb>
         </div>
         <app-goods ref="appGoods" :is_attr="0" :is_show="0" url="plugin/bargain/mall/goods/edit"
-                   get_goods_url="plugin/bargain/mall/goods/edit"
-                   @goods-success="goodsSuccess"
-                   :preview-info="previewInfo"
-                   @handle-preview="handlePreview"
-                   sign="bargain"
-                   :is_cats="0"
-                   :is_edit="is_edit"
-                   :no_price="1"
-                   :rules="rule"
-                   :is_member="0"
-                   :is_min_number="false"
-                   :is_display_setting="0"
-                   :form="form" :rule="rule" referrer="plugin/bargain/mall/goods/index">
+            get_goods_url="plugin/bargain/mall/goods/edit"
+            @goods-success="goodsSuccess"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview"
+            sign="bargain"
+            :is_cats="0"
+            :is_edit="is_edit"
+            :no_price="1"
+            :rules="rule"
+            :is_member="0"
+            :is_min_number="false"
+            :is_display_setting="0"
+            :form="form" :rule="rule" referrer="plugin/bargain/mall/goods/index">
 
             <template slot="before_info">
                 <el-card shadow="never" style="margin-bottom: 24px">
@@ -52,28 +53,28 @@ Yii::$app->loadViewComponent('app-goods');
                     <el-col :xl="12" :lg="16">
                         <el-form-item label="开始时间" width="120" prop="begin_time">
                             <el-date-picker
-                                    :disabled="form.disabledBegin"
-                                    v-model="form.begin_time"
-                                    type="datetime"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    placeholder="开始时间">
+                                :disabled="form.disabledBegin"
+                                v-model="form.begin_time"
+                                type="datetime"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                placeholder="开始时间">
                             </el-date-picker>
                         </el-form-item>
                         <el-form-item label="结束时间" prop="end_time">
                             <el-date-picker
-                                    :disabled="form.disabledEnd"
-                                    v-model="form.end_time"
-                                    type="datetime"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    placeholder="选择结束时间">
+                                :disabled="form.disabledEnd"
+                                v-model="form.end_time"
+                                type="datetime"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                placeholder="选择结束时间">
                             </el-date-picker>
                         </el-form-item>
                         <el-form-item label="砍价时间" width="120" prop="bargain_time">
                             <label slot="label">
                                 砍价时间
                                 <el-tooltip class="item" effect="dark"
-                                            content="若到时间没有购买，则视为砍价失败"
-                                            placement="top">
+                                    content="若到时间没有购买，则视为砍价失败"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -89,8 +90,8 @@ Yii::$app->loadViewComponent('app-goods');
                 <!-- 最低价 -->
                 <el-form-item label="最低价" prop="min_price">
                     <el-input type="number"
-                              oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');" min="0"
-                              v-model="form.min_price" placeholder="请输入商品最低价">
+                        oninput="this.value = this.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3');" min="0"
+                        v-model="form.min_price" placeholder="请输入商品最低价">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
@@ -109,8 +110,8 @@ Yii::$app->loadViewComponent('app-goods');
                     <label slot="label">
                         活动库存
                         <el-tooltip class="item" effect="dark"
-                                    content="活动库存会从商城对应商品的总库存中扣除"
-                                    placement="top">
+                            content="活动库存会从商城对应商品的总库存中扣除"
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </label>
@@ -154,24 +155,24 @@ Yii::$app->loadViewComponent('app-goods');
                             <label slot="label">
                                 指定参与人数
                                 <el-tooltip class="item" effect="dark"
-                                            content="若填0，则表示不限参与人数，砍完为止;
+                                    content="若填0，则表示不限参与人数，砍完为止;
                                             若填写参与人数，则参与人数必须大于1；
                                             刚好达到参与人数时砍价完成"
-                                            placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
                             <el-input required type="text" v-model="form.bargain_people"
-                                      maxlength="9"
-                                      oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                                      placeholder="请输入参与人数"></el-input>
+                                maxlength="9"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                placeholder="请输入参与人数"></el-input>
                         </el-form-item>
                         <el-form-item label="砍价方式" width="120">
                             <label slot="label">
                                 砍价方式
                                 <el-tooltip class="item" effect="dark"
-                                            content="前N个人砍价波动值，剩余价格波动值"
-                                            placement="top">
+                                    content="前N个人砍价波动值，剩余价格波动值"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </label>
@@ -180,8 +181,8 @@ Yii::$app->loadViewComponent('app-goods');
                                     <el-form-item prop="bargain_human">
                                         <el-input required type="number"
 
-                                                  v-model.number="form.bargain_human"
-                                                  placeholder="砍价人数">
+                                            v-model.number="form.bargain_human"
+                                            placeholder="砍价人数">
                                             <template slot="prepend">前</template>
                                             <template slot="append">人每人砍价</template>
                                         </el-input>
@@ -190,7 +191,7 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-col :span="6">
                                     <el-form-item prop="bargain_first_min_price">
                                         <el-input required type="number" v-model="form.bargain_first_min_price"
-                                                  @input="changeSalary('bargain_first_min_price')">
+                                            @input="changeSalary('bargain_first_min_price')">
                                             <template slot="append">~</template>
                                         </el-input>
                                     </el-form-item>
@@ -198,7 +199,7 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-col :span="6">
                                     <el-form-item prop="bargain_first_max_price">
                                         <el-input required type="number" v-model="form.bargain_first_max_price"
-                                                  @input="changeSalary('bargain_first_max_price')">
+                                            @input="changeSalary('bargain_first_max_price')">
                                             <template slot="append">元</template>
                                         </el-input>
                                     </el-form-item>
@@ -209,8 +210,8 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-col :span="12">
                                     <el-form-item prop="bargain_second_min_price">
                                         <el-input required type="number"
-                                                  @input="changeSalary('bargain_second_min_price')"
-                                                  v-model="form.bargain_second_min_price">
+                                            @input="changeSalary('bargain_second_min_price')"
+                                            v-model="form.bargain_second_min_price">
                                             <template slot="prepend">剩余每人砍价</template>
                                         </el-input>
                                     </el-form-item>
@@ -218,8 +219,8 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-col :span="12">
                                     <el-form-item prop="bargain_second_max_price">
                                         <el-input required type="number"
-                                                  @input="changeSalary('bargain_second_max_price')"
-                                                  v-model="form.bargain_second_max_price">
+                                            @input="changeSalary('bargain_second_max_price')"
+                                            v-model="form.bargain_second_max_price">
                                             <template slot="prepend">~</template>
                                             <template slot="append">元</template>
                                         </el-input>
@@ -237,8 +238,7 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-radio label="cycle">按周期</el-radio>
                             </el-radio-group>
                             <el-input size="small" v-model="form.limit_i_num" v-if="form.limit_i_status === 'cycle'"
-                                      oninput="this.value = this.value.match(/[1-9]\d{0,5}/)"
-                            >
+                                oninput="this.value = this.value.match(/[1-9]\d{0,5}/)">
                                 <el-select slot="prepend" v-model="form.limit_i_type" style="width: 80px">
                                     <el-option label="每天" value="day"></el-option>
                                     <el-option label="每周" value="week"></el-option>
@@ -254,8 +254,7 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-radio label="cycle">按周期</el-radio>
                             </el-radio-group>
                             <el-input size="small" v-model="form.limit_h_num" v-if="form.limit_h_status === 'cycle'"
-                                      oninput="this.value = this.value.match(/[1-9]\d{0,5}/)"
-                            >
+                                oninput="this.value = this.value.match(/[1-9]\d{0,5}/)">
                                 <el-select slot="prepend" v-model="form.limit_h_type" style="width: 80px">
                                     <el-option label="每天" value="day"></el-option>
                                     <el-option label="每周" value="week"></el-option>
@@ -273,7 +272,7 @@ Yii::$app->loadViewComponent('app-goods');
                 <div v-if="previewData" flex="dir:top">
                     <div class="goods" style="padding-top:12px">
                         <el-image style="margin-bottom:12px;height:40px"
-                                  src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/4534.png"></el-image>
+                            src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/4534.png"></el-image>
                         <div class="goods-name">{{previewData.name}}</div>
                         <div flex="dir:left" style="font-size:14px">
                             <div flex="dir:top" style="font-size: 10px;color:#999999">
@@ -300,7 +299,7 @@ Yii::$app->loadViewComponent('app-goods');
                         </div>
                     </div>
                     <el-image style="margin-top:12px;height:188px"
-                              src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/845.png"></el-image>
+                        src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/845.png"></el-image>
                     <div style="background: #FFFFFF">
                         <div class="bargain-time">本活动开始时间{{form.active_date[0]}}</div>
                         <div class="bargain-time">本活动结束时间{{form.active_date[1]}}</div>
@@ -352,45 +351,58 @@ Yii::$app->loadViewComponent('app-goods');
                 cats: [],
                 attrGroups: [],
                 rule: {
-                    min_price: [
-                        {required: true, message: '请输入商品最低价'},
-                    ],
-                    bargain_time: [
-                        {required: true, message: '请输入砍价时间'},
-                    ],
-                    bargain_people: [
-                        {required: true, message: '请输入砍价人数'},
-                    ],
-                    bargain_human: [
-                        {required: true, message: '请输入前面人数'},
-                    ],
-                    bargain_first_min_price: [
-                        {required: true, message: '请输入前面砍价最低值'},
-                    ],
-                    bargain_first_max_price: [
-                        {required: true, message: '请输入前面砍价最高值'},
-                    ],
-                    bargain_second_min_price: [
-                        {required: true, message: '请输入后面砍价最低值'},
-                    ],
-                    bargain_second_max_price: [
-                        {required: true, message: '请输入后面砍价最高值'},
-                    ],
-                    stock: [
-                        {required: true, message: '请输入活动库存'},
-                    ],
-                    active_date: [
-                        {required: true, message: '请输入活动时间'}
-                    ],
-                    price: [
-                        {required: true, message: '请输入活动售价'}
-                    ],
-                    begin_time: [
-                        {required: true, message: '请输入开始时间'},
-                    ],
-                    end_time: [
-                        {required: true, message: '请输入结束时间'},
-                    ],
+                    min_price: [{
+                        required: true,
+                        message: '请输入商品最低价'
+                    }, ],
+                    bargain_time: [{
+                        required: true,
+                        message: '请输入砍价时间'
+                    }, ],
+                    bargain_people: [{
+                        required: true,
+                        message: '请输入砍价人数'
+                    }, ],
+                    bargain_human: [{
+                        required: true,
+                        message: '请输入前面人数'
+                    }, ],
+                    bargain_first_min_price: [{
+                        required: true,
+                        message: '请输入前面砍价最低值'
+                    }, ],
+                    bargain_first_max_price: [{
+                        required: true,
+                        message: '请输入前面砍价最高值'
+                    }, ],
+                    bargain_second_min_price: [{
+                        required: true,
+                        message: '请输入后面砍价最低值'
+                    }, ],
+                    bargain_second_max_price: [{
+                        required: true,
+                        message: '请输入后面砍价最高值'
+                    }, ],
+                    stock: [{
+                        required: true,
+                        message: '请输入活动库存'
+                    }, ],
+                    active_date: [{
+                        required: true,
+                        message: '请输入活动时间'
+                    }],
+                    price: [{
+                        required: true,
+                        message: '请输入活动售价'
+                    }],
+                    begin_time: [{
+                        required: true,
+                        message: '请输入开始时间'
+                    }, ],
+                    end_time: [{
+                        required: true,
+                        message: '请输入结束时间'
+                    }, ],
                 },
                 is_edit: 0,
             };

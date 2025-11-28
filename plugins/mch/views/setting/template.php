@@ -1,16 +1,17 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/1
  * Time: 17:36
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <div id="app" v-cloak>
     <app-template url="plugin/mch/mall/setting/template" add-url="plugin/mch/mall/setting/template"
-                  submit-url="plugin/mch/mall/setting/template"></app-template>
+        submit-url="plugin/mch/mall/setting/template"></app-template>
 </div>
 <script>
     const app = new Vue({

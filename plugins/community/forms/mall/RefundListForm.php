@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/7/13
  * Time: 11:06
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\mall;
@@ -55,7 +56,9 @@ class RefundListForm extends Model
         }
         $orderIds = CommunityOrder::find()
             ->where([
-                'activity_id' => $this->activity_id, 'middleman_id' => $this->middleman_id, 'is_delete' => 0,
+                'activity_id' => $this->activity_id,
+                'middleman_id' => $this->middleman_id,
+                'is_delete' => 0,
                 'mall_id' => \Yii::$app->mall->id
             ])->select('order_id');
         /** @var Order[] $list */
@@ -88,7 +91,9 @@ class RefundListForm extends Model
             }
             $orderIds = CommunityOrder::find()
                 ->where([
-                    'activity_id' => $this->activity_id, 'middleman_id' => $this->middleman_id, 'is_delete' => 0,
+                    'activity_id' => $this->activity_id,
+                    'middleman_id' => $this->middleman_id,
+                    'is_delete' => 0,
                     'mall_id' => \Yii::$app->mall->id
                 ])->select('order_id');
             /**
@@ -97,7 +102,10 @@ class RefundListForm extends Model
              */
             $list = Order::find()->with('user')
                 ->where([
-                    'id' => $orderIds, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'is_pay' => 1,
+                    'id' => $orderIds,
+                    'is_delete' => 0,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_pay' => 1,
                     'is_send' => 0
                 ])
                 ->andWhere(['!=', 'cancel_status', 1])
@@ -139,7 +147,9 @@ class RefundListForm extends Model
         }
         $success = false;
         $isLock = CommunityActivityLocking::findOne([
-            'middleman_id' => $this->middleman_id, 'activity_id' => $this->activity_id, 'is_delete' => 0
+            'middleman_id' => $this->middleman_id,
+            'activity_id' => $this->activity_id,
+            'is_delete' => 0
         ]);
         if ($isLock) {
             $success = true;
@@ -151,12 +161,18 @@ class RefundListForm extends Model
             case 1:
                 $orderIds = CommunityOrder::find()
                     ->where([
-                        'activity_id' => $this->activity_id, 'middleman_id' => $this->middleman_id, 'is_delete' => 0,
+                        'activity_id' => $this->activity_id,
+                        'middleman_id' => $this->middleman_id,
+                        'is_delete' => 0,
                         'mall_id' => \Yii::$app->mall->id
                     ])->select('order_id');
                 $count = Order::find()->with('user')
                     ->where([
-                        'id' => $orderIds, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'is_pay' => 1, 'is_recycle' => 0
+                        'id' => $orderIds,
+                        'is_delete' => 0,
+                        'mall_id' => \Yii::$app->mall->id,
+                        'is_pay' => 1,
+                        'is_recycle' => 0
                     ])->andWhere(['!=', 'cancel_status', 1])->groupBy('user_id')->count();
                 if ($activity->num < $count) {
                     $success = true;
@@ -164,12 +180,12 @@ class RefundListForm extends Model
                 break;
             case 2:
                 $count = CommunityOrder::find()->alias('co')
-                        ->andWhere(['co.middleman_id' => $this->middleman_id, 'co.activity_id' => $this->activity_id, 'co.is_delete' => 0])
-                        ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                        ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
-                        ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                        ->andWhere(['od.is_delete' => 0])
-                        ->sum('od.num') ?? 0;
+                    ->andWhere(['co.middleman_id' => $this->middleman_id, 'co.activity_id' => $this->activity_id, 'co.is_delete' => 0])
+                    ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                    ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
+                    ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                    ->andWhere(['od.is_delete' => 0])
+                    ->sum('od.num') ?? 0;
                 if ($activity->num < $count) {
                     $success = true;
                 }

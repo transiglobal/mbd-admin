@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2019/12/30
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-search');
 Yii::$app->loadViewComponent('goods/app-batch');
@@ -14,6 +15,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
     .el-card__header {
         background-color: #ffffff;
     }
+
     .shelves {
         background-color: #f5f7fa;
         height: 50px;
@@ -21,13 +23,16 @@ Yii::$app->loadViewComponent('goods/app-batch');
         padding-left: 20px;
         margin-top: 20px;
     }
+
     .table-body {
         padding: 20px;
         background-color: #fff;
     }
+
     .el-form-item--small.el-form-item {
         margin-bottom: 0;
     }
+
     .app-search .search-box {
         margin-bottom: 10px;
     }
@@ -94,21 +99,21 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <div class="div-box" flex="dir:left">
                         <div flex="cross:center" style="height: 32px;">场次时间：</div>
                         <el-date-picker
-                                size="small"
-                                @change="changeTime"
-                                v-model="datetime"
-                                type="daterange"
-                                value-format="yyyy-MM-dd"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
+                            size="small"
+                            @change="changeTime"
+                            v-model="datetime"
+                            type="daterange"
+                            value-format="yyyy-MM-dd"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期">
                         </el-date-picker>
                     </div>
                     <div class="input-item div-box" flex="cross-center">
                         <div>
                             <el-input @keyup.enter.native="toSearch" size="small" placeholder="请输入商品名称搜索"
-                                      v-model="search.keyword" clearable
-                                      @clear="toSearch">
+                                v-model="search.keyword" clearable
+                                @clear="toSearch">
                                 <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
                             </el-input>
                         </div>
@@ -160,8 +165,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     prop="payment_num"
                     label="秒杀件数"
                     width="150"
-                    show-overflow-tooltip
-                >
+                    show-overflow-tooltip>
                 </el-table-column>
 
                 <el-table-column
@@ -178,17 +182,16 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <template slot-scope="scope">
                         <el-tag v-if="scope.row.activity_status === '未开始'" type="info">未开始</el-tag>
                         <el-tag v-if="scope.row.activity_status === '进行中'">进行中</el-tag>
-                        <el-tag  v-if="scope.row.activity_status === '下架中'" type="warning">下架中</el-tag>
+                        <el-tag v-if="scope.row.activity_status === '下架中'" type="warning">下架中</el-tag>
                         <el-tag v-if="scope.row.activity_status === '已结束'" type="danger">已结束</el-tag>
                     </template>
                 </el-table-column>
 
                 <el-table-column
                     label="操作"
-                    fixed="right"
-                >
+                    fixed="right">
                     <template slot-scope="scope" v-if="scope.row.is_show_edit === 1">
-                        <el-button  type="text" circle size="mini" @click="edit(scope.row)">
+                        <el-button type="text" circle size="mini" @click="edit(scope.row)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -225,8 +228,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 datetime: [],
                 selection_list: [],
                 newActiveName: '1',
-                tabs: [
-                    {
+                tabs: [{
                         name: '全部',
                         value: '1'
                     },
@@ -282,7 +284,10 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     method: 'get'
                 });
                 if (res.data.code === 0) {
-                    let { list, pagination } = res.data.data;
+                    let {
+                        list,
+                        pagination
+                    } = res.data.data;
                     this.page_count = pagination.page_count;
                     this.list = list;
                 }
@@ -311,7 +316,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                                 status: 1,
                                 plugin_sign: 'miaosha',
@@ -336,7 +341,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                                 status: 0,
                                 plugin_sign: 'miaosha',
@@ -362,7 +367,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             },
                             method: 'post',
                             data: {
-                                is_all:  0,
+                                is_all: 0,
                                 batch_ids: this.selection_list,
                                 goods_warehouse_id: this.goods_warehouse_id,
                                 plugin_sign: 'miaosha'

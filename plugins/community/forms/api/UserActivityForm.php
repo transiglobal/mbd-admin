@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -60,11 +61,25 @@ class UserActivityForm extends Model
                     CommonActivity::getActivityDetail($this->id, $this->middleman_id, 1),
                     [
                         'middleman_info' => ArrayHelper::filter($middlemanInfo, [
-                            'avatar', 'city', 'detail', 'distance', 'district', 'id', 'latitude', 'location',
-                            'longitude', 'mobile', 'name', 'province', 'user_id', 'is_allow_change'
+                            'avatar',
+                            'city',
+                            'detail',
+                            'distance',
+                            'district',
+                            'id',
+                            'latitude',
+                            'location',
+                            'longitude',
+                            'mobile',
+                            'name',
+                            'province',
+                            'user_id',
+                            'is_allow_change'
                         ]),
                         'is_middleman' => CommunityMiddleman::findOne([
-                            'user_id' => \Yii::$app->user->id, 'is_delete' => 0, 'status' => 1
+                            'user_id' => \Yii::$app->user->id,
+                            'is_delete' => 0,
+                            'status' => 1
                         ]) ? 1 : 0
                     ]
                 )
@@ -93,8 +108,11 @@ class UserActivityForm extends Model
         $model = CommunityMiddleman::find()->alias('m')
             ->leftJoin(['ca' => CommunityAddress::tableName()], 'ca.user_id = m.user_id')
             ->where([
-                'm.mall_id' => \Yii::$app->mall->id, 'm.is_delete' => 0, 'm.status' => 1,
-                'ca.is_delete' => 0, 'ca.is_default' => 1
+                'm.mall_id' => \Yii::$app->mall->id,
+                'm.is_delete' => 0,
+                'm.status' => 1,
+                'ca.is_delete' => 0,
+                'ca.is_default' => 1
             ])
             ->with('userInfo')->select('ca.*');
         if (empty($relations) || $relations->middleman_id == 0) {
@@ -124,9 +142,8 @@ class UserActivityForm extends Model
             } else {
                 //未绑定，分享进入
                 $middlemanInfo = $model->andWhere(['m.user_id' => $this->middleman_id])->asArray()->one();
-
             }
-            $setting['is_allow_change'] = 1;//只要是没绑定团长的都是可以切换的
+            $setting['is_allow_change'] = 1; //只要是没绑定团长的都是可以切换的
         } else {
             $this->middleman_id = $relations->middleman_id;
             //已绑定
@@ -138,8 +155,10 @@ class UserActivityForm extends Model
         unset($middlemanInfo['userInfo']);
         //记录浏览
         $log = CommunityLog::findOne([
-            'user_id' => \Yii::$app->user->id, 'middleman_id' => $this->middleman_id,
-            'activity_id' => $this->id, 'is_delete' => 0
+            'user_id' => \Yii::$app->user->id,
+            'middleman_id' => $this->middleman_id,
+            'activity_id' => $this->id,
+            'is_delete' => 0
         ]);
         if (empty($log)) {
             $log = new CommunityLog();
@@ -167,11 +186,25 @@ class UserActivityForm extends Model
                     CommonActivity::getNewActivityDetail($this->id, $this->middleman_id, 1),
                     [
                         'middleman_info' => ArrayHelper::filter($middlemanInfo, [
-                            'avatar', 'city', 'detail', 'distance', 'district', 'id', 'latitude', 'location',
-                            'longitude', 'mobile', 'name', 'province', 'user_id', 'is_allow_change'
+                            'avatar',
+                            'city',
+                            'detail',
+                            'distance',
+                            'district',
+                            'id',
+                            'latitude',
+                            'location',
+                            'longitude',
+                            'mobile',
+                            'name',
+                            'province',
+                            'user_id',
+                            'is_allow_change'
                         ]),
                         'is_middleman' => CommunityMiddleman::findOne([
-                            'user_id' => \Yii::$app->user->id, 'is_delete' => 0, 'status' => 1
+                            'user_id' => \Yii::$app->user->id,
+                            'is_delete' => 0,
+                            'status' => 1
                         ]) ? 1 : 0,
                         'recommend_activity' => $this->recommendActivity(),
                         'last_mobile' => Order::find()
@@ -199,7 +232,9 @@ class UserActivityForm extends Model
             'ca.is_delete' => 0
         ])->andWhere(['not in', 'ca.id', $ignore]);
         $address = CommunityAddress::findOne([
-            'user_id' => $this->middleman_id, 'is_default' => 1, 'is_delete' => 0
+            'user_id' => $this->middleman_id,
+            'is_default' => 1,
+            'is_delete' => 0
         ]);
         $model->andWhere([
             'or',

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/3
  * Time: 14:09
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -27,7 +28,7 @@
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -40,7 +41,7 @@
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item>
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'mall/share/index'})">
+                        @click="$navigate({r:'mall/share/index'})">
                         分销商列表
                     </span>
                 </el-breadcrumb-item>

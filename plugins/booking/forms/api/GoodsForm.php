@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/14
  * Time: 10:29
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\booking\forms\api;
@@ -70,7 +71,10 @@ class GoodsForm extends Model
             $store = [];
             foreach ($bookingGoods->currentStore as $item) {
                 $store[] = ArrayHelper::filter(ArrayHelper::toArray($item), [
-                    'id', 'address', 'name', 'business_hours'
+                    'id',
+                    'address',
+                    'name',
+                    'business_hours'
                 ]);
             }
             $newGoods = [

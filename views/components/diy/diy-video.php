@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/24
  * Time: 20:07
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('diy/app-padding');
 Yii::$app->loadViewComponent('diy/app-video-model');
@@ -49,8 +50,8 @@ $mchId = \Yii::$app->user->identity->mch_id;
                 <img :src="data.pic_url" :style="styleB" style="width: 100%;height:100%;" v-if="data.pic_url">
                 <div style="position: absolute;height: 100%;width: 100%;text-align: center;top: calc(50% - 64px)">
                     <img src="statics/img/mall/diy/play.png"
-                         style="margin: auto 0"
-                         height="128px" width="128px" alt="">
+                        style="margin: auto 0"
+                        height="128px" width="128px" alt="">
                 </div>
             </div>
         </div>
@@ -73,7 +74,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
                             </app-video-model>
                         </div>
                         <el-card v-if="data.video_id" shadow="never" :body-style="{ padding: '0px' }"
-                                 style="width: 250px;margin-top: 10px">
+                            style="width: 250px;margin-top: 10px">
                             <el-image :src="data.pic_url" style="height: 134px;width: 100%"></el-image>
                             <div class="end">
                                 <span>{{data.video_title}}</span>
@@ -84,26 +85,26 @@ $mchId = \Yii::$app->user->identity->mch_id;
                     <el-form-item label="封面图片">
                         <app-attachment title="选择图片" :multiple="false" :max="1" type="image" v-model="data.pic_url">
                             <el-tooltip class="item" effect="dark"
-                                        :content="'建议尺寸750*' + data.height"
-                                        placement="top">
+                                :content="'建议尺寸750*' + data.height"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery :url="data.pic_url" :show-delete="true"
-                                     @deleted="deletePic"></app-gallery>
+                            @deleted="deletePic"></app-gallery>
                     </el-form-item>
                     <el-form-item label="视频链接">
                         <label slot="label">视频链接
                             <el-tooltip class="item" effect="dark"
-                                        content="支持格式mp4;支持编码H.264;视频大小不能超过50 MB"
-                                        placement="top">
+                                content="支持格式mp4;支持编码H.264;视频大小不能超过50 MB"
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </label>
                         <el-input size="small" v-model="data.url" placeholder="请输入视频原地址或选择上传视频">
                             <template slot="append">
                                 <app-attachment :multiple="false" :max="1" v-model="data.url"
-                                                type="video">
+                                    type="video">
                                     <el-button size="mini">选择文件</el-button>
                                 </app-attachment>
                             </template>
@@ -163,7 +164,7 @@ $mchId = \Yii::$app->user->identity->mch_id;
             } else {
                 this.data = JSON.parse(JSON.stringify(this.value));
                 let height = this.value.height ? this.value.height : 400
-                this.$set(this.data,'height',height);
+                this.$set(this.data, 'height', height);
                 console.log(height)
             }
         },

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/9
@@ -45,7 +46,7 @@ class BdappOrder extends \app\models\ModelActiveRecord
             [['refund_money'], 'number'],
             [['created_at', 'updated_at',], 'required'],
             [['created_at', 'updated_at', 'bd_refund_batch_id',], 'safe'],
-            [['order_no', 'bd_user_id', 'bd_order_id', ], 'string', 'max' => 255],
+            [['order_no', 'bd_user_id', 'bd_order_id',], 'string', 'max' => 255],
         ];
     }
 

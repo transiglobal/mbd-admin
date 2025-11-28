@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/26
  * Time: 5:10 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\api;
@@ -90,7 +91,9 @@ class GoodsForm extends Model
             ]);
 
             $model = CityDeliverySetting::findOne([
-                'key' => 'address', 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+                'key' => 'address',
+                'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id
             ]);
             $this->setLog($goods);
             return $this->success([

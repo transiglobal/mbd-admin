@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/10/21
  * Time: 3:46 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\wechat\forms\mall;
@@ -74,7 +75,9 @@ class WechatConfigForm extends Model
     {
         $wechatConfig = WechatFactory::getConfigByMallId(\Yii::$app->mall->id);
         $data['detail'] = $wechatConfig ? ArrayHelper::filter($wechatConfig->attributes, [
-            'name', 'logo', 'qrcode'
+            'name',
+            'logo',
+            'qrcode'
         ]) : [];
         $permission = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);
         $data['has_third_permission'] = in_array('wxmpplatform', $permission);

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/17
  * Time: 5:21 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -98,7 +99,8 @@ class SendOrderForm extends Model
             $this->sender->is_trigger_event = !$result;
         });
         \Yii::$app->trigger(HandlerRegister::EVENT_WEEKLY_BUY_SENT, new OrderSendEvent([
-            'order' => $order, 'week_number' => $this->week_number
+            'order' => $order,
+            'week_number' => $this->week_number
         ]));
 
         return $this->sender;

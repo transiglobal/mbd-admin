@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/29
  * Time: 13:35
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\prints;
@@ -58,7 +59,7 @@ class PrintOrder extends Model
             $printTypeList['reprint'] = 1;
 
             $orderSendTypeList = \yii\helpers\BaseJson::decode($item->order_send_type);
-            $map = ['express','offline', 'city', 'auto'];
+            $map = ['express', 'offline', 'city', 'auto'];
             $send_type = $map[$order->send_type];
 
             if (
@@ -143,7 +144,10 @@ class PrintOrder extends Model
     {
         $query = PrinterSetting::find()->where([
             'mch_id' => $order->mch_id,
-            'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'status' => 1])->with(['printer']);
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id,
+            'status' => 1
+        ])->with(['printer']);
         $print_id && $query->andWhere(['id' => $print_id]);
 
         // 自提订单小票打印根据 门店

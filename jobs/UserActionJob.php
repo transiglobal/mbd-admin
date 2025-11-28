@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/14
  * Time: 15:56
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\jobs;
@@ -29,7 +30,7 @@ class UserActionJob extends BaseJob implements JobInterface
     public function execute($queue)
     {
         try {
-//            $this->setRequest();
+            //            $this->setRequest();
             $form = new CoreActionLog();
             $form->mall_id = $this->mall_id;
             $form->user_id = $this->user_id;

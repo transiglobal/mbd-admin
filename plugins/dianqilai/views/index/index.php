@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/3
  * Time: 11:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -17,7 +18,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" v-loading="loading"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header">
             <span>客服回调链接</span>
         </div>
@@ -29,7 +30,7 @@
             <el-input id="url" v-model="url" :readonly="true" size="mini" style="max-width: 600px;"></el-input>
             <div style="margin-top: 24px">
                 <el-button size="mini" class="copy-btn" data-clipboard-action="copy" type="primary"
-                           data-clipboard-target="#url">复制链接
+                    data-clipboard-target="#url">复制链接
                 </el-button>
                 <el-button size="mini" @click="reset">重置链接</el-button>
             </div>
@@ -41,11 +42,11 @@
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({

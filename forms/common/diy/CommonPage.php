@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/24
  * Time: 9:16
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\diy;
@@ -279,7 +280,6 @@ class CommonPage extends Model
                                 if (isset($item['data']['customize']['key']) && $item['data']['customize']['key'] && !isset($permissionFlip[$item['data']['customize']['key']])) {
                                     $item['data']['customize']['opened'] = false;
                                 }
-
                             }
                             // 签到
                             if ($item['id'] == 'check-in') {
@@ -584,17 +584,17 @@ class CommonPage extends Model
                 }
                 unset($nav);
                 // 是设置首页的diy页面才添加裂变红包广告
-//                if ($page['is_home_page'] == 1) {
-//                    $modal = (new DiyModalForm())->getModal();
-//                    $page['navs'][0]['template']['data'][] = [
-//                        'id' => 'modal',
-//                        'data' => [
-//                            'opened' => true,
-//                            'times' => 1,
-//                            'list' => [$modal]
-//                        ]
-//                    ];
-//                }
+                //                if ($page['is_home_page'] == 1) {
+                //                    $modal = (new DiyModalForm())->getModal();
+                //                    $page['navs'][0]['template']['data'][] = [
+                //                        'id' => 'modal',
+                //                        'data' => [
+                //                            'opened' => true,
+                //                            'times' => 1,
+                //                            'list' => [$modal]
+                //                        ]
+                //                    ];
+                //                }
             } catch (\Exception $e) {
                 throw $e;
             }

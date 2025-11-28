@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/20
  * Time: 11:32
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -69,22 +70,22 @@
                     </div>
                     <label style="margin-bottom:0;padding:18px 10px;">批量设置</label>
                     <el-select v-model="selectLevel" slot="prepend" placeholder="请选择等级"
-                               v-if="attr_setting_type == 1">
+                        v-if="attr_setting_type == 1">
                         <el-option v-for="(item, index) in ruleForm.shareLevelList"
-                                   :value="index"
-                                   :key="item.id"
-                                   :label="item.name">{{item.name}}
+                            :value="index"
+                            :key="item.id"
+                            :label="item.name">{{item.name}}
                         </el-option>
                     </el-select>
                     <el-select v-model="selectData" slot="prepend" placeholder="请选择层级">
                         <el-option v-for="(item, index) in shareLevel" :value="item.value"
-                                   :key="item.id"
-                                   :label="item.label">{{item.label}}
+                            :key="item.id"
+                            :label="item.label">{{item.label}}
                         </el-option>
                     </el-select>
                     <el-input @keyup.enter.native="enter" type="number" style="width: 150px;"
-                              oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                              v-model="batchShareLevel">
+                        oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
+                        v-model="batchShareLevel">
                         <span slot="append">{{share_type == 1 ? '%' : '元'}}</span>
                     </el-input>
                     <el-button type="primary" size="small" @click="batchAttr">设置</el-button>
@@ -92,11 +93,11 @@
                 <!--普通分销佣金设置 -->
                 <template v-if="attr_setting_type == 0 || use_attr == 0">
                     <el-table ref="normal" :data="ruleForm.shareLevelList" border stripe
-                              @selection-change="handleSelectionChange">
+                        @selection-change="handleSelectionChange">
                         <el-table-column type="selection" width="55"></el-table-column>
                         <el-table-column width="100" label="等级名称" prop="name"></el-table-column>
                         <el-table-column :label="item.label" :prop="item.value" :property="item.value"
-                                         v-for="(item, index) in shareLevel" :key="index">
+                            v-for="(item, index) in shareLevel" :key="index">
                             <template slot-scope="scope">
                                 <el-input type="number" oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)" v-model="scope.row[scope.column.property]">
                                     <span slot="append">{{share_type == 1 ? '%' : '元'}}</span>
@@ -109,21 +110,21 @@
                     <!-- 详细分销佣金设置 -->
                     <template v-if="ruleForm.attr.length > 0">
                         <el-table ref="detail" :data="ruleForm.attr" border class="detail"
-                                  @selection-change="handleSelectionChange">
+                            @selection-change="handleSelectionChange">
                             <el-table-column type="selection" width="55"></el-table-column>
                             <el-table-column v-for="(item, index) in attrGroups" :key="item.id"
-                                             :label="item.attr_group_name"
-                                             :prop="'attr_list['+index+'].attr_name'">
+                                :label="item.attr_group_name"
+                                :prop="'attr_list['+index+'].attr_name'">
                             </el-table-column>
                             <el-table-column v-for="(item, index) in ruleForm.shareLevelList" :key="item.id"
-                                             :label="item.name" min-width="300px">
+                                :label="item.name" min-width="300px">
                                 <el-table-column :label="value.label" type="index" :index="index"
-                                                 :prop="value.value"
-                                                 v-for="(value, key) in shareLevel" :key="key" width="200">
+                                    :prop="value.value"
+                                    v-for="(value, key) in shareLevel" :key="key" width="200">
                                     <template slot-scope="scope">
                                         <el-input type="number"
-                                                  oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
-                                                  v-model="scope.row.shareLevelList[scope.column.index][scope.column.property]">
+                                            oninput="this.value = this.value.match(/^\d+(\.)?\d{0,2}/g)"
+                                            v-model="scope.row.shareLevelList[scope.column.index][scope.column.property]">
                                         </el-input>
                                     </template>
                                 </el-table-column>

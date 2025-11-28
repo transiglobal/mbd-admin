@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/16
  * Time: 17:05
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $baseUrl = Yii::$app->request->baseUrl;
 ?>
@@ -72,22 +73,22 @@ $baseUrl = Yii::$app->request->baseUrl;
         <div class="diy-component-preview">
             <div class="layout" :style="blockStyle(data.style)" @click="blockClick">
                 <div class="rubik" style="width: 100%;height: 100%;" @mousemove="blockMove"
-                     :style="active ? (isMove ? 'z-index: 12' : 'z-index: 10') : 'z-index: 16'"></div>
+                    :style="active ? (isMove ? 'z-index: 12' : 'z-index: 10') : 'z-index: 16'"></div>
                 <template v-for="(item, index) in cList">
                     <div class="rubik" flex="main:center cross:center"
-                         @click.stop="selectRubik(index)" :class="rubik == index ? 'active' : ''"
-                         :style="layoutRubik(index)">
+                        @click.stop="selectRubik(index)" :class="rubik == index ? 'active' : ''"
+                        :style="layoutRubik(index)">
                         <template v-if="data.style == 8">
                             <el-button class="delete" v-show="index == rubik && !isMove"
-                                       size="mini" type="danger" icon="el-icon-close" circle
-                                       @click.stop="deleteRubik(index)"></el-button>
+                                size="mini" type="danger" icon="el-icon-close" circle
+                                @click.stop="deleteRubik(index)"></el-button>
                         </template>
                         <span v-if="!data.list[index].pic_url">{{rubikSize(index)}}</span>
                         <img v-else :src="data.list[index].pic_url" style="width: 100%;visibility: hidden;">
                     </div>
                     <div class="rubik" :style="emptyStyle(index)" v-if="data.style == 8"></div>
                     <img v-if="data.list[index].pic_url && data.style == 0" :src="data.list[index].pic_url"
-                         style="width: 100%;visibility: hidden;display: block">
+                        style="width: 100%;visibility: hidden;display: block">
                 </template>
             </div>
         </div>
@@ -101,7 +102,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                         <el-form-item label="样式">
                             <div flex="dir:left" style="flex-wrap: wrap;">
                                 <div class="block" v-for="(item, index) in style_list"
-                                     @click="selectStyle(index)" :class="blockActive(index)">
+                                    @click="selectStyle(index)" :class="blockActive(index)">
                                     <div class="rubik-list">
                                         <img :src="item.icon" style="width: 150px;height: 72px;">
                                     </div>
@@ -140,30 +141,30 @@ $baseUrl = Yii::$app->request->baseUrl;
                                         <el-button size="mini">选择图片</el-button>
                                     </app-attachment>
                                     <app-gallery :multiple="false" width="100px" height="100px"
-                                                 :url="data.list[rubik].pic_url"></app-gallery>
+                                        :url="data.list[rubik].pic_url"></app-gallery>
                                 </el-form-item>
                                 <el-form-item label="选择链接">
                                     <app-pick-link title="选择链接" @selected="selectLink" :show-customer="false" :link="rubikLink()">
-<!--                                        <el-input size="small" v-model="rubikLink()" :disabled="true">-->
-<!--                                            <template slot="append">-->
-<!--                                                <el-button>选择链接</el-button>-->
-<!--                                            </template>-->
-<!--                                        </el-input>-->
+                                        <!--                                        <el-input size="small" v-model="rubikLink()" :disabled="true">-->
+                                        <!--                                            <template slot="append">-->
+                                        <!--                                                <el-button>选择链接</el-button>-->
+                                        <!--                                            </template>-->
+                                        <!--                                        </el-input>-->
                                     </app-pick-link>
                                 </el-form-item>
                             </el-card>
                         </template>
                         <el-form-item label="热区划分">
                             <app-hotspot :multiple="true" :pic-list="data.list" :hotspot-array="data.hotspot"
-                                         width="750px" :height="data.height === 'auto' ? data.height : data.height + 'px'" @confirm="selectHotspot"
-                                         :is-link="true">
+                                width="750px" :height="data.height === 'auto' ? data.height : data.height + 'px'" @confirm="selectHotspot"
+                                :is-link="true">
                                 <el-button size="mini">划分热区</el-button>
                             </app-hotspot>
                         </el-form-item>
                     </el-tab-pane>
-                <slot name="clickset">
+                    <slot name="clickset">
 
-                </slot>
+                    </slot>
                 </el-tabs>
             </el-form>
         </div>
@@ -192,32 +193,28 @@ $baseUrl = Yii::$app->request->baseUrl;
                 init: true,
                 activeName: 'first',
                 link: '',
-                img: '<?=$baseUrl?>/statics/img/mall/default_img.png',
+                img: '<?= $baseUrl ?>/statics/img/mall/default_img.png',
                 isMove: false,
                 zoom: 2, // 缩放倍数
-                style_list: [
-                    {
+                style_list: [{
                         name: '1张图',
                         height: 360,
                         w: 1,
                         h: 1,
-                        list: [
-                            {
-                                w: 1,
-                                h: 1,
-                                x: 0,
-                                y: 0,
-                            },
-                        ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-0.png',
+                        list: [{
+                            w: 1,
+                            h: 1,
+                            x: 0,
+                            y: 0,
+                        }, ],
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-0.png',
                     },
                     {
                         name: '2张图',
                         height: 360,
                         w: 25,
                         h: 12,
-                        list: [
-                            {
+                        list: [{
                                 w: 10,
                                 h: 12,
                                 x: 0,
@@ -230,15 +227,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 0,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-1.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-1.png',
                     },
                     {
                         name: '3张图',
                         height: 360,
                         w: 25,
                         h: 12,
-                        list: [
-                            {
+                        list: [{
                                 w: 10,
                                 h: 12,
                                 x: 0,
@@ -257,15 +253,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 6,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-2.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-2.png',
                     },
                     {
                         name: '4张图',
                         height: 360,
                         w: 50,
                         h: 24,
-                        list: [
-                            {
+                        list: [{
                                 w: 20,
                                 h: 24,
                                 x: 0,
@@ -290,15 +285,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 12,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-3.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-3.png',
                     },
                     {
                         name: '2张图平分',
                         height: 240,
                         w: 50,
                         h: 16,
-                        list: [
-                            {
+                        list: [{
                                 w: 25,
                                 h: 16,
                                 x: 0,
@@ -311,15 +305,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 0,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-4.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-4.png',
                     },
                     {
                         name: '3张图平分',
                         height: 240,
                         w: 75,
                         h: 24,
-                        list: [
-                            {
+                        list: [{
                                 w: 25,
                                 h: 24,
                                 x: 0,
@@ -338,15 +331,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 0,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-5.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-5.png',
                     },
                     {
                         name: '4张图左右平分',
                         height: 186,
                         w: 4,
                         h: 1,
-                        list: [
-                            {
+                        list: [{
                                 w: 1,
                                 h: 1,
                                 x: 0,
@@ -371,15 +363,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 0,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-6.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-6.png',
                     },
                     {
                         name: '4张图上下平分',
                         height: 372,
                         w: 250,
                         h: 124,
-                        list: [
-                            {
+                        list: [{
                                 w: 125,
                                 h: 62,
                                 x: 0,
@@ -404,15 +395,14 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 62,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-7.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-7.png',
                     },
                     {
                         name: '自定义魔方',
                         height: 372,
                         w: 375,
                         h: 186,
-                        list: [
-                            {},
+                        list: [{},
                             {
                                 w: 125,
                                 h: 93,
@@ -444,7 +434,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                                 y: 93,
                             },
                         ],
-                        icon: '<?=$baseUrl?>/statics/img/mall/diy/rubik-8.png',
+                        icon: '<?= $baseUrl ?>/statics/img/mall/diy/rubik-8.png',
                     },
                 ]
             };
@@ -785,7 +775,7 @@ $baseUrl = Yii::$app->request->baseUrl;
                 style.border = 'none';
                 return style;
             },
-            rubikLink () {
+            rubikLink() {
                 if (!this.data.list[this.rubik].link) {
                     Vue.set(this.data.list[this.rubik], 'link', {});
                 }

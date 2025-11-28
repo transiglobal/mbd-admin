@@ -1,28 +1,29 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/18
  * Time: 10:52 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-link-mch-goods">
     <div style="display: inline-block">
         <app-pick-link-demo title="商品选择" placeholder="根据商品ID、商品名称搜索"
-                            list-url="plugin/mch/mall/goods/index" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="plugin/mch/mall/goods/index" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
-                        ref="multipleTable"
-                        :data="slotProps.table.list"
-                        border
-                        max-height="400"
-                        style="width: 100%;margin-top: 20px"
-                        v-loading="slotProps.table.listLoading">
+                    ref="multipleTable"
+                    :data="slotProps.table.list"
+                    border
+                    max-height="400"
+                    style="width: 100%;margin-top: 20px"
+                    v-loading="slotProps.table.listLoading">
                     <el-table-column label="ID" prop="id">
                         <template slot-scope="scope">
                             <div flex="dir:left cross:center">
@@ -36,7 +37,7 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         <template slot-scope="scope">
                             <div flex="box:first">
                                 <app-image style="margin-right: 5px" width="25" height="25" mode="aspectFill"
-                                           :src="scope.row.store.cover_url"></app-image>
+                                    :src="scope.row.store.cover_url"></app-image>
                                 <div style="display: -webkit-box;height:25px;line-height: 25px;-webkit-box-orient: vertical;-webkit-line-clamp: 1;">{{scope.row.store.name}}</div>
                             </div>
                         </template>
@@ -51,8 +52,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                                     <div flex="dir:left" style="overflow:hidden;">
                                         <div style="position: absolute;width: 250px;height: 46px;overflow: hidden" flex="dir:left">
                                             <el-tooltip class="item"
-                                                        effect="dark"
-                                                        placement="top">
+                                                effect="dark"
+                                                placement="top">
                                                 <template slot="content">
                                                     <div style="width: 320px;" flex="cross:center">{{scope.row.goodsWarehouse.name}}</div>
                                                 </template>

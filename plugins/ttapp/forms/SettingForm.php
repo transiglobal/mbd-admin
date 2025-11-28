@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/14
@@ -31,7 +32,7 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['app_key', 'app_secret', 'mch_id', 'pay_app_id','pay_app_secret','alipay_app_id', 'alipay_private_key','alipay_public_key', 'salt', 'token', 'wechat_pay_cert_pem', 'wechat_pay_key_pem'], 'trim'],
+            [['app_key', 'app_secret', 'mch_id', 'pay_app_id', 'pay_app_secret', 'alipay_app_id', 'alipay_private_key', 'alipay_public_key', 'salt', 'token', 'wechat_pay_cert_pem', 'wechat_pay_key_pem'], 'trim'],
             [['app_key', 'app_secret', 'salt'], 'required'],
             ['alipay_public_key', function () {
                 $this->alipay_public_key = $this->addBeginAndEnd(

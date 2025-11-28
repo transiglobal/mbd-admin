@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/14
  * Time: 13:50
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\jobs;
@@ -58,7 +59,8 @@ class BargainOrderSubmitJob extends BaseJob implements JobInterface
             }
 
             $limit_data = \yii\helpers\BaseJson::decode($this->bargainGoods->limit_data);
-            if (!empty($limit_data)
+            if (
+                !empty($limit_data)
                 && $limit_data['limit_status']
                 && $limit_data['limit_i_status'] === 'cycle'
             ) {
@@ -102,9 +104,11 @@ class BargainOrderSubmitJob extends BaseJob implements JobInterface
 
             /* @var BargainOrder[] $bargainOrderSuccess */
             $bargainOrderSuccess = $common->getBargainOrderSuccess($this->bargainGoods->id, $this->user->id);
-            if ($goods->confine_count > 0
+            if (
+                $goods->confine_count > 0
                 && $bargainOrderSuccess
-                && count($bargainOrderSuccess) >= $goods->confine_count) {
+                && count($bargainOrderSuccess) >= $goods->confine_count
+            ) {
                 throw new Exception('已达砍价活动限制数量');
             }
             $statusData = (array)\Yii::$app->serializer->decode($this->bargainGoods->status_data);

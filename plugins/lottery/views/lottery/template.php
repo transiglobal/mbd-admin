@@ -1,16 +1,17 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/23
  * Time: 16:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <div id="app" v-cloak>
     <app-template url="plugin/lottery/mall/lottery/template" add-url="plugin/lottery/mall/lottery/template"
-                  submit-url="plugin/lottery/mall/lottery/template"></app-template>
+        submit-url="plugin/lottery/mall/lottery/template"></app-template>
 </div>
 <script>
     const app = new Vue({

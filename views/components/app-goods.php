@@ -5,8 +5,8 @@
  * User: 风哀伤
  * Date: 2019/3/6
  * Time: 11:02
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 Yii::$app->loadViewComponent('app-rich-text');
@@ -30,293 +30,293 @@ Yii::$app->loadViewComponent('goods-calendar');
 Yii::$app->loadViewComponent('diy-form/form-goods-edit');
 ?>
 <style>
-.mt-24 {
-    margin-bottom: 24px;
-}
+    .mt-24 {
+        margin-bottom: 24px;
+    }
 
-.app-goods .el-form-item__label {
-    padding: 0 20px 0 0;
-}
+    .app-goods .el-form-item__label {
+        padding: 0 20px 0 0;
+    }
 
-.app-goods .el-dialog__body h3 {
-    font-weight: normal;
-    color: #999999;
-}
+    .app-goods .el-dialog__body h3 {
+        font-weight: normal;
+        color: #999999;
+    }
 
-.app-goods .form-body {
-    padding: 10px 0 20px;
-    background-color: #fff;
-    margin-bottom: 30px;
-}
+    .app-goods .form-body {
+        padding: 10px 0 20px;
+        background-color: #fff;
+        margin-bottom: 30px;
+    }
 
-.app-goods .button-item {
-    padding: 9px 25px;
-    margin-bottom: 10px;
-}
+    .app-goods .button-item {
+        padding: 9px 25px;
+        margin-bottom: 10px;
+    }
 
-/* .app-goods .sortable-chosen {
+    /* .app-goods .sortable-chosen {
     border: 2px solid #3399ff;
 } */
 
-.del-btn {
-    position: absolute;
-    right: -8px;
-    top: -8px;
-    padding: 4px 4px;
-}
+    .del-btn {
+        position: absolute;
+        right: -8px;
+        top: -8px;
+        padding: 4px 4px;
+    }
 
-.app-goods .app-share {
-    padding-top: 12px;
-    border-top: 1px solid #e2e2e2;
-    margin-top: -20px;
-}
+    .app-goods .app-share {
+        padding-top: 12px;
+        border-top: 1px solid #e2e2e2;
+        margin-top: -20px;
+    }
 
-.app-goods .app-share .app-share-bg {
-    position: relative;
-    width: 310px;
-    height: 360px;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center
-}
+    .app-goods .app-share .app-share-bg {
+        position: relative;
+        width: 310px;
+        height: 360px;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center
+    }
 
-.app-guarantee-bg {
-    position: relative;
-    width: 280px;
-    height: 500px;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center
-}
+    .app-guarantee-bg {
+        position: relative;
+        width: 280px;
+        height: 500px;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center
+    }
 
-.app-goods .app-share .app-share-bg .title {
-    width: 160px;
-    height: 29px;
-    line-height: 1;
-    word-break: break-all;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-}
+    .app-goods .app-share .app-share-bg .title {
+        width: 160px;
+        height: 29px;
+        line-height: 1;
+        word-break: break-all;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
 
-.app-goods .app-share .app-share-bg .pic-image {
-    background-repeat: no-repeat;
-    background-position: 0 0;
-    background-size: cover;
-    width: 160px;
-    height: 130px;
-}
+    .app-goods .app-share .app-share-bg .pic-image {
+        background-repeat: no-repeat;
+        background-position: 0 0;
+        background-size: cover;
+        width: 160px;
+        height: 130px;
+    }
 
-.bottom-div {
-    border-top: 1px solid #E3E3E3;
-    position: fixed;
-    bottom: 0;
-    background-color: #ffffff;
-    z-index: 1001;
-    padding: 10px;
-    width: 80%;
-}
+    .bottom-div {
+        border-top: 1px solid #E3E3E3;
+        position: fixed;
+        bottom: 0;
+        background-color: #ffffff;
+        z-index: 1001;
+        padding: 10px;
+        width: 80%;
+    }
 
-.app-goods .add-image-btn {
-    width: 100px;
-    height: 100px;
-    color: #419EFB;
-    border: 1px solid #e2e2e2;
-    cursor: pointer;
-}
+    .app-goods .add-image-btn {
+        width: 100px;
+        height: 100px;
+        color: #419EFB;
+        border: 1px solid #e2e2e2;
+        cursor: pointer;
+    }
 
-.app-goods .pic-url-remark {
-    font-size: 13px;
-    color: #c9c9c9;
-    margin-bottom: 12px;
-}
+    .app-goods .pic-url-remark {
+        font-size: 13px;
+        color: #c9c9c9;
+        margin-bottom: 12px;
+    }
 
-.app-goods .customize-share-title {
-    margin-top: 10px;
-    width: 80px;
-    height: 80px;
-    position: relative;
-    cursor: move;
-}
+    .app-goods .customize-share-title {
+        margin-top: 10px;
+        width: 80px;
+        height: 80px;
+        position: relative;
+        cursor: move;
+    }
 
-.app-goods .share-title {
-    font-size: 16px;
-    color: #303133;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #e2e2e2;
-}
+    .app-goods .share-title {
+        font-size: 16px;
+        color: #303133;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #e2e2e2;
+    }
 
-.box-grow-0 {
-    /* flex 子元素固定宽度*/
-    min-width: 0;
-    -webkit-box-flex: 0;
-    -webkit-flex-grow: 0;
-    -ms-flex-positive: 0;
-    flex-grow: 0;
-    -webkit-flex-shrink: 0;
-    -ms-flex-negative: 0;
-    flex-shrink: 0;
-}
+    .box-grow-0 {
+        /* flex 子元素固定宽度*/
+        min-width: 0;
+        -webkit-box-flex: 0;
+        -webkit-flex-grow: 0;
+        -ms-flex-positive: 0;
+        flex-grow: 0;
+        -webkit-flex-shrink: 0;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+    }
 
-.app-goods-extra:before {
-    content: '*';
-    color: #F56C6C;
-    margin-right: 4px;
-}
+    .app-goods-extra:before {
+        content: '*';
+        color: #F56C6C;
+        margin-right: 4px;
+    }
 
-.goods-types {
-    width: 208px;
-    height: 74px;
-    cursor: pointer;
-    position: relative;
-    margin-right: 15px;
-}
+    .goods-types {
+        width: 208px;
+        height: 74px;
+        cursor: pointer;
+        position: relative;
+        margin-right: 15px;
+    }
 
-.goods-types.active {
-    position: absolute;
-}
+    .goods-types.active {
+        position: absolute;
+    }
 
-.red {
-    color: #F56C6C;
-    margin-left: 10px;
-}
+    .red {
+        color: #F56C6C;
+        margin-left: 10px;
+    }
 
-.title-input .el-input__inner {
-    padding: 0 65px 0 15px;
-}
+    .title-input .el-input__inner {
+        padding: 0 65px 0 15px;
+    }
 
-.title-input .el-textarea__inner {
-    padding: 5px 15px;
-}
+    .title-input .el-textarea__inner {
+        padding: 5px 15px;
+    }
 
-.title-input .el-textarea .el-textarea__inner {
-    resize: none;
-}
+    .title-input .el-textarea .el-textarea__inner {
+        resize: none;
+    }
 
-.pintuan-share .el-card .el-card__body {
-    padding: 0;
-}
+    .pintuan-share .el-card .el-card__body {
+        padding: 0;
+    }
 
-.pintuan-share .el-card {
-    box-shadow: none;
-    border: none;
-    margin-bottom: 20px;
-}
+    .pintuan-share .el-card {
+        box-shadow: none;
+        border: none;
+        margin-bottom: 20px;
+    }
 
-.pintuan-share .el-card__body {
-    padding: 0;
-}
+    .pintuan-share .el-card__body {
+        padding: 0;
+    }
 
-.member-level .member-item.el-form-item {
-    margin-bottom: 0;
-}
+    .member-level .member-item.el-form-item {
+        margin-bottom: 0;
+    }
 
-.app-goods .input-item-goods {
-    display: inline-block;
-    width: 250px;
-    margin: 0 0 20px;
-}
+    .app-goods .input-item-goods {
+        display: inline-block;
+        width: 250px;
+        margin: 0 0 20px;
+    }
 
-.app-goods .input-item-goods .el-input__inner {
-    border-right: 0;
-}
+    .app-goods .input-item-goods .el-input__inner {
+        border-right: 0;
+    }
 
-.app-goods .input-item-goods .el-input__inner:hover {
-    border: 1px solid #dcdfe6;
-    border-right: 0;
-    outline: 0;
-}
+    .app-goods .input-item-goods .el-input__inner:hover {
+        border: 1px solid #dcdfe6;
+        border-right: 0;
+        outline: 0;
+    }
 
-.app-goods .input-item-goods .el-input__inner:focus {
-    border: 1px solid #dcdfe6;
-    border-right: 0;
-    outline: 0;
-}
+    .app-goods .input-item-goods .el-input__inner:focus {
+        border: 1px solid #dcdfe6;
+        border-right: 0;
+        outline: 0;
+    }
 
-.app-goods .input-item-goods .el-input-group__append {
-    background-color: #fff;
-    border-left: 0;
-    width: 10%;
-    padding: 0;
-}
+    .app-goods .input-item-goods .el-input-group__append {
+        background-color: #fff;
+        border-left: 0;
+        width: 10%;
+        padding: 0;
+    }
 
-.app-goods .input-item-goods .el-input-group__append .el-button {
-    padding: 0;
-}
+    .app-goods .input-item-goods .el-input-group__append .el-button {
+        padding: 0;
+    }
 
-.app-goods .input-item-goods .el-input-group__append .el-button {
-    margin: 0;
-}
+    .app-goods .input-item-goods .el-input-group__append .el-button {
+        margin: 0;
+    }
 
-.app-goods .limit-buy .el-form-item__label {
-    text-align: left;
-}
+    .app-goods .limit-buy .el-form-item__label {
+        text-align: left;
+    }
 
-.app-goods .cishu {
-    width: 150%;
-}
+    .app-goods .cishu {
+        width: 150%;
+    }
 
-.app-goods .cishu .el-radio__input.is-checked+.el-radio__label {
-    color: #606266;
-}
+    .app-goods .cishu .el-radio__input.is-checked+.el-radio__label {
+        color: #606266;
+    }
 
-.app-goods .cishu .el-radio {
-    margin-right: 0;
-}
+    .app-goods .cishu .el-radio {
+        margin-right: 0;
+    }
 
-.app-goods .cishu>div {
-    margin-bottom: 15px;
-}
+    .app-goods .cishu>div {
+        margin-bottom: 15px;
+    }
 
-.app-goods .cishu>div:last-of-type {
-    margin-bottom: 0;
-}
+    .app-goods .cishu>div:last-of-type {
+        margin-bottom: 0;
+    }
 
-.app-goods .cishu .gudingyunfei .el-radio__label {
-    display: none;
-}
+    .app-goods .cishu .gudingyunfei .el-radio__label {
+        display: none;
+    }
 
-.app-goods .cishu .gudingyunfei .el-radio {
-    margin-right: 5px;
-}
+    .app-goods .cishu .gudingyunfei .el-radio {
+        margin-right: 5px;
+    }
 
-.app-goods .required-icon .el-form-item__label:before {
-    content: '*';
-    color: #F56C6C;
-    margin-right: 4px;
-}
+    .app-goods .required-icon .el-form-item__label:before {
+        content: '*';
+        color: #F56C6C;
+        margin-right: 4px;
+    }
 
-.app-goods .el-card__header {
-    background-color: #F9F9F9;
-}
+    .app-goods .el-card__header {
+        background-color: #F9F9F9;
+    }
 
-.app-goods-tabs--head.el-tabs.el-tabs--top {
-    background: #f3f3f3;
-}
+    .app-goods-tabs--head.el-tabs.el-tabs--top {
+        background: #f3f3f3;
+    }
 
-.app-goods-tabs--head .el-tabs__header.is-top {
-    background: white;
-    padding: 0 20px;
-}
+    .app-goods-tabs--head .el-tabs__header.is-top {
+        background: white;
+        padding: 0 20px;
+    }
 
-.app-goods-tabs--head>.el-tabs__content {
-    background: white;
-    padding: 20px 20px 0;
-}
+    .app-goods-tabs--head>.el-tabs__content {
+        background: white;
+        padding: 20px 20px 0;
+    }
 
-.form-goods-icon {
-    background: url('statics/img/mall/form-goods/load.gif') no-repeat;
-    font-size: 107px;
-    background-size: cover;
-}
+    .form-goods-icon {
+        background: url('statics/img/mall/form-goods/load.gif') no-repeat;
+        font-size: 107px;
+        background-size: cover;
+    }
 
-.form-goods-icon:before {
-    content: "替";
-    color: rgba(0, 0, 0, 0);
-    font-size: 141px;
-}
+    .form-goods-icon:before {
+        content: "替";
+        color: rgba(0, 0, 0, 0);
+        font-size: 141px;
+    }
 </style>
 <template id="app-goods">
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;" class="app-goods"
@@ -1835,1633 +1835,1633 @@ Yii::$app->loadViewComponent('diy-form/form-goods-edit');
 </script>
 
 <script>
-Vue.component('app-goods', {
-    template: '#app-goods',
-    props: {
-        otherAttrData: {
-            type: Array,
-            default: function() {
-                return [];
+    Vue.component('app-goods', {
+        template: '#app-goods',
+        props: {
+            otherAttrData: {
+                type: Array,
+                default: function() {
+                    return [];
+                },
             },
-        },
-        no_price: {
-            type: Number,
-            default: 1
-        },
-        sign_cn: '',
-
-        // 基本信息
-        is_basic: {
-            type: Number,
-            default: 1
-        },
-        // 商品设置
-        is_info: {
-            type: Number,
-            default: 0
-        },
-        // 是否可自定义规格
-        is_attr: {
-            type: Number,
-            default: 1
-        },
-        // 购买设置
-        is_goods: {
-            type: Number,
-            default: 1
-        },
-
-        // 显示设置
-        is_show: {
-            type: Number,
-            default: 1
-        },
-
-        // 商品详情
-        is_detail: {
-            type: Number,
-            default: 0
-        },
-
-        // 分销价设置
-        is_share: {
-            type: Number,
-            default: 1
-        },
-
-
-        //todo 积分商城 规格必填项(有更好解决方案？)
-        extra_attr_require: {
-            type: Array,
-            default: function() {
-                return [];
+            no_price: {
+                type: Number,
+                default: 1
             },
-        },
-        // 售价栏的label文字显示
-        price_label: {
-            type: String,
-            default: '售价'
-        },
+            sign_cn: '',
 
-        //todo 仅显示售价（抽奖） 秒杀3显示
-        is_price: {
-            type: Number,
-            default: 0
-        },
+            // 基本信息
+            is_basic: {
+                type: Number,
+                default: 1
+            },
+            // 商品设置
+            is_info: {
+                type: Number,
+                default: 0
+            },
+            // 是否可自定义规格
+            is_attr: {
+                type: Number,
+                default: 1
+            },
+            // 购买设置
+            is_goods: {
+                type: Number,
+                default: 1
+            },
 
-        // 请求数据地址
-        url: {
-            type: String,
-            default: 'mall/goods/edit'
-        },
-        // 请求数据地址
-        get_goods_url: {
-            type: String,
-            default: 'mall/goods/edit'
-        },
-        // 保存之后返回地址
-        referrer: {
-            default: 'mall/goods/index'
-        },
-        is_mch: {
-            type: Number,
-            default: 0
-        },
-        is_forehead_integral: {
-            type: Number,
-            default: 1
-        },
+            // 显示设置
+            is_show: {
+                type: Number,
+                default: 1
+            },
 
-        is_copy_id: {
-            type: Number,
-            default: 1
-        },
+            // 商品详情
+            is_detail: {
+                type: Number,
+                default: 0
+            },
 
-        // 商品原价
-        is_original_price: {
-            type: Number,
-            default: 0
-        },
-        is_name: {
-            type: Number,
-            default: 1
-        },
-        mch_id: {
-            type: Number,
-            default: 0
-        },
-        // 页面上数据
-        form: {
-            type: Object,
-        },
-        // 数据验证方式
-        rule: Object,
-        status_change_text: {
-            type: String,
-            default: '',
-        },
-        // 是否使用表单
-        is_form: {
-            type: Number,
-            default: 1
-        },
-        sign: String,
-        position: String,
-        is_save_btn: {
-            type: Number,
-            default: 1
-        },
-        previewInfo: {
-            type: Object,
-            default: function() {
-                return {
-                    is_head: true,
-                    is_cart: true,
-                    is_mch: this.is_mch == 1
+            // 分销价设置
+            is_share: {
+                type: Number,
+                default: 1
+            },
+
+
+            //todo 积分商城 规格必填项(有更好解决方案？)
+            extra_attr_require: {
+                type: Array,
+                default: function() {
+                    return [];
+                },
+            },
+            // 售价栏的label文字显示
+            price_label: {
+                type: String,
+                default: '售价'
+            },
+
+            //todo 仅显示售价（抽奖） 秒杀3显示
+            is_price: {
+                type: Number,
+                default: 0
+            },
+
+            // 请求数据地址
+            url: {
+                type: String,
+                default: 'mall/goods/edit'
+            },
+            // 请求数据地址
+            get_goods_url: {
+                type: String,
+                default: 'mall/goods/edit'
+            },
+            // 保存之后返回地址
+            referrer: {
+                default: 'mall/goods/index'
+            },
+            is_mch: {
+                type: Number,
+                default: 0
+            },
+            is_forehead_integral: {
+                type: Number,
+                default: 1
+            },
+
+            is_copy_id: {
+                type: Number,
+                default: 1
+            },
+
+            // 商品原价
+            is_original_price: {
+                type: Number,
+                default: 0
+            },
+            is_name: {
+                type: Number,
+                default: 1
+            },
+            mch_id: {
+                type: Number,
+                default: 0
+            },
+            // 页面上数据
+            form: {
+                type: Object,
+            },
+            // 数据验证方式
+            rule: Object,
+            status_change_text: {
+                type: String,
+                default: '',
+            },
+            // 是否使用表单
+            is_form: {
+                type: Number,
+                default: 1
+            },
+            sign: String,
+            position: String,
+            is_save_btn: {
+                type: Number,
+                default: 1
+            },
+            previewInfo: {
+                type: Object,
+                default: function() {
+                    return {
+                        is_head: true,
+                        is_cart: true,
+                        is_mch: this.is_mch == 1
+                    }
                 }
+            },
+            // 是否是编辑状态
+            is_edit: {
+                type: Number,
+                default: 0
+            },
+
+            // 已出售量显示
+            is_virtual_sales: {
+                type: Number,
+                default: 1
+            },
+
+            // 购买设置
+            is_purchase_settings: {
+                type: Number,
+                default: 1
+            },
+
+            // 价格库存
+            is_price_inventory: {
+                type: Number,
+                default: 1
+            },
+
+            // 营销设置
+            is_marketing: {
+                type: Number,
+                default: 1
+            },
+
+            // 显示设置
+            is_display_setting: {
+                type: Number,
+                default: 1
+            },
+
+            // 会员设置
+            is_member: {
+                type: Number,
+                default: 1
+            },
+
+            // 分享设置
+            is_sharing_setting: {
+                type: Number,
+                default: 1
+            },
+
+            // 商品视频
+            is_video_url: {
+                type: Number,
+                default: 1
+            },
+
+            // 选择分类
+            is_cats: {
+                type: Number,
+                default: 1
+            },
+
+            // 商品设置
+            is_product_setting: {
+                type: Number,
+                default: 1
+            },
+
+            // 商品轮播图
+            is_pic_url: {
+                type: Number,
+                default: 1
+            },
+
+            // 上架状态
+            is_shelves_status: {
+                type: Number,
+                default: 1
+            },
+
+            // 商品信息获取
+            is_product_info: {
+                type: Number,
+                default: 1
+            },
+            is_e_card: {
+                type: Number,
+                default: 0
+            },
+
+            is_shipping: {
+                type: Number,
+                default: 1
+            },
+
+            is_shipping_rules: {
+                type: Number,
+                default: 1
+            },
+            is_area_limit: {
+                type: Number,
+                default: 1,
+            },
+            library_id: {
+                type: String
+            },
+            has_goods_param: {
+                type: Boolean,
+                default: true,
+            },
+            // 是否支持起售
+            is_min_number: {
+                type: Boolean,
+                default: true,
+            },
+            // 是否支持限购
+            is_limit_buy: {
+                type: Boolean,
+                default: true
             }
         },
-        // 是否是编辑状态
-        is_edit: {
-            type: Number,
-            default: 0
+        provide() {
+            return {
+                appGoods: this,
+            };
         },
-
-        // 已出售量显示
-        is_virtual_sales: {
-            type: Number,
-            default: 1
-        },
-
-        // 购买设置
-        is_purchase_settings: {
-            type: Number,
-            default: 1
-        },
-
-        // 价格库存
-        is_price_inventory: {
-            type: Number,
-            default: 1
-        },
-
-        // 营销设置
-        is_marketing: {
-            type: Number,
-            default: 1
-        },
-
-        // 显示设置
-        is_display_setting: {
-            type: Number,
-            default: 1
-        },
-
-        // 会员设置
-        is_member: {
-            type: Number,
-            default: 1
-        },
-
-        // 分享设置
-        is_sharing_setting: {
-            type: Number,
-            default: 1
-        },
-
-        // 商品视频
-        is_video_url: {
-            type: Number,
-            default: 1
-        },
-
-        // 选择分类
-        is_cats: {
-            type: Number,
-            default: 1
-        },
-
-        // 商品设置
-        is_product_setting: {
-            type: Number,
-            default: 1
-        },
-
-        // 商品轮播图
-        is_pic_url: {
-            type: Number,
-            default: 1
-        },
-
-        // 上架状态
-        is_shelves_status: {
-            type: Number,
-            default: 1
-        },
-
-        // 商品信息获取
-        is_product_info: {
-            type: Number,
-            default: 1
-        },
-        is_e_card: {
-            type: Number,
-            default: 0
-        },
-
-        is_shipping: {
-            type: Number,
-            default: 1
-        },
-
-        is_shipping_rules: {
-            type: Number,
-            default: 1
-        },
-        is_area_limit: {
-            type: Number,
-            default: 1,
-        },
-        library_id: {
-            type: String
-        },
-        has_goods_param: {
-            type: Boolean,
-            default: true,
-        },
-        // 是否支持起售
-        is_min_number: {
-            type: Boolean,
-            default: true,
-        },
-        // 是否支持限购
-        is_limit_buy: {
-            type: Boolean,
-            default: true
-        }
-    },
-    provide() {
-        return {
-            appGoods: this,
-        };
-    },
-    data() {
-        let ruleForm = {
-            //////日历
-            is_alone: 1,
-            place_unit: '天',
-            has_kuatian: 0,
-            day_max: 5,
-            is_day: 0,
-            is_today: 'none',
-            after_day: '',
-            form_mode_type: 'calendar',
-            calendar_start: '',
-            calendar_end: '',
-            //////日历
-            bar_code: '',
-            attr: [],
-            cats: [],
-            mchCats: [], //多商户系统分类
-            cards: [],
-            services: [],
-            pic_url: [],
-            use_attr: 0,
-            goods_num: 0,
-            status: 0,
-            unit: '件',
-            virtual_sales: 0,
-            cover_pic: '',
-            sort: 100,
-            accumulative: 0,
-            confine_count: -1,
-            confine_order_count: -1,
-            forehead: 0,
-            forehead_integral: 0,
-            forehead_integral_type: 1,
-            freight_id: 0,
-            freight: null,
-            give_integral: 0,
-            give_integral_type: 1,
-            is_share: 1,
-            individual_share: 0,
-            is_level: 1,
-            is_level_alone: 0,
-            pieces: 0,
-            share_type: 0,
-            attr_setting_type: 0,
-            video_url: '',
-            is_quick_shop: 0,
-            is_sell_well: 0,
-            is_negotiable: 0,
-            name: '',
-            subtitle: '',
-            keyword: '',
-            price: '0',
-            original_price: '0',
-            cost_price: 0,
-            detail: '',
-            extra: '',
-            app_share_title: '', //自定义分享标题,
-            app_share_pic: '', //自定义分享图片
-            is_default_services: 1,
-            member_price: {},
-            goods_no: '',
-            goods_weight: '',
-            select_attr_groups: [], // 已选择的规格
-            goodsWarehouse_attrGroups: [], // 商品库商品所有的规格
-            share_level_type: 0,
-            shareLevelList: [],
-            form: null,
-            shipping: null,
-            shipping_id: 0,
-            is_shipping: 1,
-            form_id: 0,
-            attr_default_name: '',
-            is_area_limit: 0,
-            area_limit: [{
-                list: []
-            }],
-            type: 'goods',
-            plugin_data: {
-                ecard: {
-                    ecard_id: 0,
-                    ecard_name: ''
-                }
-            },
-            min_price: '',
-            coupons: [],
-            give_balance_type: 1,
-            give_balance: 0,
-            guarantee_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-pic.png",
-            guarantee_title: '保障',
-            param_name: '',
-            param_content: [],
-            min_number: 1,
-            limit_buy_status: 1,
-            limit_buy_type: 'day',
-            limit_buy_value: -1,
-            limit_buy_order: -1,
-            is_setting_show_and_buy_auth: 0,
-            show_goods_auth: '-1',
-            buy_goods_auth: '-1',
-            is_setting_send_type: 0,
-            send_type: [],
-            is_time: 0,
-            sell_time: [],
-            customization_status: 0,
-        };
-        let max = 9999;
-        let rules = {
-            cats: [{
-                required: true,
-                type: 'array',
-                validator: (rule, value, callback) => {
-                    if (this.ruleForm.cats instanceof Array && this.ruleForm.cats.length > 0) {
-                        callback();
+        data() {
+            let ruleForm = {
+                //////日历
+                is_alone: 1,
+                place_unit: '天',
+                has_kuatian: 0,
+                day_max: 5,
+                is_day: 0,
+                is_today: 'none',
+                after_day: '',
+                form_mode_type: 'calendar',
+                calendar_start: '',
+                calendar_end: '',
+                //////日历
+                bar_code: '',
+                attr: [],
+                cats: [],
+                mchCats: [], //多商户系统分类
+                cards: [],
+                services: [],
+                pic_url: [],
+                use_attr: 0,
+                goods_num: 0,
+                status: 0,
+                unit: '件',
+                virtual_sales: 0,
+                cover_pic: '',
+                sort: 100,
+                accumulative: 0,
+                confine_count: -1,
+                confine_order_count: -1,
+                forehead: 0,
+                forehead_integral: 0,
+                forehead_integral_type: 1,
+                freight_id: 0,
+                freight: null,
+                give_integral: 0,
+                give_integral_type: 1,
+                is_share: 1,
+                individual_share: 0,
+                is_level: 1,
+                is_level_alone: 0,
+                pieces: 0,
+                share_type: 0,
+                attr_setting_type: 0,
+                video_url: '',
+                is_quick_shop: 0,
+                is_sell_well: 0,
+                is_negotiable: 0,
+                name: '',
+                subtitle: '',
+                keyword: '',
+                price: '0',
+                original_price: '0',
+                cost_price: 0,
+                detail: '',
+                extra: '',
+                app_share_title: '', //自定义分享标题,
+                app_share_pic: '', //自定义分享图片
+                is_default_services: 1,
+                member_price: {},
+                goods_no: '',
+                goods_weight: '',
+                select_attr_groups: [], // 已选择的规格
+                goodsWarehouse_attrGroups: [], // 商品库商品所有的规格
+                share_level_type: 0,
+                shareLevelList: [],
+                form: null,
+                shipping: null,
+                shipping_id: 0,
+                is_shipping: 1,
+                form_id: 0,
+                attr_default_name: '',
+                is_area_limit: 0,
+                area_limit: [{
+                    list: []
+                }],
+                type: 'goods',
+                plugin_data: {
+                    ecard: {
+                        ecard_id: 0,
+                        ecard_name: ''
                     }
-                    callback('请选择分类');
-                }
-            }],
-            mchCats: [{
-                required: true,
-                type: 'array',
-                validator: (rule, value, callback) => {
-                    if (this.ruleForm.mchCats instanceof Array && this.ruleForm.mchCats.length >
-                        0) {
-                        callback();
-                    }
-                    callback('请选择系统分类');
-                }
-            }],
-            name: [{
-                required: true,
-                message: '请输入商品名称',
-                trigger: 'change'
-            }, ],
-            price: [{
-                required: true,
-                message: '请输入商品价格',
-                trigger: 'change'
-            }],
-            original_price: [{
-                message: '请输入商品原价',
-                trigger: 'change'
-            }],
-            cost_price: [{
-                required: false,
-                message: '请输入商品成本价',
-                trigger: 'change'
-            }],
-            unit: [{
+                },
+                min_price: '',
+                coupons: [],
+                give_balance_type: 1,
+                give_balance: 0,
+                guarantee_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-pic.png",
+                guarantee_title: '保障',
+                param_name: '',
+                param_content: [],
+                min_number: 1,
+                limit_buy_status: 1,
+                limit_buy_type: 'day',
+                limit_buy_value: -1,
+                limit_buy_order: -1,
+                is_setting_show_and_buy_auth: 0,
+                show_goods_auth: '-1',
+                buy_goods_auth: '-1',
+                is_setting_send_type: 0,
+                send_type: [],
+                is_time: 0,
+                sell_time: [],
+                customization_status: 0,
+            };
+            let max = 9999;
+            let rules = {
+                cats: [{
                     required: true,
-                    message: '请输入商品单位',
+                    type: 'array',
+                    validator: (rule, value, callback) => {
+                        if (this.ruleForm.cats instanceof Array && this.ruleForm.cats.length > 0) {
+                            callback();
+                        }
+                        callback('请选择分类');
+                    }
+                }],
+                mchCats: [{
+                    required: true,
+                    type: 'array',
+                    validator: (rule, value, callback) => {
+                        if (this.ruleForm.mchCats instanceof Array && this.ruleForm.mchCats.length >
+                            0) {
+                            callback();
+                        }
+                        callback('请选择系统分类');
+                    }
+                }],
+                name: [{
+                    required: true,
+                    message: '请输入商品名称',
                     trigger: 'change'
-                },
-                {
-                    max: 5,
-                    message: '最大为5个字符',
+                }, ],
+                price: [{
+                    required: true,
+                    message: '请输入商品价格',
                     trigger: 'change'
-                }
-            ],
-            goods_num: [
-                // {required: true, message: '请输入商品总库存', trigger: ['change', 'blur']}
-            ],
-            is_setting_show_and_buy_auth: [{
-                required: true,
-                type: 'integer',
-                message: '请选择是否开启',
-                trigger: 'blur'
-            }],
-            is_area_limit: [{
-                required: true,
-                type: 'integer',
-                message: '请选择是否开启',
-                trigger: 'blur'
-            }],
-            area_limit: [{
-                required: true,
-                type: 'array',
-                validator: (rule, value, callback) => {
-                    if (value instanceof Array && value[0]['list'].length === 0) {
-                        callback('允许购买区域不能为空');
+                }],
+                original_price: [{
+                    message: '请输入商品原价',
+                    trigger: 'change'
+                }],
+                cost_price: [{
+                    required: false,
+                    message: '请输入商品成本价',
+                    trigger: 'change'
+                }],
+                unit: [{
+                        required: true,
+                        message: '请输入商品单位',
+                        trigger: 'change'
+                    },
+                    {
+                        max: 5,
+                        message: '最大为5个字符',
+                        trigger: 'change'
                     }
-                    callback();
-                }
-            }],
-            pic_url: [{
-                required: true,
-                message: '请上传商品轮播图',
-                trigger: 'change'
-            }],
-            min_number: [{
-                type: 'integer',
-                validator: (rule, value, callback) => {
-                    if (value < 1) {
-                        callback('最少起售数量为1');
+                ],
+                goods_num: [
+                    // {required: true, message: '请输入商品总库存', trigger: ['change', 'blur']}
+                ],
+                is_setting_show_and_buy_auth: [{
+                    required: true,
+                    type: 'integer',
+                    message: '请选择是否开启',
+                    trigger: 'blur'
+                }],
+                is_area_limit: [{
+                    required: true,
+                    type: 'integer',
+                    message: '请选择是否开启',
+                    trigger: 'blur'
+                }],
+                area_limit: [{
+                    required: true,
+                    type: 'array',
+                    validator: (rule, value, callback) => {
+                        if (value instanceof Array && value[0]['list'].length === 0) {
+                            callback('允许购买区域不能为空');
+                        }
+                        callback();
                     }
-                    if (value > max) {
-                        callback('最大起售数量为' + max);
+                }],
+                pic_url: [{
+                    required: true,
+                    message: '请上传商品轮播图',
+                    trigger: 'change'
+                }],
+                min_number: [{
+                    type: 'integer',
+                    validator: (rule, value, callback) => {
+                        if (value < 1) {
+                            callback('最少起售数量为1');
+                        }
+                        if (value > max) {
+                            callback('最大起售数量为' + max);
+                        }
+                        callback();
+                    },
+                    trigger: 'change'
+                }],
+                confine_count: [{
+                    type: 'integer',
+                    validator: (rule, value, callback) => {
+                        if (value > -1 && value < 1) {
+                            callback('终身限购数量最少为1');
+                        }
+                        if (value > max) {
+                            callback('终身限购数量最大为' + max);
+                        }
+                        callback();
+                    },
+                    trigger: 'change'
+                }],
+                limit_buy_value: [{
+                    type: 'integer',
+                    validator: (rule, value, callback) => {
+                        if (value > -1 && value < 1) {
+                            callback('按周期限购数量最少为1');
+                        }
+                        if (value > max) {
+                            callback('按周期限购数量最大为' + max);
+                        }
+                        callback();
+                    },
+                    trigger: 'change'
+                }],
+                limit_buy_order: [{
+                    type: 'integer',
+                    validator: (rule, value, callback) => {
+                        if (value > -1 && value < 1) {
+                            callback('按订单限购数量最少为1');
+                        }
+                        if (value > max) {
+                            callback('按订单限购数量最大为' + max);
+                        }
+                        callback();
+                    },
+                    trigger: 'change'
+                }],
+            };
+            return {
+                pickerStartAuditYear: {
+                    disabledDate: time => {
+                        if (this.ruleForm.calendar_end) {
+                            let t = new Date(this.ruleForm.calendar_end);
+                            let n = new Date(time);
+                            return n.getTime() > t.getTime() || n.getTime() + 86400000 * 90 < t.getTime()
+                        } else {
+                            return false;
+                        }
                     }
-                    callback();
                 },
-                trigger: 'change'
-            }],
-            confine_count: [{
-                type: 'integer',
-                validator: (rule, value, callback) => {
-                    if (value > -1 && value < 1) {
-                        callback('终身限购数量最少为1');
+                pickerEndAuditYear: {
+                    disabledDate: time => {
+                        if (this.ruleForm.calendar_start) {
+                            let t = new Date(this.ruleForm.calendar_start);
+                            let n = new Date(time);
+                            return n.getTime() < t.getTime() || n.getTime() - 86400000 * 90 > t.getTime()
+                        } else {
+                            return false;
+                        }
                     }
-                    if (value > max) {
-                        callback('终身限购数量最大为' + max);
-                    }
-                    callback();
                 },
-                trigger: 'change'
-            }],
-            limit_buy_value: [{
-                type: 'integer',
-                validator: (rule, value, callback) => {
-                    if (value > -1 && value < 1) {
-                        callback('按周期限购数量最少为1');
-                    }
-                    if (value > max) {
-                        callback('按周期限购数量最大为' + max);
-                    }
-                    callback();
+                day_max_max: 99999999,
+                search: {
+                    ssYF: '', //运费搜索
                 },
-                trigger: 'change'
-            }],
-            limit_buy_order: [{
-                type: 'integer',
-                validator: (rule, value, callback) => {
-                    if (value > -1 && value < 1) {
-                        callback('按订单限购数量最少为1');
-                    }
-                    if (value > max) {
-                        callback('按订单限购数量最大为' + max);
-                    }
-                    callback();
-                },
-                trigger: 'change'
-            }],
-        };
-        return {
-            pickerStartAuditYear: {
-                disabledDate: time => {
-                    if (this.ruleForm.calendar_end) {
-                        let t = new Date(this.ruleForm.calendar_end);
-                        let n = new Date(time);
-                        return n.getTime() > t.getTime() || n.getTime() + 86400000 * 90 < t.getTime()
-                    } else {
-                        return false;
-                    }
-                }
-            },
-            pickerEndAuditYear: {
-                disabledDate: time => {
-                    if (this.ruleForm.calendar_start) {
-                        let t = new Date(this.ruleForm.calendar_start);
-                        let n = new Date(time);
-                        return n.getTime() < t.getTime() || n.getTime() - 86400000 * 90 > t.getTime()
-                    } else {
-                        return false;
-                    }
-                }
-            },
-            day_max_max: 99999999,
-            search: {
-                ssYF: '', //运费搜索
-            },
-            keyword: '',
-            cardLoading: true,
-            btnLoading: false,
-            dialogLoading: false,
-            activeName: 'first',
-            ruleForm: ruleForm,
-            // 分销层级
-            shareLevel: [],
-            // 会员等级
-            memberLevel: [],
-            rules: rules,
-            options: [], // 商品分类列表
-            mchOptions: [], //多商户商品编辑时使用
-            newOptions: [],
-            cats: [], //用于前端已选的分类展示
-            mchCats: [], //用于前端已选的分类展示 多商户
-            cards: [], // 优惠券
-            attrGroups: [], //规格组
+                keyword: '',
+                cardLoading: true,
+                btnLoading: false,
+                dialogLoading: false,
+                activeName: 'first',
+                ruleForm: ruleForm,
+                // 分销层级
+                shareLevel: [],
+                // 会员等级
+                memberLevel: [],
+                rules: rules,
+                options: [], // 商品分类列表
+                mchOptions: [], //多商户商品编辑时使用
+                newOptions: [],
+                cats: [], //用于前端已选的分类展示
+                mchCats: [], //用于前端已选的分类展示 多商户
+                cards: [], // 优惠券
+                attrGroups: [], //规格组
 
-            attrGroupName: '',
-            attrName: [],
-            // 批量设置
-            batch: {},
-            dialogVisible: false, //分类选择弹框
-            mchDialogVisible: false,
-            is_vip_card_goods: 0,
-            is_svip: false,
-            goods_warehouse: {},
-            copyUrl: '',
-            copyLoading: false,
-            defaultServiceChecked: true,
-            service: {
-                dialog: false,
-                list: [],
-                services: [], // 商品服务列表
-                loading: false
-            },
-            freight: {
-                dialog: false,
-                list: [],
-                checked: {},
-                loading: false
-            },
-            copyId: '',
-            app_share: {
-                dialog: false,
-                type: '',
-                bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share.png",
-                name_bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share-name.png",
-                pic_bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share-pic.png",
-            },
-            guarantee: {
-                dialog: false,
-                type: '',
-                goods_pic_example: "<?= \Yii::$app->request->hostInfo .
+                attrGroupName: '',
+                attrName: [],
+                // 批量设置
+                batch: {},
+                dialogVisible: false, //分类选择弹框
+                mchDialogVisible: false,
+                is_vip_card_goods: 0,
+                is_svip: false,
+                goods_warehouse: {},
+                copyUrl: '',
+                copyLoading: false,
+                defaultServiceChecked: true,
+                service: {
+                    dialog: false,
+                    list: [],
+                    services: [], // 商品服务列表
+                    loading: false
+                },
+                freight: {
+                    dialog: false,
+                    list: [],
+                    checked: {},
+                    loading: false
+                },
+                copyId: '',
+                app_share: {
+                    dialog: false,
+                    type: '',
+                    bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share.png",
+                    name_bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share-name.png",
+                    pic_bg: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/app-share-pic.png",
+                },
+                guarantee: {
+                    dialog: false,
+                    type: '',
+                    goods_pic_example: "<?= \Yii::$app->request->hostInfo .
                                             \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-pic-example.png",
-                goods_title_example: "<?= \Yii::$app->request->hostInfo .
+                    goods_title_example: "<?= \Yii::$app->request->hostInfo .
                                                 \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-title-example.png",
-                goods_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-pic.png",
-            },
-            is_show_share: 1,
-            video_type: 1,
-            cardDialogVisible: false,
-            is_ecard: 0,
-            ecard_url: '',
-            eCardList: [],
-            eCardLoading: false,
-            select_attr_groups: '',
-            pintuan_list: [],
-            user_attr: 0,
-            // 是否支持浏览购买权限设置
-            is_show_and_buy_auth: false,
-            // 是否支持单商品设置发货方式
-            is_setting_send_type: false,
-            // 发货方式
-            send_type_desc: [],
-            // 是否支持设置销售时间
-            is_time: false,
-            rangdDays: [],
-            map: new Map(),
-            attrData: null,
-        }
-    },
-    created() {
-        let that = this;
-        if (getQuery('id')) {
-            that.getDetail(getQuery('id'));
-        }
-        if (that.position) {
-            setTimeout(() => {
-                document.getElementById(that.position).scrollIntoView(true);
-            })
-        }
-        if (that.is_share == 1) {
-            that.getPermissions();
-        } else {
-            that.is_show_share = 0
-        }
-        that.getPluginCon();
-        this.getMembers();
-        this.getSendType();
-    },
-    watch: {
-        'ruleForm.detail': function(newVal, oldVal) {
-            this.cForm.detail = newVal
+                    goods_pic: "<?= \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl ?>/statics/img/mall/goods/guarantee/goods-pic.png",
+                },
+                is_show_share: 1,
+                video_type: 1,
+                cardDialogVisible: false,
+                is_ecard: 0,
+                ecard_url: '',
+                eCardList: [],
+                eCardLoading: false,
+                select_attr_groups: '',
+                pintuan_list: [],
+                user_attr: 0,
+                // 是否支持浏览购买权限设置
+                is_show_and_buy_auth: false,
+                // 是否支持单商品设置发货方式
+                is_setting_send_type: false,
+                // 发货方式
+                send_type_desc: [],
+                // 是否支持设置销售时间
+                is_time: false,
+                rangdDays: [],
+                map: new Map(),
+                attrData: null,
+            }
         },
-        'attrGroups': {
-            handler(newVal, oldVal) {
-                if (!this.cardLoading) {
-                    if (this.ruleForm.individual_share == 1) {
-                        this.ruleForm.individual_share = 0;
+        created() {
+            let that = this;
+            if (getQuery('id')) {
+                that.getDetail(getQuery('id'));
+            }
+            if (that.position) {
+                setTimeout(() => {
+                    document.getElementById(that.position).scrollIntoView(true);
+                })
+            }
+            if (that.is_share == 1) {
+                that.getPermissions();
+            } else {
+                that.is_show_share = 0
+            }
+            that.getPluginCon();
+            this.getMembers();
+            this.getSendType();
+        },
+        watch: {
+            'ruleForm.detail': function(newVal, oldVal) {
+                this.cForm.detail = newVal
+            },
+            'attrGroups': {
+                handler(newVal, oldVal) {
+                    if (!this.cardLoading) {
+                        if (this.ruleForm.individual_share == 1) {
+                            this.ruleForm.individual_share = 0;
+                        }
                     }
+                    this.ruleForm.use_attr = newVal.length === 0 ? 0 : 1;
                 }
-                this.ruleForm.use_attr = newVal.length === 0 ? 0 : 1;
-            }
-        },
-        'ruleForm.is_level': function(newVal, oldVal) {
-            if (newVal === 0) {
-                this.ruleForm.is_level_alone = 0;
-            }
-        },
-        pintuan_list: {
-            handler: function(newVal) {
-                this.ruleForm.group_list = newVal.group_list;
             },
-            deep: true,
-            immediate: true
-        },
-        'ruleForm.use_attr': function(newVal, oldVal) {
-            if (newVal === 0) {
-                this.ruleForm.attr_setting_type = 0;
+            'ruleForm.is_level': function(newVal, oldVal) {
+                if (newVal === 0) {
+                    this.ruleForm.is_level_alone = 0;
+                }
+            },
+            pintuan_list: {
+                handler: function(newVal) {
+                    this.ruleForm.group_list = newVal.group_list;
+                },
+                deep: true,
+                immediate: true
+            },
+            'ruleForm.use_attr': function(newVal, oldVal) {
+                if (newVal === 0) {
+                    this.ruleForm.attr_setting_type = 0;
+                }
             }
-        }
-    },
-    computed: {
-        isShowCalendar() {
-            <?php
+        },
+        computed: {
+            isShowCalendar() {
+                <?php
                 $permission = \Yii::$app->branch->childPermission(\Yii::$app->mall->user->adminInfo);
                 $is_form_goods = array_search('form_goods', $permission) !== false;
                 ?>
 
-            let is_form_goods = "<?= $is_form_goods ?>";
-            return is_form_goods && ['mall', 'mch'].indexOf(this.sign) !== -1;
-        },
-        YFlist() {
-            if (this.search.ssYF) {
-                return this.freight.list.filter(item => {
-                    return item.name.indexOf(this.search.ssYF) !== -1;
-                });
-            } else {
-                return this.freight.list;
-            }
-        },
-        cForm() {
-            let form = {};
-            //改动重新会导致重新渲染
-            let ruleForm = this.ruleForm;
-            if (this.sign != '' && this.sign != 'mch' && this.sign != 'goods') {
-                ruleForm = JSON.parse(JSON.stringify(this.ruleForm));
-            }
-            if (this.form) {
-                this.pintuan_list = this.form;
-                form = Object.assign(ruleForm, JSON.parse(JSON.stringify(this.form)));
-            } else {
-                form = ruleForm;
-            }
-            if (getQuery('id')) {
-                form.id = getQuery('id')
-            }
-            return form;
-        },
-        cRule() {
-            return this.rule ? Object.assign({}, this.rules, this.rule) : this.rules;
-        },
-        isConfineCount() {
-            return this.ruleForm.confine_count === -1;
-        },
-
-    },
-    methods: {
-        ///////////////////////////////////日期
-        handleAttrData(e) {
-            this.attrData = e;
-        },
-        getRange(rows) {
-            let days = [];
-            rows.forEach(week => {
-                week.forEach(day => {
-                    if (day.type === 'current' && !day.disable) {
-                        days.push(day);
-                    }
-                })
-            })
-            this.rangdDays = days;
-        },
-        upateMax() {
-            let {
-                is_now,
-                start_at,
-                end_at,
-                has_kuatian
-            } = this.data;
-            if (is_now == 1) {
-                start_at = "<?= (new DateTime())->format('Y-m-d') ?>"
-            }
-            if (!end_at) {
-                this.day_max_max = 99999999;
-                return;
-            }
-            if (!start_at) {
-                this.day_max_max = 0;
-                return;
-            }
-
-            var startTime = new Date(Date.parse(start_at.replace(/-/g, "/"))).getTime();
-            var endTime = new Date(Date.parse(end_at.replace(/-/g, "/"))).getTime();
-            var dates = Math.abs((startTime - endTime)) / (1000 * 60 * 60 * 24);
-            if (has_kuatian == 1) {
-                this.day_max_max = dates;
-            } else {
-                this.day_max_max = dates + 1;
-            }
-        },
-        changeMin() {
-            if (this.data.day_max < 2) {
-                this.data.day_max = 2;
-            }
-            this.upateMax();
-        },
-        changeMax() {
-            this.upateMax();
-
-            if (this.data.day_max > this.day_max_max) {
-                this.data.day_max = this.day_max_max;
-            }
-        },
-        ///////////////////////////////////日期
-        leaveTab(activeName) {
-            let self = this;
-            if (activeName == 'four' && self.sign == 'wholesale') {
-                let pass = true;
-                if (self.cForm.use_attr == 0) {
-                    if (self.cForm.price < 0 || self.cForm.price === '') {
-                        pass = false;
-                    }
-                } else {
-                    self.ruleForm.attr.map(item => {
-                        if (item.price < 0 || item.price === '') {
-                            pass = false;
-                        }
-                    })
-                }
-                if (!pass) {
-                    self.$message.error('请先设置价格');
-                }
-                return pass
-            }
-        },
-        showPreview() {
-            this.$refs.preview.previewGoods();
-            this.$emit('handle-preview', this.ruleForm);
-        },
-        selectCat(cats) {
-            this.cats = cats;
-            let arr = [];
-            cats.map(v => {
-                arr.push(v.value);
-            });
-            this.ruleForm.cats = arr;
-            this.$refs.ruleForm.validateField('cats');
-        },
-
-        selectMchCat(cats) {
-            this.mchCats = cats;
-            let arr = [];
-            cats.map(v => {
-                arr.push(v.value);
-            });
-            this.ruleForm.mchCats = arr;
-            this.$refs.ruleForm.validateField('mchCats');
-        },
-        delPic(index) {
-            this.ruleForm.pic_url.splice(index, 1);
-        },
-
-        catDialogCancel() {
-            let that = this;
-            that.mchDialogVisible = false;
-            that.dialogVisible = false;
-            that.ruleForm.cats = [];
-            that.ruleForm.mchCats = [];
-            if (that.cats.length > 0) {
-                that.cats.forEach(function(row) {
-                    that.ruleForm.cats.push(row.value.toString());
-                })
-            }
-            if (that.mchCats.length > 0) {
-                that.mchCats.forEach(function(row) {
-                    that.ruleForm.mchCats.push(row.value.toString());
-                })
-            }
-        },
-
-        getPermissions() {
-            let self = this;
-            request({
-                params: {
-                    r: 'mall/index/mall-permissions'
-                },
-                method: 'get',
-            }).then(e => {
-                if (e.data.code === 0) {
-                    self.is_show_share = 0;
-                    e.data.data.permissions.forEach(function(item) {
-                        if (item === 'share') {
-                            self.is_show_share = 1;
-                        }
-                    })
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            });
-        },
-
-        store(formName) {
-            let self = this;
-            let isZero = false;
-            if ((self.cForm.type == 'goods' || self.cForm.type === 'form-goods') && self.cForm.plugin_data
-                .ecard) {
-                self.cForm.plugin_data.ecard.ecard_id = 0;
-            }
-            try {
-                //////更新位置
-                if (this.$refs.appattr) {
-                    const attrData = self.$refs.appattr.attrData;
-                    for (let _ in this.ruleForm.attr) {
-                        let oo = this.ruleForm.attr[_],
-                            obj = {};
-                        let otherAttrData = this.otherAttrData;
-                        if (this.ruleForm.type == 'goods' || (this.ruleForm.type == 'form-goods' && this
-                                .ruleForm.form_mode_type === 'basic')) {
-                            otherAttrData = ['shareLevelList', 'member_price'].concat(this.otherAttrData);
-                        }
-                        otherAttrData.forEach(_ => {
-                            Object.assign(obj, {
-                                [_]: oo[_]
-                            })
-                        })
-                        this.ruleForm.attr[_] = Object.assign(this.ruleForm.attr[_], {
-                            bar_code: '0',
-                            cost_price: '0',
-                            member_price: {},
-                            no: '0',
-                            pic_url: '0',
-                            price: '0',
-                            shareLevelList: [],
-                            stock: '0',
-                            weight: '0',
-                        }, attrData[JSON.stringify(this.ruleForm.attr[_].attr_list)], obj)
-                    }
-                }
-                ///////更新位置
-                if (self.sign == 'wholesale') {
-                    self.cForm.price = self.ruleForm.price;
-                    self.cForm.rise_num = self.form.rise_num;
-                    self.cForm.wholesale_rules = [];
-                    for (let item of self.form.wholesale_rules) {
-                        if (item.num && item.discount) {
-                            self.cForm.wholesale_rules.push(item)
-                        }
-                    }
-                    self.cForm.rules_status = self.form.rules_status;
-                    self.cForm.wholesale_type = self.form.wholesale_type;
-                    if (!(self.cForm.rise_num > 0)) {
-                        throw new Error('请正确填写起批数量');
-                    }
-                    if (self.cForm.rules_status == 1) {
-                        if (+self.cForm.wholesale_rules[0].num < +self.cForm.rise_num) {
-                            throw new Error('一阶梯数量须大于等于起批数量');
-                        }
-                        if (!self.form.wholesale_rules[0].discount || !self.form.wholesale_rules[0].num) {
-                            throw new Error('请填写一阶梯优惠');
-                        }
-                        for (let i in self.form.wholesale_rules) {
-                            if ((self.form.wholesale_rules[i].discount && !self.form.wholesale_rules[i].num) ||
-                                (!self.form.wholesale_rules[i].discount && self.form.wholesale_rules[i].num)) {
-                                throw new Error('请填写完善优惠信息');
-                            }
-                        }
-                        if (self.cForm.wholesale_rules.length == 2) {
-                            if (!(+self.cForm.wholesale_rules[0].num < +self.cForm.wholesale_rules[1].num)) {
-                                throw new Error('高阶梯起批数量须大于低阶梯');
-                            }
-                            if (self.cForm.wholesale_type == 1 && !(+self.cForm.wholesale_rules[0].discount < +
-                                    self.cForm.wholesale_rules[1].discount)) {
-                                throw new Error('高阶梯优惠力度须大于低阶梯');
-                            }
-                            if (self.cForm.wholesale_type == 0 && !(+self.cForm.wholesale_rules[0].discount > +
-                                    self.cForm.wholesale_rules[1].discount)) {
-                                throw new Error('高阶梯优惠力度须大于低阶梯');
-                            }
-                        }
-                        if (self.cForm.wholesale_rules.length == 3) {
-                            let firstNum = +self.cForm.wholesale_rules[0].num;
-                            let secNum = +self.cForm.wholesale_rules[1].num;
-                            let thirdNum = +self.cForm.wholesale_rules[2].num;
-                            let firstDiscount = +self.cForm.wholesale_rules[0].discount;
-                            let secDiscount = +self.cForm.wholesale_rules[1].discount;
-                            let thirdDiscount = +self.cForm.wholesale_rules[2].discount;
-                            if (!(firstNum < secNum && firstNum < thirdNum && secNum < thirdNum)) {
-                                throw new Error('高阶梯起批数量须大于低阶梯');
-                            }
-                            if (self.cForm.wholesale_type == 1 && !(firstDiscount < secDiscount &&
-                                    firstDiscount < thirdDiscount && secDiscount < thirdDiscount)) {
-                                throw new Error('高阶梯优惠力度须大于低阶梯');
-                            }
-                            if (self.cForm.wholesale_type == 0 && !(firstDiscount > secDiscount &&
-                                    firstDiscount > thirdDiscount && secDiscount > thirdDiscount)) {
-                                throw new Error('高阶梯优惠力度须大于低阶梯');
-                            }
-                        }
-                    }
-                } else if (self.sign === 'exchange' && !self.library_id) {
-                    throw new Error('请选择兑换码库');
-                }
-
-                if (self.sign == 'weekly_buy') {
-                    self.cForm.status = self.ruleForm.status;
-                    self.cForm.activity_status = self.ruleForm.status;
-                    self.cForm.virtual_sales = self.ruleForm.virtual_sales;
-                }
-
-                if (self.cForm.param_content && self.cForm.param_content.length) {
-                    let s = self.cForm.param_content.some((item) => {
-                        return item.key == '' || item.value == '';
+                let is_form_goods = "<?= $is_form_goods ?>";
+                return is_form_goods && ['mall', 'mch'].indexOf(this.sign) !== -1;
+            },
+            YFlist() {
+                if (this.search.ssYF) {
+                    return this.freight.list.filter(item => {
+                        return item.name.indexOf(this.search.ssYF) !== -1;
                     });
-                    if (s) {
-                        throw new Error('参数名或参数值不能为空');
-                    }
+                } else {
+                    return this.freight.list;
                 }
+            },
+            cForm() {
+                let form = {};
+                //改动重新会导致重新渲染
+                let ruleForm = this.ruleForm;
+                if (this.sign != '' && this.sign != 'mch' && this.sign != 'goods') {
+                    ruleForm = JSON.parse(JSON.stringify(this.ruleForm));
+                }
+                if (this.form) {
+                    this.pintuan_list = this.form;
+                    form = Object.assign(ruleForm, JSON.parse(JSON.stringify(this.form)));
+                } else {
+                    form = ruleForm;
+                }
+                if (getQuery('id')) {
+                    form.id = getQuery('id')
+                }
+                return form;
+            },
+            cRule() {
+                return this.rule ? Object.assign({}, this.rules, this.rule) : this.rules;
+            },
+            isConfineCount() {
+                return this.ruleForm.confine_count === -1;
+            },
 
-                self.cForm.attr.map(item => {
-                    if (item.price < 0 || item.price === '') {
-                        if (self.sign == 'community') {
-                            throw new Error('买家购买价不能为空');
-                        } else {
-                            throw new Error('规格价格不能为空');
+        },
+        methods: {
+            ///////////////////////////////////日期
+            handleAttrData(e) {
+                this.attrData = e;
+            },
+            getRange(rows) {
+                let days = [];
+                rows.forEach(week => {
+                    week.forEach(day => {
+                        if (day.type === 'current' && !day.disable) {
+                            days.push(day);
                         }
-                    }
-                    if (item.stock < 0 || item.stock === '') {
-                        throw new Error('库存不能为空');
-                    }
-                    if (self.sign == 'community') {
-                        if (item.supply_price < 0 || item.supply_price === '') {
-                            throw new Error('团长供货价不能为空');
-                        }
-                        if (+item.supply_price > +item.price) {
-                            throw new Error('团长供货价不能大于买家购买价');
-                        }
-                        if (self.cForm.use_attr == 1 && item.supply_price == 0 || item.price === 0) {
-                            isZero = true;
-                        }
-                    }
+                    })
                 })
-
-                if (self.sign === 'pintuan' && self.cForm.group_list.length === 0) {
-                    this.$confirm('该商品未添加阶梯团, 将无法在小程序端展示,是否继续', '提示', {
-                        confirmButtonText: '保存',
-                        cancelButtonText: '继续编辑',
-                        type: 'warning'
-                    }).then(() => {
-                        self.handleSubmit(formName, isZero);
-                    }).catch(() => {});
+                this.rangdDays = days;
+            },
+            upateMax() {
+                let {
+                    is_now,
+                    start_at,
+                    end_at,
+                    has_kuatian
+                } = this.data;
+                if (is_now == 1) {
+                    start_at = "<?= (new DateTime())->format('Y-m-d') ?>"
+                }
+                if (!end_at) {
+                    this.day_max_max = 99999999;
                     return;
                 }
-            } catch (error) {
-                self.$message.error(error.message);
-                return;
-            }
-            setTimeout(() => {
-                self.handleSubmit(formName, isZero);
-            }, 0)
-        },
-        handleSubmit(formName, isZero) {
-            self = this;
-            let time = 1000;
-            self.$refs[formName].validate((valid) => {
-                if (valid) {
-                    self.btnLoading = true;
-                    if (self.is_svip) {
-                        self.cForm.is_vip_card_goods = self.is_vip_card_goods
-                    } else {
-                        delete self.ruleForm['is_vip_card_goods']
-                    }
-                    if (self.sign === 'exchange') {
-                        self.cForm.library_id = self.library_id
-                        self.cForm.goods_num = self.ruleForm.goods_num
-                    }
+                if (!start_at) {
+                    this.day_max_max = 0;
+                    return;
+                }
 
-                    if (self.ruleForm.goods_num == '') {
-                        self.cForm.goods_num = 0;
-                    }
-                    let paramForm = {};
-                    if (this.$refs.formGoods) {
-                        Object.assign(paramForm, {
-                            customization_data: this.$refs.formGoods.updateValue(),
+                var startTime = new Date(Date.parse(start_at.replace(/-/g, "/"))).getTime();
+                var endTime = new Date(Date.parse(end_at.replace(/-/g, "/"))).getTime();
+                var dates = Math.abs((startTime - endTime)) / (1000 * 60 * 60 * 24);
+                if (has_kuatian == 1) {
+                    this.day_max_max = dates;
+                } else {
+                    this.day_max_max = dates + 1;
+                }
+            },
+            changeMin() {
+                if (this.data.day_max < 2) {
+                    this.data.day_max = 2;
+                }
+                this.upateMax();
+            },
+            changeMax() {
+                this.upateMax();
+
+                if (this.data.day_max > this.day_max_max) {
+                    this.data.day_max = this.day_max_max;
+                }
+            },
+            ///////////////////////////////////日期
+            leaveTab(activeName) {
+                let self = this;
+                if (activeName == 'four' && self.sign == 'wholesale') {
+                    let pass = true;
+                    if (self.cForm.use_attr == 0) {
+                        if (self.cForm.price < 0 || self.cForm.price === '') {
+                            pass = false;
+                        }
+                    } else {
+                        self.ruleForm.attr.map(item => {
+                            if (item.price < 0 || item.price === '') {
+                                pass = false;
+                            }
                         })
                     }
-
-                    if (this.$refs.goods_calendar) {
-                        this.$refs.goods_calendar.attrAddDate();
+                    if (!pass) {
+                        self.$message.error('请先设置价格');
                     }
-                    let newData = JSON.parse(JSON.stringify(self.cForm));
-
-                    console.log("form data", newData, paramForm);
-                    request({
-                        params: {
-                            r: self.url
-                        },
-                        method: 'post',
-                        data: {
-                            form: JSON.stringify(Object.assign(newData, paramForm)),
-                            attrGroups: JSON.stringify(self.attrGroups),
-                        }
-                    }).then(e => {
-                        self.btnLoading = false;
-                        if (e.data.code === 0) {
-                            if (isZero) {
-                                self.$message.success('保存成功，温馨提示："买家购买价"或"团长供货价"为0，建议重新设置');
-                                time = 2000;
-                            } else {
-                                self.$message.success(e.data.msg);
-                            }
-                            setTimeout(() => {
-                                if (typeof self.referrer === 'object') {
-                                    navigateTo(self.referrer)
-                                } else {
-                                    navigateTo({
-                                        r: self.referrer
-                                    })
-                                }
-                            }, time);
-                        } else {
-                            self.$message.error(e.data.msg);
-                        }
-                    }).catch(() => {});
-                } else {
-                    self.$message.error('请填写必填参数');
-                    return false;
+                    return pass
                 }
-            });
-        },
-        getDetail(id, url = '') {
-            let self = this;
-            self.cardLoading = true;
-            request({
-                params: {
-                    r: url ? url : this.get_goods_url,
-                    id: id,
-                },
-                method: 'get',
-            }).then(e => {
-                if (e.data.code == 0) {
-                    let detail = e.data.data.detail;
-                    if (detail.coupons && detail.coupons.length > 0) {
-                        let coupons = [];
-                        for (let i = 0; i < detail.coupons.length; i++) {
-                            let item = JSON.parse(JSON.stringify(detail.coupons[i]));
-                            item.coupon_id = detail.coupons[i].id;
-                            item.send_num = detail.coupons[i].num;
-                            coupons.push(item);
-                        }
-                        detail.coupons = coupons;
-                    }
-
-
-                    this.use_attr = detail.use_attr;
-                    if (detail['use_attr'] === 0) {
-                        detail['attr_groups'] = [];
-                    }
-                    if (detail.plugin_data && detail.plugin_data.vip_card && detail.plugin_data.vip_card
-                        .is_vip_card_goods) {
-                        self.is_vip_card_goods = detail.plugin_data.vip_card.is_vip_card_goods
-                    }
-                    if (this.form && this.form.extra) {
-                        for (let i in this.form.extra) {
-                            if (detail.use_attr == 1) {
-                                for (let j in detail.attr) {
-                                    if (!detail.attr[j][i]) {
-                                        detail.attr[j][i] = 0;
-                                    }
-                                }
-                            }
-                            Vue.set(self.ruleForm, i, 0);
-                        }
-                    }
-                    self.cats = detail.cats;
-                    if (detail.cats) {
-                        let cats = [];
-                        for (let i in detail.cats) {
-                            cats.push(detail.cats[i].value.toString());
-                        }
-                        detail.cats = cats;
-                    }
-                    self.mchCats = detail.mchCats;
-                    if (detail.mchCats) {
-                        let mchCats = [];
-                        for (let i in detail.mchCats) {
-                            mchCats.push(detail.mchCats[i].value.toString());
-                        }
-                        detail.mchCats = mchCats;
-                    }
-                    self.ruleForm = Object.assign(self.ruleForm, detail);
-                    self.attrGroups = e.data.data.detail.attr_groups;
-                    self.goods_warehouse = e.data.data.detail.goods_warehouse;
-                    self.defaultServiceChecked = !!parseInt(self.ruleForm.is_default_services);
-                    self.$emit('goods-success', self.ruleForm);
-
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-                this.$nextTick(() => {
-                    self.cardLoading = false;
-                })
-            }).catch(e => {
-                self.cardLoading = false;
-            });
-        },
-        // 标签页
-        handleClick(tab, event) {
-            this.$emit('change-tabs', tab.name, this.ruleForm);
-        },
-        // 获取商品服务
-        getServices() {
-            let self = this;
-            this.service.loading = true;
-            request({
-                params: {
-                    r: 'mall/service/options'
-                },
-                method: 'get',
-                data: {}
-            }).then(e => {
-                this.service.loading = false;
-                if (e.data.code == 0) {
-                    self.service.services = e.data.data.list;
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {});
-        },
-        // 设置默认服务
-        defaultService() {
-            if (this.defaultServiceChecked) {
-                this.ruleForm.is_default_services = 1;
-                this.ruleForm.services = [];
-            } else {
-                this.ruleForm.is_default_services = 0;
-            }
-        },
-        // 获取会员列表
-        getMembers() {
-            let self = this;
-            request({
-                params: {
-                    r: 'mall/mall-member/all-member'
-                },
-                method: 'get',
-                data: {}
-            }).then(e => {
-                if (e.data.code == 0) {
-                    self.memberLevel = e.data.data.list;
-                    let defaultMemberPrice = [];
-                    // 以下数据用于默认规格情况下的 会员价设置
-                    self.memberLevel.forEach(function(item, index) {
-                        let obj = {};
-                        obj['id'] = index;
-                        obj['name'] = item.name;
-                        obj['level'] = 'level' + parseInt(item.level);
-                        defaultMemberPrice.push(obj);
-                    });
-                    self.defaultMemberPrice = defaultMemberPrice;
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-                if (!getQuery('id')) {
-                    self.cardLoading = false;
-                }
-            }).catch(e => {});
-        },
-        // 获取运费规则选项
-        getFreight() {
-            let self = this;
-            this.freight.loading = true;
-            request({
-                params: {
-                    r: 'mall/postage-rule/all-list'
-                },
-                method: 'get',
-                data: {}
-            }).then(e => {
-                this.freight.loading = false;
-                if (e.data.code == 0) {
-                    self.freight.list = e.data.data.list;
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {});
-        },
-
-        // 规格组合
-        makeAttrGroup(e) {
-            let self = this;
-            let array = [];
-
-            let group_arr = [];
-            let group_s = false,
-                attr_s = false;
-            self.attrGroups.forEach(function(attrGroupItem, attrGroupIndex) {
-                if (group_arr.indexOf(attrGroupItem.attr_group_name) !== -1) {
-                    group_s = true;
-                }
-                group_arr.push(attrGroupItem.attr_group_name);
-                let attr_arr = []
-                attrGroupItem.attr_list.forEach(function(attrListItem, attrListIndex) {
-                    if (attr_arr.indexOf(attrListItem.attr_name) !== -1) {
-                        attr_s = true;
-                    }
-                    attr_arr.push(attrListItem.attr_name);
-                    let object = {
-                        attr_group_name: attrGroupItem.attr_group_name,
-                        attr_group_id: attrGroupItem.attr_group_id,
-                        attr_id: attrListItem.attr_id,
-                        attr_name: attrListItem.attr_name,
-                    };
-
-                    if (!array[attrGroupIndex]) {
-                        array[attrGroupIndex] = [];
-                    }
-                    array[attrGroupIndex].push(object)
+            },
+            showPreview() {
+                this.$refs.preview.previewGoods();
+                this.$emit('handle-preview', this.ruleForm);
+            },
+            selectCat(cats) {
+                this.cats = cats;
+                let arr = [];
+                cats.map(v => {
+                    arr.push(v.value);
                 });
-            });
-            if (group_s) {
-                this.$message.error('规格组名称不能重复');
-            } else if (attr_s) {
-                this.$message.error('同一规格组下,规格名称不能重复');
-            }
+                this.ruleForm.cats = arr;
+                this.$refs.ruleForm.validateField('cats');
+            },
 
-            // 2.属性排列组合
-            const res = array.reduce((osResult, options) => {
-                return options.reduce((oResult, option) => {
-                    if (!osResult.length) {
-                        return oResult.concat(option)
-                    } else {
-                        return oResult.concat(osResult.map(o => [].concat(o, option)))
-                    }
-                }, [])
-            }, []);
+            selectMchCat(cats) {
+                this.mchCats = cats;
+                let arr = [];
+                cats.map(v => {
+                    arr.push(v.value);
+                });
+                this.ruleForm.mchCats = arr;
+                this.$refs.ruleForm.validateField('mchCats');
+            },
+            delPic(index) {
+                this.ruleForm.pic_url.splice(index, 1);
+            },
 
-            // 3.组合结果赋值
-            if (this.$refs.goods_calendar) {
-                this.$refs.goods_calendar.makeAttrGroup(res);
-            }
-            for (let i in res) {
-                const options = Array.isArray(res[i]) ? res[i] : [res[i]];
-                const row = {
-                    attr_list: options,
-                    stock: 0,
-                    price: 0,
-                    cost_price: 0,
-                    no: '',
-                    weight: 0,
-                    bar_code: '',
-                    pic_url: '',
-                    shareLevelList: [],
-                };
-                let extra = {};
-                if (this.form && this.form.extra) {
-                    extra = JSON.parse(JSON.stringify(this.form.extra));
-                    for (let i in extra) {
-                        row[i] = 0;
-                    }
+            catDialogCancel() {
+                let that = this;
+                that.mchDialogVisible = false;
+                that.dialogVisible = false;
+                that.ruleForm.cats = [];
+                that.ruleForm.mchCats = [];
+                if (that.cats.length > 0) {
+                    that.cats.forEach(function(row) {
+                        that.ruleForm.cats.push(row.value.toString());
+                    })
                 }
-                // 动态绑定多规格会员价
-                let obj = {};
-                self.memberLevel.forEach(function(memberLevelItem, memberLevelIndex) {
-                    let key = 'level' + memberLevelItem.level;
-                    obj[key] = 0;
-                });
-                row['member_price'] = obj;
-                res[i] = row;
-            }
-            self.ruleForm.attr = res;
-            this.$emit('set-attr', res, self.attrGroups);
-        },
+                if (that.mchCats.length > 0) {
+                    that.mchCats.forEach(function(row) {
+                        that.ruleForm.mchCats.push(row.value.toString());
+                    })
+                }
+            },
 
-        // 批量设置
-        batchAttr(key) {
-            let self = this;
-            if (self.batch[key] && self.batch[key] >= 0 || key === 'no') {
-                self.ruleForm.attr.forEach(function(item, index) {
-                    // 批量设置会员价
-                    // 判断字符串是否出现过，并返回位置
-                    if (key.indexOf('level') !== -1) {
-                        item['member_price'][key] = self.batch[key];
-                    } else {
-                        item[key] = self.batch[key];
-                    }
-                });
-            }
-        },
-        destroyCat(value, index) {
-            let self = this;
-            self.ruleForm.cats.splice(index, 1);
-            self.cats.splice(index, 1)
-        },
-        destroyCat_2(value, index) {
-            let self = this;
-            self.ruleForm.mchCats.splice(self.ruleForm.mchCats.indexOf(value), 1)
-            self.mchCats.splice(index, 1)
-        },
-        // 商品视频
-        videoUrl(e) {
-            if (e.length) {
-                this.ruleForm.video_url = e[0].url;
-            }
-        },
-        // 商品轮播图
-        picUrl(e) {
-            if (e.length) {
+            getPermissions() {
                 let self = this;
-                e.forEach(function(item, index) {
-                    if (self.ruleForm.pic_url.length >= 9) {
-                        return;
+                request({
+                    params: {
+                        r: 'mall/index/mall-permissions'
+                    },
+                    method: 'get',
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        self.is_show_share = 0;
+                        e.data.data.permissions.forEach(function(item) {
+                            if (item === 'share') {
+                                self.is_show_share = 1;
+                            }
+                        })
+                    } else {
+                        self.$message.error(e.data.msg);
                     }
-                    self.ruleForm.pic_url.push({
-                        id: item.id,
-                        pic_url: item.url
-                    });
                 });
-            }
-        },
-        // 是否开启规格
-        checkedAttr(e) {
-            if (e == 1) {
-                this.attrGroups = [];
-                this.ruleForm.goods_num = this.ruleForm.goods_num ? this.ruleForm.goods_num : 0;
-            }
-        },
-        itemChecked(type) {
-            this.ruleForm.confine_count = type ? -1 : 1;
-        },
-        itemOrderChecked(type) {
-            this.ruleForm.confine_order_count = type ? -1 : 0;
-        },
-        selectGoodsWarehouse(goods_warehouse) {
-            this.ruleForm.select_attr_groups = [];
-            this.getDetail(goods_warehouse.id, 'mall/goods/edit')
-        },
-        copyGoods() {
-            this.copyLoading = true;
-            request({
-                params: {
-                    r: 'mall/goods/collect',
-                    url: this.copyUrl
-                },
-                method: 'get'
-            }).then(e => {
-                this.copyLoading = false;
-                if (e.data.code === 0) {
-                    let detail = e.data.data.detail;
-                    if (this.form && this.form.extra) {
-                        for (let i in this.form.extra) {
-                            if (detail.use_attr == 1) {
-                                for (let j in detail.attr) {
-                                    if (!detail.attr[j][i]) {
-                                        detail.attr[j][i] = 0;
-                                    }
+            },
+
+            store(formName) {
+                let self = this;
+                let isZero = false;
+                if ((self.cForm.type == 'goods' || self.cForm.type === 'form-goods') && self.cForm.plugin_data
+                    .ecard) {
+                    self.cForm.plugin_data.ecard.ecard_id = 0;
+                }
+                try {
+                    //////更新位置
+                    if (this.$refs.appattr) {
+                        const attrData = self.$refs.appattr.attrData;
+                        for (let _ in this.ruleForm.attr) {
+                            let oo = this.ruleForm.attr[_],
+                                obj = {};
+                            let otherAttrData = this.otherAttrData;
+                            if (this.ruleForm.type == 'goods' || (this.ruleForm.type == 'form-goods' && this
+                                    .ruleForm.form_mode_type === 'basic')) {
+                                otherAttrData = ['shareLevelList', 'member_price'].concat(this.otherAttrData);
+                            }
+                            otherAttrData.forEach(_ => {
+                                Object.assign(obj, {
+                                    [_]: oo[_]
+                                })
+                            })
+                            this.ruleForm.attr[_] = Object.assign(this.ruleForm.attr[_], {
+                                bar_code: '0',
+                                cost_price: '0',
+                                member_price: {},
+                                no: '0',
+                                pic_url: '0',
+                                price: '0',
+                                shareLevelList: [],
+                                stock: '0',
+                                weight: '0',
+                            }, attrData[JSON.stringify(this.ruleForm.attr[_].attr_list)], obj)
+                        }
+                    }
+                    ///////更新位置
+                    if (self.sign == 'wholesale') {
+                        self.cForm.price = self.ruleForm.price;
+                        self.cForm.rise_num = self.form.rise_num;
+                        self.cForm.wholesale_rules = [];
+                        for (let item of self.form.wholesale_rules) {
+                            if (item.num && item.discount) {
+                                self.cForm.wholesale_rules.push(item)
+                            }
+                        }
+                        self.cForm.rules_status = self.form.rules_status;
+                        self.cForm.wholesale_type = self.form.wholesale_type;
+                        if (!(self.cForm.rise_num > 0)) {
+                            throw new Error('请正确填写起批数量');
+                        }
+                        if (self.cForm.rules_status == 1) {
+                            if (+self.cForm.wholesale_rules[0].num < +self.cForm.rise_num) {
+                                throw new Error('一阶梯数量须大于等于起批数量');
+                            }
+                            if (!self.form.wholesale_rules[0].discount || !self.form.wholesale_rules[0].num) {
+                                throw new Error('请填写一阶梯优惠');
+                            }
+                            for (let i in self.form.wholesale_rules) {
+                                if ((self.form.wholesale_rules[i].discount && !self.form.wholesale_rules[i].num) ||
+                                    (!self.form.wholesale_rules[i].discount && self.form.wholesale_rules[i].num)) {
+                                    throw new Error('请填写完善优惠信息');
                                 }
                             }
-                            Vue.set(this.ruleForm, i, 0);
+                            if (self.cForm.wholesale_rules.length == 2) {
+                                if (!(+self.cForm.wholesale_rules[0].num < +self.cForm.wholesale_rules[1].num)) {
+                                    throw new Error('高阶梯起批数量须大于低阶梯');
+                                }
+                                if (self.cForm.wholesale_type == 1 && !(+self.cForm.wholesale_rules[0].discount < +
+                                        self.cForm.wholesale_rules[1].discount)) {
+                                    throw new Error('高阶梯优惠力度须大于低阶梯');
+                                }
+                                if (self.cForm.wholesale_type == 0 && !(+self.cForm.wholesale_rules[0].discount > +
+                                        self.cForm.wholesale_rules[1].discount)) {
+                                    throw new Error('高阶梯优惠力度须大于低阶梯');
+                                }
+                            }
+                            if (self.cForm.wholesale_rules.length == 3) {
+                                let firstNum = +self.cForm.wholesale_rules[0].num;
+                                let secNum = +self.cForm.wholesale_rules[1].num;
+                                let thirdNum = +self.cForm.wholesale_rules[2].num;
+                                let firstDiscount = +self.cForm.wholesale_rules[0].discount;
+                                let secDiscount = +self.cForm.wholesale_rules[1].discount;
+                                let thirdDiscount = +self.cForm.wholesale_rules[2].discount;
+                                if (!(firstNum < secNum && firstNum < thirdNum && secNum < thirdNum)) {
+                                    throw new Error('高阶梯起批数量须大于低阶梯');
+                                }
+                                if (self.cForm.wholesale_type == 1 && !(firstDiscount < secDiscount &&
+                                        firstDiscount < thirdDiscount && secDiscount < thirdDiscount)) {
+                                    throw new Error('高阶梯优惠力度须大于低阶梯');
+                                }
+                                if (self.cForm.wholesale_type == 0 && !(firstDiscount > secDiscount &&
+                                        firstDiscount > thirdDiscount && secDiscount > thirdDiscount)) {
+                                    throw new Error('高阶梯优惠力度须大于低阶梯');
+                                }
+                            }
+                        }
+                    } else if (self.sign === 'exchange' && !self.library_id) {
+                        throw new Error('请选择兑换码库');
+                    }
+
+                    if (self.sign == 'weekly_buy') {
+                        self.cForm.status = self.ruleForm.status;
+                        self.cForm.activity_status = self.ruleForm.status;
+                        self.cForm.virtual_sales = self.ruleForm.virtual_sales;
+                    }
+
+                    if (self.cForm.param_content && self.cForm.param_content.length) {
+                        let s = self.cForm.param_content.some((item) => {
+                            return item.key == '' || item.value == '';
+                        });
+                        if (s) {
+                            throw new Error('参数名或参数值不能为空');
                         }
                     }
 
-                    this.ruleForm = Object.assign(this.ruleForm, detail);
-                    this.attrGroups = e.data.data.detail.attr_groups;
-                    this.$message.success(e.data.msg);
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                this.copyLoading = false;
-            });
-        },
-        updatePicUrl(e, params) {
-            this.ruleForm.pic_url[params.currentIndex].id = e[0].id;
-            this.ruleForm.pic_url[params.currentIndex].pic_url = e[0].url;
-        },
-        getOptionName(name) {
-            let newName = name;
-            let num = 12;
-            if (newName.length > num) {
-                newName = newName.substring(0, num) + '...';
-            }
-            return newName;
-        },
+                    self.cForm.attr.map(item => {
+                        if (item.price < 0 || item.price === '') {
+                            if (self.sign == 'community') {
+                                throw new Error('买家购买价不能为空');
+                            } else {
+                                throw new Error('规格价格不能为空');
+                            }
+                        }
+                        if (item.stock < 0 || item.stock === '') {
+                            throw new Error('库存不能为空');
+                        }
+                        if (self.sign == 'community') {
+                            if (item.supply_price < 0 || item.supply_price === '') {
+                                throw new Error('团长供货价不能为空');
+                            }
+                            if (+item.supply_price > +item.price) {
+                                throw new Error('团长供货价不能大于买家购买价');
+                            }
+                            if (self.cForm.use_attr == 1 && item.supply_price == 0 || item.price === 0) {
+                                isZero = true;
+                            }
+                        }
+                    })
 
-        /*---商品服务----*/
-        serviceOpen() {
-            this.service.dialog = true;
-            this.getServices();
-        },
-        serviceCancel() {
-            this.service.dialog = false;
-            this.service.list = [];
-        },
-        serviceConfirm() {
-            let self = this;
-            let newServices = JSON.parse(JSON.stringify(this.service.list));
-            let addServices = [];
-            newServices.forEach(function(item, index) {
-                let sign = true;
-                self.ruleForm.services.forEach(function(item2, index2) {
-                    if (item.id == item2.id) {
-                        sign = false;
-                    }
-                });
-                if (sign) {
-                    addServices.push(item)
-                }
-            });
-            this.ruleForm.services = this.ruleForm.services.concat(addServices);
-            this.serviceCancel();
-        },
-        serviceDelete(index) {
-            this.ruleForm.services.splice(index, 1);
-        },
-        /*---运费----*/
-        freightOpen() {
-            this.freight.dialog = true;
-            this.getFreight();
-        },
-        freightCancel() {
-            this.freight.checked = {};
-            this.freight.dialog = false;
-        },
-        freightConfirm() {
-            this.ruleForm.freight = JSON.parse(JSON.stringify(this.freight.checked));
-            this.ruleForm.freight_id = this.ruleForm.freight.id;
-            this.freightCancel();
-        },
-        freightDelete() {
-            this.ruleForm.freight = null;
-            this.ruleForm.freight_id = 0;
-        },
-        cardDelete(index) {
-            this.ruleForm.cards.splice(index, 1);
-        },
-        couponDelete(index) {
-            this.ruleForm.coupons.splice(index, 1);
-        },
-        cardSubmit(cards) {
-            this.ruleForm.cards = cards;
-        },
-        couponSubmit(
-            coupons
-        ) {
-            for (let i = 0; i < coupons.length; i++) {
-                coupons[i].num = coupons[i].send_num;
-                coupons[i].id = coupons[i].coupon_id;
-            }
-            this.ruleForm.coupons = coupons;
-        },
-        // 上架状态开关，弹框文字提示
-        statusChange(res) {
-            if (res && this.status_change_text) {
-                this.$alert(this.status_change_text, '提示', {
-                    confirmButtonText: '确定',
-                    callback: action => {}
-                });
-            }
-        },
-        selectForm(data) {
-            this.ruleForm.form = data;
-            this.ruleForm.form_id = data ? data.id : -1;
-        },
-        selectShipping(data) {
-            this.ruleForm.shipping = data;
-            this.ruleForm.shipping_id = data ? data.id : -1;
-        },
-        change(e) {
-            this.$forceUpdate();
-        },
-        // 选择卡密
-        selectCard(data) {
-            this.ruleForm.plugin_data.ecard = {
-                ecard_id: data.id,
-                name: data.name,
-                stock: data.stock
-            };
-        },
-
-        // 取消卡密
-        destroyEcard() {
-            this.ruleForm.plugin_data.ecard.ecard_id = 0;
-            this.ruleForm.plugin_data.ecard.name = '';
-        },
-
-        async getPluginCon() {
-            const e = await request({
-                params: {
-                    r: `/mall/goods/other-permission`,
-                    plugin: this.sign
-                },
-                method: 'get'
-            });
-            if (e.data.code === 0) {
-                let {
-                    is_ecard,
-                    ecard_url,
-                    is_vip_card,
-                    is_show_and_buy_auth,
-                    is_setting_send_type,
-                    is_time
-                } = e.data.data;
-                this.is_ecard = is_ecard;
-                this.ecard_url = ecard_url;
-                this.is_svip = is_vip_card;
-                this.is_show_and_buy_auth = is_show_and_buy_auth;
-                this.is_setting_send_type = is_setting_send_type;
-                this.is_time = is_time;
-            }
-        },
-        selectAttrGroups(val) {
-            this.ruleForm.select_attr_groups = this.cForm.attr[val].attr_list;
-            this.ruleForm.price = this.cForm.attr[val].price;
-        },
-
-        setEcard(data) {
-            if (this.is_edit == 0) {
-                if (data === 'goods') {
-                    if (this.use_attr == 1) {
-                        this.ruleForm.use_attr = 1;
-                    }
-                } else if (data === 'ecard') {
-                    this.ruleForm.attr_setting_type = 0;
-                    this.ruleForm.use_attr = 0;
-                } else if (data === 'form-goods') {
-                    if (this.use_attr == 1) {
-                        this.ruleForm.use_attr = 1;
-                    }
-                    if (this.ruleForm.use_attr == 1 && this.attrGroups.length > 2) {
-                        this.$message.error('定制商品只有2种规格组');
+                    if (self.sign === 'pintuan' && self.cForm.group_list.length === 0) {
+                        this.$confirm('该商品未添加阶梯团, 将无法在小程序端展示,是否继续', '提示', {
+                            confirmButtonText: '保存',
+                            cancelButtonText: '继续编辑',
+                            type: 'warning'
+                        }).then(() => {
+                            self.handleSubmit(formName, isZero);
+                        }).catch(() => {});
                         return;
                     }
+                } catch (error) {
+                    self.$message.error(error.message);
+                    return;
                 }
-                this.ruleForm.type = data;
-            }
-        },
-        limitBuyValueChecked(type) {
-            this.ruleForm.limit_buy_value = type ? -1 : 1;
-        },
-        limitBuyOrderValueChecked(type) {
-            this.ruleForm.limit_buy_order = type ? -1 : 1;
-        },
-        async getSendType() {
-            if (this.is_setting_send_type === 0) {
-                return;
-            }
-            const e = await request({
-                params: {
-                    r: `/mall/index/setting-one`,
-                    column: 'send_type_desc'
-                },
-                method: 'get'
-            });
-            if (e.data.code === 0) {
-                let send_type_desc = e.data.data;
-                if (this.is_mch == 1) {
-                    for (let i = 0; i < send_type_desc.length; i++) {
-                        if (send_type_desc[i].key === 'city') {
-                            this.$delete(send_type_desc, i);
+                setTimeout(() => {
+                    self.handleSubmit(formName, isZero);
+                }, 0)
+            },
+            handleSubmit(formName, isZero) {
+                self = this;
+                let time = 1000;
+                self.$refs[formName].validate((valid) => {
+                    if (valid) {
+                        self.btnLoading = true;
+                        if (self.is_svip) {
+                            self.cForm.is_vip_card_goods = self.is_vip_card_goods
+                        } else {
+                            delete self.ruleForm['is_vip_card_goods']
+                        }
+                        if (self.sign === 'exchange') {
+                            self.cForm.library_id = self.library_id
+                            self.cForm.goods_num = self.ruleForm.goods_num
+                        }
+
+                        if (self.ruleForm.goods_num == '') {
+                            self.cForm.goods_num = 0;
+                        }
+                        let paramForm = {};
+                        if (this.$refs.formGoods) {
+                            Object.assign(paramForm, {
+                                customization_data: this.$refs.formGoods.updateValue(),
+                            })
+                        }
+
+                        if (this.$refs.goods_calendar) {
+                            this.$refs.goods_calendar.attrAddDate();
+                        }
+                        let newData = JSON.parse(JSON.stringify(self.cForm));
+
+                        console.log("form data", newData, paramForm);
+                        request({
+                            params: {
+                                r: self.url
+                            },
+                            method: 'post',
+                            data: {
+                                form: JSON.stringify(Object.assign(newData, paramForm)),
+                                attrGroups: JSON.stringify(self.attrGroups),
+                            }
+                        }).then(e => {
+                            self.btnLoading = false;
+                            if (e.data.code === 0) {
+                                if (isZero) {
+                                    self.$message.success('保存成功，温馨提示："买家购买价"或"团长供货价"为0，建议重新设置');
+                                    time = 2000;
+                                } else {
+                                    self.$message.success(e.data.msg);
+                                }
+                                setTimeout(() => {
+                                    if (typeof self.referrer === 'object') {
+                                        navigateTo(self.referrer)
+                                    } else {
+                                        navigateTo({
+                                            r: self.referrer
+                                        })
+                                    }
+                                }, time);
+                            } else {
+                                self.$message.error(e.data.msg);
+                            }
+                        }).catch(() => {});
+                    } else {
+                        self.$message.error('请填写必填参数');
+                        return false;
+                    }
+                });
+            },
+            getDetail(id, url = '') {
+                let self = this;
+                self.cardLoading = true;
+                request({
+                    params: {
+                        r: url ? url : this.get_goods_url,
+                        id: id,
+                    },
+                    method: 'get',
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        let detail = e.data.data.detail;
+                        if (detail.coupons && detail.coupons.length > 0) {
+                            let coupons = [];
+                            for (let i = 0; i < detail.coupons.length; i++) {
+                                let item = JSON.parse(JSON.stringify(detail.coupons[i]));
+                                item.coupon_id = detail.coupons[i].id;
+                                item.send_num = detail.coupons[i].num;
+                                coupons.push(item);
+                            }
+                            detail.coupons = coupons;
+                        }
+
+
+                        this.use_attr = detail.use_attr;
+                        if (detail['use_attr'] === 0) {
+                            detail['attr_groups'] = [];
+                        }
+                        if (detail.plugin_data && detail.plugin_data.vip_card && detail.plugin_data.vip_card
+                            .is_vip_card_goods) {
+                            self.is_vip_card_goods = detail.plugin_data.vip_card.is_vip_card_goods
+                        }
+                        if (this.form && this.form.extra) {
+                            for (let i in this.form.extra) {
+                                if (detail.use_attr == 1) {
+                                    for (let j in detail.attr) {
+                                        if (!detail.attr[j][i]) {
+                                            detail.attr[j][i] = 0;
+                                        }
+                                    }
+                                }
+                                Vue.set(self.ruleForm, i, 0);
+                            }
+                        }
+                        self.cats = detail.cats;
+                        if (detail.cats) {
+                            let cats = [];
+                            for (let i in detail.cats) {
+                                cats.push(detail.cats[i].value.toString());
+                            }
+                            detail.cats = cats;
+                        }
+                        self.mchCats = detail.mchCats;
+                        if (detail.mchCats) {
+                            let mchCats = [];
+                            for (let i in detail.mchCats) {
+                                mchCats.push(detail.mchCats[i].value.toString());
+                            }
+                            detail.mchCats = mchCats;
+                        }
+                        self.ruleForm = Object.assign(self.ruleForm, detail);
+                        self.attrGroups = e.data.data.detail.attr_groups;
+                        self.goods_warehouse = e.data.data.detail.goods_warehouse;
+                        self.defaultServiceChecked = !!parseInt(self.ruleForm.is_default_services);
+                        self.$emit('goods-success', self.ruleForm);
+
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                    this.$nextTick(() => {
+                        self.cardLoading = false;
+                    })
+                }).catch(e => {
+                    self.cardLoading = false;
+                });
+            },
+            // 标签页
+            handleClick(tab, event) {
+                this.$emit('change-tabs', tab.name, this.ruleForm);
+            },
+            // 获取商品服务
+            getServices() {
+                let self = this;
+                this.service.loading = true;
+                request({
+                    params: {
+                        r: 'mall/service/options'
+                    },
+                    method: 'get',
+                    data: {}
+                }).then(e => {
+                    this.service.loading = false;
+                    if (e.data.code == 0) {
+                        self.service.services = e.data.data.list;
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+            // 设置默认服务
+            defaultService() {
+                if (this.defaultServiceChecked) {
+                    this.ruleForm.is_default_services = 1;
+                    this.ruleForm.services = [];
+                } else {
+                    this.ruleForm.is_default_services = 0;
+                }
+            },
+            // 获取会员列表
+            getMembers() {
+                let self = this;
+                request({
+                    params: {
+                        r: 'mall/mall-member/all-member'
+                    },
+                    method: 'get',
+                    data: {}
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        self.memberLevel = e.data.data.list;
+                        let defaultMemberPrice = [];
+                        // 以下数据用于默认规格情况下的 会员价设置
+                        self.memberLevel.forEach(function(item, index) {
+                            let obj = {};
+                            obj['id'] = index;
+                            obj['name'] = item.name;
+                            obj['level'] = 'level' + parseInt(item.level);
+                            defaultMemberPrice.push(obj);
+                        });
+                        self.defaultMemberPrice = defaultMemberPrice;
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                    if (!getQuery('id')) {
+                        self.cardLoading = false;
+                    }
+                }).catch(e => {});
+            },
+            // 获取运费规则选项
+            getFreight() {
+                let self = this;
+                this.freight.loading = true;
+                request({
+                    params: {
+                        r: 'mall/postage-rule/all-list'
+                    },
+                    method: 'get',
+                    data: {}
+                }).then(e => {
+                    this.freight.loading = false;
+                    if (e.data.code == 0) {
+                        self.freight.list = e.data.data.list;
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+
+            // 规格组合
+            makeAttrGroup(e) {
+                let self = this;
+                let array = [];
+
+                let group_arr = [];
+                let group_s = false,
+                    attr_s = false;
+                self.attrGroups.forEach(function(attrGroupItem, attrGroupIndex) {
+                    if (group_arr.indexOf(attrGroupItem.attr_group_name) !== -1) {
+                        group_s = true;
+                    }
+                    group_arr.push(attrGroupItem.attr_group_name);
+                    let attr_arr = []
+                    attrGroupItem.attr_list.forEach(function(attrListItem, attrListIndex) {
+                        if (attr_arr.indexOf(attrListItem.attr_name) !== -1) {
+                            attr_s = true;
+                        }
+                        attr_arr.push(attrListItem.attr_name);
+                        let object = {
+                            attr_group_name: attrGroupItem.attr_group_name,
+                            attr_group_id: attrGroupItem.attr_group_id,
+                            attr_id: attrListItem.attr_id,
+                            attr_name: attrListItem.attr_name,
+                        };
+
+                        if (!array[attrGroupIndex]) {
+                            array[attrGroupIndex] = [];
+                        }
+                        array[attrGroupIndex].push(object)
+                    });
+                });
+                if (group_s) {
+                    this.$message.error('规格组名称不能重复');
+                } else if (attr_s) {
+                    this.$message.error('同一规格组下,规格名称不能重复');
+                }
+
+                // 2.属性排列组合
+                const res = array.reduce((osResult, options) => {
+                    return options.reduce((oResult, option) => {
+                        if (!osResult.length) {
+                            return oResult.concat(option)
+                        } else {
+                            return oResult.concat(osResult.map(o => [].concat(o, option)))
+                        }
+                    }, [])
+                }, []);
+
+                // 3.组合结果赋值
+                if (this.$refs.goods_calendar) {
+                    this.$refs.goods_calendar.makeAttrGroup(res);
+                }
+                for (let i in res) {
+                    const options = Array.isArray(res[i]) ? res[i] : [res[i]];
+                    const row = {
+                        attr_list: options,
+                        stock: 0,
+                        price: 0,
+                        cost_price: 0,
+                        no: '',
+                        weight: 0,
+                        bar_code: '',
+                        pic_url: '',
+                        shareLevelList: [],
+                    };
+                    let extra = {};
+                    if (this.form && this.form.extra) {
+                        extra = JSON.parse(JSON.stringify(this.form.extra));
+                        for (let i in extra) {
+                            row[i] = 0;
                         }
                     }
+                    // 动态绑定多规格会员价
+                    let obj = {};
+                    self.memberLevel.forEach(function(memberLevelItem, memberLevelIndex) {
+                        let key = 'level' + memberLevelItem.level;
+                        obj[key] = 0;
+                    });
+                    row['member_price'] = obj;
+                    res[i] = row;
                 }
-                this.send_type_desc = send_type_desc;
+                self.ruleForm.attr = res;
+                this.$emit('set-attr', res, self.attrGroups);
+            },
+
+            // 批量设置
+            batchAttr(key) {
+                let self = this;
+                if (self.batch[key] && self.batch[key] >= 0 || key === 'no') {
+                    self.ruleForm.attr.forEach(function(item, index) {
+                        // 批量设置会员价
+                        // 判断字符串是否出现过，并返回位置
+                        if (key.indexOf('level') !== -1) {
+                            item['member_price'][key] = self.batch[key];
+                        } else {
+                            item[key] = self.batch[key];
+                        }
+                    });
+                }
+            },
+            destroyCat(value, index) {
+                let self = this;
+                self.ruleForm.cats.splice(index, 1);
+                self.cats.splice(index, 1)
+            },
+            destroyCat_2(value, index) {
+                let self = this;
+                self.ruleForm.mchCats.splice(self.ruleForm.mchCats.indexOf(value), 1)
+                self.mchCats.splice(index, 1)
+            },
+            // 商品视频
+            videoUrl(e) {
+                if (e.length) {
+                    this.ruleForm.video_url = e[0].url;
+                }
+            },
+            // 商品轮播图
+            picUrl(e) {
+                if (e.length) {
+                    let self = this;
+                    e.forEach(function(item, index) {
+                        if (self.ruleForm.pic_url.length >= 9) {
+                            return;
+                        }
+                        self.ruleForm.pic_url.push({
+                            id: item.id,
+                            pic_url: item.url
+                        });
+                    });
+                }
+            },
+            // 是否开启规格
+            checkedAttr(e) {
+                if (e == 1) {
+                    this.attrGroups = [];
+                    this.ruleForm.goods_num = this.ruleForm.goods_num ? this.ruleForm.goods_num : 0;
+                }
+            },
+            itemChecked(type) {
+                this.ruleForm.confine_count = type ? -1 : 1;
+            },
+            itemOrderChecked(type) {
+                this.ruleForm.confine_order_count = type ? -1 : 0;
+            },
+            selectGoodsWarehouse(goods_warehouse) {
+                this.ruleForm.select_attr_groups = [];
+                this.getDetail(goods_warehouse.id, 'mall/goods/edit')
+            },
+            copyGoods() {
+                this.copyLoading = true;
+                request({
+                    params: {
+                        r: 'mall/goods/collect',
+                        url: this.copyUrl
+                    },
+                    method: 'get'
+                }).then(e => {
+                    this.copyLoading = false;
+                    if (e.data.code === 0) {
+                        let detail = e.data.data.detail;
+                        if (this.form && this.form.extra) {
+                            for (let i in this.form.extra) {
+                                if (detail.use_attr == 1) {
+                                    for (let j in detail.attr) {
+                                        if (!detail.attr[j][i]) {
+                                            detail.attr[j][i] = 0;
+                                        }
+                                    }
+                                }
+                                Vue.set(this.ruleForm, i, 0);
+                            }
+                        }
+
+                        this.ruleForm = Object.assign(this.ruleForm, detail);
+                        this.attrGroups = e.data.data.detail.attr_groups;
+                        this.$message.success(e.data.msg);
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    this.copyLoading = false;
+                });
+            },
+            updatePicUrl(e, params) {
+                this.ruleForm.pic_url[params.currentIndex].id = e[0].id;
+                this.ruleForm.pic_url[params.currentIndex].pic_url = e[0].url;
+            },
+            getOptionName(name) {
+                let newName = name;
+                let num = 12;
+                if (newName.length > num) {
+                    newName = newName.substring(0, num) + '...';
+                }
+                return newName;
+            },
+
+            /*---商品服务----*/
+            serviceOpen() {
+                this.service.dialog = true;
+                this.getServices();
+            },
+            serviceCancel() {
+                this.service.dialog = false;
+                this.service.list = [];
+            },
+            serviceConfirm() {
+                let self = this;
+                let newServices = JSON.parse(JSON.stringify(this.service.list));
+                let addServices = [];
+                newServices.forEach(function(item, index) {
+                    let sign = true;
+                    self.ruleForm.services.forEach(function(item2, index2) {
+                        if (item.id == item2.id) {
+                            sign = false;
+                        }
+                    });
+                    if (sign) {
+                        addServices.push(item)
+                    }
+                });
+                this.ruleForm.services = this.ruleForm.services.concat(addServices);
+                this.serviceCancel();
+            },
+            serviceDelete(index) {
+                this.ruleForm.services.splice(index, 1);
+            },
+            /*---运费----*/
+            freightOpen() {
+                this.freight.dialog = true;
+                this.getFreight();
+            },
+            freightCancel() {
+                this.freight.checked = {};
+                this.freight.dialog = false;
+            },
+            freightConfirm() {
+                this.ruleForm.freight = JSON.parse(JSON.stringify(this.freight.checked));
+                this.ruleForm.freight_id = this.ruleForm.freight.id;
+                this.freightCancel();
+            },
+            freightDelete() {
+                this.ruleForm.freight = null;
+                this.ruleForm.freight_id = 0;
+            },
+            cardDelete(index) {
+                this.ruleForm.cards.splice(index, 1);
+            },
+            couponDelete(index) {
+                this.ruleForm.coupons.splice(index, 1);
+            },
+            cardSubmit(cards) {
+                this.ruleForm.cards = cards;
+            },
+            couponSubmit(
+                coupons
+            ) {
+                for (let i = 0; i < coupons.length; i++) {
+                    coupons[i].num = coupons[i].send_num;
+                    coupons[i].id = coupons[i].coupon_id;
+                }
+                this.ruleForm.coupons = coupons;
+            },
+            // 上架状态开关，弹框文字提示
+            statusChange(res) {
+                if (res && this.status_change_text) {
+                    this.$alert(this.status_change_text, '提示', {
+                        confirmButtonText: '确定',
+                        callback: action => {}
+                    });
+                }
+            },
+            selectForm(data) {
+                this.ruleForm.form = data;
+                this.ruleForm.form_id = data ? data.id : -1;
+            },
+            selectShipping(data) {
+                this.ruleForm.shipping = data;
+                this.ruleForm.shipping_id = data ? data.id : -1;
+            },
+            change(e) {
+                this.$forceUpdate();
+            },
+            // 选择卡密
+            selectCard(data) {
+                this.ruleForm.plugin_data.ecard = {
+                    ecard_id: data.id,
+                    name: data.name,
+                    stock: data.stock
+                };
+            },
+
+            // 取消卡密
+            destroyEcard() {
+                this.ruleForm.plugin_data.ecard.ecard_id = 0;
+                this.ruleForm.plugin_data.ecard.name = '';
+            },
+
+            async getPluginCon() {
+                const e = await request({
+                    params: {
+                        r: `/mall/goods/other-permission`,
+                        plugin: this.sign
+                    },
+                    method: 'get'
+                });
+                if (e.data.code === 0) {
+                    let {
+                        is_ecard,
+                        ecard_url,
+                        is_vip_card,
+                        is_show_and_buy_auth,
+                        is_setting_send_type,
+                        is_time
+                    } = e.data.data;
+                    this.is_ecard = is_ecard;
+                    this.ecard_url = ecard_url;
+                    this.is_svip = is_vip_card;
+                    this.is_show_and_buy_auth = is_show_and_buy_auth;
+                    this.is_setting_send_type = is_setting_send_type;
+                    this.is_time = is_time;
+                }
+            },
+            selectAttrGroups(val) {
+                this.ruleForm.select_attr_groups = this.cForm.attr[val].attr_list;
+                this.ruleForm.price = this.cForm.attr[val].price;
+            },
+
+            setEcard(data) {
+                if (this.is_edit == 0) {
+                    if (data === 'goods') {
+                        if (this.use_attr == 1) {
+                            this.ruleForm.use_attr = 1;
+                        }
+                    } else if (data === 'ecard') {
+                        this.ruleForm.attr_setting_type = 0;
+                        this.ruleForm.use_attr = 0;
+                    } else if (data === 'form-goods') {
+                        if (this.use_attr == 1) {
+                            this.ruleForm.use_attr = 1;
+                        }
+                        if (this.ruleForm.use_attr == 1 && this.attrGroups.length > 2) {
+                            this.$message.error('定制商品只有2种规格组');
+                            return;
+                        }
+                    }
+                    this.ruleForm.type = data;
+                }
+            },
+            limitBuyValueChecked(type) {
+                this.ruleForm.limit_buy_value = type ? -1 : 1;
+            },
+            limitBuyOrderValueChecked(type) {
+                this.ruleForm.limit_buy_order = type ? -1 : 1;
+            },
+            async getSendType() {
+                if (this.is_setting_send_type === 0) {
+                    return;
+                }
+                const e = await request({
+                    params: {
+                        r: `/mall/index/setting-one`,
+                        column: 'send_type_desc'
+                    },
+                    method: 'get'
+                });
+                if (e.data.code === 0) {
+                    let send_type_desc = e.data.data;
+                    if (this.is_mch == 1) {
+                        for (let i = 0; i < send_type_desc.length; i++) {
+                            if (send_type_desc[i].key === 'city') {
+                                this.$delete(send_type_desc, i);
+                            }
+                        }
+                    }
+                    this.send_type_desc = send_type_desc;
+                }
             }
         }
-    }
-});
+    });
 </script>

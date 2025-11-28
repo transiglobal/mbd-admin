@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/3/19
@@ -137,9 +138,9 @@ class FinanceForm extends Model
                 ->andWhere(['mall_id' => $this->mall->id]);
             $tempQuery->andWhere(
                 [
-                   'or',
-                   ['in', "q.user_id", $subQuery],
-                   ['like', "q.name", $this->keyword],
+                    'or',
+                    ['in', "q.user_id", $subQuery],
+                    ['like', "q.name", $this->keyword],
                 ]
             );
         }

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -165,10 +166,12 @@ class StockForm extends Model
                 ['su.is_delete' => 0],
                 ['su.status' => 0]
             ])->keyword($this->status == 1, [
-                'AND', ['su.is_delete' => 0],
+                'AND',
+                ['su.is_delete' => 0],
                 ['su.status' => 1]
             ])->keyword($this->status == 2, [
-                'AND', ['su.is_delete' => 0],
+                'AND',
+                ['su.is_delete' => 0],
                 ['su.status' => 2]
             ]);
 

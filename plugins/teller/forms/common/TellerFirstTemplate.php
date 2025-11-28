@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/2
  * Time: 17:53
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\teller\forms\common;
@@ -19,10 +20,7 @@ use app\forms\common\prints\templates\BaseTemplate;
  */
 class TellerFirstTemplate extends BaseTemplate
 {
-    public function getContent()
-    {
-
-    }
+    public function getContent() {}
 
     public function getContentByArray()
     {
@@ -107,7 +105,7 @@ class TellerFirstTemplate extends BaseTemplate
             ],
             [
                 'handle' => 'bR',
-                'content' => $this->addSpacing('现金:', $data['proceeds']['cash_proceeds'],26)
+                'content' => $this->addSpacing('现金:', $data['proceeds']['cash_proceeds'], 26)
             ],
             [
                 'handle' => 'bR',
@@ -186,7 +184,7 @@ class TellerFirstTemplate extends BaseTemplate
     {
         $spacing = '';
         $size = $size - strlen($value);
-        for ($i=0; $i < $size; $i++) { 
+        for ($i = 0; $i < $size; $i++) {
             $spacing .= ' ';
         }
 

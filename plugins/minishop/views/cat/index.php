@@ -1,18 +1,19 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/21
  * Time: 9:16 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('layout/app-contain');
 Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
 ?>
 <div id="app" v-cloak>
     <app-contain head-name="类目管理" edit-button-name="新建" :loading="loading" :edit-button="form.can_use"
-                 @edit-click="editClick">
+        @edit-click="editClick">
         <template v-if="!loading">
             <div v-if="!form.can_use">
                 <el-card shadow="never" body-style="background-color: #e1f0ff; color: #409EFF; padding: 14px 20px">
@@ -25,9 +26,9 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
             <div v-else>
                 <el-card shadow="never">
                     <el-table ref="multipleTable"
-                            :data="form.list"
-                            border :header-cell-style="headerCellStyle"
-                            style="width: 100%;margin-bottom: 15px" v-loading="listLoading">
+                        :data="form.list"
+                        border :header-cell-style="headerCellStyle"
+                        style="width: 100%;margin-bottom: 15px" v-loading="listLoading">
                         <el-table-column prop="third_cat_name" label="类目名称"></el-table-column>
                         <el-table-column prop="status" label="状态">
                             <template slot-scope="scope">
@@ -35,10 +36,10 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <el-tag v-else-if="scope.row.status == 1" type="warning" size="mini">审核通过</el-tag>
                                 <template v-else>
                                     <div style="color: #FA706C;font-size: 12px;cursor: pointer"
-                                         @click="reject(scope.row)" flex="dir:left cross:center">
+                                        @click="reject(scope.row)" flex="dir:left cross:center">
                                         <el-tag type="danger" size="mini">审核失败</el-tag>
                                         <img src="statics/img/plugins/minishop/error.png" alt=""
-                                             style="width: 16px;height: 16px;margin: 0 2px 0 39px;">
+                                            style="width: 16px;height: 16px;margin: 0 2px 0 39px;">
                                         <div>查看失败原因</div>
                                     </div>
                                 </template>
@@ -63,12 +64,12 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     </el-table>
                     <el-col :span="24" class="toolbar" style="margin-bottom: 20px">
                         <el-pagination
-                                style="float: right;margin-right: 24px"
-                                background
-                                :page-size="form.pagination.pageSize"
-                                @current-change="pageChange"
-                                layout="total,prev, pager, next, jumper" :current-page="form.pagination.current_page"
-                                :total="form.pagination.totalCount">
+                            style="float: right;margin-right: 24px"
+                            background
+                            :page-size="form.pagination.pageSize"
+                            @current-change="pageChange"
+                            layout="total,prev, pager, next, jumper" :current-page="form.pagination.current_page"
+                            :total="form.pagination.totalCount">
                         </el-pagination>
                     </el-col>
                 </el-card>
@@ -78,9 +79,9 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                             <el-form-item label="商品分类" prop="third_cat_id">
                                 <div>
                                     <el-tag v-if="edit.cat_info" type="warning" :closable="edit.is_update == 0"
-                                            @close="removeCat">{{edit.cat_info.label}}</el-tag>
+                                        @close="removeCat">{{edit.cat_info.label}}</el-tag>
                                     <el-button type="primary" size="mini" v-if="edit.is_update == 0"
-                                               @click="edit.catDialogVisible = true">选择分类</el-button>
+                                        @click="edit.catDialogVisible = true">选择分类</el-button>
                                 </div>
                             </el-form-item>
                             <el-form-item label="营业执照" prop="license">
@@ -90,7 +91,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                     </app-attachment>
                                     <div style="margin-top: 7px">
                                         <app-image mode="aspectFill" width='80px' height='80px'
-                                                   :src="edit.form.license ? edit.form.license : ''"></app-image>
+                                            :src="edit.form.license ? edit.form.license : ''"></app-image>
                                     </div>
                                     <div style="font-size: 12px;color: #909399;line-height: 1.5;margin-top: 7px">
                                         营业执照或组织机构代码
@@ -101,20 +102,20 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                                 <div>
                                     <div style="margin-top: 7px; flex-wrap: wrap" flex>
                                         <app-image style="margin: 0 20px 20px 0" :show-delete="true"
-                                                   mode="aspectFill" width='80px' height='80px'
-                                                   v-if="edit.form.certificate.length > 0"
-                                                   v-for="(item, index) in edit.form.certificate"
-                                                   :key="index"
-                                                   @image-delete="imgDelete(index)"
-                                                   :src="item"></app-image>
+                                            mode="aspectFill" width='80px' height='80px'
+                                            v-if="edit.form.certificate.length > 0"
+                                            v-for="(item, index) in edit.form.certificate"
+                                            :key="index"
+                                            @image-delete="imgDelete(index)"
+                                            :src="item"></app-image>
                                         <app-attachment :multiple="true" @selected="editCertificate">
                                             <app-image mode="aspectFill" width='80px' height='80px'
-                                                       :show-tips="true"
-                                                       :src="''"></app-image>
+                                                :show-tips="true"
+                                                :src="''"></app-image>
                                         </app-attachment>
                                     </div>
                                     <div style="font-size: 12px;color: #909399;line-height: 1.5;margin-top: 7px"
-                                         v-if="edit.cat_info">
+                                        v-if="edit.cat_info">
                                         {{edit.cat_info.qualification}}
                                     </div>
                                 </div>
@@ -127,8 +128,8 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     </span>
                 </el-dialog>
                 <app-select-cat url="plugin/minishop/mall/cat/cat"
-                                @cat-cancel="edit.catDialogVisible = false" @cat-submit="catSubmit"
-                                :cat-dialog-visible="edit.catDialogVisible"></app-select-cat>
+                    @cat-cancel="edit.catDialogVisible = false" @cat-submit="catSubmit"
+                    :cat-dialog-visible="edit.catDialogVisible"></app-select-cat>
             </div>
         </template>
     </app-contain>
@@ -164,15 +165,23 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     },
                     is_update: 0,
                     rules: {
-                        third_cat_id: [
-                            {validator: validCat, message: '商品分类不能为空', trigger: 'change', required: true},
-                        ],
-                        license: [
-                            {required: true, message: '营业执照不能为空', trigger: 'change'},
-                        ],
-                        certificate: [
-                            {type: 'array', required: true, message: '类目资质不能为空', trigger: 'change'},
-                        ],
+                        third_cat_id: [{
+                            validator: validCat,
+                            message: '商品分类不能为空',
+                            trigger: 'change',
+                            required: true
+                        }, ],
+                        license: [{
+                            required: true,
+                            message: '营业执照不能为空',
+                            trigger: 'change'
+                        }, ],
+                        certificate: [{
+                            type: 'array',
+                            required: true,
+                            message: '类目资质不能为空',
+                            trigger: 'change'
+                        }, ],
                     }
                 },
                 page: 1
@@ -216,7 +225,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     this.edit.form.certificate.push(e[i].url)
                 }
             },
-            removeCat () {
+            removeCat() {
                 this.edit.cat_info = null;
                 this.edit.form.third_cat_id = 0;
             },
@@ -307,8 +316,7 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             pageChange(page) {
                 this.page = page;
@@ -330,7 +338,9 @@ Yii::$app->loadViewComponent('template/app-select-cat', dirname(__DIR__));
         },
         computed: {
             headerCellStyle() {
-                return {backgroundColor: '#F5F7FA'}
+                return {
+                    backgroundColor: '#F5F7FA'
+                }
             }
         },
         watch: {

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/12/18
  * Time: 3:19 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-member-auth');
 Yii::$app->loadViewComponent('pick-link/app-customer');
@@ -21,6 +22,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
         /*margin-top: 12px;*/
         padding: 9px 25px;
     }
+
     .app-share img {
         position: relative;
         width: 466px;
@@ -33,7 +35,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div slot="header">
             <span>商品设置</span>
         </div>
@@ -59,7 +61,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                     <div style="max-width: 720px;width: 70%">
                         <!--                    <el-input style="max-width: 720px;width: 70%" size="small" v-model="ruleForm.buy_goods_auth_link.new_link_url">-->
                         <app-pick-link @selected="selectLink" :show-customer="false"
-                                       :link="ruleForm.buy_goods_auth_link">
+                            :link="ruleForm.buy_goods_auth_link">
                             <!--                            <el-button size="mini">选择链接</el-button>-->
                         </app-pick-link>
                         <!--                    </el-input>-->
@@ -68,7 +70,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                 <el-form-item label="开售提醒" prop="is_remind_sell_time">
                     <div>
                         <el-switch v-model="ruleForm.is_remind_sell_time" :active-value="1"
-                                   :inactive-value="0"></el-switch>
+                            :inactive-value="0"></el-switch>
                         <div style="color: #cccccc">开启后，定时开售的商品在开售前5分钟，买家可订阅开售提醒消息
                             <el-button type="text" @click="example.dialog = true;example.type = 'sell_time_tip';example.text = '查看开售提醒示例图'">查看示例</el-button>
                         </div>
@@ -128,17 +130,17 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                     <div>
                         <el-input maxlength="4" show-word-limit style="max-width: 720px;width: 70%" v-model="ruleForm.negotiable_text" placeholder="请输入自定义文案，例：价格面议"></el-input>
                     </div>
-                    <el-button  type="text" @click="example.dialog = true;example.type = 'negotiable_text';example.text = '商品价格面议文案自定义图例'">查看图例
+                    <el-button type="text" @click="example.dialog = true;example.type = 'negotiable_text';example.text = '商品价格面议文案自定义图例'">查看图例
                     </el-button>
                 </el-form-item>
             </div>
             <el-button :loading="submitLoading" class="button-item" size="small" type="primary"
-                       @click="submit('ruleForm')">保存
+                @click="submit('ruleForm')">保存
             </el-button>
         </el-form>
         <!-- 自定义 -->
         <el-dialog :title="example.text"
-                   :visible.sync="example.dialog" width="30%">
+            :visible.sync="example.dialog" width="30%">
             <div flex="dir:left main:center" class="app-share">
                 <img :style="{height: example.text === '查看开售提醒示例图' ? '457px': '667px',width:  example.text === '查看开售提醒示例图' ? '466px': '350px' }" :src="example[example.type]" alt="">
             </div>
@@ -176,9 +178,9 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                     dialog: false,
                     type: '',
                     text: '',
-                    sell_time_tip: "<?= \Yii::$app->request->baseUrl?>/statics/img/mall/sell_time_tip.png",
-                    buy_goods_auth_text: "<?= \Yii::$app->request->baseUrl?>/statics/img/mall/buy_goods_auth_text.png",
-                    negotiable_text: "<?= \Yii::$app->request->baseUrl?>/statics/img/mall/negotiable_text.png",
+                    sell_time_tip: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/sell_time_tip.png",
+                    buy_goods_auth_text: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/buy_goods_auth_text.png",
+                    negotiable_text: "<?= \Yii::$app->request->baseUrl ?>/statics/img/mall/negotiable_text.png",
                 },
                 is_qy: false
             };
@@ -202,14 +204,13 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                     if (e.data.code === 0) {
                         this.ruleForm = e.data.data.detail;
                         this.is_qy = e.data.data.is_qy;
-                        if(this.ruleForm.buy_goods_auth_link && this.ruleForm.buy_goods_auth_link.id > 0) {
+                        if (this.ruleForm.buy_goods_auth_link && this.ruleForm.buy_goods_auth_link.id > 0) {
                             this.buy_goods_auth_link = 1;
                         }
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             submit(formName) {
                 this.$refs[formName].validate((valid, mes) => {
@@ -231,8 +232,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         this.$message.error(Object.values(mes).shift().shift().message);
                     }
@@ -265,7 +265,7 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
             }
         },
         watch: {
-            'ruleForm.new_good_negotiable': function () {
+            'ruleForm.new_good_negotiable': function() {
                 if (this.ruleForm.new_good_negotiable.length === 0) {
                     this.ruleForm.new_good_negotiable.push('contact');
                 }
@@ -273,4 +273,3 @@ Yii::$app->loadViewComponent('pick-link/app-customer');
         }
     });
 </script>
-

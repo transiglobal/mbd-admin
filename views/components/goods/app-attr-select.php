@@ -1,17 +1,19 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/5
  * Time: 19:20
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
     .app-attr-dialog {
         min-width: 700px;
     }
+
     .app-attr-dialog .block {
         padding: 12px;
     }
@@ -19,13 +21,13 @@
 <template id="app-attr-select">
     <div class="app-attr-select">
         <el-dialog append-to-body title="规格选择" :visible.sync="visible" :close-on-click-modal="false"
-                   custom-class="app-attr-dialog">
+            custom-class="app-attr-dialog">
             <div>
                 <template v-for="(attr_group, index) in attrGroups">
                     <div class="block">{{attr_group.attr_group_name}}</div>
                     <el-radio-group v-model="attrGroups[index].active">
                         <el-radio class="block" v-for="(attr, key) in attr_group.attr_list" :key="attr.attr_id"
-                                  :label="key">{{attr.attr_name}}
+                            :label="key">{{attr.attr_name}}
                         </el-radio>
                     </el-radio-group>
                 </template>

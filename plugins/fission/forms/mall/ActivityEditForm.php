@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/16
  * Time: 3:32 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\mall;
@@ -37,8 +38,17 @@ class ActivityEditForm extends Model
 
     public function rules()
     {
-        $string = ['name', 'start_time', 'end_time', 'app_share_title', 'app_share_pic', 'rule_title', 'rule_content',
-            'reward_status', 'reward_send_type'];
+        $string = [
+            'name',
+            'start_time',
+            'end_time',
+            'app_share_title',
+            'app_share_pic',
+            'rule_title',
+            'rule_content',
+            'reward_status',
+            'reward_send_type'
+        ];
         return [
             [$string, 'trim'],
             [$string, 'string'],
@@ -104,10 +114,14 @@ class ActivityEditForm extends Model
                     [
                         'and',
                         [
-                            '<=', 'start_time', $this->start_time
+                            '<=',
+                            'start_time',
+                            $this->start_time
                         ],
                         [
-                            '>=', 'end_time', $this->end_time
+                            '>=',
+                            'end_time',
+                            $this->end_time
                         ]
                     ]
                 ])->exists();

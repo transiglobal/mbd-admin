@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/13
  * Time: 17:17
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\booking\forms\mall;
@@ -24,7 +25,7 @@ use app\plugins\booking\models\BookingStore;
 class GoodsForm extends Model
 {
     public $id;
-    public $page; 
+    public $page;
     public $limit;
     public $keyword;
     public $search;
@@ -73,9 +74,9 @@ class GoodsForm extends Model
             }
         }
         $list = $form->search();
-        foreach($list as $k => $v) {
+        foreach ($list as $k => $v) {
             $num_count = 0;
-            foreach($v['attr'] as $v1) {
+            foreach ($v['attr'] as $v1) {
                 $num_count += $v1['stock'];
             }
             $list[$k]['num_count'] = $num_count;

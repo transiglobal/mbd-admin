@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/21
  * Time: 2:47 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\api;
@@ -79,11 +80,17 @@ class ActivityForm extends Model
         /** @var FissionActivity $activity */
         $activity = FissionActivity::find()->with('rewards')
             ->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'status' => 1
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'status' => 1
             ])->andWhere([
-                '<=', 'start_time', mysql_timestamp()
+                '<=',
+                'start_time',
+                mysql_timestamp()
             ])->andWhere([
-                '>', 'end_time', mysql_timestamp()
+                '>',
+                'end_time',
+                mysql_timestamp()
             ])->one();
         /** @var FissionActivityLog $newActivity */
         if ($this->id) {
@@ -99,7 +106,9 @@ class ActivityForm extends Model
             }
             $newActivity = FissionActivityLog::find()
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'activity_id' => $this->id,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'activity_id' => $this->id,
                     'user_id' => $this->user_id
                 ])->one();
             // 当前正在进行中的活动，分享的活动不存在或者已被删除时，用户重新发起活动
@@ -113,7 +122,9 @@ class ActivityForm extends Model
             }
             $newActivity = FissionActivityLog::find()
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'activity_id' => $activity->id,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'activity_id' => $activity->id,
                     'user_id' => \Yii::$app->user->id
                 ])->one();
             // 当前正在进行中的活动，如果用户没有参与，则返回活动详情

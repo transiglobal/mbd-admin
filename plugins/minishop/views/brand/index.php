@@ -1,17 +1,18 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/25
  * Time: 8:18 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('layout/app-contain');
 ?>
 <div id="app" v-cloak>
     <app-contain head-name="品牌管理" edit-button-name="新建" :loading="loading" :edit-button="form.can_use"
-                 @edit-click="editClick">
+        @edit-click="editClick">
         <template v-if="!loading">
             <div v-if="!form.can_use">
                 <el-card shadow="never" body-style="background-color: #e1f0ff; color: #409EFF; padding: 14px 20px">
@@ -24,9 +25,9 @@ Yii::$app->loadViewComponent('layout/app-contain');
             <div v-else>
                 <el-card shadow="never">
                     <el-table ref="multipleTable"
-                              :data="form.list"
-                              border :header-cell-style="headerCellStyle"
-                              style="width: 100%;margin-bottom: 15px" v-loading="listLoading">
+                        :data="form.list"
+                        border :header-cell-style="headerCellStyle"
+                        style="width: 100%;margin-bottom: 15px" v-loading="listLoading">
                         <el-table-column prop="brand_wording" label="品牌名称"></el-table-column>
                         <el-table-column prop="status" label="状态">
                             <template slot-scope="scope">
@@ -34,10 +35,10 @@ Yii::$app->loadViewComponent('layout/app-contain');
                                 <el-tag v-else-if="scope.row.status == 1" type="warning" size="mini">审核通过</el-tag>
                                 <template v-else>
                                     <div style="color: #FA706C;font-size: 12px;cursor: pointer"
-                                         @click="reject(scope.row)" flex="dir:left cross:center">
+                                        @click="reject(scope.row)" flex="dir:left cross:center">
                                         <el-tag type="danger" size="mini">审核失败</el-tag>
                                         <img src="statics/img/plugins/minishop/error.png" alt=""
-                                             style="width: 16px;height: 16px;margin: 0 2px 0 39px;">
+                                            style="width: 16px;height: 16px;margin: 0 2px 0 39px;">
                                         <div>查看失败原因</div>
                                     </div>
                                 </template>
@@ -82,25 +83,25 @@ Yii::$app->loadViewComponent('layout/app-contain');
                             <el-form-item label="品牌类型" required>
                                 <el-select v-model="edit.form.brand_audit_type" style="width: 100%">
                                     <el-option v-for="(item, index) in registerType" :key="index"
-                                               :value="item.value" :label="item.label"></el-option>
+                                        :value="item.value" :label="item.label"></el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="商标分类" required>
                                 <el-select v-model="edit.form.trademark_type" style="width: 100%">
                                     <el-option v-for="(item, index) in trademarkType" :key="index"
-                                               :value="item.value" :label="item.label"></el-option>
+                                        :value="item.value" :label="item.label"></el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="经营类型" required>
                                 <el-select v-model="edit.form.brand_management_type" style="width: 100%">
                                     <el-option v-for="(item, index) in brandManagementType" :key="index"
-                                               :value="item.value" :label="item.label"></el-option>
+                                        :value="item.value" :label="item.label"></el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="是否进出口" required>
                                 <el-select v-model="edit.form.commodity_origin_type" style="width: 100%">
                                     <el-option v-for="(item, index) in commodityOriginType" :key="index"
-                                               :value="item.value" :label="item.label"></el-option>
+                                        :value="item.value" :label="item.label"></el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="营业执照" prop="license" :rules="{
@@ -112,7 +113,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                                     </app-attachment>
                                     <div style="margin-top: 7px">
                                         <app-image mode="aspectFill" width='80px' height='80px'
-                                                   :src="edit.form.license"></app-image>
+                                            :src="edit.form.license"></app-image>
                                     </div>
                                     <div style="font-size: 12px;color: #909399;line-height: 1.5;margin-top: 7px">
                                         营业执照或组织机构代码
@@ -120,8 +121,8 @@ Yii::$app->loadViewComponent('layout/app-contain');
                                 </div>
                             </el-form-item>
                             <el-form-item :label="register_type_R ? '商标注册号' : '商标申请号'"
-                                          prop="trademark_registrant_nu"
-                                          :rules="register_type_R ? {
+                                prop="trademark_registrant_nu"
+                                :rules="register_type_R ? {
       required: true, message: '商标注册号不能为空', trigger: 'blur'
     } : {
       required: true, message: '商标申请号不能为空', trigger: 'blur'
@@ -130,99 +131,99 @@ Yii::$app->loadViewComponent('layout/app-contain');
                             </el-form-item>
                             <template v-if="edit.form.brand_management_type != 3">
                                 <el-form-item label="商标注册人姓名" v-if="register_type_R"
-                                              prop="trademark_registrant"
-                                              :rules="{
+                                    prop="trademark_registrant"
+                                    :rules="{
       required: true, message: '商标注册人姓名不能为空', trigger: 'blur'
     }">
                                     <el-input v-model="edit.form.trademark_registrant"></el-input>
                                 </el-form-item>
                                 <el-form-item label="商标申请人姓名" v-if="register_type_TM"
-                                              prop="trademark_applicant"
-                                              :rules="{
+                                    prop="trademark_applicant"
+                                    :rules="{
       required: true, message: '商标申请人姓名不能为空', trigger: 'blur'
     }">
                                     <el-input v-model="edit.form.trademark_applicant"></el-input>
                                 </el-form-item>
                                 <el-form-item label="销售授权书" v-if="brand_management_type_2"
-                                              prop="sale_authorization"
-                                              :rules="{
+                                    prop="sale_authorization"
+                                    :rules="{
       required: true, message: '销售授权书不能为空', trigger: 'blur'
     }">
                                     <div>
                                         <div style="margin-top: 7px; flex-wrap: wrap" flex>
                                             <app-image style="margin: 0 20px 20px 0" :show-delete="true"
-                                                       mode="aspectFill" width='80px' height='80px'
-                                                       v-if="edit.form.sale_authorization.length > 0"
-                                                       v-for="(item, index) in edit.form.sale_authorization"
-                                                       :key="index"
-                                                       @image-delete="imgDelete(index)"
-                                                       :src="item"></app-image>
+                                                mode="aspectFill" width='80px' height='80px'
+                                                v-if="edit.form.sale_authorization.length > 0"
+                                                v-for="(item, index) in edit.form.sale_authorization"
+                                                :key="index"
+                                                @image-delete="imgDelete(index)"
+                                                :src="item"></app-image>
                                             <app-attachment :multiple="true" @selected="editSaleAuthorization">
                                                 <app-image mode="aspectFill" width='80px' height='80px'
-                                                           :show-tips="true"
-                                                           :src="''"></app-image>
+                                                    :show-tips="true"
+                                                    :src="''"></app-image>
                                             </app-attachment>
                                         </div>
                                     </div>
                                 </el-form-item>
                                 <el-form-item label="商标有效期" v-if="register_type_R"
-                                              prop="trademark_authorization_period"
-                                              :rules="{
+                                    prop="trademark_authorization_period"
+                                    :rules="{
       required: true, message: '商标有效期不能为空', trigger: 'blur'
     }">
                                     <el-date-picker style="width: 100%"
-                                            v-model="edit.form.trademark_authorization_period"
-                                            type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
-                                            placeholder="选择日期和时间">
+                                        v-model="edit.form.trademark_authorization_period"
+                                        type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                                        placeholder="选择日期和时间">
                                     </el-date-picker>
                                 </el-form-item>
                                 <el-form-item label="商标注册证书" v-if="register_type_R"
-                                              prop="trademark_registration_certificate"
-                                              :rules="{
+                                    prop="trademark_registration_certificate"
+                                    :rules="{
       required: true, message: '商标注册证书不能为空', trigger: 'blur'
     }">
                                     <div>
                                         <app-attachment v-model="edit.form.trademark_registration_certificate"
-                                                        :multiple="false" :max="1">
+                                            :multiple="false" :max="1">
                                             <el-button size="mini">选择图片</el-button>
                                         </app-attachment>
                                         <div style="margin-top: 7px">
                                             <app-image mode="aspectFill" width='80px' height='80px'
-                                                       :src="edit.form.trademark_registration_certificate"></app-image>
+                                                :src="edit.form.trademark_registration_certificate"></app-image>
                                         </div>
                                     </div>
                                 </el-form-item>
                                 <el-form-item label="商标申请时间" v-if="register_type_TM"
-                                              prop="trademark_application_time"
-                                              :rules="{
+                                    prop="trademark_application_time"
+                                    :rules="{
       required: true, message: '商标申请时间不能为空', trigger: 'blur'
     }">
                                     <el-date-picker style="width: 100%"
-                                            v-model="edit.form.trademark_application_time"
-                                            type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
-                                            placeholder="选择日期和时间">
+                                        v-model="edit.form.trademark_application_time"
+                                        type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
+                                        placeholder="选择日期和时间">
                                     </el-date-picker>
                                 </el-form-item>
                                 <el-form-item label="商标注册申请" v-if="register_type_TM"
-                                              prop="trademark_registration_application"
-                                              :rules="{
+                                    prop="trademark_registration_application"
+                                    :rules="{
       required: true, message: '商标注册申请不能为空', trigger: 'blur'
     }">
                                     <template slot="label">
                                         <span>商标注册申请</span>
                                         <el-tooltip effect="dark" placement="top"
-                                                    content="商标注册申请受理通知书">
+                                            content="商标注册申请受理通知书">
                                             <i class="el-icon-info"></i>
                                         </el-tooltip>
                                     </template>
                                     <div>
                                         <app-attachment v-model="edit.form.trademark_registration_application"
-                                                        :multiple="false" :max="1">
+                                            :multiple="false" :max="1">
                                             <el-button size="mini">选择图片</el-button>
                                         </app-attachment>
                                         <div style="margin-top: 7px">
                                             <app-image mode="aspectFill" width='80px' height='80px'
-                                                       :src="edit.form.trademark_registration_application"></app-image>
+                                                :src="edit.form.trademark_registration_application"></app-image>
                                         </div>
                                     </div>
                                 </el-form-item>
@@ -273,8 +274,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                     is_update: 0,
                     default: null
                 },
-                registerType: [
-                    {
+                registerType: [{
                         label: '国内品牌申请-R标',
                         value: 1,
                     },
@@ -291,8 +291,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                         value: 4,
                     },
                 ],
-                brandManagementType: [
-                    {
+                brandManagementType: [{
                         label: '自有品牌',
                         value: 1
                     },
@@ -305,8 +304,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                         value: 3
                     }
                 ],
-                commodityOriginType: [
-                    {
+                commodityOriginType: [{
                         label: '是',
                         value: 1
                     },
@@ -416,8 +414,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             pageChange(page) {
                 this.page = page;
@@ -444,7 +441,9 @@ Yii::$app->loadViewComponent('layout/app-contain');
         },
         computed: {
             headerCellStyle() {
-                return {backgroundColor: '#F5F7FA'}
+                return {
+                    backgroundColor: '#F5F7FA'
+                }
             },
             trademarkType() {
                 let type = [];
@@ -457,7 +456,7 @@ Yii::$app->loadViewComponent('layout/app-contain');
                 return type;
             },
             register_type_R() {
-                return this.edit.form.brand_audit_type === 1|| this.edit.form.brand_audit_type === 3
+                return this.edit.form.brand_audit_type === 1 || this.edit.form.brand_audit_type === 3
             },
             register_type_TM() {
                 return this.edit.form.brand_audit_type === 2 || this.edit.form.brand_audit_type === 4
@@ -480,4 +479,3 @@ Yii::$app->loadViewComponent('layout/app-contain');
         }
     });
 </script>
-

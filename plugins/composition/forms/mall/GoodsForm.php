@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-13
  * Time: 09:34
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\mall;
@@ -92,7 +93,8 @@ class GoodsForm extends Model
             // 获取商品库商品
             $combination = FactoryCombination::getCommon()->getCombination($this->type, ['hostId' => $this->hostId]);
             $goodsWarehouseId = GoodsWarehouse::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
             ])->keyword($keyword, ['like', 'name', $keyword])
                 ->andWhere(['!=', 'type', 'ecard'])
                 ->andWhere(['!=', 'type', 'form-goods'])

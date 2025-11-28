@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/13
  * Time: 11:01 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\api;
@@ -87,7 +88,8 @@ class DetailForm extends Model
             $weeklyBuyGroups = WeeklyBuyGroups::find()
                 ->with(['goods.attr', 'goods.share', 'goods.attr.memberPrice'])
                 ->andWhere([
-                    'is_delete' => 0, 'weekly_buy_goods_id' => $weeklyBuyGoods->id
+                    'is_delete' => 0,
+                    'weekly_buy_goods_id' => $weeklyBuyGoods->id
                 ])->all();
 
             $stockList = [];
@@ -122,7 +124,9 @@ class DetailForm extends Model
             $res['price_member_max'] = max(array_column($res['groups'], 'member_price_max'));
             $res['price_member_min'] = min(array_column($res['groups'], 'member_price_min'));
             $model = CityDeliverySetting::findOne([
-                'key' => 'address', 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+                'key' => 'address',
+                'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id
             ]);
             $this->setLog($goods);
             return [

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/29
  * Time: 15:11
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\prints\printer;
@@ -45,11 +46,13 @@ class YilianyunPrinter extends BasePrinter
         return "{$content}\n";
     }
 
-    public function getB($content){
+    public function getB($content)
+    {
         return "<FS>{$content}</FS>\n";
     }
 
-    public function getDB($content){
+    public function getDB($content)
+    {
         return "<FS2>{$content}</FS2>\n";
     }
 

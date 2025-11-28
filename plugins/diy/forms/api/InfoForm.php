@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/6
  * Time: 9:57
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\api;
@@ -35,17 +36,19 @@ class InfoForm extends Model
             $this->addError($attr, '上传数据出错');
         }
         foreach ($this->$attr as &$item) {
-//            if (isset($item['key']) && in_array($item['key'], ['radio', 'checkbox'])) {
-//                if (isset($item['list']) && is_array($item['list'])) {
-//                    foreach ($item['list'] as $value) {
-//                        if ($value['value'] == 'true') {
-//                            $item['value'][] = $value['label'];
-//                        }
-//                    }
-//                }
-//            }
-            if (isset($item['is_required']) && $item['is_required'] == 1
-                && (!isset($item['value']) || $item['value'] === '')) {
+            //            if (isset($item['key']) && in_array($item['key'], ['radio', 'checkbox'])) {
+            //                if (isset($item['list']) && is_array($item['list'])) {
+            //                    foreach ($item['list'] as $value) {
+            //                        if ($value['value'] == 'true') {
+            //                            $item['value'][] = $value['label'];
+            //                        }
+            //                    }
+            //                }
+            //            }
+            if (
+                isset($item['is_required']) && $item['is_required'] == 1
+                && (!isset($item['value']) || $item['value'] === '')
+            ) {
                 $this->addError($attr, $item['key_name'] . '必填');
             }
         }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/10/14
  * Time: 4:11 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\mobile\forms\api;
@@ -48,7 +49,9 @@ class RegisterForm extends Model
             [['sms_captcha'], 'required', 'on' => ['register']],
             [['validate_code_id'], 'required', 'on' => ['register'], 'message' => '请先发送验证码'],
             [['pic_captcha'], 'required', 'on' => ['send_sms_captcha']],
-            [['sms_captcha'], ValidateCodeValidator::class,
+            [
+                ['sms_captcha'],
+                ValidateCodeValidator::class,
                 'mobileAttribute' => 'mobile',
                 'validateCodeIdAttribute' => 'validate_code_id',
                 'on' => ['register']
@@ -147,10 +150,12 @@ class RegisterForm extends Model
             }
             $code = '' . random_int(100000, 999999);
             $smsConfig = CommonAppConfig::getSmsConfig();
-            if (!$smsConfig
+            if (
+                !$smsConfig
                 || empty($smsConfig['status'])
                 || $smsConfig['status'] == 0
-                || empty($smsConfig['captcha']['template_id'])) {
+                || empty($smsConfig['captcha']['template_id'])
+            ) {
                 throw new \Exception('短信信息尚未配置');
             }
             $coreValidateCode = new CoreValidateCode();

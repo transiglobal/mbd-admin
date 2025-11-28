@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/9
@@ -63,7 +64,7 @@ class CaptainExport extends BaseExport
 
     public function export($query = null)
     {
-        $query= $this->query;
+        $query = $this->query;
         $list = $query->orderBy(['b.status' => SORT_ASC, 'b.created_at' => SORT_DESC])->all();
 
         $newList = [];
@@ -106,7 +107,7 @@ class CaptainExport extends BaseExport
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 

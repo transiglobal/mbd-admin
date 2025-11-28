@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/5/16
  * Time: 9:43
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $mchId = Yii::$app->user->identity->mch_id;
 Yii::$app->loadViewComponent('goods/app-add-cat');
@@ -25,7 +26,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
 </style>
 <section id="app" v-cloak>
     <el-card class="box-card" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header" class="clearfix">
             <span>采集商品</span>
         </div>
@@ -33,7 +34,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             <el-form :model="ruleForm" label-width="150px" :rules="rules" ref="ruleForm" size="mini">
                 <el-form-item label="商品链接" prop="urlList">
                     <el-input class="ml-24" style="width: 600px" type="textarea" rows="4" placeholder="请输入商品链接"
-                              v-model="ruleForm.urlList"></el-input>
+                        v-model="ruleForm.urlList"></el-input>
                     <div style="color: #8F8F8F">支持采集淘宝、天猫、1688阿里巴巴、京东、拼多多商品链接，多个商品链接请用回车隔开；</div>
                     <div style="color: #8F8F8F">保存之后的数据请在“<el-button type="text" @click="$navigate({r:'mall/goods/index'}, true)">商品管理=>商品列表</el-button>”中查看</div>
                 </el-form-item>
@@ -42,9 +43,9 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 </el-form-item>
                 <el-form-item v-if="mch_id > 0" label="系统分类" prop="system_cat_ids">
                     <el-tag v-if="systemCats.length > 0" type="warning" class="tag-item"
-                            @close="deleteSystemCat(item, index)" closable
-                            v-for="(item, index) in systemCats"
-                            :key="item.value">
+                        @close="deleteSystemCat(item, index)" closable
+                        v-for="(item, index) in systemCats"
+                        :key="item.value">
                         {{item.label}}
                     </el-tag>
                     <el-button type="primary" @click="$refs.systemCats.openDialog()" size="small">选择分类
@@ -52,9 +53,9 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 </el-form-item>
                 <el-form-item label="是否下载图片" prop="is_download">
                     <el-switch
-                            v-model="ruleForm.is_download"
-                            :active-value="1"
-                            :inactive-value="0">
+                        v-model="ruleForm.is_download"
+                        :active-value="1"
+                        :inactive-value="0">
                     </el-switch>
                 </el-form-item>
                 <el-form-item label="素材管理分组" prop="is_download" v-if="ruleForm.is_download === 1">
@@ -65,10 +66,10 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                 </el-form-item>
                 <el-form-item label="商品分类" prop="cat_ids">
                     <el-tag v-if="cats.length > 0" type="warning" class="tag-item"
-                            @close="deleteCat(item, index)"
-                            closable
-                            v-for="(item, index) in cats"
-                            :key="item.value">
+                        @close="deleteCat(item, index)"
+                        closable
+                        v-for="(item, index) in cats"
+                        :key="item.value">
                         {{item.label}}
                     </el-tag>
                     <el-button type="primary" @click="$refs.cats.openDialog()" size="small">选择分类</el-button>
@@ -105,18 +106,26 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     group_id: 0
                 },
                 rules: {
-                    goods_status: [
-                        {required: true, message: '请选择商品状态', trigger: 'change'},
-                    ],
-                    cat_ids: [
-                        {required: true, message: '请选择商品分类', trigger: 'change'},
-                    ],
-                    system_cat_ids: [
-                        {required: true, message: '请选择系统分类', trigger: 'change'},
-                    ],
-                    urlList: [
-                        {required: true, message: '请输入商品链接', trigger: 'blur'},
-                    ]
+                    goods_status: [{
+                        required: true,
+                        message: '请选择商品状态',
+                        trigger: 'change'
+                    }, ],
+                    cat_ids: [{
+                        required: true,
+                        message: '请选择商品分类',
+                        trigger: 'change'
+                    }, ],
+                    system_cat_ids: [{
+                        required: true,
+                        message: '请选择系统分类',
+                        trigger: 'change'
+                    }, ],
+                    urlList: [{
+                        required: true,
+                        message: '请输入商品链接',
+                        trigger: 'blur'
+                    }, ]
                 },
                 group_list: []
             };
@@ -143,7 +152,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             deleteCat(option, index) {
                 let self = this;
-                self.ruleForm.cat_ids.forEach(function (item, index) {
+                self.ruleForm.cat_ids.forEach(function(item, index) {
                     if (item == option.value) {
                         self.ruleForm.cat_ids.splice(index, 1)
                     }
@@ -152,7 +161,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             deleteSystemCat(option, index) {
                 let self = this;
-                self.ruleForm.system_cat_ids.forEach(function (item, index) {
+                self.ruleForm.system_cat_ids.forEach(function(item, index) {
                     if (item == option.value) {
                         self.ruleForm.system_cat_ids.splice(index, 1)
                     }
@@ -217,4 +226,3 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
         }
     });
 </script>
-

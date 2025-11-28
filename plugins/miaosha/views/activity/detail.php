@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-batch');
 
@@ -14,6 +15,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
     .el-card__header {
         background-color: #ffffff;
     }
+
     .shelves {
         background-color: #f5f7fa;
         height: 50px;
@@ -96,8 +98,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     prop="payment_num"
                     label="秒杀件数"
                     width="150"
-                    show-overflow-tooltip
-                    >
+                    show-overflow-tooltip>
                 </el-table-column>
 
                 <el-table-column
@@ -114,7 +115,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <template slot-scope="scope">
                         <el-tag v-if="scope.row.activity_status === '未开始'" type="info">未开始</el-tag>
                         <el-tag v-if="scope.row.activity_status === '进行中'">进行中</el-tag>
-                        <el-tag  v-if="scope.row.activity_status === '下架中'" type="warning">下架中</el-tag>
+                        <el-tag v-if="scope.row.activity_status === '下架中'" type="warning">下架中</el-tag>
                         <el-tag v-if="scope.row.activity_status === '已结束'" type="danger">已结束</el-tag>
                     </template>
                 </el-table-column>
@@ -124,7 +125,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     fixed="right"
                     show-overflow-tooltip>
                     <template slot-scope="scope">
-                        <el-button  type="text" v-if="scope.row.is_show_edit == 1" circle size="mini" @click="edit(scope.row)">
+                        <el-button type="text" v-if="scope.row.is_show_edit == 1" circle size="mini" @click="edit(scope.row)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -147,8 +148,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     </el-pagination>
                 </div>
         </el-card>
-        </div>
-    </el-card>
+</div>
+</el-card>
 </div>
 
 
@@ -157,8 +158,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
         el: '#app',
         data() {
             return {
-                form: {
-                },
+                form: {},
                 activity_id: -1,
                 detail: {},
                 page_count: 0,
@@ -209,9 +209,16 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     });
                     this.listLoading = false;
                     if (res.data.code === 0) {
-                        let {list, pagination, activity} = res.data.data;
+                        let {
+                            list,
+                            pagination,
+                            activity
+                        } = res.data.data;
                         this.detail = activity;
-                        let {page_count, current_page} = pagination;
+                        let {
+                            page_count,
+                            current_page
+                        } = pagination;
                         this.list = list;
                         this.page_count = page_count;
                         this.current_page = current_page;
@@ -235,7 +242,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         },
                         method: 'post',
                         data: {
-                            is_all:  0,
+                            is_all: 0,
                             batch_ids: this.selection_list,
                             status: 1,
                             plugin_sign: 'miaosha',
@@ -254,7 +261,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         },
                         method: 'post',
                         data: {
-                            is_all:  0,
+                            is_all: 0,
                             batch_ids: this.selection_list,
                             status: 0,
                             plugin_sign: 'miaosha',
@@ -273,7 +280,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         },
                         method: 'post',
                         data: {
-                            is_all:  0,
+                            is_all: 0,
                             batch_ids: this.selection_list,
                             goods_warehouse_id: this.goods_warehouse_id,
                             plugin_sign: 'miaosha',
@@ -306,7 +313,10 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 });
             },
 
-            render(h, { column, $index },index) {
+            render(h, {
+                column,
+                $index
+            }, index) {
                 return h('span', {}, `场次（共${this.detail.miaosha_count}场）`)
             },
 

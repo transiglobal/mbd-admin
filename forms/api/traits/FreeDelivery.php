@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/7/6
@@ -33,19 +34,19 @@ trait FreeDelivery
         }
         $rules = FreeDeliveryRules::find()
             ->where([
-                        'id' => $shipping_id,
-                        'mall_id' => $mall_id,
-                        'is_delete' => 0,
-                        'mch_id' => $mch_id,
-                    ])->limit(1)->one();
+                'id' => $shipping_id,
+                'mall_id' => $mall_id,
+                'is_delete' => 0,
+                'mch_id' => $mch_id,
+            ])->limit(1)->one();
         if (empty($rules)) {
             $rules = FreeDeliveryRules::find()
                 ->where([
-                            'mall_id' => $mall_id,
-                            'is_delete' => 0,
-                            'mch_id' => $mch_id,
-                            'status' => 1
-                        ])->limit(1)->one();
+                    'mall_id' => $mall_id,
+                    'is_delete' => 0,
+                    'mch_id' => $mch_id,
+                    'status' => 1
+                ])->limit(1)->one();
             $this->xFreeDeliveryRules[0] = $rules;
         }
         $this->xFreeDeliveryRules[$shipping_id] = $rules;

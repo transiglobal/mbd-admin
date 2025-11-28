@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/15
@@ -39,7 +39,7 @@ class CashForm extends Model
         $this->user = \Yii::$app->user->identity;
         $this->stock = StockUser::find()
             ->alias('su')
-            ->where(['su.user_id'=>$this->user->id,'status'=>1,'is_delete'=>0])
+            ->where(['su.user_id' => $this->user->id, 'status' => 1, 'is_delete' => 0])
             ->joinWith(['stockInfo'])
             ->one();
         parent::__construct($config);
@@ -47,11 +47,11 @@ class CashForm extends Model
 
     public function rules()
     {
-        $this->setting = StockSetting::getList(['mall_id'=>\Yii::$app->mall->id]);
+        $this->setting = StockSetting::getList(['mall_id' => \Yii::$app->mall->id]);
         $minPrice = round($this->setting[StockSetting::MIN_MONEY], 2);
         return [
             [['price', 'type'], 'required'],
-            [['price'], 'number', 'min' => $minPrice ,'tooSmall' => '{attribute}不能少于￥{min}'],
+            [['price'], 'number', 'min' => $minPrice, 'tooSmall' => '{attribute}不能少于￥{min}'],
             [['type', 'name', 'mobile', 'bank_name', 'qrcode'], 'trim'],
             [['type', 'name', 'mobile', 'bank_name', 'qrcode'], 'string'],
             [['use_qrcode'], 'default', 'value' => 0],
@@ -131,7 +131,10 @@ class CashForm extends Model
         }
 
         $exists = StockCash::find()->where([
-            'is_delete' => 0, 'mall_id' => $this->mall->id, 'status' => 0, 'user_id' => $this->user->id
+            'is_delete' => 0,
+            'mall_id' => $this->mall->id,
+            'status' => 0,
+            'user_id' => $this->user->id
         ])->exists();
 
         if ($exists) {
@@ -171,7 +174,7 @@ class CashForm extends Model
         $cash->use_qrcode = $this->use_qrcode;
         if ($cash->save()) {
             try {
-                CommonForm::bonusCash($cash->user_id,$cash->price,2);
+                CommonForm::bonusCash($cash->user_id, $cash->price, 2);
                 $t->commit();
                 return [
                     'code' => ApiCode::CODE_SUCCESS,

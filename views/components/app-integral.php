@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/22
@@ -18,21 +19,20 @@
         margin-top: 12px;
         padding: 9px 25px;
     }
-
 </style>
 
 <div id="app-integral" v-cloak>
     <el-card v-loading="loading" style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;">
         <el-form :model="ruleForm"
-                 :rules="rules"
-                 ref="ruleForm"
-                 label-width="170px"
-                 size="small">
+            :rules="rules"
+            ref="ruleForm"
+            label-width="170px"
+            size="small">
             <div class="form-body">
                 <el-form-item label="用户积分" prop="member_integral">
                     <el-input v-model="ruleForm.setting.member_integral"
-                              oninput="this.value = this.value.match(/\d*/)"
-                              type="number">
+                        oninput="this.value = this.value.match(/\d*/)"
+                        type="number">
                         <template slot="append">积分抵扣1元</template>
                     </el-input>
                 </el-form-item>
@@ -42,7 +42,7 @@
                 </el-form-item>
             </div>
             <el-button :loading="submitLoading" class="button-item" size="small" type="primary"
-                       @click="submit('ruleForm')">保存
+                @click="submit('ruleForm')">保存
             </el-button>
         </el-form>
     </el-card>
@@ -85,8 +85,7 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             submit(formName) {
                 this.$refs[formName].validate(valid => {
@@ -107,8 +106,7 @@
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         this.$message.error('部分参数验证不通过');
                     }

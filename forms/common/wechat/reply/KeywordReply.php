@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/3
  * Time: 11:01 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\wechat\reply;
@@ -38,7 +39,8 @@ class KeywordReply extends Model
         $keyword = $xmlDataArray['Content'];
         // 1、进行关键词匹配
         $query = WechatKeyword::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0
         ]);
         $ruleIdList = [];
         foreach ($query->each() as $each) {
@@ -52,7 +54,9 @@ class KeywordReply extends Model
         }
         // 2、查找匹配到的关键词回复规则
         $ruleQuery = WechatKeywordRules::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $ruleIdList
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'id' => $ruleIdList
         ]);
         $replyIdList = [];
         foreach ($ruleQuery->each() as $rule) {
@@ -68,7 +72,10 @@ class KeywordReply extends Model
         }
         // 3、发送消息
         $replyQuery = WechatSubscribeReply::find()->where([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $replyIdList, 'status' => 1
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'id' => $replyIdList,
+            'status' => 1
         ]);
         foreach ($replyQuery->each() as $reply) {
             /* @var WechatSubscribeReply $reply */

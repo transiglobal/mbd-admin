@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/5
@@ -33,7 +34,7 @@ class BecomeShareHandler extends HandlerBase
                     CommonForm::$exists = [];
                     $user_id = CommonForm::findFirstCaptain($event->share->user_id);
                     if (!empty($user_id)) {
-                        $relation = BonusCaptainRelation::findOne(['captain_id'=>$user_id,'user_id'=>$event->share->user_id]);
+                        $relation = BonusCaptainRelation::findOne(['captain_id' => $user_id, 'user_id' => $event->share->user_id]);
                         if (empty($relation)) {
                             $t = \Yii::$app->db->beginTransaction();
                             $relation = new BonusCaptainRelation();
@@ -41,16 +42,16 @@ class BecomeShareHandler extends HandlerBase
                             $relation->user_id = $event->share->user_id;
                             $relation->save();
 
-                            $post = BonusCaptain::findOne(['user_id'=>$user_id]);
-                            $post->all_member = BonusCaptainRelation::find()->where(['captain_id'=>$user_id,'is_delete'=>0])->count();
+                            $post = BonusCaptain::findOne(['user_id' => $user_id]);
+                            $post->all_member = BonusCaptainRelation::find()->where(['captain_id' => $user_id, 'is_delete' => 0])->count();
                             $post->save();
                             $t->commit();
 
                             $log = [
-                                'user_id'=>$user_id,
+                                'user_id' => $user_id,
                                 'share' => $event->share->user_id,
                             ];
-                            CommonCaptainLog::create(BonusCaptainLog::BECOME_SHARE_AFFECT,$user_id,$log);
+                            CommonCaptainLog::create(BonusCaptainLog::BECOME_SHARE_AFFECT, $user_id, $log);
                         }
                     }
                 }

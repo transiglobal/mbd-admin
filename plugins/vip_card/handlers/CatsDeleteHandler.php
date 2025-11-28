@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/11
@@ -43,7 +44,7 @@ class CatsDeleteHandler extends HandlerBase
                         array_splice($type['cats'], $key, 1);
                     }
                 } else {
-                    return ;
+                    return;
                 }
 
                 $card->type_info = json_encode($type);

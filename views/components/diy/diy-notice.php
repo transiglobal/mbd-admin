@@ -5,53 +5,53 @@
  * User: 风哀伤
  * Date: 2019/4/25
  * Time: 10:02
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/mall/mch/diy/';
 ?>
 <style>
-.diy-notice {
-    width: 100%;
-    height: 50px;
-    padding: 0 24px;
-    justify-content: space-between;
-}
+    .diy-notice {
+        width: 100%;
+        height: 50px;
+        padding: 0 24px;
+        justify-content: space-between;
+    }
 
-.diy-notice .content {
-    flex-grow: 1;
-}
+    .diy-notice .content {
+        flex-grow: 1;
+    }
 
-.diy-notice .notice-name {
-    font-weight: 600;
-    //font-style: italic;
-}
+    .diy-notice .notice-name {
+        font-weight: 600;
+        //font-style: italic;
+    }
 
-.diy-notice .content div {
-    white-space: nowrap;
-    overflow-x: hidden;
-}
+    .diy-notice .content div {
+        white-space: nowrap;
+        overflow-x: hidden;
+    }
 
-.diy-notice-dialog {
-    min-width: 900px;
-}
+    .diy-notice-dialog {
+        min-width: 900px;
+    }
 
-.diy-notice-dialog .left .phone {
-    width: 750px;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    border-radius: 80px;
-    zoom: 0.5;
-    font-size: 28px;
-    position: relative;
-}
+    .diy-notice-dialog .left .phone {
+        width: 750px;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 80px;
+        zoom: 0.5;
+        font-size: 28px;
+        position: relative;
+    }
 
-.diy-notice-dialog .left .notice-dialog {
-    width: 100%;
-    max-height: 800px;
-    background-color: #FFFFFF;
-    padding: 24px;
-}
+    .diy-notice-dialog .left .notice-dialog {
+        width: 100%;
+        max-height: 800px;
+        background-color: #FFFFFF;
+        padding: 24px;
+    }
 </style>
 <template id="diy-notice">
     <div>
@@ -183,86 +183,86 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
     </div>
 </template>
 <script>
-Vue.component('diy-notice', {
-    template: '#diy-notice',
-    props: {
-        value: Object,
-        hidden: Boolean
-    },
-    data() {
-        return {
-            data: {
-                name: '公告',
-                content: '',
-                icon: '<?= $pluginUrl ?>/icon-notice.png',
-                textColor: '#ffffff',
-                background: '#f67f79',
-                headerUrl: '<?= $pluginUrl ?>/icon-notice-title.png',
-                btnColor: '#ff4544',
-                btnWidth: 500,
-                btnHeight: 80,
-                btnRadius: 40,
-                btnText: '我知道了',
-                btnTextColor: '#ffffff'
-            },
-            dialogVisible: false
-        }
-    },
-    created() {
-        if (!this.value) {
-            this.$emit('input', JSON.parse(JSON.stringify(this.data)))
-        } else {
-            this.data = JSON.parse(JSON.stringify(this.value));
-        }
-    },
-    watch: {
-        data: {
-            deep: true,
-            handler(newVal, oldVal) {
-                this.$emit('input', newVal, oldVal)
-            },
+    Vue.component('diy-notice', {
+        template: '#diy-notice',
+        props: {
+            value: Object,
+            hidden: Boolean
         },
-        'data.btnWidth': {
-            handler(newVal, oldVal) {
-                if (newVal > 500) {
-                    this.data.btnWidth = 500;
+        data() {
+            return {
+                data: {
+                    name: '公告',
+                    content: '',
+                    icon: '<?= $pluginUrl ?>/icon-notice.png',
+                    textColor: '#ffffff',
+                    background: '#f67f79',
+                    headerUrl: '<?= $pluginUrl ?>/icon-notice-title.png',
+                    btnColor: '#ff4544',
+                    btnWidth: 500,
+                    btnHeight: 80,
+                    btnRadius: 40,
+                    btnText: '我知道了',
+                    btnTextColor: '#ffffff'
+                },
+                dialogVisible: false
+            }
+        },
+        created() {
+            if (!this.value) {
+                this.$emit('input', JSON.parse(JSON.stringify(this.data)))
+            } else {
+                this.data = JSON.parse(JSON.stringify(this.value));
+            }
+        },
+        watch: {
+            data: {
+                deep: true,
+                handler(newVal, oldVal) {
+                    this.$emit('input', newVal, oldVal)
+                },
+            },
+            'data.btnWidth': {
+                handler(newVal, oldVal) {
+                    if (newVal > 500) {
+                        this.data.btnWidth = 500;
+                    }
+                },
+                immediate: true,
+            }
+        },
+        computed: {
+            cStyle() {
+                if (this.data.background) {
+                    return `background: ${this.data.background};` +
+                        `color: ${this.data.textColor};`
+                } else {
+                    return `color: ${this.data.textColor};`
                 }
             },
-            immediate: true,
-        }
-    },
-    computed: {
-        cStyle() {
-            if (this.data.background) {
-                return `background: ${this.data.background};` +
-                    `color: ${this.data.textColor};`
-            } else {
-                return `color: ${this.data.textColor};`
+            btnStyle() {
+                return `background: ${this.data.btnColor};` +
+                    `color: ${this.data.btnTextColor};` +
+                    `border-radius: ${this.data.btnRadius}px;` +
+                    `width: ${this.data.btnWidth}px;` +
+                    `height: ${this.data.btnHeight}px;` +
+                    `line-height: ${this.data.btnHeight}px;`
             }
         },
-        btnStyle() {
-            return `background: ${this.data.btnColor};` +
-                `color: ${this.data.btnTextColor};` +
-                `border-radius: ${this.data.btnRadius}px;` +
-                `width: ${this.data.btnWidth}px;` +
-                `height: ${this.data.btnHeight}px;` +
-                `line-height: ${this.data.btnHeight}px;`
-        }
-    },
-    methods: {
-        coverPic(e) {
-            if (e) {
-                this.data.icon = e[0].url
+        methods: {
+            coverPic(e) {
+                if (e) {
+                    this.data.icon = e[0].url
+                }
+            },
+            picHeader(e) {
+                if (e) {
+                    this.data.headerUrl = e[0].url
+                }
+            },
+            deletePic(param) {
+                this.data[param] = '';
             }
-        },
-        picHeader(e) {
-            if (e) {
-                this.data.headerUrl = e[0].url
-            }
-        },
-        deletePic(param) {
-            this.data[param] = '';
         }
-    }
-});
+    });
 </script>

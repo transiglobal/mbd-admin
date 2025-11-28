@@ -1,21 +1,22 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/16
  * Time: 5:23 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-live">
     <div style="display: inline-block">
         <app-pick-link-demo title="选择直播间" placeholder="根据房间id或者房间名搜索"
-                            list-url="mall/live/index"
-                            :select="select"
-                            :is-show-search="false"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="mall/live/index"
+            :select="select"
+            :is-show-search="false"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -47,8 +48,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            width="180"
-                            label="计划直播时间">
+                        width="180"
+                        label="计划直播时间">
                         <template slot-scope="scope">
                             <div>{{scope.row.start_time}}</div>
                             <div>{{scope.row.end_time}}</div>
@@ -93,5 +94,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-
-

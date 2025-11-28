@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright ©2018 云南蘑菇云科技
+ * @copyright ©2018 云南传米科技
  * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA
  * Date Time: 2018/11/8 18:11

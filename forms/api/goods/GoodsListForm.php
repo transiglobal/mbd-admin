@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/11
  * Time: 13:48
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\goods;
@@ -40,7 +41,10 @@ class GoodsListForm extends Model
         }
         try {
             $goods = Goods::findOne([
-                'id' => $this->goodsId, 'status' => 1, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+                'id' => $this->goodsId,
+                'status' => 1,
+                'is_delete' => 0,
+                'mall_id' => \Yii::$app->mall->id
             ]);
             if (!$goods) {
                 throw new \Exception('错误的商品');
@@ -113,7 +117,10 @@ class GoodsListForm extends Model
     protected function hasVideoGoodsList($goods)
     {
         $list = Goods::find()->alias('g')->with(['goodsWarehouse', 'attr'])->where([
-            'g.sign' => $goods->sign, 'g.is_delete' => 0, 'g.status' => 1, 'g.mall_id' => \Yii::$app->mall->id,
+            'g.sign' => $goods->sign,
+            'g.is_delete' => 0,
+            'g.status' => 1,
+            'g.mall_id' => \Yii::$app->mall->id,
             'g.mch_id' => $goods->mch_id
         ])->andWhere(['!=', 'g.id', $goods->id])
             ->leftJoin(['gw' => GoodsWarehouse::tableName()], 'gw.id=g.goods_warehouse_id')

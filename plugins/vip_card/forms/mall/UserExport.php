@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/23
@@ -51,7 +52,7 @@ class UserExport extends BaseExport
         $query = $this->query;
 
         $query->select(['v.*', 'i.*'])->orderBy("v.created_at DESC");
-        
+
         $this->exportAction($query, ['is_array' => true]);
 
         return true;
@@ -76,16 +77,16 @@ class UserExport extends BaseExport
             $arr['user_id'] = $item['user_id'];
             $arr['nickname'] = $item['user']['nickname'];
             $arr['expire'] = $item['start_time'] . '~' . $item['end_time'];
-            $arr['intro'] = $this->parseRights($item['image_discount'],$item['image_is_free_delivery']);
+            $arr['intro'] = $this->parseRights($item['image_discount'], $item['image_is_free_delivery']);
             $item['send_integral_num'] = 0;
             $item['send_balance'] = 0;
             $item['send_cards'] = [];
             $item['send_coupons'] = [];
-            foreach ($item['order'] as $k =>$items) {
+            foreach ($item['order'] as $k => $items) {
                 if ($items['order_id'] == 0) {
-                    $item['order'][$k]['price'] = $items['price']."(后台添加)";
+                    $item['order'][$k]['price'] = $items['price'] . "(后台添加)";
                 }
-                $detail = json_decode($items['all_send'],true);
+                $detail = json_decode($items['all_send'], true);
                 $detail = (empty($detail) || !is_array($detail)) ? [] : $detail;
                 foreach ($detail as $k => $v) {
                     if ($k == 'send_integral_num') {
@@ -100,7 +101,7 @@ class UserExport extends BaseExport
                             $temp['card_id'] = $values['card_id'];
                             $temp['name'] = $card->name;
                             $temp['num'] = $values['send_num'];
-                            if (!in_array($values['card_id'],array_column($item['send_cards'],'card_id'))) {
+                            if (!in_array($values['card_id'], array_column($item['send_cards'], 'card_id'))) {
                                 $item['send_cards'][] = $temp;
                             } else {
                                 foreach ($item['send_cards'] as &$card) {
@@ -118,7 +119,7 @@ class UserExport extends BaseExport
                             $temp['coupon_id'] = $values['coupon_id'];
                             $temp['name'] = $coupon->name;
                             $temp['num'] = $values['send_num'];
-                            if (!in_array($values['coupon_id'],array_column($item['send_coupons'],'coupon_id'))) {
+                            if (!in_array($values['coupon_id'], array_column($item['send_coupons'], 'coupon_id'))) {
                                 $item['send_coupons'][] = $temp;
                             } else {
                                 foreach ($item['send_coupons'] as &$card) {
@@ -137,14 +138,14 @@ class UserExport extends BaseExport
             if (!empty($item['send_cards'])) {
                 foreach ($item['send_cards'] as $card) {
                     if (!empty($card)) {
-                        $sendCards .= $card['num'] . "|" .$card['name'].",---";
+                        $sendCards .= $card['num'] . "|" . $card['name'] . ",---";
                     }
                 }
             }
             if (!empty($item['send_coupons'])) {
                 foreach ($item['send_coupons'] as $coupon) {
                     if (!empty($coupon)) {
-                        $sendCoupons .= $coupon['num'] . "|" . $coupon['name'].",---";
+                        $sendCoupons .= $coupon['num'] . "|" . $coupon['name'] . ",---";
                     }
                 }
             }
@@ -155,10 +156,10 @@ class UserExport extends BaseExport
         $this->dataList = $newList;
     }
 
-    private function parseRights($discount,$type)
+    private function parseRights($discount, $type)
     {
         $discount = "会员折扣{$discount}折";
         $text = $type == 1 ? '自营商品包邮,' : '';
-        return $text.$discount;
+        return $text . $discount;
     }
 }

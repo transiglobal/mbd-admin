@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/16
  * Time: 13:53
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\index;
@@ -28,7 +29,7 @@ class IndexExtraForm extends Model
     public $longitude;
     public $latitude;
 
-    public $goods_num;//显示数量
+    public $goods_num; //显示数量
 
     public function rules()
     {

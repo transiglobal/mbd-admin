@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/8
  * Time: 14:42
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall\market;
@@ -98,7 +99,7 @@ class Issue extends Model
             return $list;
         } catch (\Exception $exception) {
             unset($archive);
-//            unlink($path);
+            //            unlink($path);
             throw $exception;
         }
     }
@@ -126,10 +127,33 @@ class Issue extends Model
     private function picKey()
     {
         return [
-            'pic_url', 'picUrl', 'icon', 'goodsTagPicUrl', 'headerUrl', 'video_pic_url', 'notice_url', 'coupon_url',
-            'coupon_not_url', 'discount_not_url', 'topic_url', 'topic_url_2', 'label_url', 'icon_url', 'logo_1',
-            'logo_2', 'navPicUrl', 'scorePicUrl', 'backgroundPicUrl', 'couponPicUrl', 'goodsTagPicUrl', 'buy_bg',
-            'renew_bg', 'closedPicUrl', 'openedPicUrl', 'img', 'pay_update_icon'
+            'pic_url',
+            'picUrl',
+            'icon',
+            'goodsTagPicUrl',
+            'headerUrl',
+            'video_pic_url',
+            'notice_url',
+            'coupon_url',
+            'coupon_not_url',
+            'discount_not_url',
+            'topic_url',
+            'topic_url_2',
+            'label_url',
+            'icon_url',
+            'logo_1',
+            'logo_2',
+            'navPicUrl',
+            'scorePicUrl',
+            'backgroundPicUrl',
+            'couponPicUrl',
+            'goodsTagPicUrl',
+            'buy_bg',
+            'renew_bg',
+            'closedPicUrl',
+            'openedPicUrl',
+            'img',
+            'pay_update_icon'
         ];
     }
 
@@ -278,8 +302,18 @@ class Issue extends Model
     public function unsetList($list)
     {
         $ignore = [
-            'goods', 'miaosha', 'pintuan', 'topic', 'integral-mall', 'booking', 'bargain', 'mch', 'advance',
-            'composition', 'gift', 'coupon'
+            'goods',
+            'miaosha',
+            'pintuan',
+            'topic',
+            'integral-mall',
+            'booking',
+            'bargain',
+            'mch',
+            'advance',
+            'composition',
+            'gift',
+            'coupon'
         ];
         foreach ($list as &$item) {
             if (isset($item['id']) && in_array($item['id'], $ignore)) {

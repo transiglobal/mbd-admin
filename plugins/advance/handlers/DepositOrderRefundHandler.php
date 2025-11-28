@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/29
@@ -29,7 +30,7 @@ class DepositOrderRefundHandler extends HandlerBase
             try {
                 //已支付的退定金
                 if ($event->advanceOrder->is_pay == 1 && $event->advanceOrder->is_cancel == 1) {
-                    \Yii::$app->payment->refund($event->advanceOrder->advance_no, $event->advanceOrder->deposit*$event->advanceOrder->goods_num);
+                    \Yii::$app->payment->refund($event->advanceOrder->advance_no, $event->advanceOrder->deposit * $event->advanceOrder->goods_num);
                     $event->advanceOrder->is_refund = 1;
                     $event->advanceOrder->save();
                     (new GoodsAttr())->updateStock(
@@ -37,12 +38,12 @@ class DepositOrderRefundHandler extends HandlerBase
                         'add',
                         $event->advanceOrder->goods_id,
                         $event->advanceOrder->goods_attr_id
-                    );//返回库存
+                    ); //返回库存
                     $t->commit();
                     // 退款成功发送模版消息
                     $this->sendTemplate($event->advanceOrder);
                 } else {
-                    return ;
+                    return;
                 }
             } catch (\Exception $exception) {
                 $t->rollBack();
@@ -50,7 +51,6 @@ class DepositOrderRefundHandler extends HandlerBase
                 \Yii::error($exception);
                 throw $exception;
             }
-
         });
     }
 

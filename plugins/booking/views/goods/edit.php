@@ -5,32 +5,32 @@
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 Yii::$app->loadViewComponent('goods/app-goods-form');
 ?>
 <style>
-.el-textarea__inner {
-    padding: 5px 15px;
-}
+    .el-textarea__inner {
+        padding: 5px 15px;
+    }
 
-.sortable-chosen {
-    border: 0px solid #3399ff !important;
-}
+    .sortable-chosen {
+        border: 0px solid #3399ff !important;
+    }
 
-.el-select__tags-text {
-    max-width: 150px;
-    display: inline-block;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-}
+    .el-select__tags-text {
+        max-width: 150px;
+        display: inline-block;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
 
-.el-select .el-tag__close.el-icon-close {
-    top: -5px !important;
-}
+    .el-select .el-tag__close.el-icon-close {
+        top: -5px !important;
+    }
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;">
@@ -187,241 +187,241 @@ Yii::$app->loadViewComponent('goods/app-goods-form');
     </el-card>
 </div>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            rule: {
-                store: [{
-                    required: true,
-                    message: '请选择门店列表',
-                    trigger: 'change'
-                }, ],
-                price: [{
-                    required: true,
-                    message: '请输入预约价格',
-                    trigger: 'change'
-                }, ]
-            },
-            form: {
-                form_data: [],
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                rule: {
+                    store: [{
+                        required: true,
+                        message: '请选择门店列表',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请输入预约价格',
+                        trigger: 'change'
+                    }, ]
+                },
+                form: {
+                    form_data: [],
+                    store: [],
+                    price: '',
+                    unit: '件',
+                    virtual_sales: 0,
+                    is_order_form: 0,
+                    order_form_type: 1,
+                    extra: {
+                        price: '预约价格'
+                    },
+                    form: null
+
+                },
+                use_attr: 0,
+                cats: [],
+                attrGroups: [],
                 store: [],
-                price: '',
-                unit: '件',
-                virtual_sales: 0,
-                is_order_form: 0,
-                order_form_type: 1,
-                extra: {
-                    price: '预约价格'
-                },
-                form: null
-
-            },
-            use_attr: 0,
-            cats: [],
-            attrGroups: [],
-            store: [],
-            chooseStore: [],
-            previewData: null,
-            previewInfo: {},
-            radio: 3,
-            checked: {},
-            dialog: false,
-            list: [],
-            is_edit: 0,
-            checkedRadio: {},
-            storeDialogVisible: false,
-            pageCount: 1,
-            current_page: 1,
-            storeKeyword: '',
-            storeLoading: false,
-            page: 1
-        };
-    },
-    mounted() {
-        let id = getQuery('id');
-        if (id) {
-            this.getDetail(id);
-            this.is_edit = 1;
-        }
-        this.clerkUser();
-    },
-    methods: {
-        handlePreview(e) {
-            this.previewData = e;
+                chooseStore: [],
+                previewData: null,
+                previewInfo: {},
+                radio: 3,
+                checked: {},
+                dialog: false,
+                list: [],
+                is_edit: 0,
+                checkedRadio: {},
+                storeDialogVisible: false,
+                pageCount: 1,
+                current_page: 1,
+                storeKeyword: '',
+                storeLoading: false,
+                page: 1
+            };
         },
-        clerkUser() {
-            this.storeLoading = true;
-            request({
-                params: {
-                    r: 'plugin/booking/mall/goods/store-search',
-                    keyword: this.storeKeyword,
-                    page: this.page
-                },
-            }).then(e => {
-                this.storeLoading = false;
-                if (e.data.code === 0) {
-                    this.store = e.data.data.list;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            });
-        },
-        showStore(row) {
-            this.chooseStore = row;
-            this.form.store = [];
-            row.forEach(idx => {
-                for (let index in this.store) {
-                    if (this.store[index].id == idx) {
-                        this.form.store.push(this.store[index])
-                    }
-                }
-            })
-        },
-        childrenGoods(e) {
-            this.form.price = e.price;
-            this.use_attr = e.use_attr;
-        },
-        getDetail(id) {
-            this.cardLoading = true;
-            request({
-                params: {
-                    r: 'plugin/booking/mall/goods/edit',
-                    id: id
-                },
-                method: 'get'
-            }).then(e => {
-                this.cardLoading = false;
-                if (e.data.code === 0) {
-                    let plugin = e.data.data.detail.plugin;
-                    this.form.id = getQuery('id');
-                    this.form.form_data = plugin.form_data ? plugin.form_data : [];
-                    this.form.store = plugin.store ? plugin.store : [];
-                    this.form.is_order_form = plugin.is_order_form;
-                    this.form.form = e.data.data.detail.form;
-                    console.log(this.form.form);
-                    this.form.order_form_type = plugin.order_form_type;
-                    this.loadData();
-                    if (this.form.order_form_type === 1) {
-                        this.radio = 3;
-                    } else {
-                        this.radio = 6;
-                    }
-                    this.form.price = e.data.data.detail.price;
-                    this.form.virtual_sales = e.data.data.detail.virtual_sales;
-                    if (this.form.store) {
-
-                        for (let i = 0; i < this.form.store.length; i++) {
-                            this.chooseStore.push(this.form.store[i]);
-                        }
-                    }
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(() => {
-                this.cardLoading = false;
-            });
-        },
-
-        selectForm(data) {
-            if (data === null) {
-                this.checked = null;
+        mounted() {
+            let id = getQuery('id');
+            if (id) {
+                this.getDetail(id);
+                this.is_edit = 1;
             }
-            this.form.form = data;
-            this.form.form_id = data ? data.id : -1;
-            console.log(this.form.form);
-        },
-
-        cancel() {
-            this.dialog = false;
-        },
-
-        loadData() {
-            request({
-                params: {
-                    r: `mall/order-form/all-list`
-                }
-            }).then(response => {
-                if (response.data.code == 0) {
-                    this.list = response.data.data.list;
-                    if (this.form.form) {
-                        this.checked = this.form.form.id;
-                    }
-                } else {
-                    this.$message.error(response.data.msg);
-                }
-            })
-        },
-
-        open() {
-            this.dialog = true;
-            this.loadData();
-        },
-        confirm() {
-            this.selectForm(this.checkedRadio);
-            this.cancel();
-        },
-        storeDelete(index) {
-            this.form.store.splice(index, 1);
-        },
-        handleSelectionChange(index) {
-            this.chooseStore = index;
-        },
-        checkSelectable(row) {
-            for (let i = 0; i < this.form.store.length; i++) {
-                if (this.form.store[i].id == row.id) {
-                    return false;
-                }
-            }
-            return true;
-        },
-        pagination(e) {
-            this.page = e;
             this.clerkUser();
         },
-        sureStore() {
-            this.storeDialogVisible = false;
-            let choose = [];
-            let newChoose = JSON.parse(JSON.stringify(this.form.store));
-            choose = newChoose.concat(this.chooseStore);
-            let obj = {};
-            choose = choose.reduce(function(item, next) {
-                obj[next.id] ? '' : obj[next.id] = true && item.push(next);
-                return item;
-            }, []);
-            this.form.store = choose;
-        }
-    },
-
-    watch: {
-        radio: {
-            handler(data) {
-                if (data == 3) {
-                    this.form.order_form_type = 1;
-                } else if (data == 6) {
-                    this.form.form = null;
-                    this.checkedRadio = null;
-                    this.checked = null;
-                    this.form.order_form_type = 2;
-                }
+        methods: {
+            handlePreview(e) {
+                this.previewData = e;
             },
-            immediate: true
-        },
-        checked: {
-            handler(data) {
+            clerkUser() {
+                this.storeLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/booking/mall/goods/store-search',
+                        keyword: this.storeKeyword,
+                        page: this.page
+                    },
+                }).then(e => {
+                    this.storeLoading = false;
+                    if (e.data.code === 0) {
+                        this.store = e.data.data.list;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                });
+            },
+            showStore(row) {
+                this.chooseStore = row;
+                this.form.store = [];
+                row.forEach(idx => {
+                    for (let index in this.store) {
+                        if (this.store[index].id == idx) {
+                            this.form.store.push(this.store[index])
+                        }
+                    }
+                })
+            },
+            childrenGoods(e) {
+                this.form.price = e.price;
+                this.use_attr = e.use_attr;
+            },
+            getDetail(id) {
+                this.cardLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/booking/mall/goods/edit',
+                        id: id
+                    },
+                    method: 'get'
+                }).then(e => {
+                    this.cardLoading = false;
+                    if (e.data.code === 0) {
+                        let plugin = e.data.data.detail.plugin;
+                        this.form.id = getQuery('id');
+                        this.form.form_data = plugin.form_data ? plugin.form_data : [];
+                        this.form.store = plugin.store ? plugin.store : [];
+                        this.form.is_order_form = plugin.is_order_form;
+                        this.form.form = e.data.data.detail.form;
+                        console.log(this.form.form);
+                        this.form.order_form_type = plugin.order_form_type;
+                        this.loadData();
+                        if (this.form.order_form_type === 1) {
+                            this.radio = 3;
+                        } else {
+                            this.radio = 6;
+                        }
+                        this.form.price = e.data.data.detail.price;
+                        this.form.virtual_sales = e.data.data.detail.virtual_sales;
+                        if (this.form.store) {
+
+                            for (let i = 0; i < this.form.store.length; i++) {
+                                this.chooseStore.push(this.form.store[i]);
+                            }
+                        }
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(() => {
+                    this.cardLoading = false;
+                });
+            },
+
+            selectForm(data) {
                 if (data === null) {
-                    this.checkedRadio = null;
+                    this.checked = null;
                 }
-                for (let i = 0; i < this.list.length; i++) {
-                    if (this.list[i].id === data) {
-                        this.checkedRadio = this.list[i];
+                this.form.form = data;
+                this.form.form_id = data ? data.id : -1;
+                console.log(this.form.form);
+            },
+
+            cancel() {
+                this.dialog = false;
+            },
+
+            loadData() {
+                request({
+                    params: {
+                        r: `mall/order-form/all-list`
+                    }
+                }).then(response => {
+                    if (response.data.code == 0) {
+                        this.list = response.data.data.list;
+                        if (this.form.form) {
+                            this.checked = this.form.form.id;
+                        }
+                    } else {
+                        this.$message.error(response.data.msg);
+                    }
+                })
+            },
+
+            open() {
+                this.dialog = true;
+                this.loadData();
+            },
+            confirm() {
+                this.selectForm(this.checkedRadio);
+                this.cancel();
+            },
+            storeDelete(index) {
+                this.form.store.splice(index, 1);
+            },
+            handleSelectionChange(index) {
+                this.chooseStore = index;
+            },
+            checkSelectable(row) {
+                for (let i = 0; i < this.form.store.length; i++) {
+                    if (this.form.store[i].id == row.id) {
+                        return false;
                     }
                 }
+                return true;
             },
+            pagination(e) {
+                this.page = e;
+                this.clerkUser();
+            },
+            sureStore() {
+                this.storeDialogVisible = false;
+                let choose = [];
+                let newChoose = JSON.parse(JSON.stringify(this.form.store));
+                choose = newChoose.concat(this.chooseStore);
+                let obj = {};
+                choose = choose.reduce(function(item, next) {
+                    obj[next.id] ? '' : obj[next.id] = true && item.push(next);
+                    return item;
+                }, []);
+                this.form.store = choose;
+            }
         },
-        'form.store': {
-            handler(data) {},
+
+        watch: {
+            radio: {
+                handler(data) {
+                    if (data == 3) {
+                        this.form.order_form_type = 1;
+                    } else if (data == 6) {
+                        this.form.form = null;
+                        this.checkedRadio = null;
+                        this.checked = null;
+                        this.form.order_form_type = 2;
+                    }
+                },
+                immediate: true
+            },
+            checked: {
+                handler(data) {
+                    if (data === null) {
+                        this.checkedRadio = null;
+                    }
+                    for (let i = 0; i < this.list.length; i++) {
+                        if (this.list[i].id === data) {
+                            this.checkedRadio = this.list[i];
+                        }
+                    }
+                },
+            },
+            'form.store': {
+                handler(data) {},
+            }
         }
-    }
-});
+    });
 </script>

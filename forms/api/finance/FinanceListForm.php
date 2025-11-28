@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/4/2
@@ -55,7 +56,10 @@ class FinanceListForm extends Model
 
         $query = Finance::find()
             ->where([
-                'mall_id' => $this->mall->id, 'is_delete' => 0, 'model' => $this->model, 'user_id' => $this->user->id
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0,
+                'model' => $this->model,
+                'user_id' => $this->user->id
             ])
             ->with(['user.userInfo', 'user.userPlatform'])
             ->keyword($this->status >= 0, ['status' => $this->status])

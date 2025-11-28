@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/11
  * Time: 9:30
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\miaosha\forms\common;
@@ -120,7 +121,9 @@ class CommonGoods extends Model
             ];
         } elseif ($type == 'api') {
             $query = Goods::find()->alias('g')->where([
-                'g.is_delete' => 0, 'g.mall_id' => \Yii::$app->mall->id, 'g.status' => 1
+                'g.is_delete' => 0,
+                'g.mall_id' => \Yii::$app->mall->id,
+                'g.status' => 1
             ])->leftJoin(['mg' => MiaoshaGoods::tableName()], 'mg.goods_id = g.id')
                 ->andWhere(['mg.is_delete' => 0, 'mg.activity_id' => 0])
                 ->orderBy(['mg.open_date' => SORT_ASC, 'mg.open_time' => SORT_ASC, 'g.sort' => SORT_ASC])

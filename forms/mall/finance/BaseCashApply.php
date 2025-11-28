@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/6/30
@@ -209,7 +210,7 @@ abstract class BaseCashApply extends Model
         if (!$cash->save()) {
             throw new \Exception($this->getErrorMsg($cash));
         }
-        
+
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $cash->price,

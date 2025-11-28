@@ -1,28 +1,29 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/8
  * Time: 3:09 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-customer">
     <div style="display: inline-block">
         <app-pick-link-demo title="选择客服" placeholder="根据企业名称或者客服名称搜索"
-                            list-url="plugin/customer_service/mall/index/customer"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="plugin/customer_service/mall/index/customer"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
-                        ref="multipleTable"
-                        :data="slotProps.table.list"
-                        border
-                        max-height="400"
-                        style="width: 100%;margin-top: 20px"
-                        v-loading="slotProps.table.listLoading">
+                    ref="multipleTable"
+                    :data="slotProps.table.list"
+                    border
+                    max-height="400"
+                    style="width: 100%;margin-top: 20px"
+                    v-loading="slotProps.table.listLoading">
                     <el-table-column label="企业名称" prop="qy_name">
                         <template slot-scope="scope">
                             <div flex="dir:left cross:center">
@@ -43,7 +44,7 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         template: '#app-customer',
         props: {
             value: {
-                type: Object|null,
+                type: Object | null,
                 default: null
             }
         },
@@ -71,4 +72,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

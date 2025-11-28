@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/15
  * Time: 18:55
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
 ?>
@@ -20,6 +21,7 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
         border: 0;
         margin: 0 5px;
     }
+
     .input-item {
         display: inline-block;
         width: 250px;
@@ -30,13 +32,13 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -62,7 +64,7 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
         <div slot="header" flex="dir:left" style="justify-content:space-between;">
             <span>自定义模块</span>
             <app-market list-url="plugin/diy/mall/module/market-search"
-                        edit-url="plugin/diy/mall/module/edit" type="">
+                edit-url="plugin/diy/mall/module/edit" type="">
                 <el-button style="margin: -5px 0" type="primary" size="small">新建自定义模块
                 </el-button>
             </app-market>
@@ -80,7 +82,7 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
                 <el-table-column label="操作" fixed="right">
                     <template slot-scope="scope">
                         <el-button type="text" @click="edit(scope.row.id)"
-                                   size="small" circle>
+                            size="small" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
@@ -97,15 +99,15 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
         </div>
 
         <!--工具条 批量操作和分页-->
-        <el-col :span="24"   flex="dir:right">
+        <el-col :span="24" flex="dir:right">
             <el-pagination
-                    background
-                    layout="prev, pager, next, jumper"
-                    @current-change="pageChange"
-                    :page-size="pagination.pageSize"
-                    :total="pagination.total_count"
-                    style="float:right;"
-                    v-if="pagination">
+                background
+                layout="prev, pager, next, jumper"
+                @current-change="pageChange"
+                :page-size="pagination.pageSize"
+                :total="pagination.total_count"
+                style="float:right;"
+                v-if="pagination">
             </el-pagination>
         </el-col>
     </el-card>
@@ -153,7 +155,7 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
                     id: id
                 })
             },
-            destroy(param,index) {
+            destroy(param, index) {
                 this.$confirm('此操作将删除该模板, 是否继续?', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
@@ -178,7 +180,10 @@ Yii::$app->loadViewComponent("app-market", __DIR__ . '/../template');
                         this.listLoading = false;
                     });
                 }).catch((e) => {
-                    this.$message({type: 'info', message: '已取消删除'});
+                    this.$message({
+                        type: 'info',
+                        message: '已取消删除'
+                    });
                 });
             },
             pageChange(page) {

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -50,9 +51,13 @@ class ProfitForm extends Model
                 ->andWhere(['co.middleman_id' => \Yii::$app->user->id])
                 ->orderBy('o.created_at desc')->groupBy('co.activity_id')
                 ->leftJoin(['bl' => CommunityBonusLog::tableName()], 'bl.order_id = co.order_id')
-                ->select(['order_num' => 'count(co.order_id)', 'total_pay_price' => 'sum(o.total_pay_price)',
+                ->select([
+                    'order_num' => 'count(co.order_id)',
+                    'total_pay_price' => 'sum(o.total_pay_price)',
                     'stay_price' => 'sum(case when bl.id > 0 then co.profit_price else 0 end)',
-                    'profit_price' => 'sum(co.profit_price)', 'co.activity_id'])
+                    'profit_price' => 'sum(co.profit_price)',
+                    'co.activity_id'
+                ])
                 ->with('activity')
                 ->page($pagination)
                 ->asArray()
@@ -82,9 +87,9 @@ class ProfitForm extends Model
             return $this->getErrorResponse();
         }
         try {
-//            if (!$this->id) {
-//                throw new Exception('活动ID不能为空');
-//            }
+            //            if (!$this->id) {
+            //                throw new Exception('活动ID不能为空');
+            //            }
             //团长页面
             $address = CommunityAddress::findOne(['user_id' => \Yii::$app->user->id, 'is_default' => 1, 'is_delete' => 0]);
             if (empty($address)) {
@@ -93,7 +98,7 @@ class ProfitForm extends Model
 
             $model = CommunityOrder::find()->alias('co')->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
                 ->andWhere(['co.is_delete' => 0, 'o.is_delete' => 0, 'o.is_pay' => 1, 'o.is_recycle' => 0])->andWhere(['!=', 'o.cancel_status', 1])
-                ->andWhere(['co.middleman_id' => \Yii::$app->user->id])//, 'co.id' => $this->id])
+                ->andWhere(['co.middleman_id' => \Yii::$app->user->id]) //, 'co.id' => $this->id])
                 ->orderBy('o.created_at desc');
 
             //总数据

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/13
  * Time: 15:08
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\goods;
@@ -132,7 +133,7 @@ abstract class BaseGoodsEdit extends Model
     // 定制商品
     public $customization_data;
     public $customization_status;
-    public $date;// 单规格日期数据
+    public $date; // 单规格日期数据
     public $calendar_start;
     public $calendar_end;
     public $is_today;
@@ -147,36 +148,146 @@ abstract class BaseGoodsEdit extends Model
     {
         return [
             [['status', 'use_attr', 'goods_num', 'price'], 'required'],
-            [['use_attr', 'goods_num', 'virtual_sales', 'goods_weight', 'individual_share',
-                'share_type', 'attr_setting_type', 'sort', 'is_level',
-                'confine_count', 'give_integral', 'give_integral_type', 'forehead_integral_type',
-                'accumulative', 'freight_id', 'shipping_id', 'pieces', 'is_level_alone', 'is_default_services',
-                'goods_warehouse_id', 'mch_id', 'form_id', 'is_area_limit', 'confine_order_count', 'is_vip_card_goods',
-                'give_balance_type', 'limit_buy_status', 'limit_buy_value', 'min_number','is_shipping', 'is_share',
-                'is_setting_show_and_buy_auth', 'is_setting_send_type', 'is_time', 'limit_buy_order', 'customization_status', 'after_day', 'is_alone', 'has_kuatian', 'is_day', 'day_max'], 'integer'],
-            [['goods_no', 'rebate', 'app_share_title', 'app_share_pic', 'attr_default_name',
-                'guarantee_title', 'guarantee_pic', 'param_name', 'limit_buy_type', 'show_goods_auth',
-                'buy_goods_auth', 'bar_code', 'calendar_start', 'calendar_end', 'is_today', 'place_unit', 'form_mode_type'], 'string'],
+            [[
+                'use_attr',
+                'goods_num',
+                'virtual_sales',
+                'goods_weight',
+                'individual_share',
+                'share_type',
+                'attr_setting_type',
+                'sort',
+                'is_level',
+                'confine_count',
+                'give_integral',
+                'give_integral_type',
+                'forehead_integral_type',
+                'accumulative',
+                'freight_id',
+                'shipping_id',
+                'pieces',
+                'is_level_alone',
+                'is_default_services',
+                'goods_warehouse_id',
+                'mch_id',
+                'form_id',
+                'is_area_limit',
+                'confine_order_count',
+                'is_vip_card_goods',
+                'give_balance_type',
+                'limit_buy_status',
+                'limit_buy_value',
+                'min_number',
+                'is_shipping',
+                'is_share',
+                'is_setting_show_and_buy_auth',
+                'is_setting_send_type',
+                'is_time',
+                'limit_buy_order',
+                'customization_status',
+                'after_day',
+                'is_alone',
+                'has_kuatian',
+                'is_day',
+                'day_max'
+            ], 'integer'],
+            [[
+                'goods_no',
+                'rebate',
+                'app_share_title',
+                'app_share_pic',
+                'attr_default_name',
+                'guarantee_title',
+                'guarantee_pic',
+                'param_name',
+                'limit_buy_type',
+                'show_goods_auth',
+                'buy_goods_auth',
+                'bar_code',
+                'calendar_start',
+                'calendar_end',
+                'is_today',
+                'place_unit',
+                'form_mode_type'
+            ], 'string'],
             [['forehead', 'id'], 'number'],
-            [['cats', 'mchCats', 'services', 'cards', 'attr', 'attrGroups', 'member_price',
-                'select_attr_groups', 'shareLevelList', 'plugin_data', 'coupons', 'send_type', 'sell_time', 'customization_data', 'date'], 'safe'],
-            [['virtual_sales', 'freight_id', 'is_level', 'is_level_alone', 'forehead', 'forehead_integral',
-                'give_integral', 'individual_share', 'is_level_alone', 'pieces', 'share_type', 'accumulative',
-                'attr_setting_type', 'goods_weight', 'is_area_limit', 'form_id',
-                'give_balance', 'shipping_id', 'is_setting_send_type', 'is_time'], 'default', 'value' => 0],
-            [['app_share_title', 'app_share_pic', 'attr_default_name', 'guarantee_title',
-                'guarantee_pic', 'param_name'], 'default', 'value' => ''],
+            [[
+                'cats',
+                'mchCats',
+                'services',
+                'cards',
+                'attr',
+                'attrGroups',
+                'member_price',
+                'select_attr_groups',
+                'shareLevelList',
+                'plugin_data',
+                'coupons',
+                'send_type',
+                'sell_time',
+                'customization_data',
+                'date'
+            ], 'safe'],
+            [[
+                'virtual_sales',
+                'freight_id',
+                'is_level',
+                'is_level_alone',
+                'forehead',
+                'forehead_integral',
+                'give_integral',
+                'individual_share',
+                'is_level_alone',
+                'pieces',
+                'share_type',
+                'accumulative',
+                'attr_setting_type',
+                'goods_weight',
+                'is_area_limit',
+                'form_id',
+                'give_balance',
+                'shipping_id',
+                'is_setting_send_type',
+                'is_time'
+            ], 'default', 'value' => 0],
+            [[
+                'app_share_title',
+                'app_share_pic',
+                'attr_default_name',
+                'guarantee_title',
+                'guarantee_pic',
+                'param_name'
+            ], 'default', 'value' => ''],
             [['sort'], 'default', 'value' => 100],
             [['sort'], 'integer', 'max' => 9999999],
             [['area_limit', 'param_content'], 'trim'],
             [['confine_count', 'confine_order_count', 'limit_buy_value', 'limit_buy_order'], 'default', 'value' => -1],
-            [['forehead_integral_type', 'give_integral_type', 'is_level',
-                'is_default_services', 'give_balance_type', 'limit_buy_status', 'min_number',
-                'is_setting_show_and_buy_auth', 'is_shipping', 'is_share'], 'default', 'value' => 1],
+            [[
+                'forehead_integral_type',
+                'give_integral_type',
+                'is_level',
+                'is_default_services',
+                'give_balance_type',
+                'limit_buy_status',
+                'min_number',
+                'is_setting_show_and_buy_auth',
+                'is_shipping',
+                'is_share'
+            ], 'default', 'value' => 1],
             [['price', 'forehead_integral', 'give_integral', 'give_balance', 'cost_price'], 'number', 'min' => 0],
             [['price', 'forehead_integral'], 'number', 'max' => 99999999],
-            [['price', 'pieces', 'forehead', 'give_integral', 'give_balance', 'forehead_integral', 'confine_count',
-                'confine_order_count', 'goods_weight', 'virtual_sales'], 'number', 'max' => 9999999],
+            [[
+                'price',
+                'pieces',
+                'forehead',
+                'give_integral',
+                'give_balance',
+                'forehead_integral',
+                'confine_count',
+                'confine_order_count',
+                'goods_weight',
+                'virtual_sales'
+            ], 'number', 'max' => 9999999],
             ['limit_buy_type', 'default', 'value' => 'day'],
             [['limit_buy_value', 'limit_buy_order'], 'number', 'max' => 9999],
             [['show_goods_auth', 'buy_goods_auth'], 'default', 'value' => '-1']
@@ -334,9 +445,9 @@ abstract class BaseGoodsEdit extends Model
                     throw new Exception('规格成本价不能小于0');
                 }
 
-//                if (mb_strlen($item['no']) > 60) {
-//                    throw new \Exception('货号不能越过60个字符');
-//                }
+                //                if (mb_strlen($item['no']) > 60) {
+                //                    throw new \Exception('货号不能越过60个字符');
+                //                }
 
 
                 $this->checkExtra($item);
@@ -846,7 +957,7 @@ abstract class BaseGoodsEdit extends Model
                 }
             } elseif ($this->attr_setting_type == 1) {
                 if ($this->use_attr == 1) {
-                    // 详细设置 
+                    // 详细设置
                     foreach ($this->newAttrs as $attrItem) {
                         $this->checkMchSharePrice($attrItem['shareLevelList'], $attrItem['price'], $this->share_type);
                         foreach ($attrItem['shareLevelList'] as $item) {
@@ -891,8 +1002,8 @@ abstract class BaseGoodsEdit extends Model
                             'goods_attr_id' => $this->attrSignList[$attrItem['sign_id']],
                             'level' => $memberLevel,
                             'price' => $memberPrice ?: 0
-                        ]; 
-                    }catch(\Exception $exception) {
+                        ];
+                    } catch (\Exception $exception) {
                         \Yii::error($exception);
                     }
                 }

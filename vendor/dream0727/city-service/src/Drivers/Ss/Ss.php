@@ -10,8 +10,8 @@ use CityService\ResponseInterface;
 use GuzzleHttp\Client;
 
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/8/7
@@ -136,7 +136,6 @@ class Ss extends AbstractCityService implements CityServiceInterface
             return $client->post($url, [
                 'form_params' => $data,
             ])->getBody();
-
         } catch (GuzzleException $e) {
             throw new HttpException($e->getMessage());
         }

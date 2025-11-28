@@ -5,8 +5,8 @@
  * User: 风哀伤
  * Date: 2019/4/24
  * Time: 15:43
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall;
@@ -160,7 +160,8 @@ class TemplateForm extends Model
             return false;
         }
         for (
-            $i = 0; $i < $forkNums;
+            $i = 0;
+            $i < $forkNums;
             $i++
         ) {
             $pid = pcntl_fork();
@@ -195,7 +196,7 @@ class TemplateForm extends Model
         //        'mall_id' => \Yii::$app->mall->id,
         //    ])
         //], 'pn.page_id = p.id')->groupBy('p.id');
-        empty($this->keyword) || $query->andWhere(['or',['like', 't.name', $this->keyword],['like', 'p.id', $this->keyword]]);
+        empty($this->keyword) || $query->andWhere(['or', ['like', 't.name', $this->keyword], ['like', 'p.id', $this->keyword]]);
         $list = $query
             //->having(['num' => 1])
             ->page($pagination, 10)
@@ -233,9 +234,9 @@ class TemplateForm extends Model
                 'accessCount' => $diyAccessLog[$template['id']]['accessCount'] ?? 0,
                 'platform' => $newPlatform,
                 'access_limit' => $accessLimit && !empty($accessLimit) ? $accessLimit : [
-                        'is_all' => 1,
-                        'member' => [],
-                    ],
+                    'is_all' => 1,
+                    'member' => [],
+                ],
                 'is_link' => intval($template['is_link']),
                 'link' => \yii\helpers\BaseJson::decode($template['link']) ?? [],
                 //'goodsCount' => $goodsCount,
@@ -339,7 +340,6 @@ class TemplateForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功',
             ];
-
         } catch (\Exception $e) {
             return [
                 'code' => ApiCode::CODE_ERROR,

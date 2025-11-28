@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/12/18
  * Time: 3:19 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -21,7 +22,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" style="border:0" body-style="background-color: #f3f3f3;padding: 10px 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div slot="header">
             <span>基础设置</span>
         </div>
@@ -44,7 +45,7 @@
                 </template>
             </div>
             <el-button :loading="submitLoading" class="button-item" size="small" type="primary"
-                       @click="store('ruleForm')">保存
+                @click="store('ruleForm')">保存
             </el-button>
         </el-form>
     </el-card>
@@ -56,15 +57,21 @@
             return {
                 ruleForm: {},
                 rules: {
-                    'data.app_id': [
-                        {required: true, message: '请填写 app_id', trigger: 'change'},
-                    ],
-                    'data.token': [
-                        {required: true, message: '请填写 token', trigger: 'change'},
-                    ],
-                    'data.domain': [
-                        {required: true, message: '请填写 域名', trigger: 'change'},
-                    ],
+                    'data.app_id': [{
+                        required: true,
+                        message: '请填写 app_id',
+                        trigger: 'change'
+                    }, ],
+                    'data.token': [{
+                        required: true,
+                        message: '请填写 token',
+                        trigger: 'change'
+                    }, ],
+                    'data.domain': [{
+                        required: true,
+                        message: '请填写 域名',
+                        trigger: 'change'
+                    }, ],
                 },
                 loading: false,
                 submitLoading: false
@@ -87,8 +94,7 @@
                     } else {
                         this.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             store(formName) {
                 let self = this;
@@ -124,4 +130,3 @@
         }
     });
 </script>
-

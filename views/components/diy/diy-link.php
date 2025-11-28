@@ -5,120 +5,120 @@
  * User: 风哀伤
  * Date: 2019/4/25
  * Time: 16:49
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/statics/img/mall/mch/diy/';
 ?>
 <style>
-.diy-link {
-    width: 100%;
-    /* padding: 30px 0; */
-    position: relative;
-}
+    .diy-link {
+        width: 100%;
+        /* padding: 30px 0; */
+        position: relative;
+    }
 
-.diy-link>div {
-    width: 100%;
-}
+    .diy-link>div {
+        width: 100%;
+    }
 
-.diy-link .title {
-    flex-grow: 1;
-    padding: 0 24px;
-}
+    .diy-link .title {
+        flex-grow: 1;
+        padding: 0 24px;
+    }
 
-.diy-link .title>div {
-    display: inline-block;
-    vertical-align: middle;
-}
+    .diy-link .title>div {
+        display: inline-block;
+        vertical-align: middle;
+    }
 
-.diy-link .arrow {
-    width: 12px;
-    height: 22px;
-    position: absolute;
-    right: 24px;
-    top: 50%;
-    margin-top: -11px;
-}
+    .diy-link .arrow {
+        width: 12px;
+        height: 22px;
+        position: absolute;
+        right: 24px;
+        top: 50%;
+        margin-top: -11px;
+    }
 
-.diy-component-edit .link-page .el-input-group__append {
-    background-color: #fff
-}
+    .diy-component-edit .link-page .el-input-group__append {
+        background-color: #fff
+    }
 
-.diy-link .big-style {
-    height: 50px;
-    line-height: 50px;
-    font-size: 36px;
-}
+    .diy-link .big-style {
+        height: 50px;
+        line-height: 50px;
+        font-size: 36px;
+    }
 
-.diy-link .big-style .title-icon {
-    /* width: 50px; */
-    height: 50px;
-    margin-right: 16px;
-    vertical-align: middle;
-}
+    .diy-link .big-style .title-icon {
+        /* width: 50px; */
+        height: 50px;
+        margin-right: 16px;
+        vertical-align: middle;
+    }
 
-.diy-link .medium-style {
-    height: 36px;
-    line-height: 36px;
-    font-size: 28px;
-}
+    .diy-link .medium-style {
+        height: 36px;
+        line-height: 36px;
+        font-size: 28px;
+    }
 
-.diy-link .medium-style .title-icon {
-    /* width: 36px; */
-    height: 36px;
-    margin-right: 16px;
-    vertical-align: middle;
-}
+    .diy-link .medium-style .title-icon {
+        /* width: 36px; */
+        height: 36px;
+        margin-right: 16px;
+        vertical-align: middle;
+    }
 
-.diy-link .small-style {
-    height: 28px;
-    line-height: 28px;
-    font-size: 24px;
-}
+    .diy-link .small-style {
+        height: 28px;
+        line-height: 28px;
+        font-size: 24px;
+    }
 
-.diy-link .small-style .title-icon {
-    height: 28px;
-    /* width: 28px; */
-    margin-right: 16px;
-    vertical-align: middle;
-}
+    .diy-link .small-style .title-icon {
+        height: 28px;
+        /* width: 28px; */
+        margin-right: 16px;
+        vertical-align: middle;
+    }
 
-.title-line {
-    width: 82px;
-    height: 5px;
-    vertical-align: middle;
-    margin: 0 20px;
-}
+    .title-line {
+        width: 82px;
+        height: 5px;
+        vertical-align: middle;
+        margin: 0 20px;
+    }
 
-.title-line.star {
-    height: 20px;
-    width: 28px;
-}
+    .title-line.star {
+        height: 20px;
+        width: 28px;
+    }
 
-.title-line.star .top-icon {
-    width: 28px;
-    height: 4px;
-    margin-bottom: 12px;
-}
+    .title-line.star .top-icon {
+        width: 28px;
+        height: 4px;
+        margin-bottom: 12px;
+    }
 
-.title-line.star .bottom-icon {
-    width: 28px;
-    height: 4px;
-}
+    .title-line.star .bottom-icon {
+        width: 28px;
+        height: 4px;
+    }
 
-.title-line.div {
-    width: 8px;
-    height: 28px;
-    margin: 0 10px 0 0;
-}
+    .title-line.div {
+        width: 8px;
+        height: 28px;
+        margin: 0 10px 0 0;
+    }
 
-.title-line.radius {
-    width: 28px;
-    height: 28px;
-    margin: 0 10px 0 0;
-    border-radius: 14px;
-    border: 2px solid #353535;
-}
+    .title-line.radius {
+        width: 28px;
+        height: 28px;
+        margin: 0 10px 0 0;
+        border-radius: 14px;
+        border: 2px solid #353535;
+    }
 </style>
 <template id="diy-link">
     <div>
@@ -246,75 +246,75 @@ $pluginUrl = Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/sta
     </div>
 </template>
 <script>
-Vue.component('diy-link', {
-    template: '#diy-link',
-    props: {
-        value: Object,
-        hidden: Boolean
-    },
-    data() {
-        return {
+    Vue.component('diy-link', {
+        template: '#diy-link',
+        props: {
+            value: Object,
+            hidden: Boolean
+        },
+        data() {
+            return {
+                data: {
+                    title: '',
+                    style: '1',
+                    fontSize: '36',
+                    position: 'left',
+                    styleColor: '#353535',
+                    link: {},
+                    picSwitch: false,
+                    arrowsSwitch: false,
+                    picUrl: '',
+                    color: '#353535',
+                    background: '#ffffff'
+                }
+            }
+        },
+        created() {
+            if (!this.value) {
+                this.$emit('input', JSON.parse(JSON.stringify(this.data)))
+            } else {
+                this.data = JSON.parse(JSON.stringify(this.value));
+                if (!this.data.link) {
+                    this.data.link = {};
+                }
+            }
+        },
+        watch: {
             data: {
-                title: '',
-                style: '1',
-                fontSize: '36',
-                position: 'left',
-                styleColor: '#353535',
-                link: {},
-                picSwitch: false,
-                arrowsSwitch: false,
-                picUrl: '',
-                color: '#353535',
-                background: '#ffffff'
-            }
-        }
-    },
-    created() {
-        if (!this.value) {
-            this.$emit('input', JSON.parse(JSON.stringify(this.data)))
-        } else {
-            this.data = JSON.parse(JSON.stringify(this.value));
-            if (!this.data.link) {
-                this.data.link = {};
-            }
-        }
-    },
-    watch: {
-        data: {
-            deep: true,
-            handler(newVal, oldVal) {
-                this.$emit('input', newVal, oldVal)
+                deep: true,
+                handler(newVal, oldVal) {
+                    this.$emit('input', newVal, oldVal)
+                },
             },
         },
-    },
-    computed: {
-        cStyle() {
-            if (this.data.background) {
-                return `color: ${this.data.color};` +
-                    `background: ${this.data.background};`
-            } else {
-                return `color: ${this.data.color};`
+        computed: {
+            cStyle() {
+                if (this.data.background) {
+                    return `color: ${this.data.color};` +
+                        `background: ${this.data.background};`
+                } else {
+                    return `color: ${this.data.color};`
+                }
+            },
+            style() {
+                if (this.data.fontSize == '36') {
+                    return `big-style`
+                } else if (this.data.fontSize == '28') {
+                    return `medium-style`
+                } else {
+                    return `small-style`;
+                }
             }
         },
-        style() {
-            if (this.data.fontSize == '36') {
-                return `big-style`
-            } else if (this.data.fontSize == '28') {
-                return `medium-style`
-            } else {
-                return `small-style`;
+        methods: {
+            selectLink(e) {
+                this.data.link = e[0];
+            },
+            pickPicUrl(e) {
+                if (e) {
+                    this.data.picUrl = e[0].url;
+                }
             }
         }
-    },
-    methods: {
-        selectLink(e) {
-            this.data.link = e[0];
-        },
-        pickPicUrl(e) {
-            if (e) {
-                this.data.picUrl = e[0].url;
-            }
-        }
-    }
-});
+    });
 </script>

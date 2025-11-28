@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/15
@@ -224,7 +225,7 @@ class CashApplyForm extends Model
         $form = new CommonRegionCash();
         $form->bonusCash = $regionCash;
         $reject = $form->reject();
-        
+
         try {
             TemplateList::getInstance()->getTemplateClass(WithdrawErrorInfo::TPL_NAME)->send([
                 'price' => $regionCash->price,

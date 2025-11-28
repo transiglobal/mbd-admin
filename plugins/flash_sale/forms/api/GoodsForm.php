@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/4/30
@@ -179,7 +180,6 @@ class GoodsForm extends Model
                     $goods['price_member_max'] -= min($discount, $goods['price_member_max']);
                     $goods['price_member_min'] = price_format($goods['price_member_min']);
                     $goods['price_member_max'] = price_format($goods['price_member_max']);
-
                 }
             }
 

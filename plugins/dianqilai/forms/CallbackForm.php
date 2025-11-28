@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/3
  * Time: 16:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\dianqilai\forms;
@@ -35,8 +36,16 @@ class CallbackForm extends Model
     {
         return [
             [['token', 'visiter_id'], 'required'],
-            [['token', 'visiter_id', 'content', 'timestamp', 'avatar', 'service_url', 'service_name',
-                'state'], 'string'],
+            [[
+                'token',
+                'visiter_id',
+                'content',
+                'timestamp',
+                'avatar',
+                'service_url',
+                'service_name',
+                'state'
+            ], 'string'],
             [['token', 'visiter_id', 'content', 'timestamp', 'avatar', 'service_url', 'service_name', 'state'], 'trim'],
         ];
     }
@@ -65,7 +74,7 @@ class CallbackForm extends Model
             }
 
             $this->sendTemplate($mall);
-            
+
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '发送成功'

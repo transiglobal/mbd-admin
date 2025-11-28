@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/25
  * Time: 9:49
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $pluginUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl();
 $mallUrl = Yii::$app->request->hostInfo
@@ -44,8 +45,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
         border-bottom: 4px #ff4544 solid;
     }
 
-    .diy-topic .diy-component-preview .topic-list {
-    }
+    .diy-topic .diy-component-preview .topic-list {}
 
     .diy-topic .diy-component-preview .topic-list .topic-item {
         padding: 24px;
@@ -103,14 +103,14 @@ Yii::$app->loadViewComponent('app-dialog-select')
         color: #333333;
     }
 
-    .diy-topic .tag-text > div {
+    .diy-topic .tag-text>div {
         padding-right: 50px;
         height: 78px;
         border-bottom-width: 4px;
         border-bottom-style: solid;
     }
 
-    .diy-topic .tag-text > div:last-child {
+    .diy-topic .tag-text>div:last-child {
         margin-right: 0;
     }
 
@@ -163,7 +163,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
         height: 654px;
     }
 
-    .diy-topic .w-big-pic > img {
+    .diy-topic .w-big-pic>img {
         height: 100%;
         width: 100%;
     }
@@ -173,7 +173,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
         flex-wrap: wrap;
     }
 
-    .diy-topic .w-pic > img {
+    .diy-topic .w-pic>img {
         margin: 10.5px;
         height: 204px;
         width: 203px;
@@ -181,7 +181,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
         display: block
     }
 
-    .diy-topic .w-pic-four > img {
+    .diy-topic .w-pic-four>img {
         height: 316px;
         width: 316px;
     }
@@ -243,13 +243,13 @@ Yii::$app->loadViewComponent('app-dialog-select')
         margin-top: 166px;
     }
 
-    .diy-topic .w-empty > img {
+    .diy-topic .w-empty>img {
         height: 240px;
         width: 240px;
         display: block;
     }
 
-    .diy-topic .w-empty > div {
+    .diy-topic .w-empty>div {
         padding-top: 27px;
         font-size: 24px;
         color: #999999;
@@ -268,29 +268,36 @@ Yii::$app->loadViewComponent('app-dialog-select')
         overflow: hidden;
     }
 
-    .diy-topic .el-carousel__container .el-carousel__indicators, .el-carousel__indicators--horizontal {
+    .diy-topic .el-carousel__container .el-carousel__indicators,
+    .el-carousel__indicators--horizontal {
         display: block !important;
     }
 
-    .diy-topic .el-carousel__container .el-carousel__indicators, .el-carousel__indicators--horizontal button {
+    .diy-topic .el-carousel__container .el-carousel__indicators,
+    .el-carousel__indicators--horizontal button {
         height: 12px !important;
         width: 12px !important;
         border-radius: 50% !important;
     }
-    .diy-topic .el-carousel__container .el-carousel__indicators, .el-carousel__indicators--horizontal .is-active button{
+
+    .diy-topic .el-carousel__container .el-carousel__indicators,
+    .el-carousel__indicators--horizontal .is-active button {
         background-color: #ff4544 !important;
-        color:  #ff4544 !important;
+        color: #ff4544 !important;
     }
+
     .diy-topic .box-grow-0 {
         display: flex;
         flex-shrink: 0;
         flex-grow: 0;
     }
+
     .diy-topic .box-grow-1 {
         display: flex;
         flex-shrink: 1;
         flex-grow: 1;
     }
+
     .diy-topic .t-omit-two {
         word-break: break-all;
         text-overflow: ellipsis;
@@ -300,6 +307,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
         overflow: hidden;
         white-space: normal !important;
     }
+
     .diy-topic .t-omit-three {
         word-break: break-all;
         text-overflow: ellipsis;
@@ -317,7 +325,6 @@ Yii::$app->loadViewComponent('app-dialog-select')
         width: 31px;
         margin-top: 10px;
     }
-
 </style>
 <template id="diy-topic">
     <div class="diy-topic">
@@ -325,16 +332,16 @@ Yii::$app->loadViewComponent('app-dialog-select')
             <div class="diy-topic-normal" flex="dir:left cross:center" v-if="data.style == 'normal'">
                 <template v-if="data.count==1">
                     <app-image :src="data.logo_1" mode="scaleToFill"
-                               width="104px" height="32px" style="margin-right: 20px;"></app-image>
+                        width="104px" height="32px" style="margin-right: 20px;"></app-image>
                 </template>
                 <template v-else>
                     <app-image :src="data.logo_2" mode="scaleToFill"
-                               width="104px" height="50px" style="margin-right: 20px;"></app-image>
+                        width="104px" height="50px" style="margin-right: 20px;"></app-image>
                 </template>
                 <div :style="cStyle">
                     <div flex="dir:left cross:center" v-for="topic in cTopic">
                         <app-image :src="data.icon" mode="scaleToFill"
-                                   width="54px" height="28px" style="margin-right: 10px;"></app-image>
+                            width="54px" height="28px" style="margin-right: 10px;"></app-image>
                         <div>{{topic.title}}</div>
                     </div>
                 </div>
@@ -344,10 +351,9 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     <template v-if="data.cat_show">
                         <div class="cat-list" flex="dir:left" :style="{backgroundColor:data.catBgColor}">
                             <div class="cat-item" flex="main:center cross:center" v-for="(cat, index) in cList"
-                                 :class="index == cat_index ? 'active' : ''" @click="selectCat(index)"
-                                 :style="{borderBottomColor: index == cat_index ? data.tagColor: 'transparent',
-                        color: index == cat_index ? data.catSelectedColor: data.catUnselectedColor}"
-                            >
+                                :class="index == cat_index ? 'active' : ''" @click="selectCat(index)"
+                                :style="{borderBottomColor: index == cat_index ? data.tagColor: 'transparent',
+                        color: index == cat_index ? data.catSelectedColor: data.catUnselectedColor}">
                                 <div>{{cat.name}}</div>
                             </div>
                         </div>
@@ -362,59 +368,54 @@ Yii::$app->loadViewComponent('app-dialog-select')
                                     </div>
                                     <div class="w-goods-remake" :class="item.layout != 3 ? ' t-omit-three': ' t-omit-two'" style="line-height: 1.6">
                                         <div class="show-remake-platform"
-                                             v-if="item.tag"
-                                             style="display:inline-block"
-                                             :style="{'background': `linear-gradient(to right,${item.tag.extra_attributes.color},${colorRgba(item.tag.extra_attributes.color)})`}"
-                                        >{{ item.tag.name }}
+                                            v-if="item.tag"
+                                            style="display:inline-block"
+                                            :style="{'background': `linear-gradient(to right,${item.tag.extra_attributes.color},${colorRgba(item.tag.extra_attributes.color)})`}">{{ item.tag.name }}
                                         </div>
                                         {{ item.abstract }}
                                     </div>
-                               </div>
-                            <div>
-                            <template v-if="item.layout == 1">
-                                <el-carousel :height="item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'" arrow="always"
-                                             :style="{height: item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'}"
-                                             style="width:auto;height: 654px;margin:10px 24px;">
-                                    <el-carousel-item v-for="(pic,index1) in item.pic_list" :key="index1"
-                                                      :style="{height: item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'}"
-                                                      class="w-big-pic">
-                                        <image :src="pic.pic_url"></image>
-                                    </el-carousel-item>
-                                </el-carousel>
-                            </template>
-                            <template v-if="item.layout == 2">
-                                <div :class="{'w-pic-four' :item.pic_list.length === 4}" class="w-pic" flex="dir:left">
-                                    <image v-for="(pic,index1) in item.pic_list"
-                                           :key="index1"
-                                           :src="pic.pic_url"
-                                    ></image>
                                 </div>
-                            </template>
-                            <template v-if="item.layout == 3">
-                                <image v-if="item.pic_list"
-                                       style="margin-left: 26px;margin-right:24px;height: 160px;width:160px;background: #D8D8D8;border-radius: 16px"
-                                       :src="item.pic_list[0].pic_url"
-                                ></image>
-                            </template>
+                                <div>
+                                    <template v-if="item.layout == 1">
+                                        <el-carousel :height="item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'" arrow="always"
+                                            :style="{height: item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'}"
+                                            style="width:auto;height: 654px;margin:10px 24px;">
+                                            <el-carousel-item v-for="(pic,index1) in item.pic_list" :key="index1"
+                                                :style="{height: item.proportion != 1 ? item.proportion != 2 ?  '327px' : '436px': '654px'}"
+                                                class="w-big-pic">
+                                                <image :src="pic.pic_url"></image>
+                                            </el-carousel-item>
+                                        </el-carousel>
+                                    </template>
+                                    <template v-if="item.layout == 2">
+                                        <div :class="{'w-pic-four' :item.pic_list.length === 4}" class="w-pic" flex="dir:left">
+                                            <image v-for="(pic,index1) in item.pic_list"
+                                                :key="index1"
+                                                :src="pic.pic_url"></image>
+                                        </div>
+                                    </template>
+                                    <template v-if="item.layout == 3">
+                                        <image v-if="item.pic_list"
+                                            style="margin-left: 26px;margin-right:24px;height: 160px;width:160px;background: #D8D8D8;border-radius: 16px"
+                                            :src="item.pic_list[0].pic_url"></image>
+                                    </template>
+                                </div>
                             </div>
-                        </div>
                             <div class="w-right-goods" v-if="item.goods_list && item.goods_list.length">
                                 <el-scrollbar>
                                     <div flex="dir:left cross:center">
                                         <div v-for="(goods,index2) in item.goods_list" :key="index2"
-                                             :class="[`w-m-${item.goods_list.length}`]"
-                                             class="box-grow-0 w-m-s"
-                                             style="flex-shrink: 0;flex-grow: 0"
-                                             flex="dir:left">
+                                            :class="[`w-m-${item.goods_list.length}`]"
+                                            class="box-grow-0 w-m-s"
+                                            style="flex-shrink: 0;flex-grow: 0"
+                                            flex="dir:left">
                                             <image class="box-grow-0 m-pic" :src="goods.cover_pic"></image>
                                             <div class="m-text" flex="dir:top main:center">
                                                 <div class="m-text-name t-omit" :style="{maxWidth: item.goods_list.length != 1 ? item.goods_list.length != 2 ? '174px': '270px' : '540px'}">{{ goods.name }}</div>
                                                 <div class="t-omit" flex="dir:left" :style="{maxWidth: item.goods_list.length != 1 ? item.goods_list.length != 2 ? '174px': '270px' : '540px'}">
-                                                    <div style="display:inline-block;font-size:24px;font-weight: bold;color:#ff4544"
-                                                    >￥
+                                                    <div style="display:inline-block;font-size:24px;font-weight: bold;color:#ff4544">￥
                                                     </div>
-                                                    <div style="display:inline-block;font-size:28px;font-weight: bold;color: #ff4544"
-                                                    >{{ goods.price }}
+                                                    <div style="display:inline-block;font-size:28px;font-weight: bold;color: #ff4544">{{ goods.price }}
                                                     </div>
                                                     <div style="display:inline-block;" class="m-d">￥{{ goods.original_price }}</div>
                                                 </div>
@@ -447,41 +448,41 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     </el-form-item>
                     <el-form-item label="logo(1行)">
                         <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                        v-model="data.logo_1">
+                            v-model="data.logo_1">
                             <el-tooltip class="item" effect="dark"
-                                        content="建议尺寸104*32"
-                                        placement="top">
+                                content="建议尺寸104*32"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery v-if="data.logo_1 && data.logo_1.length" :url="data.logo_1" :show-delete="true"
-                                     @deleted="deletePic('logo_1')"></app-gallery>
+                            @deleted="deletePic('logo_1')"></app-gallery>
                         <app-image v-else style="border-radius: 5px"></app-image>
                     </el-form-item>
                     <el-form-item label="logo(2行)">
                         <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                        v-model="data.logo_2">
+                            v-model="data.logo_2">
                             <el-tooltip class="item" effect="dark"
-                                        content="建议尺寸104*50"
-                                        placement="top">
+                                content="建议尺寸104*50"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery v-if="data.logo_2 && data.logo_2.length" :url="data.logo_2" :show-delete="true"
-                                     @deleted="deletePic('logo_2')"></app-gallery>
+                            @deleted="deletePic('logo_2')"></app-gallery>
                         <app-image v-else style="border-radius: 5px"></app-image>
                     </el-form-item>
                     <el-form-item label="专题标签">
                         <app-attachment title="选择图片" :multiple="false" :max="1" type="image"
-                                        v-model="data.icon">
+                            v-model="data.icon">
                             <el-tooltip class="item" effect="dark"
-                                        content="建议尺寸54*28"
-                                        placement="top">
+                                content="建议尺寸54*28"
+                                placement="top">
                                 <el-button size="mini">选择图片</el-button>
                             </el-tooltip>
                         </app-attachment>
                         <app-gallery :url="data.icon" :show-delete="true"
-                                     @deleted="deletePic('icon')"></app-gallery>
+                            @deleted="deletePic('icon')"></app-gallery>
                     </el-form-item>
                 </template>
                 <template v-else>
@@ -490,8 +491,8 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     </el-form-item>
                     <el-form-item label="标签列表" v-if="data.cat_show">
                         <el-card shadow="never" class="topic-edit-options" style="margin-bottom: 10px"
-                                 v-for="(cat, catIndex) in data.list"
-                                 :key="catIndex">
+                            v-for="(cat, catIndex) in data.list"
+                            :key="catIndex">
                             <div @click="selectCat(catIndex)">
                                 <div flex="box:first">
                                     <div class="diy-topic-label">专题标签</div>
@@ -519,36 +520,35 @@ Yii::$app->loadViewComponent('app-dialog-select')
                                     <div class="diy-topic-label">专题列表</div>
                                     <div>
                                         <app-dialog-select url="mall/topic/index" :multiple="true"
-                                                           @selected="selectTopic" :extra-search="{tag_id: cat.cat_id}"
-                                                           title="选择专题" list-key="title">
+                                            @selected="selectTopic" :extra-search="{tag_id: cat.cat_id}"
+                                            title="选择专题" list-key="title">
                                             <el-button size="mini">添加专题</el-button>
                                         </app-dialog-select>
                                         <app-gallery :list.sync="cat.children" url-key="cover_pic" :show-delete="true"
-                                                     cursor="move"
-                                                     @deleted="deleteTopic" width="100px" height="100px"></app-gallery>
+                                            cursor="move"
+                                            @deleted="deleteTopic" width="100px" height="100px"></app-gallery>
                                     </div>
                                 </div>
                             </div>
                             <el-button class="delete" @click="topicCatDelete(catIndex)" type="primary"
-                                       icon="el-icon-delete"
-                                       style="top: 0;right: -26px;"></el-button>
+                                icon="el-icon-delete"
+                                style="top: 0;right: -26px;"></el-button>
                         </el-card>
                         <app-dialog-select url="mall/topic-type/index" :multiple="true" @selected="selectCatList"
-                                           title="选择标签">
+                            title="选择标签">
                             <el-button size="mini">添加标签</el-button>
                         </app-dialog-select>
                     </el-form-item>
                     <el-form-item label="专题列表" v-else>
                         <app-dialog-select url="mall/topic/index" :multiple="true" @selected="selectTopic"
-                                           title="选择专题" list-key="title">
+                            title="选择专题" list-key="title">
                             <el-button size="mini">添加专题</el-button>
                         </app-dialog-select>
                         <app-gallery v-if="data.topic_list && data.topic_list.length" :list.sync="data.topic_list"
-                                     style="width: 100%"
-                                     url-key="cover_pic" :show-delete="true"
-                                     cursor="move"
-                                     @deleted="deleteTopic" width="100px" height="100px"
-                        ></app-gallery>
+                            style="width: 100%"
+                            url-key="cover_pic" :show-delete="true"
+                            cursor="move"
+                            @deleted="deleteTopic" width="100px" height="100px"></app-gallery>
                         <app-image v-else style="border-radius: 5px"></app-image>
                     </el-form-item>
                 </template>
@@ -573,7 +573,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
 <script>
     let _mallUrl = '<?= $mallUrl ?>';
 
-    const colorRgba = function (sHex, alpha = 1) {
+    const colorRgba = function(sHex, alpha = 1) {
         // 十六进制颜色值的正则表达式
         let reg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/;
         /* 16进制颜色转为RGB格式 */
@@ -666,9 +666,9 @@ Yii::$app->loadViewComponent('app-dialog-select')
                 }
             },
             cTopic() {
-                if (this.data.list && this.data.list.length > 0
-                    && this.data.list[this.cat_index].children && this.data.list[this.cat_index].children.length > 0
-                    && this.data.cat_show) {
+                if (this.data.list && this.data.list.length > 0 &&
+                    this.data.list[this.cat_index].children && this.data.list[this.cat_index].children.length > 0 &&
+                    this.data.cat_show) {
                     return this.data.list[this.cat_index].children;
                 } else if (this.data.topic_list && this.data.topic_list.length > 0 && !this.data.cat_show) {
                     return this.data.topic_list;
@@ -692,15 +692,13 @@ Yii::$app->loadViewComponent('app-dialog-select')
                             name: '标签',
                         },
                         abstract: '简介简介简介简介',
-                        pic_list: [
-                            {
-                                pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
-                            }, {
-                                pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
-                            }, {
-                                pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
-                            }
-                        ],
+                        pic_list: [{
+                            pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
+                        }, {
+                            pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
+                        }, {
+                            pic_url: _currentPluginBaseUrl + '/images/diy-top-default.png'
+                        }],
                         read_number: 999,
                     };
                     let topic_1 = JSON.parse(JSON.stringify(topic));

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/21
  * Time: 11:21
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fxhb\forms\common;
@@ -59,8 +60,11 @@ class CommonFxhbDb extends Model
     public function getUserActivityByUserId($userId, $activityId)
     {
         $userActivity = FxhbUserActivity::findOne([
-            'user_id' => $userId, 'fxhb_activity_id' => $activityId, 'mall_id' => $this->mall->id,
-            'status' => 0, 'is_delete' => 0
+            'user_id' => $userId,
+            'fxhb_activity_id' => $activityId,
+            'mall_id' => $this->mall->id,
+            'status' => 0,
+            'is_delete' => 0
         ]);
         return $userActivity;
     }
@@ -129,7 +133,8 @@ class CommonFxhbDb extends Model
     {
         $userActivityAll = FxhbUserActivity::find()
             ->where([
-                'mall_id' => $this->mall->id, 'is_delete' => 0
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0
             ])->andWhere([
                 'or',
                 ['id' => $userActivityId],
@@ -271,7 +276,10 @@ class CommonFxhbDb extends Model
     public function getUserActivityByParentId($parentId, $userId)
     {
         $userActivity = FxhbUserActivity::find()->where([
-            'parent_id' => $parentId, 'user_id' => $userId, 'mall_id' => $this->mall->id, 'is_delete' => 0
+            'parent_id' => $parentId,
+            'user_id' => $userId,
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0
         ])->one();
 
         return $userActivity;
@@ -297,7 +305,9 @@ class CommonFxhbDb extends Model
     public function getUserActivityById($userActivityId, $status = 0)
     {
         $userActivity = FxhbUserActivity::find()->where([
-            'id' => $userActivityId, 'mall_id' => $this->mall->id, 'is_delete' => 0
+            'id' => $userActivityId,
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0
         ])->keyword($status !== null, ['status' => $status])->one();
         return $userActivity;
     }
@@ -312,7 +322,10 @@ class CommonFxhbDb extends Model
     {
         /* @var FxhbUserActivity $userActivity */
         $userActivity = FxhbUserActivity::find()->where([
-            'user_id' => $userId, 'mall_id' => $this->mall->id, 'is_delete' => 0, 'fxhb_activity_id' => $activityId,
+            'user_id' => $userId,
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'fxhb_activity_id' => $activityId,
         ])->andWhere(['status' => 0])->orderBy(['id' => SORT_DESC])->one();
         $resetTime = $this->getResetTime($userActivity);
         if ($resetTime <= 0) {
@@ -330,7 +343,9 @@ class CommonFxhbDb extends Model
     public function getUserActivity($id, $userId)
     {
         $userActivity = FxhbUserActivity::find()->where([
-            'user_id' => $userId, 'mall_id' => $this->mall->id, 'is_delete' => 0
+            'user_id' => $userId,
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0
         ])->andWhere([
             'or',
             ['parent_id' => $id],

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/3/20
  * Time: 11:21
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\ecard;
@@ -124,15 +125,23 @@ class CommonEcard extends Model
     {
         $stock = EcardOptions::find()
             ->where([
-                'ecard_id' => $ecard->id, 'mall_id' => $this->mall->id, 'is_delete' => 0, 'is_sales' => 0
+                'ecard_id' => $ecard->id,
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0,
+                'is_sales' => 0
             ])->count(1);
         $sales = EcardOptions::find()
             ->where([
-                'ecard_id' => $ecard->id, 'mall_id' => $this->mall->id, 'is_sales' => 1
+                'ecard_id' => $ecard->id,
+                'mall_id' => $this->mall->id,
+                'is_sales' => 1
             ])->count(1);
         $preStock = EcardOptions::find()
             ->where([
-                'ecard_id' => $ecard->id, 'mall_id' => $this->mall->id, 'is_sales' => 0, 'is_delete' => 0,
+                'ecard_id' => $ecard->id,
+                'mall_id' => $this->mall->id,
+                'is_sales' => 0,
+                'is_delete' => 0,
                 'is_occupy' => 1
             ])->count(1);
         $ecard->pre_stock = $preStock;
@@ -278,7 +287,7 @@ class CommonEcard extends Model
             case 'occupy':
                 $goods = Goods::findOne(['id' => $params['goods_id']]);
                 if ($goods->goodsWarehouse->type != 'ecard') {
-                    return ;
+                    return;
                 }
                 $ecardId = $goods->goodsWarehouse->ecard_id;
                 $ecardOptions = EcardOptions::find()

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/19
  * Time: 10:36
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\permission\branch;
@@ -61,7 +62,7 @@ abstract class BaseBranch extends Model
                 $groupPermissions = json_decode($userGroup->permissionsGroup->permissions, true);
                 $permission = array_merge($groupPermissions['mall_permissions'], $groupPermissions['plugin_permissions']);
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
 
@@ -119,7 +120,7 @@ abstract class BaseBranch extends Model
                 // 上传存储权限需先判断开关 再合并
                 $permission['attachment'] = isset($groupMallPermissionFlip['attachment']) ? $permission['attachment'] : [];
             }
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error($exception);
         }
 
@@ -147,7 +148,7 @@ abstract class BaseBranch extends Model
                     $permission['template']['use_list'] = array_merge($permission['template']['use_list'], $secondary['template']['use_list']);
                     $permission['template']['use_list'] = array_values(array_column($permission['template']['use_list'], null, 'id'));
                 }
-            }catch(\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error($exception);
             }
         }

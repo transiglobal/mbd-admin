@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/10/9
  * Time: 4:17 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\mobile\models;
@@ -40,7 +41,9 @@ class LoginForm extends \app\forms\api\LoginForm
             [['password', 'pic_captcha'], 'required', 'on' => ['username']],
             [['mobile', 'captcha', 'validate_code_id'], 'required', 'on' => ['mobile']],
             [['pic_captcha'], 'captcha', 'captchaAction' => 'site/pic-captcha', 'on' => ['username']],
-            [['captcha'], ValidateCodeValidator::class,
+            [
+                ['captcha'],
+                ValidateCodeValidator::class,
                 'mobileAttribute' => 'mobile',
                 'validateCodeIdAttribute' => 'validate_code_id',
                 'on' => ['mobile']
@@ -128,7 +131,9 @@ class LoginForm extends \app\forms\api\LoginForm
     public function getUser($mobile, $platform)
     {
         return UserPlatform::findOne([
-            'platform' => $platform, 'platform_id' => $mobile, 'mall_id' => \Yii::$app->mall->id
+            'platform' => $platform,
+            'platform_id' => $mobile,
+            'mall_id' => \Yii::$app->mall->id
         ]);
     }
 }

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/5/11
@@ -30,9 +31,7 @@ class GoodsEditForm extends BaseGoodsEdit
     {
         return array_merge(
             parent::attributeLabels(),
-            [
-
-            ]
+            []
         );
     }
 
@@ -62,7 +61,7 @@ class GoodsEditForm extends BaseGoodsEdit
             }
 
             $this->setGoodsShare();
-            $this->setGoodsMemberPrice();         
+            $this->setGoodsMemberPrice();
             $this->setGoodsService();
             $this->setCard();
             $this->setCoupon();

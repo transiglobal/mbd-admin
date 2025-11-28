@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/26
  * Time: 10:04 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall;
@@ -107,7 +108,9 @@ class FormEdit extends Model
                         $couponId = array_column($temp['after_send_coupon'], 'coupon_id');
                         $num = array_column($temp['after_send_coupon'], 'send_num', 'coupon_id');
                         $couponList = Coupon::findAll([
-                            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $couponId
+                            'mall_id' => \Yii::$app->mall->id,
+                            'is_delete' => 0,
+                            'id' => $couponId
                         ]);
                         $sendCoupon = [];
                         foreach ($couponList as $coupon) {
@@ -124,7 +127,9 @@ class FormEdit extends Model
                         $cardId = array_column($temp['after_send_card'], 'id');
                         $num = array_column($temp['after_send_card'], 'num', 'id');
                         $cardList = GoodsCards::findAll([
-                            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $cardId
+                            'mall_id' => \Yii::$app->mall->id,
+                            'is_delete' => 0,
+                            'id' => $cardId
                         ]);
                         $sendCard = [];
                         foreach ($cardList as $card) {
@@ -154,7 +159,7 @@ class FormEdit extends Model
             if (!$res) {
                 throw new \Exception($this->getErrorMsg($model));
             }
-            
+
             return $this->success([
                 'info' => [
                     'id' => $model->id,

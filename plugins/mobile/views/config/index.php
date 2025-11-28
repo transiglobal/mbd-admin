@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/11/4
  * Time: 4:19 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $baseUrl = Yii::$app->request->baseUrl;
 $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/img/';
@@ -66,6 +67,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/i
         width: 100%;
         z-index: 10;
     }
+
     .build-qr-item .build-update-btn {
         position: absolute;
         bottom: 22px;
@@ -93,7 +95,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/i
                 <div id="path" style="max-width: 40%;margin: 0 20px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap">{{path}}</div>
                 <el-tooltip style="cursor:pointer" effect="dark" content="复制链接" placement="top">
                     <img class="copy-btn" src="statics/img/mall/copy.png" alt=""
-                         data-clipboard-action="copy" data-clipboard-target="#path">
+                        data-clipboard-action="copy" data-clipboard-target="#path">
                 </el-tooltip>
             </div>
             <div class="build-update-btn" flex="dir:top cross:center">
@@ -109,11 +111,11 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/i
     var clipboard = new Clipboard('.copy-btn');
 
     var self = this;
-    clipboard.on('success', function (e) {
+    clipboard.on('success', function(e) {
         self.ELEMENT.Message.success('复制成功');
         e.clearSelection();
     });
-    clipboard.on('error', function (e) {
+    clipboard.on('error', function(e) {
         self.ELEMENT.Message.success('复制失败，请手动复制');
     });
     const app = new Vue({
@@ -140,8 +142,8 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('mobile') . '/i
                     this.btnLoading = false;
                     if (e.data.code == 0) {
                         this.$message({
-                          message: '发布成功',
-                          type: 'success'
+                            message: '发布成功',
+                            type: 'success'
                         });
                         this.qrcode = e.data.data.qrcode;
                         this.path = e.data.data.path;

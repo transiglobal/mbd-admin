@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/6
  * Time: 14:25
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\vip_card\forms\common;
@@ -364,8 +365,8 @@ class CommonVip extends Model
 
             // 5分钟后取消订单
             $queueId = \Yii::$app->queue->delay(5 * 60)->push(new OrderCancelJob([
-                 'orderId' => $order->id
-             ]));
+                'orderId' => $order->id
+            ]));
         }
 
         return $order->id;
@@ -421,7 +422,7 @@ class CommonVip extends Model
                 'member_price' => 0,
                 'integral_price' => 0,
                 'use_integral' => 0,
-                'discount' => [],// TODO 折扣为什么是数组
+                'discount' => [], // TODO 折扣为什么是数组
                 'extra' => [],
                 'goods_warehouse_id' => $goods->goods_warehouse_id,
                 'name' => $data['main']['name'],

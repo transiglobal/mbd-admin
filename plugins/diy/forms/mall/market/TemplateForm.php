@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/7
  * Time: 14:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall\market;
@@ -253,9 +254,9 @@ class TemplateForm extends Model
                 case 'diy':
                     $template = $this->diyTemplate();
                     break;
-//                case 'home':
-//                    $template = $this->home();
-//                    break;
+                //                case 'home':
+                //                    $template = $this->home();
+                //                    break;
                 default:
                     throw new \Exception('无效的请求');
             }
@@ -371,15 +372,15 @@ class TemplateForm extends Model
             $detail['user']['name'] = '匿名';
             //$detail['template_type'] = ['page','module'];
             $data = $detail;
-//            $detail = \Yii::$app->cloud->template->getDetail([
-//                'id' => $this->template_id
-//            ]);
-//            if (!$detail['order']) {
-//                throw new \Exception('模板没有下单，请先下单');
-//            }
-//            if ($detail['order']['is_pay'] != 1) {
-//                throw new \Exception('模板订单未付款，请先联系管理员付款');
-//            }
+            //            $detail = \Yii::$app->cloud->template->getDetail([
+            //                'id' => $this->template_id
+            //            ]);
+            //            if (!$detail['order']) {
+            //                throw new \Exception('模板没有下单，请先下单');
+            //            }
+            //            if ($detail['order']['is_pay'] != 1) {
+            //                throw new \Exception('模板订单未付款，请先联系管理员付款');
+            //            }
             $coreTemplate = CoreTemplate::findOne([
                 'template_id' => $this->template_id,
                 'is_delete' => 0
@@ -387,7 +388,7 @@ class TemplateForm extends Model
             if ($coreTemplate && version_compare($coreTemplate->version, $detail['version'], '=')) {
                 throw new \Exception('已安装模板，无需重复安装');
             }
-//            $data = \Yii::$app->cloud->template->install($this->template_id);
+            //            $data = \Yii::$app->cloud->template->install($this->template_id);
             $issue = new Issue();
             $issue->type = 'decode';
             $list = $issue->decode($data['package']);
@@ -410,25 +411,25 @@ class TemplateForm extends Model
                 throw new \Exception($this->getErrorMsg($coreTemplate));
             }
             /** @var CoreTemplateType[] $templateType */
-//            $templateType = CoreTemplateType::find()->where([
-//                'template_id' => $detail['id']
-//            ])->all();
-//            $local = array_column($templateType, 'type');
-//            $same = array_intersect($local, $detail['range']); // 获取本地存储的和远端的交集
-//            $insert = array_diff($detail['range'], $same);
-//            $delete = array_diff($local, $same);
-//            foreach ($insert as $range) {
-//                $model = new CoreTemplateType();
-//                $model->template_id = $detail['id'];
-//                $model->type = $range;
-//                $model->is_delete = 0;
-//                $model->save();
-//            }
-//            foreach ($templateType as $item) {
-//                if (in_array($item->type, $delete)) {
-//                    $item->delete();
-//                }
-//            }
+            //            $templateType = CoreTemplateType::find()->where([
+            //                'template_id' => $detail['id']
+            //            ])->all();
+            //            $local = array_column($templateType, 'type');
+            //            $same = array_intersect($local, $detail['range']); // 获取本地存储的和远端的交集
+            //            $insert = array_diff($detail['range'], $same);
+            //            $delete = array_diff($local, $same);
+            //            foreach ($insert as $range) {
+            //                $model = new CoreTemplateType();
+            //                $model->template_id = $detail['id'];
+            //                $model->type = $range;
+            //                $model->is_delete = 0;
+            //                $model->save();
+            //            }
+            //            foreach ($templateType as $item) {
+            //                if (in_array($item->type, $delete)) {
+            //                    $item->delete();
+            //                }
+            //            }
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '安装完成',

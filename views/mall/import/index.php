@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/11
  * Time: 10:55
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $urlManager = Yii::$app->urlManager;
 $baseUrl = Yii::$app->request->baseUrl;
@@ -42,7 +43,7 @@ $this->title = "商城导入";
             </el-card>
             <el-col :lg="12" :xl="24">
                 <el-form :model="ruleForm" ref="ruleForm" size="small" label-width="120px" style="margin-top: 24px;"
-                         enctype="multipart/form-data">
+                    enctype="multipart/form-data">
                     <el-form-item label="商城数据导入码">
                         <el-input v-model="ruleForm.code"></el-input>
                     </el-form-item>

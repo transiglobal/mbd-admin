@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/1/15
@@ -39,9 +40,9 @@ class LevelUpRegionHandler extends HandlerBase
                  */
                 try {
                     $remark = "代理级别升级:" .
-                    $common->parseLevel($event->originLevel) . "=>" . $common->parseLevel(
-                        $event->region->level
-                    );
+                        $common->parseLevel($event->originLevel) . "=>" . $common->parseLevel(
+                            $event->region->level
+                        );
                     $this->sendTemplate($user, $remark);
                 } catch (\Exception $exception) {
                     \Yii::info("发送区域代理升级模板消息失败");

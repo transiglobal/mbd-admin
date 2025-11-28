@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/6
  * Time: 15:21
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\mall;
@@ -46,8 +47,15 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_coupon', 'is_territorial_limitation',
-                'is_integral'], 'integer'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_coupon',
+                'is_territorial_limitation',
+                'is_integral'
+            ], 'integer'],
             [['title', 'rule', 'goods_poster'], 'trim'],
             [['title', 'rule'], 'string'],
             [['payment_type', 'send_type'], 'safe'],

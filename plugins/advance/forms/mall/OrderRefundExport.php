@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/30
@@ -28,5 +29,4 @@ class OrderRefundExport extends \app\forms\mall\export\OrderRefundExport
         $fileName = '预售-售后订单' . date('YmdHis');
         (new CsvExport())->export($dataList, $this->fieldsNameList, $fileName);
     }
-
 }

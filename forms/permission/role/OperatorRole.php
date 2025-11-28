@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/19
  * Time: 14:26
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\permission\role;
@@ -97,7 +98,7 @@ class OperatorRole extends BaseRole
         }
         $creatorPluginPermissions = $this->getCreatorPluginPermissions();
         if (is_array($creatorPluginPermissions)) {
-             if (!in_array($plugin->getName(), $creatorPluginPermissions)) return false;
+            if (!in_array($plugin->getName(), $creatorPluginPermissions)) return false;
         }
         return true;
     }

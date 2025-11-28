@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/8/24
  * Time: 4:26 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\mall;
@@ -46,13 +47,17 @@ class ImportGoodsForm extends Model
         }
         try {
             $selectActivity = CommunityActivity::findOne([
-                'mall_id' => \Yii::$app->mall->id, 'id' => $this->selected_activity_id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'id' => $this->selected_activity_id,
+                'is_delete' => 0
             ]);
             if (!$selectActivity) {
                 throw new \Exception('所选的活动不存在');
             }
             $activity = CommunityActivity::findOne([
-                'mall_id' => \Yii::$app->mall->id, 'id' => $this->activity_id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'id' => $this->activity_id,
+                'is_delete' => 0
             ]);
             if (!$activity) {
                 throw new \Exception('活动不存在');
@@ -67,7 +72,9 @@ class ImportGoodsForm extends Model
                 $detail['status'] = intval($detail['status']);
                 foreach ($detail['attr'] as &$item) {
                     $extra_attr = CommunityGoodsAttr::findOne([
-                        'goods_id' => $item['goods_id'], 'attr_id' => $item['id'], 'is_delete' => 0
+                        'goods_id' => $item['goods_id'],
+                        'attr_id' => $item['id'],
+                        'is_delete' => 0
                     ]);
                     $item['supply_price'] = empty($extra_attr) ? 0 : $extra_attr->supply_price;
                 }
@@ -77,7 +84,7 @@ class ImportGoodsForm extends Model
                 $goodsDetail = $detail;
                 $goods = new GoodsEditForm();
                 $goods->attributes = $goodsDetail;
-                $goods->status = 0;//添加商品，默认下架状态
+                $goods->status = 0; //添加商品，默认下架状态
                 $goods->attrGroups = ArrayHelper::toArray($goodsDetail['attr_groups']);
                 $goods->attr = $item['attr'] ?? ArrayHelper::toArray($goodsDetail['attr']);
                 $goods->member_price = [];

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/18
  * Time: 13:52
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -52,7 +53,7 @@
 <template id="app-dialog-template">
     <div class="app-dialog-template">
         <el-dialog append-to-body title="选择模板" :visible.sync="show" :close-on-click-modal="false"
-                   custom-class="app-dialog-dialog" :before-close="close">
+            custom-class="app-dialog-dialog" :before-close="close">
             <el-form size="small" :inline="true" v-if="status == 1">
                 <el-form-item>
                     <el-select @change="onSubmit" style="width: 150px" v-model="is_buy">
@@ -64,7 +65,7 @@
                 <el-form-item style="display: none">
                     <div class="input-item">
                         <el-input @keyup.enter.native="onSubmit" size="small" placeholder="请输入模板名称"
-                                  v-model="keyword" clearable @clear="onSubmit">
+                            v-model="keyword" clearable @clear="onSubmit">
                             <el-button slot="append" icon="el-icon-search" @click="onSubmit"></el-button>
                         </el-input>
                     </div>
@@ -76,7 +77,7 @@
             <div v-loading="listLoading">
                 <el-checkbox-group v-model="selected_list">
                     <el-checkbox v-for="(item, index) in list" style="width: 145px;margin-right: 5px;margin-top: 10px;"
-                                 :label="item.id" :key="index">{{item.name}}</el-checkbox>
+                        :label="item.id" :key="index">{{item.name}}</el-checkbox>
                 </el-checkbox-group>
                 <div style="text-align: center;margin-top: 20px;color: #999999;">
                     <template v-if="no_more">

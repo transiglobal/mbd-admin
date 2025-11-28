@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/30
@@ -71,7 +72,6 @@ class UserController extends AdminController
                 $form->card_sort = SORT_ASC;
                 break;
             default:
-
         }
         return $this->asJson($form->search());
     }
@@ -111,7 +111,8 @@ class UserController extends AdminController
         return $this->asJson($form->updateUserLevel());
     }
 
-    public function actionAllMember() {
+    public function actionAllMember()
+    {
         $form = new  MallMemberForm();
         $res = $form->getAllMember();
 

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/13
  * Time: 17:26
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\coupon;
@@ -27,7 +28,7 @@ use yii\helpers\ArrayHelper;
  */
 class CommonCouponAutoSend extends Model
 {
-    public $event;// 自动发放的事件具体参数内容参考 app/models/CouponAutoSend的触发事件
+    public $event; // 自动发放的事件具体参数内容参考 app/models/CouponAutoSend的触发事件
     public $user;
     public $mall;
 
@@ -52,7 +53,9 @@ class CommonCouponAutoSend extends Model
                 continue;
             }
             $count = UserCoupon::find()->alias('uc')->where([
-                'uc.coupon_id' => $item->coupon_id, 'uc.is_delete' => 0, 'uc.mall_id' => $this->mall->id,
+                'uc.coupon_id' => $item->coupon_id,
+                'uc.is_delete' => 0,
+                'uc.mall_id' => $this->mall->id,
                 'user_id' => $this->user->id
             ])->innerJoin([
                 'uca' => UserCouponAuto::find()->where(['auto_coupon_id' => $item->id])
@@ -66,7 +69,7 @@ class CommonCouponAutoSend extends Model
             /* @var $coupon Coupon*/
             $coupon = $item->coupon;
             if ($coupon->is_delete !== 0) {
-                \Yii::warning('优惠券（id：'.$coupon->id.'）已被删除');
+                \Yii::warning('优惠券（id：' . $coupon->id . '）已被删除');
                 continue;
             }
 

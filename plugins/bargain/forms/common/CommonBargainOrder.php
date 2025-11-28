@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/14
  * Time: 11:21
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\common;
@@ -47,8 +48,13 @@ class CommonBargainOrder extends Model
      */
     public function getUserOrder($bargainGoodsId, $userId = null)
     {
-        $bargainOrder = BargainOrder::find()->where(['mall_id' => $this->mall->id, 'status' => 0,
-            'user_id' => $userId, 'is_delete' => 0, 'bargain_goods_id' => $bargainGoodsId])
+        $bargainOrder = BargainOrder::find()->where([
+            'mall_id' => $this->mall->id,
+            'status' => 0,
+            'user_id' => $userId,
+            'is_delete' => 0,
+            'bargain_goods_id' => $bargainGoodsId
+        ])
             ->orderBy(['id' => SORT_DESC])->one();
 
         return $bargainOrder;
@@ -75,8 +81,13 @@ class CommonBargainOrder extends Model
      */
     public function getBargainOrderSuccess($bargainGoodsId, $userId)
     {
-        $bargainOrderList = BargainOrder::find()->where(['mall_id' => $this->mall->id, 'status' => 1,
-            'user_id' => $userId, 'is_delete' => 0, 'bargain_goods_id' => $bargainGoodsId])->all();
+        $bargainOrderList = BargainOrder::find()->where([
+            'mall_id' => $this->mall->id,
+            'status' => 1,
+            'user_id' => $userId,
+            'is_delete' => 0,
+            'bargain_goods_id' => $bargainGoodsId
+        ])->all();
 
         return $bargainOrderList;
     }
@@ -114,8 +125,12 @@ class CommonBargainOrder extends Model
      */
     public function getUserJoinOrder($userId, $bargainOrderId)
     {
-        $userJoinOrder = BargainUserOrder::find()->where(['mall_id' => $this->mall->id, 'user_id' => $userId,
-            'bargain_order_id' => $bargainOrderId, 'is_delete' => 0])->one();
+        $userJoinOrder = BargainUserOrder::find()->where([
+            'mall_id' => $this->mall->id,
+            'user_id' => $userId,
+            'bargain_order_id' => $bargainOrderId,
+            'is_delete' => 0
+        ])->one();
 
         return $userJoinOrder;
     }

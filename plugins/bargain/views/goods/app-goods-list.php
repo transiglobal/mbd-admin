@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/13
  * Time: 15:32
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $mchId = Yii::$app->user->identity->mch_id;
 Yii::$app->loadViewComponent('goods/app-search');
@@ -31,29 +32,28 @@ Yii::$app->loadViewComponent('goods/app-batch');
         white-space: nowrap;
         text-overflow: ellipsis;
     }
-
 </style>
 <template id="app-goods-list">
     <div class="app-goods-list">
         <el-card v-loading="listLoading" class="box-card" shadow="never" style="border:0"
-                 body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+            body-style="background-color: #f3f3f3;padding: 10px 0 0;">
             <div slot="header">
                 <span>{{header_title}}</span>
                 <el-button v-if="is_add_goods" style="float: right; margin: -5px 0" type="primary" size="small"
-                           @click="edit">{{add_goods_title}}
+                    @click="edit">{{add_goods_title}}
                 </el-button>
             </div>
             <div class="table-body">
                 <app-search :tabs="tabs" :is-show-cat="isShowCat" :date-label="date_label" :new-search="search" @to-search="toSearch" :new-active-name="newActiveName"></app-search>
                 <app-batch :choose-list="choose_list"
-                           @to-search="getList"
-                           :batch-update-status-url="batch_update_status_url"
-                           :status-change-text="status_change_text"
-                           :is-show-svip="isShowSvip"
-                           :is-show-express="isShowExpress"
-                           :is-show-integral="isShowIntegral"
-                           :is-show-batch-button="isShowBatchButton"
-                           :batch-list="batchList">
+                    @to-search="getList"
+                    :batch-update-status-url="batch_update_status_url"
+                    :status-change-text="status_change_text"
+                    :is-show-svip="isShowSvip"
+                    :is-show-express="isShowExpress"
+                    :is-show-integral="isShowIntegral"
+                    :is-show-batch-button="isShowBatchButton"
+                    :batch-list="batchList">
                     <template slot="batch" slot-scope="item">
                         <slot name="batch" :item="item.item"></slot>
                     </template>
@@ -68,7 +68,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <el-table-column type="selection" align="center" width="60"></el-table-column>
                     <el-table-column prop="id" label="商品ID" sortable="false" width="120"></el-table-column>
                     <el-table-column prop="sort" :width="sort_goods_id != id ? 150 : 100" label="排序"
-                                     sortable="false">
+                        sortable="false">
                         <template slot-scope="scope">
                             <div v-if="sort_goods_id != scope.row.id" flex="dir:left cross:center">
                                 <span>{{scope.row.sort}}</span>
@@ -78,14 +78,14 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             </div>
                             <div style="display: flex;align-items: center" v-else>
                                 <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                          v-model="sort"
-                                          autocomplete="off"></el-input>
+                                    v-model="sort"
+                                    autocomplete="off"></el-input>
                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                           icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                    icon="el-icon-error"
+                                    circle @click="quit()"></el-button>
                                 <el-button class="change-success" type="text"
-                                           style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                           icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                    style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                    icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                 </el-button>
                             </div>
                         </template>
@@ -100,8 +100,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                 <div flex="dir:top main:justify">
                                     <div v-if="goodsId != scope.row.id" flex="dir:left">
                                         <el-tooltip class="item"
-                                                    effect="dark"
-                                                    placement="top">
+                                            effect="dark"
+                                            placement="top">
                                             <template slot="content">
                                                 <div style="width: 320px;">{{scope.row.goodsWarehouse.name}}</div>
                                             </template>
@@ -111,7 +111,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                     <div style="height:25px;overflow: hidden; text-overflow:ellipsis; white-space: nowrap;">
                                         规格：
                                         <el-tag size="small" style="margin-right: 5px"
-                                                v-for="(item, index) in scope.row.attr_groups" :key="index">
+                                            v-for="(item, index) in scope.row.attr_groups" :key="index">
                                             {{item.attr_group_name}}:{{item.attr_list[0].attr_name}}
                                         </el-tag>
                                     </div>
@@ -164,14 +164,14 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 </el-table>
                 <div flex="dir:right">
 
-                        <el-pagination
-                            hide-on-single-page
-                            @current-change="pagination"
-                            background
-                            :current-page="current_page"
-                            layout="prev, pager, next, jumper"
-                            :page-count="pageCount">
-                        </el-pagination>
+                    <el-pagination
+                        hide-on-single-page
+                        @current-change="pagination"
+                        background
+                        :current-page="current_page"
+                        layout="prev, pager, next, jumper"
+                        :page-count="pageCount">
+                    </el-pagination>
 
                 </div>
             </div>
@@ -244,9 +244,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
             },
             tabs: {
                 type: Array,
-                default: function () {
-                    return [
-                        {
+                default: function() {
+                    return [{
                             name: '全部',
                             value: '-1'
                         },
@@ -274,10 +273,10 @@ Yii::$app->loadViewComponent('goods/app-batch');
              * 具体参数看 app-batch 组件
              */
             batchList: Array,
-            isShowSvip: true,// 批量设置超级会员卡是否显示
+            isShowSvip: true, // 批量设置超级会员卡是否显示
             isShowExpress: true, // 批量设置运费是否显示
-            isShowIntegral:true,// 批量设置积分是否显示
-            isShowBatchButton: true,//批量设置按钮是否显示
+            isShowIntegral: true, // 批量设置积分是否显示
+            isShowBatchButton: true, //批量设置按钮是否显示
             isShowCat: true
         },
         data() {
@@ -301,7 +300,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 choose_list: [],
                 btnLoading: false,
                 sort: 0,
-                id: 0,// 应该无用了
+                id: 0, // 应该无用了
                 sort_goods_id: 0,
 
                 goodsId: 0,
@@ -335,7 +334,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 this.search.cats = newSearch.cats;
                 this.search.date_start = newSearch.date_start;
                 this.search.date_end = newSearch.date_end;
-                self.tabs.forEach(function (item) {
+                self.tabs.forEach(function(item) {
                     if (item.value == newSearch.status) {
                         self.search.status = newSearch.status;
                         self.newActiveName = newSearch.status;
@@ -376,7 +375,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
             handleSelectionChange(val) {
                 let self = this;
                 self.choose_list = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.choose_list.push(item.id);
                 })
             },
@@ -614,5 +613,3 @@ Yii::$app->loadViewComponent('goods/app-batch');
         },
     });
 </script>
-
-

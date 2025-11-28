@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/19
  * Time: 9:29 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\diy;
@@ -125,9 +126,9 @@ class ValidateForm extends BaseValidate
             if ($eavlCalc && $value < 0) {
                 throw new \Exception('公式计算异常');
             }
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             throw new \Exception('公式计算异常:' . $exception->getMessage());
-        } catch(\Error $error) {
+        } catch (\Error $error) {
             throw new \Exception('公式计算异常:' . $error->getMessage());
         }
 
@@ -257,7 +258,7 @@ class ValidateForm extends BaseValidate
                 }
             }
         }
-        
+
 
         if (isset($data['default_var']) && $data['default_var'] === '') {
             throw new \Exception($name . '未选中变量值需要填写内容');
@@ -349,8 +350,6 @@ class ValidateForm extends BaseValidate
                 }
             }
         }
-
-
     }
 
     public function checkMenu($data)

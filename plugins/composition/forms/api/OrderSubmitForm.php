@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-21
  * Time: 09:21
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\api;
@@ -98,7 +99,9 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             /* @var Composition $composition */
             $composition = Composition::find()->with(['compositionGoods'])
                 ->where([
-                    'id' => $compositionItem['composition_id'], 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+                    'id' => $compositionItem['composition_id'],
+                    'is_delete' => 0,
+                    'mall_id' => \Yii::$app->mall->id
                 ])->one();
             if (!$composition) {
                 throw new \Exception('套餐已删除');

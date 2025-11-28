@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/5/18
  * Time: 10:51
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\collect\collect_data;
@@ -22,7 +23,7 @@ class AppTaobaoData extends AliData
     {
         parent::__construct($config);
         // app淘宝的接口的商品详情有问题
-//        $this->api = new AppTaobao();
+        //        $this->api = new AppTaobao();
         $this->api = new Taobao();
     }
 

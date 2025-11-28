@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/3
  * Time: 10:14
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\demo\models;
@@ -29,7 +30,7 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'ttapp' => $iconUrlPrefix . 'order_pay_tpl.png',
                     'bdapp' => $iconUrlPrefix . 'bdapp/order_pay_tpl.png',
                 ],
-                'platform' => ['wxapp', 'aliapp','ttapp','bdapp'],
+                'platform' => ['wxapp', 'aliapp', 'ttapp', 'bdapp'],
                 'tpl_number' => [
                     'wxapp' => '（模板编号：AT0674）',
                     'aliapp' => '（模板编号：BD0221）',

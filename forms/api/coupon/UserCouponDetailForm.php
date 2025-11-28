@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/11
  * Time: 9:57
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\coupon;
@@ -67,7 +68,7 @@ class UserCouponDetailForm extends Model
             }
             $data = [
                 'sub_price' => $userCoupon->sub_price,
-                'discount' => price_format($userCoupon->discount, 'string' , 1),
+                'discount' => price_format($userCoupon->discount, 'string', 1),
                 'min_price' => $userCoupon->coupon_min_price,
                 'type' => $userCoupon->type,
                 'start_time' => new_date($userCoupon->start_time),

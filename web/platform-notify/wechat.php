@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/9/22
@@ -18,4 +19,3 @@ require(__DIR__ . '/../../vendor/autoload.php');
 // 创建、运行一个应用
 $application = new \app\core\WebApplication();
 $application->run();
-

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/11
  * Time: 2:37 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\minishop\forms;
@@ -49,7 +50,9 @@ class GoodsForm extends Model
             return $this->getErrorResponse();
         }
         $goods = Goods::findOne([
-            'mall_id' => \Yii::$app->mall->id, 'id' => $this->goods_id, 'is_delete' => 0
+            'mall_id' => \Yii::$app->mall->id,
+            'id' => $this->goods_id,
+            'is_delete' => 0
         ]);
         if (!$goods) {
             return $this->fail([
@@ -69,7 +72,9 @@ class GoodsForm extends Model
             }
             if ($this->brand_id != 2100000000) {
                 $minishopBrand = MinishopBrand::findOne([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'brand_id' => $this->brand_id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'brand_id' => $this->brand_id
                 ]);
                 if (!$minishopBrand) {
                     throw new \Exception('所选的品牌不存在');
@@ -128,7 +133,9 @@ class GoodsForm extends Model
             $plugin = \Yii::$app->plugin->getPlugin('wxapp');
             $shopService = $plugin->getShopService();
             $model = MinishopGoods::findOne([
-                'mall_id' => \Yii::$app->mall->id, 'goods_id' => $goods->id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'goods_id' => $goods->id,
+                'is_delete' => 0
             ]);
             if (!$model) {
                 $model = new MinishopGoods();

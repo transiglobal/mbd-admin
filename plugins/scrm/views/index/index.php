@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/21
  * Time: 1:45 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -19,7 +20,7 @@
 </style>
 <div id="app" v-cloak>
     <el-card v-loading="loading" style="border:0" shadow="never"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0 0;">
         <el-tabs v-model="activeName">
             <el-tab-pane label="密钥管理" name="first">
                 <el-card shadow="never" style="margin-top: 10px">
@@ -36,8 +37,8 @@
                         <el-form-item label="app_secret：" prop="app_secret">
                             <label slot="label">
                                 <el-tooltip class="item" effect="dark"
-                                            content="为保障安全不在存储app_secret；如果遗忘，请重置"
-                                            placement="top">
+                                    content="为保障安全不在存储app_secret；如果遗忘，请重置"
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>app_secret：
                             </label>

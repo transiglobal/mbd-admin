@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/11/13
  * Time: 11:36 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\api;
@@ -211,8 +212,10 @@ class GoodsCatsForm extends Model
             $item['sales'] = '已售：' . ($item['sales'] + ($type == 1 ? $item['virtual_sales'] : 0)) . '件';
             $item['page_url'] = '/plugins/community/detail/detail?goods_id=' . $item['id'];
             $item['is_open'] = empty(CommunitySwitch::findOne([
-                'activity_id' => $activityId, 'goods_id' => $item['id'],
-                'middleman_id' => $middlemanId, 'is_delete' => 0
+                'activity_id' => $activityId,
+                'goods_id' => $item['id'],
+                'middleman_id' => $middlemanId,
+                'is_delete' => 0
             ])) ? 1 : 0;
             $item['min_price'] = min($price) ?? 0;
             switch ($item['use_attr']) {
@@ -242,9 +245,27 @@ class GoodsCatsForm extends Model
             $limitBuy->goods = (object)$item;
             $item['limit_buy'] = $limitBuy->getLimitBuy();
             $item = ArrayHelper::filter($item, [
-                'activity_id', 'attr', 'attr_groups', 'cover_pic', 'goodsWarehouse', 'goods_stock', 'id', 'min_price',
-                'name', 'page_url', 'price', 'profit_price', 'sales', 'virtual_sales', 'use_attr', 'type', 'sign',
-                'switch', 'buy_goods_auth', 'min_number', 'limit_buy'
+                'activity_id',
+                'attr',
+                'attr_groups',
+                'cover_pic',
+                'goodsWarehouse',
+                'goods_stock',
+                'id',
+                'min_price',
+                'name',
+                'page_url',
+                'price',
+                'profit_price',
+                'sales',
+                'virtual_sales',
+                'use_attr',
+                'type',
+                'sign',
+                'switch',
+                'buy_goods_auth',
+                'min_number',
+                'limit_buy'
             ]);
         }
         unset($item);

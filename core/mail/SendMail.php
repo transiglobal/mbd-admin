@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/11
  * Time: 17:20
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\core\mail;
@@ -60,7 +61,7 @@ class SendMail extends Component
                 'username' => $mailSetting->send_mail,
                 'password' => $mailSetting->send_pwd,
                 'port' => '465',
-                'encryption' => 'ssl',//    tls | ssl
+                'encryption' => 'ssl', //    tls | ssl
             ];
             foreach ($receiveMail as $mail) {
                 $compose = $mailer->compose($view, $params);
@@ -70,7 +71,7 @@ class SendMail extends Component
                 $messages[] = $compose;
             }
             $mailer->sendMultiple($messages);
-        } catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('邮件发送异常');
             \Yii::error($exception);
         }

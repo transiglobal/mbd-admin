@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/24
  * Time: 14:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\api;
@@ -57,12 +58,18 @@ class NoticeForm extends Model
             /* @var CommunityOrder[] $orderList */
             $orderIdList = Order::find()
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'is_pay' => 1, 'cancel_status' => 0,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'is_pay' => 1,
+                    'cancel_status' => 0,
                 ])->select('id');
             $orderList = CommunityOrder::find()->with(['user', 'order.detail'])
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'middleman_id' => $middleman->user_id,
-                    'activity_id' => $this->activity_id, 'is_delete' => 0, 'order_id' => $orderIdList
+                    'mall_id' => \Yii::$app->mall->id,
+                    'middleman_id' => $middleman->user_id,
+                    'activity_id' => $this->activity_id,
+                    'is_delete' => 0,
+                    'order_id' => $orderIdList
                 ])->all();
             if (empty($orderList)) {
                 throw new \Exception('该活动没有用户下单，不需要通知');
@@ -118,7 +125,7 @@ class NoticeForm extends Model
                 'orderNo' => $order->order->order_no,
                 'pickUpNo' => CommonForm::setNum($order->no),
                 'address' => $middleman->address->province . $middleman->address->city .
-                $middleman->address->district . $middleman->address->detail,
+                    $middleman->address->district . $middleman->address->detail,
                 'user' => $order->user,
                 'page' => 'plugins/community/order-detail/order-detail?is_user=1&id=' . $order->order_id
             ]);

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/11/5
  * Time: 1:42 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\wechat\forms\mall;
@@ -52,7 +53,7 @@ class OtherForm extends Model
                 'name' => '首页',
                 'check' => 0,
                 'router' => [
-//                    'api/index/tpl-index',
+                    //                    'api/index/tpl-index',
                     'api/index/index-wechat',
                 ]
             ],

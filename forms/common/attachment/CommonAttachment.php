@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/22
  * Time: 13:37
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\attachment;
@@ -169,19 +170,28 @@ class CommonAttachment extends Model
         $superAdmin = SuperAdminRole::getSuperAdmin();
         if (is_array($storageAuth)) {
             $attachment = AttachmentStorage::findOne([
-                'user_id' => $this->user_id, 'mall_id' => $this->mall_id, 'status' => 1, 'type' => $storageAuth
+                'user_id' => $this->user_id,
+                'mall_id' => $this->mall_id,
+                'status' => 1,
+                'type' => $storageAuth
             ]);
             if (!$attachment) {
                 if ($this->mall_id != 0) {
                     $attachment = AttachmentStorage::findOne([
-                        'user_id' => $this->user_id, 'mall_id' => 0, 'status' => 1, 'type' => $storageAuth
+                        'user_id' => $this->user_id,
+                        'mall_id' => 0,
+                        'status' => 1,
+                        'type' => $storageAuth
                     ]);
                 }
                 if (!$attachment) {
                     $superAdmin = SuperAdminRole::getSuperAdmin();
                     if (!$this->user_id != $superAdmin->user_id) {
                         $attachment = AttachmentStorage::findOne([
-                            'user_id' => $superAdmin->user_id, 'mall_id' => 0, 'status' => 1, 'type' => $storageAuth
+                            'user_id' => $superAdmin->user_id,
+                            'mall_id' => 0,
+                            'status' => 1,
+                            'type' => $storageAuth
                         ]);
                     }
                     if (in_array(AttachmentStorage::STORAGE_TYPE_LOCAL, $storageAuth)) {
@@ -200,7 +210,9 @@ class CommonAttachment extends Model
             }
         } else {
             $attachment = AttachmentStorage::findOne([
-                'user_id' => $superAdmin->user_id, 'mall_id' => 0, 'status' => 1
+                'user_id' => $superAdmin->user_id,
+                'mall_id' => 0,
+                'status' => 1
             ]);
         }
         return $attachment;

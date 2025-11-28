@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/29
  * Time: 9:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -24,10 +25,10 @@
                     <h3>一级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-model="cat_list"
-                                           size="mini" flex="dir:left" style="flex-wrap: wrap">
+                            size="mini" flex="dir:left" style="flex-wrap: wrap">
                             <el-checkbox v-for="(option,index) in options" style="width: 100%;"
-                                         @change="selectCats(option,1)" size="mini"
-                                         :key="option.value" :label="option.value">
+                                @change="selectCats(option,1)" size="mini"
+                                :key="option.value" :label="option.value">
                                 {{option.label}}
                             </el-checkbox>
                         </el-checkbox-group>
@@ -37,10 +38,10 @@
                     <h3>二级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-model="cat_list"
-                                           size="mini" flex="dir:left" style="flex-wrap: wrap">
+                            size="mini" flex="dir:left" style="flex-wrap: wrap">
                             <el-checkbox v-for="(option,index) in children" style="width: 100%;"
-                                         @change="selectCats(option,2)"
-                                         :key="option.value" :label="option.value" size="mini">
+                                @change="selectCats(option,2)"
+                                :key="option.value" :label="option.value" size="mini">
                                 {{option.label}}
                             </el-checkbox>
                         </el-checkbox-group>
@@ -50,10 +51,10 @@
                     <h3>三级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-model="cat_list"
-                                           size="mini" flex="dir:left" style="flex-wrap: wrap">
+                            size="mini" flex="dir:left" style="flex-wrap: wrap">
                             <el-checkbox v-for="(option,index) in third" style="width: 100%;"
-                                         @change="selectCats(option,3)"
-                                         :key="option.value" :label="option.value" size="mini">
+                                @change="selectCats(option,3)"
+                                :key="option.value" :label="option.value" size="mini">
                                 {{option.label}}
                             </el-checkbox>
                         </el-checkbox-group>
@@ -64,17 +65,17 @@
                 <div flex="main:center" style="align-items: center;margin-top: 20px;">
                     <span>无系统分类</span>
                     <el-button style="display: inline-block;margin-left: 10px" flex="main:center" type="primary"
-                               size="small"
-                               @click="$navigate({r: 'mall/cat/edit'})">
+                        size="small"
+                        @click="$navigate({r: 'mall/cat/edit'})">
                         请先添加商品分类
                     </el-button>
                 </div>
             </template>
         </el-row>
         <span slot="footer" class="dialog-footer">
-                <el-button size='small' @click="catDialogCancel">取 消</el-button>
-                <el-button size='small' type="primary" @click="beSelectCats">确 定</el-button>
-            </span>
+            <el-button size='small' @click="catDialogCancel">取 消</el-button>
+            <el-button size='small' type="primary" @click="beSelectCats">确 定</el-button>
+        </span>
     </el-dialog>
 </template>
 <script>
@@ -148,8 +149,7 @@
                     } else {
                         self.$message.error(e.data.msg);
                     }
-                }).catch(e => {
-                });
+                }).catch(e => {});
             },
             selectCats(option, type) {
                 let flag = true;

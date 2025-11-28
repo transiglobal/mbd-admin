@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019年12月12日 11:18:00
@@ -131,7 +132,6 @@ class CommonStock extends Model
                 'line' => $e->getLine()
             ];
         }
-
     }
 
     //解除股东

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/4
@@ -92,5 +93,4 @@ class GoodsController extends Controller
         $form->attributes = \Yii::$app->request->post();
         return $this->asJson($form->del());
     }
-
 }

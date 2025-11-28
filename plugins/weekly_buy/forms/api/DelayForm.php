@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/18
  * Time: 10:49 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\api;
@@ -49,7 +50,9 @@ class DelayForm extends Model
         $transaction = \Yii::$app->db->beginTransaction();
         try {
             $express = WeeklyBuyExpress::findOne([
-                'order_id' => $this->order_id, 'week_number' => $this->week_number, 'is_delete' => 0,
+                'order_id' => $this->order_id,
+                'week_number' => $this->week_number,
+                'is_delete' => 0,
                 'mall_id' => \Yii::$app->mall->id
             ]);
             $order = Order::findOne(['id' => $this->order_id, 'user_id' => \Yii::$app->user->id]);

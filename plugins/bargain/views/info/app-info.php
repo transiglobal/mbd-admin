@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/17
  * Time: 15:27
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -34,22 +35,22 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
     .input-item .el-input-group__append {
-    /*    background-color: #fff;*/
+        /*    background-color: #fff;*/
         border-left: 1px solid #DCDFE6;
-    /*    width: 10%;*/
+        /*    width: 10%;*/
         padding: 0 15px;
     }
 
@@ -76,8 +77,7 @@
         border: 0;
     }
 
-    .bargain-info {
-    }
+    .bargain-info {}
 
     .bargain-item-head {
         background-color: #F3F5F6;
@@ -160,7 +160,7 @@
             <el-breadcrumb separator="/">
                 <el-breadcrumb-item v-if="type == 'single'">
                     <span style="color: #409EFF;cursor: pointer"
-                          @click="$navigate({r:'plugin/bargain/mall/goods/index'})">
+                        @click="$navigate({r:'plugin/bargain/mall/goods/index'})">
                         砍价活动
                     </span>
                 </el-breadcrumb-item>
@@ -181,22 +181,22 @@
                 </el-form-item>
                 <el-form-item label="发起时间:">
                     <el-date-picker
-                            class="item-box"
-                            size="small"
-                            @change="changeTime"
-                            v-model="search.time"
-                            type="datetimerange"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至"
-                            start-placeholder="开始日期"
-                            end-placeholder="结束日期">
+                        class="item-box"
+                        size="small"
+                        @change="changeTime"
+                        v-model="search.time"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期">
                     </el-date-picker>
                 </el-form-item>
                 <el-form-item>
                     <div class="input-item">
 
                         <el-input v-model="search.prop_value" placeholder="请输入搜索内容" clearable @clear="commonSearch"
-                                  @keyup.enter.native="commonSearch">
+                            @keyup.enter.native="commonSearch">
                             <el-select style="width: 130px" slot="prepend" v-model="search.prop">
                                 <el-option key="nickname" label="发起人昵称" value="nickname"></el-option>
                                 <el-option key="user_id" label="发起人用户ID" value="user_id"></el-option>
@@ -336,7 +336,7 @@
         methods: {
             openList(row) {
                 this.detail = row.user_list;
-                this.detail_list = row.user_list.slice(0,5);
+                this.detail_list = row.user_list.slice(0, 5);
                 this.clickMore = true;
                 this.dialogVisible = !this.dialogVisible;
             },
@@ -361,8 +361,8 @@
                     if (e.data.code === 0) {
                         self.listLoading = false;
                         self.list = e.data.data.list;
-                        for(let i = 0;i < self.list.length;i++) {
-                            self.list[i].join_list = self.list[i].user_list.slice(0,3)
+                        for (let i = 0; i < self.list.length; i++) {
+                            self.list[i].join_list = self.list[i].user_list.slice(0, 3)
                         }
                         self.goods = e.data.data.goods;
                         self.pagination = e.data.data.pagination;
@@ -396,4 +396,3 @@
         }
     });
 </script>
-

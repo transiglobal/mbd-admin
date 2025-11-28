@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/5
@@ -27,13 +28,13 @@ class GoodsEditHandler extends HandlerBase
 
             try {
                 if ($event->advanceGoods->pay_limit == -1) {
-                    return ;
+                    return;
                 }
 
                 $oldAdvanceGoods = $event->advanceGoods->getOldAttributes();
 
                 if (!$oldAdvanceGoods) {
-                    $this->handle($event,$event->advanceGoods->pay_limit*24*3600+strtotime($event->advanceGoods->end_prepayment_at) - time());
+                    $this->handle($event, $event->advanceGoods->pay_limit * 24 * 3600 + strtotime($event->advanceGoods->end_prepayment_at) - time());
                 }
 
                 $oldStatus = CommonForm::timeSlot($oldAdvanceGoods);
@@ -41,10 +42,10 @@ class GoodsEditHandler extends HandlerBase
                     return;
                 }
                 if ($oldStatus == 4) {
-                    $this->handle($event,0);
+                    $this->handle($event, 0);
                 }
 
-                $this->handle($event,$event->advanceGoods->pay_limit*24*3600+strtotime($event->advanceGoods->end_prepayment_at) - time());
+                $this->handle($event, $event->advanceGoods->pay_limit * 24 * 3600 + strtotime($event->advanceGoods->end_prepayment_at) - time());
             } catch (\Exception $e) {
                 \Yii::error('预售商品自动下架失败');
                 \Yii::error($e);
@@ -64,4 +65,3 @@ class GoodsEditHandler extends HandlerBase
         return;
     }
 }
-

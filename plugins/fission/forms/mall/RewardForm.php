@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/16
  * Time: 4:17 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\mall;
@@ -100,7 +101,9 @@ class RewardForm extends Model
                     return false;
                 }
                 $coupon = Coupon::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $this->model_id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'id' => $this->model_id
                 ])->exists();
                 if (!$coupon) {
                     $this->errorMsg = '所选的优惠券不存在，请更换';
@@ -113,7 +116,9 @@ class RewardForm extends Model
                     return false;
                 }
                 $card = GoodsCards::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $this->model_id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'id' => $this->model_id
                 ])->exists();
                 if (!$card) {
                     $this->errorMsg = '所选的卡券不存在，请更换';
@@ -126,14 +131,18 @@ class RewardForm extends Model
                     return false;
                 }
                 $goods = Goods::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $this->model_id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'id' => $this->model_id
                 ])->exists();
                 if (!$goods) {
                     $this->errorMsg = '所选的商品不存在，请更换';
                     return false;
                 }
                 $attr = GoodsAttr::find()->where([
-                    'goods_id' => $this->model_id, 'id' => $this->attr_id, 'is_delete' => 0
+                    'goods_id' => $this->model_id,
+                    'id' => $this->attr_id,
+                    'is_delete' => 0
                 ])->exists();
                 if (!$attr) {
                     $this->errorMsg = '所选的商品的规格不存在，请更换';

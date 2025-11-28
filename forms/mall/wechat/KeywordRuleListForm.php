@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/2
  * Time: 4:27 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\wechat;
@@ -45,7 +46,9 @@ class KeywordRuleListForm extends Model
         }
         // 获取所有回复内容
         $replyList = WechatSubscribeReply::findAll([
-            'id' => $replyId, 'is_delete' => 0, 'status' => 1
+            'id' => $replyId,
+            'is_delete' => 0,
+            'status' => 1
         ]);
         foreach ($list as $item) {
             $keywordList = [];

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/7/3
  * Time: 16:57
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\config;
@@ -258,19 +259,23 @@ class UserCenterConfig extends Model
             $appAdmin = true;
             /** @var User $user */
             $user = \Yii::$app->user->identity;
-            if ($user->identity->is_admin != 1 && $user->identity->is_super_admin != 1
+            if (
+                $user->identity->is_admin != 1 && $user->identity->is_super_admin != 1
                 || empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
-                || !in_array('app_admin', $permissions)) {
+                || !in_array('app_admin', $permissions)
+            ) {
                 $appAdmin = false;
             }
 
-            if (\Yii::$app->mall->getMallSettingOne('is_not_share_show') == 1
-                && $user->identity->is_distributor != 1 || $user->identity->is_distributor == 1) {
+            if (
+                \Yii::$app->mall->getMallSettingOne('is_not_share_show') == 1
+                && $user->identity->is_distributor != 1 || $user->identity->is_distributor == 1
+            ) {
                 $shareShow = true;
             }
         }
 
-        //剔除无权限入口
+            //剔除无权限入口
         ;
         $menu = [];
         foreach ($option['menus'] as $i => $v) {
@@ -315,7 +320,8 @@ class UserCenterConfig extends Model
             $level = MallMembers::findOne([
                 'mall_id' => \Yii::$app->mall->id,
                 'level' => \Yii::$app->user->identity->identity->member_level,
-                'status' => 1, 'is_delete' => 0
+                'status' => 1,
+                'is_delete' => 0
             ]);
             if ($level) {
                 $option['member_pic_url'] = $level->pic_url;

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/15
@@ -129,14 +129,16 @@ class CashListForm extends Model
         $query = StockCash::find()
             ->alias('s')
             ->where(['s.mall_id' => $this->mall->id, 's.is_delete' => 0])
-            ->joinWith(['user u' => function ($query) {
-                $query->select(['nickname', 'id', 'username', 'mobile', 'mall_id']);
-                if ($this->keyword && $this->search_type == 1) {
-                    $query->andWhere(['like', 'u.nickname', $this->keyword]);
-                } elseif ($this->keyword && $this->search_type == 4) {
-                    $query->andWhere(['u.id' => $this->keyword]);
-                }
-            }, 'user.userInfo',
+            ->joinWith([
+                'user u' => function ($query) {
+                    $query->select(['nickname', 'id', 'username', 'mobile', 'mall_id']);
+                    if ($this->keyword && $this->search_type == 1) {
+                        $query->andWhere(['like', 'u.nickname', $this->keyword]);
+                    } elseif ($this->keyword && $this->search_type == 4) {
+                        $query->andWhere(['u.id' => $this->keyword]);
+                    }
+                },
+                'user.userInfo',
                 'stockUser c' => function ($query) {
                     if ($this->keyword && $this->search_type == 2) {
                         $query->andWhere([
@@ -149,7 +151,8 @@ class CashListForm extends Model
                             'c.phone' => $this->keyword
                         ]);
                     }
-                }])
+                }
+            ])
             ->keyword($this->status >= 0, ['s.status' => $this->status])
             ->keyword($this->user_id, ['s.user_id' => $this->user_id]);
 

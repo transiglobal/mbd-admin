@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/3/13
@@ -30,9 +31,7 @@ class AreaForm extends Model
 
     public function attributeLabels()
     {
-        return [
-
-        ];
+        return [];
     }
 
     public function getList()

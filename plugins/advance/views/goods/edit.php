@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -24,7 +25,7 @@ Yii::$app->loadViewComponent('app-goods');
         width: 180px;
     }
 
-    .button > .el-button {
+    .button>.el-button {
         margin-left: 150px;
     }
 
@@ -47,40 +48,40 @@ Yii::$app->loadViewComponent('app-goods');
             </el-breadcrumb>
         </div>
         <app-goods
-                :other-attr-data="['deposit', 'swell_deposit']"
-                sign="advance"
-                ref="appGoods"
-                sign="advance"
-                :is_member="1"
-                :is_attr="1"
-                :is_show="0"
-                :is_info="0"
-                :is_detail="0"
-                :form="form"
-                :is_cats="0"
-                :rule="rules"
-                :no_price="0"
-                :is_display_setting="0"
-                url="plugin/advance/mall/goods/edit"
-                get_goods_url="plugin/advance/mall/goods/edit"
-                referrer="plugin/advance/mall/goods/index"
-                @change="changeGoods"
-                :preview-info="previewInfo"
-                @handle-preview="handlePreview"
-                @goods-success="childrenGoods">
+            :other-attr-data="['deposit', 'swell_deposit']"
+            sign="advance"
+            ref="appGoods"
+            sign="advance"
+            :is_member="1"
+            :is_attr="1"
+            :is_show="0"
+            :is_info="0"
+            :is_detail="0"
+            :form="form"
+            :is_cats="0"
+            :rule="rules"
+            :no_price="0"
+            :is_display_setting="0"
+            url="plugin/advance/mall/goods/edit"
+            get_goods_url="plugin/advance/mall/goods/edit"
+            referrer="plugin/advance/mall/goods/index"
+            @change="changeGoods"
+            :preview-info="previewInfo"
+            @handle-preview="handlePreview"
+            @goods-success="childrenGoods">
             <!-- 售价 -->
             <template slot="before_price">
-                <el-form-item label="售价" prop="price" >
+                <el-form-item label="售价" prop="price">
                     <el-input type="number"
-                              oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                              v-model="form.price">
+                        oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                        v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
             </template>
 
             <template slot="member_route_setting">
-                 <span class="red">注：必须在“
+                <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/advance/mall/setting/index'}, true)">预售设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
@@ -94,8 +95,8 @@ Yii::$app->loadViewComponent('app-goods');
                             <div flex="dir:left">
                                 <el-row span="12">
                                     <el-input type="number" placeholder="请输入定金金额"
-                                              :disabled="ruleForm.use_attr == 1"
-                                              v-model="form.deposit">
+                                        :disabled="ruleForm.use_attr == 1"
+                                        v-model="form.deposit">
                                     </el-input>
                                 </el-row>
                             </div>
@@ -107,8 +108,8 @@ Yii::$app->loadViewComponent('app-goods');
                             <div flex="dir:left">
                                 <el-row span="12">
                                     <el-input type="number" placeholder="请输入定金膨胀金"
-                                              :disabled="ruleForm.use_attr == 1"
-                                              v-model="form.swell_deposit">
+                                        :disabled="ruleForm.use_attr == 1"
+                                        v-model="form.swell_deposit">
                                     </el-input>
                                 </el-row>
                             </div>
@@ -126,7 +127,7 @@ Yii::$app->loadViewComponent('app-goods');
                                 <el-row style="display: flex">
                                     <el-input placeholder="请输入内容" v-model="input3" class="input-with-select">
                                         <el-select v-model="select" slot="prepend" style="width: 120px;"
-                                                   placeholder="请选择">
+                                            placeholder="请选择">
                                             <el-option label="定金" value="1"></el-option>
                                             <el-option label="定金膨胀金" value="2"></el-option>
                                         </el-select>
@@ -138,29 +139,28 @@ Yii::$app->loadViewComponent('app-goods');
                             </div>
                             <div>
                                 <el-table
-                                        :data="ruleForm.attr"
-                                        style="width: 100%">
+                                    :data="ruleForm.attr"
+                                    style="width: 100%">
                                     <el-table-column
-                                            prop="attr_name"
-                                            v-for="(item, ind) in ruleForm.attr_groups"
-                                            :label="item.attr_group_name"
-                                    >
+                                        prop="attr_name"
+                                        v-for="(item, ind) in ruleForm.attr_groups"
+                                        :label="item.attr_group_name">
                                         <template slot-scope="scope">
                                             <span>{{scope.row.attr_list[ind].attr_name}}</span>
                                         </template>
                                     </el-table-column>
                                     <el-table-column
-                                            label="定金"
-                                            prop="deposit"
-                                            width="150">
+                                        label="定金"
+                                        prop="deposit"
+                                        width="150">
                                         <template slot-scope="scope">
                                             <el-input type="number" v-model="scope.row.deposit"></el-input>
                                         </template>
                                     </el-table-column>
                                     <el-table-column
-                                            prop="swell_deposit"
-                                            width="150"
-                                            label="定金膨胀金">
+                                        prop="swell_deposit"
+                                        width="150"
+                                        label="定金膨胀金">
                                         <template slot-scope="scope">
                                             <el-input type="number" v-model="scope.row.swell_deposit"></el-input>
                                         </template>
@@ -170,30 +170,30 @@ Yii::$app->loadViewComponent('app-goods');
                         </el-form-item>
                         <el-form-item label="定金支付时间">
                             <el-date-picker
-                                    v-model="form.open_date"
-                                    type="datetimerange"
-                                    align="left"
-                                    unlink-panels
-                                    :disabled="time_disabled"
-                                    value-format="yyyy-MM-dd HH:mm:ss"
-                                    range-separator="至"
-                                    start-placeholder="开始日期"
-                                    end-placeholder="结束日期"
-                                    :picker-options="pickerOptions">
+                                v-model="form.open_date"
+                                type="datetimerange"
+                                align="left"
+                                unlink-panels
+                                :disabled="time_disabled"
+                                value-format="yyyy-MM-dd HH:mm:ss"
+                                range-separator="至"
+                                start-placeholder="开始日期"
+                                end-placeholder="结束日期"
+                                :picker-options="pickerOptions">
                             </el-date-picker>
                             <div style="font-size: 12px;color: #909399;color: #ff4544;">
                                 注：定金支付时间一旦保存无法修改，请认真填写！
                             </div>
                         </el-form-item>
                         <el-form-item label="尾款支付时间"
-                                      :rules="[
+                            :rules="[
                                           { required: true, message: '尾款支付时间不能为空'},
                                           { type: 'number', message: '尾款支付时间必须为数字值'}
                                         ]">
                             <div flex="dir:left">
                                 <el-row span="24">
                                     <el-input :disabled="isBuyLimit" type="number" placeholder="请输入天数"
-                                              v-model.number="form.pay_limit">
+                                        v-model.number="form.pay_limit">
                                         <template slot="prepend">尾款支付时间结束</template>
                                         <template slot="append">天内</template>
                                     </el-input>
@@ -212,32 +212,32 @@ Yii::$app->loadViewComponent('app-goods');
                     <el-row :span="24">
 
                         <el-table
-                                style="margin-bottom: 15px;"
-                                v-if="form.ladder_rules.length > 0"
-                                :data="form.ladder_rules"
-                                border
-                                style="width: 100%">
+                            style="margin-bottom: 15px;"
+                            v-if="form.ladder_rules.length > 0"
+                            :data="form.ladder_rules"
+                            border
+                            style="width: 100%">
                             <el-table-column
-                                    label="达标件数"
-                                    sortable
-                                    width="546">
+                                label="达标件数"
+                                sortable
+                                width="546">
                                 <template slot-scope="scope">
                                     <el-input type="age" v-model.number="scope.row.num" placeholder="请输入件数"
-                                              @change="change_ladder"></el-input>
+                                        @change="change_ladder"></el-input>
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="折扣（0.1~10）"
-                                    width="520">
+                                label="折扣（0.1~10）"
+                                width="520">
                                 <template slot-scope="scope">
                                     <el-input type="number" v-model.number="scope.row.discount" min="0.1" max="10"
-                                              placeholder="请输入折扣" @input="e => scope.row.discount = inputMe(e)"
-                                              @change="(e) => {change_ladder_dis(e)}"></el-input>
+                                        placeholder="请输入折扣" @input="e => scope.row.discount = inputMe(e)"
+                                        @change="(e) => {change_ladder_dis(e)}"></el-input>
                                 </template>
                             </el-table-column>
                             <el-table-column
-                                    label="操作"
-                                    width="520">
+                                label="操作"
+                                width="520">
                                 <template slot-scope="scope">
                                     <el-button size="small" @click="destroyRules(scope.$index)" type="text" circle>
                                         <el-tooltip class="item" effect="dark" content="删除" placement="top ">
@@ -258,7 +258,7 @@ Yii::$app->loadViewComponent('app-goods');
             <template slot="preview">
                 <div v-if="previewData" flex="dir:top">
                     <el-image style="height:44px"
-                              src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/555.png"></el-image>
+                        src="<?= \app\helpers\PluginHelper::getPluginBaseAssetsUrl() ?>/img/555.png"></el-image>
                     <div class="goods" style="padding-top:12px">
                         <div class="goods-name">{{previewData.name}}</div>
                         <div flex="dir:left" style="font-size:14px">
@@ -282,7 +282,7 @@ Yii::$app->loadViewComponent('app-goods');
                         </div>
                     </div>
                     <div v-if="form.ladder_rules && form.ladder_rules.length"
-                         style="margin-top:12px;padding:16px;12px;color:#FFFFFF;background-image: linear-gradient(to right, #ff8c40 , #ff6d40);">
+                        style="margin-top:12px;padding:16px;12px;color:#FFFFFF;background-image: linear-gradient(to right, #ff8c40 , #ff6d40);">
                         <div flex="dir:left cross:center">
                             <div flex="dir:top">
                                 <div style="font-size:14px;">再抢购0件</div>
@@ -301,7 +301,7 @@ Yii::$app->loadViewComponent('app-goods');
 
                         <el-scrollbar style="width:100%;margin-top:16px;height:25px">
                             <div id="progress"
-                                 style="height:5px;border-radius:5px;background:rgba(0, 0, 0, 0.2);width:auto"></div>
+                                style="height:5px;border-radius:5px;background:rgba(0, 0, 0, 0.2);width:auto"></div>
                             <div flex="dir:left" v-if="form.ladder_rules.length === 1">
                                 <div>0</div>
                                 <div style="margin-left:auto">
@@ -312,8 +312,8 @@ Yii::$app->loadViewComponent('app-goods');
                                 <div>0</div>
                                 <div id="plimit" flex="dir:left">
                                     <div style="position:relative;margin-left:120px"
-                                         v-for="(item,index) in form.ladder_rules"
-                                         :key="index">
+                                        v-for="(item,index) in form.ladder_rules"
+                                        :key="index">
                                         满{{item.num}}件，享{{item.discount * 10}}折
                                         <div style="position: absolute;height:10px;width:10px; border-radius: 50%;background:rgba(0, 0, 0, 0.2);top: -7px;left: calc(50% - 5px)"></div>
                                     </div>
@@ -391,15 +391,21 @@ Yii::$app->loadViewComponent('app-goods');
                     }]
                 },
                 rules: {
-                    open_date: [
-                        {required: true, message: '请输入预付时间', trigger: 'change',},
-                    ],
-                    pay_limit: [
-                        {required: true, message: '请输入尾款支付天数', trigger: 'change'},
-                    ],
-                    price: [
-                        {required: true, message: '请输入售价', trigger: 'change'},
-                    ],
+                    open_date: [{
+                        required: true,
+                        message: '请输入预付时间',
+                        trigger: 'change',
+                    }, ],
+                    pay_limit: [{
+                        required: true,
+                        message: '请输入尾款支付天数',
+                        trigger: 'change'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请输入售价',
+                        trigger: 'change'
+                    }, ],
                 },
                 activeName: 'one',
                 ruleForm: {
@@ -474,8 +480,7 @@ Yii::$app->loadViewComponent('app-goods');
                     }
 
                     title_a = '定金' + func(deposit) + '抵扣' + func(swell_deposit);
-                }
-                {
+                } {
                     let date = '无限制';
                     const start = this.form.open_date[1] ? this.form.open_date[1] : '2000-01-01 00:00:00';
                     if (this.form.pay_limit > 0) {
@@ -495,9 +500,9 @@ Yii::$app->loadViewComponent('app-goods');
                     }
                     title_b = '支付尾款时间:' + start + '~' + date;
                 }
-                this.previewData = Object.assign({},e,{
+                this.previewData = Object.assign({}, e, {
                     actualPrice,
-                    t_type:type,
+                    t_type: type,
                     title_a,
                     title_b,
                 });
@@ -508,17 +513,16 @@ Yii::$app->loadViewComponent('app-goods');
             },
 
             r(rule, value, callback) {
-                value = value.replace(/[^\d.]/g, "");  //清除“数字”和“.”以外的字符
+                value = value.replace(/[^\d.]/g, ""); //清除“数字”和“.”以外的字符
                 value = value.replace(/\.{2,}/g, "."); //只保留第一个. 清除多余的
                 value = value.replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
-                value = value.replace(/^(\-)*(\d+)\.(\d\d).*$/, '$1$2.$3');//只能输入两个小数
-                if (value.indexOf(".") < 0 && value != "") {//以上已经过滤，此处控制的是如果没有小数点，首位不能为类似于 01、02的金额
+                value = value.replace(/^(\-)*(\d+)\.(\d\d).*$/, '$1$2.$3'); //只能输入两个小数
+                if (value.indexOf(".") < 0 && value != "") { //以上已经过滤，此处控制的是如果没有小数点，首位不能为类似于 01、02的金额
                     value = parseFloat(value);
                     callback();
                 }
             },
-            changeGoods(data) {
-            },
+            changeGoods(data) {},
             // 监听子组件事件
             childrenGoods(e) {
                 let self = this;
@@ -548,8 +552,7 @@ Yii::$app->loadViewComponent('app-goods');
             itemChecked(type) {
                 if (type === 1) {
                     Vue.set(this.form, 'pay_limit', this.isBuyLimit ? -1 : 0);
-                } else {
-                }
+                } else {}
             },
 
             // 添加阶梯规则
@@ -596,7 +599,7 @@ Yii::$app->loadViewComponent('app-goods');
             change_ladder_dis(v, data) {
                 console.log(v);
                 console.log(data);
-                let compare = function (obj1, obj2) {
+                let compare = function(obj1, obj2) {
                     let val1 = Number(obj1.num);
                     let val2 = Number(obj2.num);
                     if (val1 < val2) {
@@ -611,11 +614,11 @@ Yii::$app->loadViewComponent('app-goods');
             },
             inputMe(v) {
                 let value = v;
-                value = value.replace(/[^\d.]/g, "");  //清除“数字”和“.”以外的字符
+                value = value.replace(/[^\d.]/g, ""); //清除“数字”和“.”以外的字符
                 value = value.replace(/\.{2,}/g, "."); //只保留第一个. 清除多余的
                 value = value.replace(".", "$#$").replace(/\./g, "").replace("$#$", ".");
-                value = value.replace(/^(\-)*(\d+)\.(\d).*$/, '$1$2.$3');//只能输入两个小数
-                if (value.indexOf(".") < 0 && value != "") {//以上已经过滤，此处控制的是如果没有小数点，首位不能为类似于 01、02的金额
+                value = value.replace(/^(\-)*(\d+)\.(\d).*$/, '$1$2.$3'); //只能输入两个小数
+                if (value.indexOf(".") < 0 && value != "") { //以上已经过滤，此处控制的是如果没有小数点，首位不能为类似于 01、02的金额
                     value = parseFloat(value);
                     if (value > 10) {
                         return 10;
@@ -629,8 +632,7 @@ Yii::$app->loadViewComponent('app-goods');
             }
         },
         computed: {
-            attr: function () {
-            }
+            attr: function() {}
         }
     });
 </script>

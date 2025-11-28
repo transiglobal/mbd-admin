@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/10
  * Time: 15:39
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\export\jobs;
@@ -25,11 +26,11 @@ use yii\queue\JobInterface;
  */
 class ExportJob extends BaseJob implements JobInterface
 {
-	public $export_class;
-	public $mall;
+    public $export_class;
+    public $mall;
     public $user;
     public $mch_id = 0; // 多商户导出 必须传
-	public $params = [];
+    public $params = [];
 
     public $model_class;
     public $model_params = [];
@@ -44,18 +45,18 @@ class ExportJob extends BaseJob implements JobInterface
         $this->setRequest();
 
         try {
-        	if (!class_exists($this->export_class)) {
-	            throw new \Exception('未找到导出类');
-	        }
+            if (!class_exists($this->export_class)) {
+                throw new \Exception('未找到导出类');
+            }
 
-	        if (!$this->mall) {
-	        	throw new \Exception('mall 不存在');
-	        }
+            if (!$this->mall) {
+                throw new \Exception('mall 不存在');
+            }
 
-	        \Yii::$app->setMall($this->mall);
+            \Yii::$app->setMall($this->mall);
             \Yii::$app->user->setIdentity($this->user);
 
-        	$class = new $this->export_class();
+            $class = new $this->export_class();
 
             // 当query数据过大 无法直接传入 可使用以下方法
             if ($this->model_class) {
@@ -77,14 +78,14 @@ class ExportJob extends BaseJob implements JobInterface
             }
 
             $class->mch_id = $this->mch_id;
-        	foreach ($this->params as $key => $value) {
-        		$class->$key = $value;
-        	}
+            foreach ($this->params as $key => $value) {
+                $class->$key = $value;
+            }
 
-        	$class->export();
-        }catch(\Exception $exception) {
-        	\Yii::error('导出队列异常');
-        	\Yii::error($exception);
+            $class->export();
+        } catch (\Exception $exception) {
+            \Yii::error('导出队列异常');
+            \Yii::error($exception);
         }
     }
 }

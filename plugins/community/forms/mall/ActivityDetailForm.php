@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -98,12 +99,12 @@ class ActivityDetailForm extends Model
                         break;
                     case 2:
                         $item['condition_count'] = CommunityOrder::find()->alias('co')
-                                ->andWhere(['co.middleman_id' => $item['user_id'], 'co.activity_id' => $this->id, 'co.is_delete' => 0])
-                                ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                                ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
-                                ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                                ->andWhere(['od.is_delete' => 0])
-                                ->sum('od.num') ?? 0;
+                            ->andWhere(['co.middleman_id' => $item['user_id'], 'co.activity_id' => $this->id, 'co.is_delete' => 0])
+                            ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                            ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
+                            ->andWhere(['!=', 'o.cancel_status', 1])->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                            ->andWhere(['od.is_delete' => 0])
+                            ->sum('od.num') ?? 0;
                         break;
                     default:
                         $item['condition_count'] = 0;
@@ -129,12 +130,17 @@ class ActivityDetailForm extends Model
                     }
                     $orderIds = CommunityOrder::find()
                         ->where([
-                            'activity_id' => $this->id, 'middleman_id' => $item['user_id'], 'is_delete' => 0,
+                            'activity_id' => $this->id,
+                            'middleman_id' => $item['user_id'],
+                            'is_delete' => 0,
                             'mall_id' => \Yii::$app->mall->id
                         ])->select('order_id');
                     $count = Order::find()->with('user')
                         ->where([
-                            'id' => $orderIds, 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id, 'is_pay' => 1,
+                            'id' => $orderIds,
+                            'is_delete' => 0,
+                            'mall_id' => \Yii::$app->mall->id,
+                            'is_pay' => 1,
                             'is_send' => 0
                         ])
                         ->andWhere(['!=', 'cancel_status', 1])
@@ -196,7 +202,10 @@ class ActivityDetailForm extends Model
                     ->where(['user_id' => $this->middleman_id, 'status' => 1])->one();
                 $middlemanId = [$middleman1->user_id];
                 $middleman = ArrayHelper::filter(ArrayHelper::toArray($middleman1), [
-                    'id', 'user_id', 'name', 'mobile'
+                    'id',
+                    'user_id',
+                    'name',
+                    'mobile'
                 ]);
                 $middleman['location'] = $middleman1->address->location;
                 $middleman['province'] = $middleman1->address->province;
@@ -210,7 +219,8 @@ class ActivityDetailForm extends Model
                 unset($middlemanList);
             }
             $successId = CommunityActivityLocking::find()->where([
-                'activity_id' => $activity->id, 'is_delete' => 0
+                'activity_id' => $activity->id,
+                'is_delete' => 0
             ])->select('middleman_id')->column();
             // 判断各个团长的活动是否成功
             $res = [];
@@ -250,7 +260,7 @@ class ActivityDetailForm extends Model
                 ->groupBy('od.goods_id,od.goods_info')
                 ->select(["`co`.`id`", "`od`.`goods_id` as `gid`", "sum(`od`.`num`) as `goods_num`", "`od`.`goods_info`"])
                 ->orderBy('gid')
-//                ->asArray()
+                //                ->asArray()
                 ->all();
             $newList = [];
             if (!empty($list)) {

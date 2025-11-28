@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/11
  * Time: 14:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\mall;
@@ -54,25 +55,44 @@ class GoodsEditForm extends BaseGoodsEdit
     public function rules()
     {
         return array_merge(parent::rules(), [
-            [['min_price', 'bargain_time', 'bargain_first_min_price', 'bargain_first_max_price',
-                'type', 'bargain_second_min_price', 'bargain_second_max_price', 'bargain_people',
-                'bargain_human', 'stock', 'stock_type', 'begin_time', 'end_time'], 'required'],
-            [['min_price', 'bargain_time', 'bargain_first_min_price', 'bargain_first_max_price',
-                'bargain_second_min_price', 'bargain_second_max_price',
-                'limit_status', 'limit_h_num', 'limit_i_num'
+            [[
+                'min_price',
+                'bargain_time',
+                'bargain_first_min_price',
+                'bargain_first_max_price',
+                'type',
+                'bargain_second_min_price',
+                'bargain_second_max_price',
+                'bargain_people',
+                'bargain_human',
+                'stock',
+                'stock_type',
+                'begin_time',
+                'end_time'
+            ], 'required'],
+            [[
+                'min_price',
+                'bargain_time',
+                'bargain_first_min_price',
+                'bargain_first_max_price',
+                'bargain_second_min_price',
+                'bargain_second_max_price',
+                'limit_status',
+                'limit_h_num',
+                'limit_i_num'
             ], 'number', 'min' => 0, 'max' => 9999999],
             [['bargain_people', 'bargain_human', 'stock', 'limit_i_num', 'limit_h_num'], 'integer', 'min' => 0, 'max' => 999999],
             [['begin_time', 'end_time', 'limit_i_status', 'limit_i_type', 'limit_h_status', 'limit_h_type'], 'string']
-//            [['active_date'], function ($attr, $params) {
-//                if (!is_array($this->$attr)) {
-//                    $this->addError('活动时间错误');
-//                }
-//                foreach ($this->$attr as $item) {
-//                    if (!$item) {
-//                        $this->addError('请填写活动时间');
-//                    }
-//                }
-//            }]
+            //            [['active_date'], function ($attr, $params) {
+            //                if (!is_array($this->$attr)) {
+            //                    $this->addError('活动时间错误');
+            //                }
+            //                foreach ($this->$attr as $item) {
+            //                    if (!$item) {
+            //                        $this->addError('请填写活动时间');
+            //                    }
+            //                }
+            //            }]
         ]);
     }
 
@@ -137,7 +157,7 @@ class GoodsEditForm extends BaseGoodsEdit
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '保存成功'
             ];
-        } catch (Exception|\Exception $exception) {
+        } catch (Exception | \Exception $exception) {
             $t->rollBack();
             return [
                 'code' => ApiCode::CODE_ERROR,

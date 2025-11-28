@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/31
  * Time: 11:40
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\core\currency;
@@ -161,12 +162,12 @@ class BrokerageModel extends Model implements BaseCurrency
         $form->desc = $desc;
         $form->custom_desc = $customDesc;
         if ($form->save()) {
-//            TemplateList::getInstance()->getTemplateClass(AccountChangeInfo::TPL_NAME)->send([
-//                'remark' => $customDesc,
-//                'desc' => $desc,
-//                'page' => 'pages/user-center/user-center',
-//                'user' => $this->user
-//            ]);
+            //            TemplateList::getInstance()->getTemplateClass(AccountChangeInfo::TPL_NAME)->send([
+            //                'remark' => $customDesc,
+            //                'desc' => $desc,
+            //                'page' => 'pages/user-center/user-center',
+            //                'user' => $this->user
+            //            ]);
             return true;
         } else {
             throw new Exception($this->getErrorMsg($form), $form->errors, 1);

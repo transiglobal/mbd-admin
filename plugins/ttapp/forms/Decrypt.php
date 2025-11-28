@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/31
@@ -14,7 +15,8 @@ class Decrypt
     /**
      * 数据解密：低版本使用mcrypt库（PHP < 5.3.0），高版本使用openssl库（PHP >= 5.3.0）。
      */
-    public static function decrypt($data, $iv, $session_key) {
+    public static function decrypt($data, $iv, $session_key)
+    {
         $session_key = base64_decode($session_key);
         $iv = base64_decode($iv);
         $ciphertext = base64_decode($data);

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/19
  * Time: 9:29 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\diy;
@@ -24,15 +25,15 @@ class PageValidateForm extends Model
         if ($data['data']) {
             $name = '倒计时组件 ';
             if (!$data['data']['startDateTime']) {
-                throw new \Exception($name. '开始时间必填');
+                throw new \Exception($name . '开始时间必填');
             }
 
             if (!$data['data']['endDateTime']) {
-                throw new \Exception($name. '结束时间必填');
+                throw new \Exception($name . '结束时间必填');
             }
 
             if (strtotime($data['data']['startDateTime']) > strtotime($data['data']['endDateTime'])) {
-                throw new \Exception($name. '开始时间不能大于结束时间');
+                throw new \Exception($name . '开始时间不能大于结束时间');
             }
         }
     }

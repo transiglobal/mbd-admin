@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/9
@@ -110,7 +111,7 @@ class StockExport extends BaseExport
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 

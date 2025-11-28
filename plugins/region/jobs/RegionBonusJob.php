@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/8
@@ -81,17 +82,17 @@ class RegionBonusJob extends BaseObject implements JobInterface
                 throw new \Exception((new Model())->getErrorMsg($bonus_model));
             }
 
-            bcscale(6);//为了更精确
-            $user_num = 0;//参与分红人数
-            $pre_bonus_price = 0;//预计分红金额
-            $bonus_price = 0;//实际分红金额
-            $pre_order_num = 0;//预计分红订单数
-            $order_num = 0;//实际分红订单数
+            bcscale(6); //为了更精确
+            $user_num = 0; //参与分红人数
+            $pre_bonus_price = 0; //预计分红金额
+            $bonus_price = 0; //实际分红金额
+            $pre_order_num = 0; //预计分红订单数
+            $order_num = 0; //实际分红订单数
             foreach ($order_data as &$item) {
                 $pre_bonus_price += bcmul($item['total_pay_price'], $setting['region_rate'] / 100);
                 $pre_order_num += $item['order_num'];
                 //取地址对应ID
-//                CommonForm::getAddressId($item);//地址ID已存入分红池表，无需再取
+                //                CommonForm::getAddressId($item);//地址ID已存入分红池表，无需再取
 
                 //分红数据处理
                 CommonForm::getBonusData($item);
@@ -124,7 +125,7 @@ class RegionBonusJob extends BaseObject implements JobInterface
             }
 
             //完成用户记录后，添加分红信息
-            $bonus_model->pre_bonus_price = bcmul($pre_bonus_price, 1, 2);//取2位小数，不需要四舍五入
+            $bonus_model->pre_bonus_price = bcmul($pre_bonus_price, 1, 2); //取2位小数，不需要四舍五入
             $bonus_model->bonus_price = bcmul($bonus_price, 1, 2);
             $bonus_model->pre_order_num = $pre_order_num;
             $bonus_model->order_num = $order_num;
@@ -135,19 +136,19 @@ class RegionBonusJob extends BaseObject implements JobInterface
 
             //分红后订单状态更新
             if (RegionOrder::updateAll(
-                    [
-                        'is_bonus' => 1,
-                        'bonus_time' => mysql_timestamp(),
-                        'bonus_id' => $bonus_model->id,
-                        'bonus_rate' => $setting['region_rate']
-                    ],
-                    [
-                        'and',
-                        ['>=', 'created_at', $this->first_day],
-                        ['<=', 'created_at', $this->last_day],
-                        ['mall_id' => $this->mall_id]
-                    ]
-                ) <= 0) {
+                [
+                    'is_bonus' => 1,
+                    'bonus_time' => mysql_timestamp(),
+                    'bonus_id' => $bonus_model->id,
+                    'bonus_rate' => $setting['region_rate']
+                ],
+                [
+                    'and',
+                    ['>=', 'created_at', $this->first_day],
+                    ['<=', 'created_at', $this->last_day],
+                    ['mall_id' => $this->mall_id]
+                ]
+            ) <= 0) {
                 throw new \Exception('分红订单状态更新失败');
             }
 
@@ -179,7 +180,7 @@ class RegionBonusJob extends BaseObject implements JobInterface
             $cash_log->price = price_format($price);
             $cash_log->desc = '区域代理分红——' . $data['province'] . '/' . $data['city'] . '/' . $data['district'];
             $cash_log->level_id = $item['user']['level'];
-//            $cash_log->level_name = DistrictArr::getDistrict($item['district_id'])['name'] ?? '';
+            //            $cash_log->level_name = DistrictArr::getDistrict($item['district_id'])['name'] ?? '';
             $level_name = '';
             switch ($item['user']['level']) {
                 case 1:
@@ -206,9 +207,9 @@ class RegionBonusJob extends BaseObject implements JobInterface
             //总金额记录
             if ($price > 0) {
                 if (RegionUserInfo::updateAllCounters(
-                        ['all_bonus' => $price, 'total_bonus' => $price],
-                        ['user_id' => $item['user_id']]
-                    ) <= 0) {
+                    ['all_bonus' => $price, 'total_bonus' => $price],
+                    ['user_id' => $item['user_id']]
+                ) <= 0) {
                     throw new \Exception('区域代理金额更新失败');
                 }
             }

@@ -1,17 +1,19 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
     .el-card__header {
         background-color: #ffffff;
     }
+
     .shelves {
         background-color: #f5f7fa;
         height: 50px;
@@ -19,6 +21,7 @@
         padding-left: 20px;
         margin-top: 20px;
     }
+
     .app-order-user {
         margin-right: 10px;
     }
@@ -32,49 +35,49 @@
             </el-breadcrumb>
         </div>
         <el-card style="margin-top: 10px">
-                <el-tabs v-model="status" @tab-click="getList">
-                    <el-tab-pane label="全部" name="-1"></el-tab-pane>
-                    <el-tab-pane label="进行中" name="1"></el-tab-pane>
-                    <el-tab-pane label="拼团成功" name="2"></el-tab-pane>
-                    <el-tab-pane label="拼团失败" name="3"></el-tab-pane>
-                </el-tabs>
-                <el-form size="small" :inline="true" :model="search">
+            <el-tabs v-model="status" @tab-click="getList">
+                <el-tab-pane label="全部" name="-1"></el-tab-pane>
+                <el-tab-pane label="进行中" name="1"></el-tab-pane>
+                <el-tab-pane label="拼团成功" name="2"></el-tab-pane>
+                <el-tab-pane label="拼团失败" name="3"></el-tab-pane>
+            </el-tabs>
+            <el-form size="small" :inline="true" :model="search">
 
-                    <el-form-item label="开团时间:">
-                        <el-date-picker
-                                class="item-box"
-                                size="small"
-                                @change="toSearch"
-                                v-model="search.time"
-                                type="datetimerange"
-                                value-format="yyyy-MM-dd HH:mm:ss"
-                                range-separator="至"
-                                start-placeholder="开始日期"
-                                end-placeholder="结束日期">
-                        </el-date-picker>
-                    </el-form-item>
-                    <el-form-item>
-                        <div class="input-item">
+                <el-form-item label="开团时间:">
+                    <el-date-picker
+                        class="item-box"
+                        size="small"
+                        @change="toSearch"
+                        v-model="search.time"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期">
+                    </el-date-picker>
+                </el-form-item>
+                <el-form-item>
+                    <div class="input-item">
 
-                            <el-input v-model="search.keyword" placeholder="请输入搜索内容" clearable @clear="toSearch"
-                                      @keyup.enter.native="toSearch">
-                                <el-select style="width: 130px" slot="prepend" v-model="search.keyword_name">
-                                    <el-option :label="item.label" :value="item.value" v-for="item in search_list"></el-option>
-                                </el-select>
-                                <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
-                            </el-input>
-                        </div>
-                    </el-form-item>
-                </el-form>
-                    <div flex="dir:left cross: center" style="margin-bottom: 15px;">
-                        <span style="line-height: 76px;margin-right: 16px">商品信息:</span>
-                        <div flex="box:first" style="width:420px;border: 1px solid #ebeef5;height: 76px;padding:12px;line-height:14px">
-                            <app-image mode="aspectFill" :src="goods.cover_pic"></app-image>
-                            <div style="font-size: 14px;color:#606266;margin-left:16px" flex="dir:top main:justify">
-                                <div style="margin-top: 4px;-webkit-line-clamp: 2;word-break: break-all;" class="vue-line-clamp">{{goods.name}}</div>
-                            </div>
-                        </div>
+                        <el-input v-model="search.keyword" placeholder="请输入搜索内容" clearable @clear="toSearch"
+                            @keyup.enter.native="toSearch">
+                            <el-select style="width: 130px" slot="prepend" v-model="search.keyword_name">
+                                <el-option :label="item.label" :value="item.value" v-for="item in search_list"></el-option>
+                            </el-select>
+                            <el-button slot="append" icon="el-icon-search" @click="toSearch"></el-button>
+                        </el-input>
                     </div>
+                </el-form-item>
+            </el-form>
+            <div flex="dir:left cross: center" style="margin-bottom: 15px;">
+                <span style="line-height: 76px;margin-right: 16px">商品信息:</span>
+                <div flex="box:first" style="width:420px;border: 1px solid #ebeef5;height: 76px;padding:12px;line-height:14px">
+                    <app-image mode="aspectFill" :src="goods.cover_pic"></app-image>
+                    <div style="font-size: 14px;color:#606266;margin-left:16px" flex="dir:top main:justify">
+                        <div style="margin-top: 4px;-webkit-line-clamp: 2;word-break: break-all;" class="vue-line-clamp">{{goods.name}}</div>
+                    </div>
+                </div>
+            </div>
 
             <el-table
                 ref="multipleTable"
@@ -82,8 +85,7 @@
                 tooltip-effect="dark"
                 style="width: 100%"
                 border
-                v-loading="listLoading"
-               >
+                v-loading="listLoading">
 
                 <el-table-column
                     label="开团时间"
@@ -95,8 +97,7 @@
                 <el-table-column
                     label="拼团信息"
                     width="150"
-                    show-overflow-tooltip
-                >
+                    show-overflow-tooltip>
                     <template slot-scope="scope">
                         {{scope.row.people_num}}人团{{scope.row.robot_num > 0 ? '(含机器人：' + scope.row.robot_num +')' : ''}}
                     </template>
@@ -138,7 +139,7 @@
                     fixed="right"
                     show-overflow-tooltip>
                     <template slot-scope="scope">
-                        <el-button  type="text" circle size="mini" @click="detail(scope.row)">
+                        <el-button type="text" circle size="mini" @click="detail(scope.row)">
                             <el-tooltip class="item" effect="dark" content="拼团详情" placement="top">
                                 <img src="statics/img/mall/detail.png" alt="">
                             </el-tooltip>
@@ -171,8 +172,7 @@
         el: '#app',
         data() {
             return {
-                form: {
-                },
+                form: {},
                 id: -1,
                 goods: {},
                 page_count: 0,
@@ -236,9 +236,17 @@
                     });
                     this.listLoading = false;
                     if (res.data.code === 0) {
-                        let {list, pagination, goods, search_list} = res.data.data;
+                        let {
+                            list,
+                            pagination,
+                            goods,
+                            search_list
+                        } = res.data.data;
                         this.goods = goods;
-                        let {page_count, current_page} = pagination;
+                        let {
+                            page_count,
+                            current_page
+                        } = pagination;
                         this.list = list;
                         this.page_count = page_count;
                         this.current_page = current_page;

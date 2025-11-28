@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/1
  * Time: 10:23 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\wechat;
@@ -75,7 +76,9 @@ class OperateForm extends Model
                     throw new \Exception('请选择需要删除的关键词回复规则');
                 }
                 $model = WechatKeywordRules::findOne([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $this->id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'id' => $this->id
                 ]);
                 if (!$model) {
                     throw new \Exception('选择的关键词回复规则已被删除，请重新选择');

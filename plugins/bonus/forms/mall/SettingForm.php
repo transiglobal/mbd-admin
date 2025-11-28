@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/3
@@ -37,8 +38,16 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['is_bonus', 'bonus_rate', 'become_type', 'condition', 'is_agreement', 'pay_type',
-                'min_money', 'cash_service_charge'], 'required'],
+            [[
+                'is_bonus',
+                'bonus_rate',
+                'become_type',
+                'condition',
+                'is_agreement',
+                'pay_type',
+                'min_money',
+                'cash_service_charge'
+            ], 'required'],
             [['is_bonus', 'is_agreement',], 'integer'],
             [['is_bonus', 'bonus_rate',], 'default', 'value' => 1],
             [['bonus_rate', 'become_type', 'condition', 'min_money', 'cash_service_charge', 'free_cash_min', 'free_cash_max',], 'number', 'min' => 0],

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/13
  * Time: 14:12
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\order;
@@ -91,7 +92,8 @@ class CommonOrder extends Model
                     throw new \Exception($this->getErrorMsg($paymentOrder));
                 }
                 $exists = PaymentOrder::find()->where([
-                    'payment_order_union_id' => $paymentOrder->payment_order_union_id, 'is_pay' => 0
+                    'payment_order_union_id' => $paymentOrder->payment_order_union_id,
+                    'is_pay' => 0
                 ])->andWhere(['!=', 'id', $paymentOrder->id])->exists();
                 if (!$exists) {
                     $paymentOrder->paymentOrderUnion->is_pay = 1;
@@ -168,7 +170,7 @@ class CommonOrder extends Model
             ],
             [
                 'and',
-                ['type' => [1,3]],
+                ['type' => [1, 3]],
                 ['is_refund' => 0]
             ]
         ])->andWhere(['!=', 'status', 3])->count();

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-18
  * Time: 10:35
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\mall;
@@ -57,7 +58,8 @@ class ListForm extends Model
         }
         $list = Composition::find()
             ->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0
             ])->keyword($this->keyword !== '', [
                 'or',
                 ['like', 'name', $this->keyword],

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/23
  * Time: 14:31
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\api\activity;
@@ -51,9 +52,11 @@ class PosterConfigForm extends Model
             $notJoin = $commonMiddleman->getNotJoin($middleman, $activity->id);
             $goodsList = [];
             foreach ($activity->communityGoods as $goods) {
-                if (in_array($goods->goods_id, $notJoin)
+                if (
+                    in_array($goods->goods_id, $notJoin)
                     || $goods->goods->is_delete == 1
-                    || $goods->goods->status == 0) {
+                    || $goods->goods->status == 0
+                ) {
                     continue;
                 }
                 if (count($goodsList) >= 6) {

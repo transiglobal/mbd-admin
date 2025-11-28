@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/29
@@ -38,29 +39,29 @@ class GoodsController extends AdminController
             $data = json_decode($post['form'], true);
             $form->attributes = $data;
 
-//            $group = $data['attr'];
-//            $group = array_column($group, 'attr_list');
+            //            $group = $data['attr'];
+            //            $group = array_column($group, 'attr_list');
 
-//            $result = array_reduce($group, function ($result, $value) {
-//                return array_merge($result, array_values($value));
-//            }, array());
+            //            $result = array_reduce($group, function ($result, $value) {
+            //                return array_merge($result, array_values($value));
+            //            }, array());
 
-//            $res = array_values(array_unique($result, SORT_REGULAR));
+            //            $res = array_values(array_unique($result, SORT_REGULAR));
 
-//            $attrs = array_column($res, null, 'attr_group_id');
-//            foreach ($attrs as $k => $v) {
-//                unset($attrs[$k]['attr_id']);
-//                unset($attrs[$k]['attr_name']);
-//                foreach ($res as $value) {
-//                    if ($k == $value['attr_group_id']) {
-//                        $temp['attr_id'] = $value['attr_id'];
-//                        $temp['attr_name'] = $value['attr_name'];
-//                        $attrs[$k]['attr_list'][] = $temp;
-//                    }
-//                }
-//            }
+            //            $attrs = array_column($res, null, 'attr_group_id');
+            //            foreach ($attrs as $k => $v) {
+            //                unset($attrs[$k]['attr_id']);
+            //                unset($attrs[$k]['attr_name']);
+            //                foreach ($res as $value) {
+            //                    if ($k == $value['attr_group_id']) {
+            //                        $temp['attr_id'] = $value['attr_id'];
+            //                        $temp['attr_name'] = $value['attr_name'];
+            //                        $attrs[$k]['attr_list'][] = $temp;
+            //                    }
+            //                }
+            //            }
 
-//            $form->attrGroups = array_values($attrs);
+            //            $form->attrGroups = array_values($attrs);
             $form->attrGroups = $data['use_attr'] ? $data['attr_groups'] : [];
             $form->use_attr = $data['use_attr'];
             $res = $form->save();

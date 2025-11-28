@@ -5,8 +5,8 @@
  * User: 风哀伤
  * Date: 2019/4/24
  * Time: 19:29
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall;
@@ -101,7 +101,7 @@ class TemplateEditForm extends Model
                 }
             }
             $data['name'] = $diyPage->title;
-        //    dd($newData);
+            //    dd($newData);
             $data['data'] = json_encode($newData, JSON_UNESCAPED_UNICODE);
         }
         return [

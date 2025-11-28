@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/5/15
  * Time: 17:10
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -23,7 +24,7 @@
 </style>
 <section id="app" v-cloak>
     <el-card class="box-card" v-loading="loading" shadow="never" style="border:0"
-             body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+        body-style="background-color: #f3f3f3;padding: 10px 0 0;">
         <div slot="header" class="clearfix">
             <span>基本配置</span>
         </div>
@@ -32,11 +33,11 @@
                 <div class="tip">请先购买接口，购买地址：<a href="https://www.99api.com/Login?log=5&referee=2262" target="_blank">https://www.99api.com/Login?log=5&referee=2262</a></div>
                 <el-form-item label="Api Key" required prop="api_key">
                     <el-input class="ml-24" style="width: 600px" placeholder="请输入api key"
-                              v-model="form.api_key"></el-input>
+                        v-model="form.api_key"></el-input>
                 </el-form-item>
                 <el-form-item label="Api Key" required prop="api_key" hidden>
                     <el-input class="ml-24" style="width: 600px" placeholder="请输入api key"
-                              v-model="form.api_key"></el-input>
+                        v-model="form.api_key"></el-input>
                 </el-form-item>
             </el-form>
         </div>
@@ -54,9 +55,11 @@
                     api_key: ''
                 },
                 rule: {
-                    api_key: [
-                        {required: true, message: '请输入api key', trigger: 'blur'},
-                    ]
+                    api_key: [{
+                        required: true,
+                        message: '请输入api key',
+                        trigger: 'blur'
+                    }, ]
                 }
             };
         },

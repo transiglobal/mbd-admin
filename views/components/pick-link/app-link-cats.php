@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/24
  * Time: 5:58 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
@@ -29,18 +30,18 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 <template id="app-link-cats">
     <div class="app-link-cats" style="display: inline-block">
         <app-pick-link-demo title="分类选择" placeholder="根据分类名称搜索"
-                            search-type="cat"
-                            list-url="mall/cat/all-list" :other="other" :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            search-type="cat"
+            list-url="mall/cat/all-list" :other="other" :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <div flex="dir:left">
                     <div class="dialog-cat-box">
                         <el-table
-                                :show-header="false"
-                                :data="slotProps.table.list"
-                                :row-class-name="tableRowClassName"
-                                style="width: 100%"
-                                v-loading="slotProps.table.listLoading">
+                            :show-header="false"
+                            :data="slotProps.table.list"
+                            :row-class-name="tableRowClassName"
+                            style="width: 100%"
+                            v-loading="slotProps.table.listLoading">
                             <el-table-column>
                                 <template slot-scope="scope">
                                     <div flex="box:last" style="padding: 12px 0" @click="tableRowClick(scope.$index)">
@@ -56,12 +57,12 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                     <template v-if="slotProps.table.list.length > 0 && index > -1 && slotProps.table.list[index].children && slotProps.table.list[index].children.length > 0">
                         <div class="dialog-cat-box">
                             <el-table
-                                    :show-header="false"
-                                    :data="slotProps.table.list[index].children"
-                                    highlight-current-row
-                                    :row-class-name="tableRowClassName2"
-                                    style="width: 100%"
-                                    v-loading="slotProps.table.listLoading">
+                                :show-header="false"
+                                :data="slotProps.table.list[index].children"
+                                highlight-current-row
+                                :row-class-name="tableRowClassName2"
+                                style="width: 100%"
+                                v-loading="slotProps.table.listLoading">
                                 <el-table-column>
                                     <template slot-scope="scope">
                                         <div flex="box:last" style="padding: 12px 0" @click="tableRowClick2(scope.$index)">
@@ -77,12 +78,12 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         <template v-if="index2 > -1 && slotProps.table.list[index].children[index2].children && slotProps.table.list[index].children[index2].children.length > 0">
                             <div class="dialog-cat-box" v-if="slotProps.table.list[index].children[index2].children.length > 0">
                                 <el-table
-                                        :show-header="false"
-                                        :data="slotProps.table.list[index].children[index2].children"
-                                        highlight-current-row
-                                        :row-class-name="tableRowClassName3"
-                                        style="width: 100%"
-                                        v-loading="slotProps.table.listLoading">
+                                    :show-header="false"
+                                    :data="slotProps.table.list[index].children[index2].children"
+                                    highlight-current-row
+                                    :row-class-name="tableRowClassName3"
+                                    style="width: 100%"
+                                    v-loading="slotProps.table.listLoading">
                                     <el-table-column prop="label">
                                         <template slot-scope="scope">
                                             <div flex="box:last" style="padding: 12px 0" @click="tableRowClick3(scope.$index)">
@@ -124,7 +125,7 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         created() {
             this.select = this.value;
         },
-        provide(){
+        provide() {
             return {
                 linkCats: this
             }
@@ -146,19 +147,28 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                 }
                 this.$emit('confirm', this.select);
             },
-            tableRowClassName({row, rowIndex}) {
+            tableRowClassName({
+                row,
+                rowIndex
+            }) {
                 if (this.index === rowIndex) {
                     return 'current-row';
                 }
                 return '';
             },
-            tableRowClassName2({row, rowIndex}) {
+            tableRowClassName2({
+                row,
+                rowIndex
+            }) {
                 if (this.index2 === rowIndex) {
                     return 'current-row';
                 }
                 return '';
             },
-            tableRowClassName3({row, rowIndex}) {
+            tableRowClassName3({
+                row,
+                rowIndex
+            }) {
                 if (this.index3 === rowIndex) {
                     return 'current-row';
                 }
@@ -198,4 +208,3 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
         }
     });
 </script>
-

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-20
  * Time: 09:47
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\api;
@@ -92,8 +93,10 @@ class GoodsForm extends Model
             ->select('model_id')->column();
         $list = Composition::find()
             ->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
-                'status' => 1, 'id' => $compositionId
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'status' => 1,
+                'id' => $compositionId
             ])->apiPage(5, $this->page)
             ->with(['compositionGoods.goods.goodsWarehouse', 'compositionGoods', 'compositionGoods.goods.attr'])
             ->orderBy($orderBy)

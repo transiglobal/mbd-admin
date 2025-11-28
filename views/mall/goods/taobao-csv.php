@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/23
  * Time: 16:15
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $urlManager = Yii::$app->urlManager;
 $baseUrl = Yii::$app->request->baseUrl;
@@ -53,13 +54,13 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     </div>
                     <div>Excel示例文件：
                         <el-button type="text" size="mini"
-                                   @click="download('<?= $baseUrl . '/test.xlsx' ?>')">Excel示例文件
+                            @click="download('<?= $baseUrl . '/test.xlsx' ?>')">Excel示例文件
                         </el-button>
                     </div>
                     <div>
                         <div>Zip示例文件：
                             <el-button type="text" size="mini"
-                                       @click="download('<?= $baseUrl . '/test.zip' ?>')">Zip示例文件
+                                @click="download('<?= $baseUrl . '/test.zip' ?>')">Zip示例文件
                             </el-button>
                         </div>
                     </div>
@@ -70,13 +71,13 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             </el-card>
             <el-col :span="12">
                 <el-form :model="ruleForm" ref="ruleForm" size="small" label-width="120px" style="margin-top: 24px;"
-                         enctype="multipart/form-data">
+                    enctype="multipart/form-data">
                     <el-form-item label="商品分类" prop="cat_ids">
                         <el-tag v-if="cats.length > 0" type="warning" class="tag-item"
-                                @close="deleteCat(item, index)"
-                                closable
-                                v-for="(item, index) in cats"
-                                :key="item.value">
+                            @close="deleteCat(item, index)"
+                            closable
+                            v-for="(item, index) in cats"
+                            :key="item.value">
                             {{item.label}}
                         </el-tag>
                         <el-button type="primary" @click="$refs.cats.openDialog()" size="small">选择分类</el-button>
@@ -84,13 +85,13 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     <el-form-item label="EXCEL">
                         <div flex>
                             <el-upload
-                                    action=""
-                                    :http-request="handleFile"
-                                    :multiple="false"
-                                    :limit="2"
-                                    :on-change="excelChange"
-                                    :on-exceed="handleExceed"
-                                    :show-file-list="false">
+                                action=""
+                                :http-request="handleFile"
+                                :multiple="false"
+                                :limit="2"
+                                :on-change="excelChange"
+                                :on-exceed="handleExceed"
+                                :show-file-list="false">
                                 <el-button size="mini" type="primary">点击上传</el-button>
                             </el-upload>
                             <label style="margin-left: 20px;">{{fileList.excel ? fileList.excel.name : ''}}</label>
@@ -99,13 +100,13 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     <el-form-item label="ZIP">
                         <div flex>
                             <el-upload
-                                    action=""
-                                    :http-request="handleFile"
-                                    :multiple="false"
-                                    :limit="2"
-                                    :on-change="zipChange"
-                                    :on-exceed="handleExceed"
-                                    :show-file-list="false">
+                                action=""
+                                :http-request="handleFile"
+                                :multiple="false"
+                                :limit="2"
+                                :on-change="zipChange"
+                                :on-exceed="handleExceed"
+                                :show-file-list="false">
                                 <el-button size="mini" type="primary">点击上传</el-button>
                             </el-upload>
                             <label style="margin-left: 20px;">{{fileList.zip ? fileList.zip.name : ''}}</label>
@@ -165,8 +166,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
                     this.btnLoading = false;
                 });
             },
-            handleFile() {
-            },
+            handleFile() {},
             handleExceed(files, fileList) {
                 this.$message.warning(`最多上传 ${files.length} 个文件`)
             },
@@ -196,7 +196,7 @@ Yii::$app->loadViewComponent('goods/app-add-cat');
             },
             deleteCat(option, index) {
                 let self = this;
-                self.ruleForm.cat_ids.forEach(function (item, index) {
+                self.ruleForm.cat_ids.forEach(function(item, index) {
                     if (item == option.value) {
                         self.ruleForm.cat_ids.splice(index, 1)
                     }

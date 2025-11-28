@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/11
  * Time: 14:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\booking\forms\mall;
@@ -110,7 +111,7 @@ class GoodsEditForm extends BaseGoodsEdit
 
     private function store()
     {
-        BookingStore::updateAll(['is_delete' => 1,'deleted_at' => date('Y-m-d H:i:s')], [
+        BookingStore::updateAll(['is_delete' => 1, 'deleted_at' => date('Y-m-d H:i:s')], [
             'is_delete' => 0,
             'mall_id' => \Yii::$app->mall->id,
             'goods_id' => $this->goods->id,

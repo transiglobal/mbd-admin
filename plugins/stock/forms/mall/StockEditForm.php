@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -80,7 +81,7 @@ class StockEditForm extends Model
             }
             if ($model->status != 1) {
                 $model->status = 1;
-                $model->created_at = mysql_timestamp();//添加时间重置
+                $model->created_at = mysql_timestamp(); //添加时间重置
                 $model->applyed_at = '0000-00-00 00:00:00';
                 $model->agreed_at = mysql_timestamp();
             }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/23
  * Time: 9:37 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\scrm\forms\api;
@@ -41,7 +42,6 @@ class OrderListForm extends BaseOrderForm
                 \Yii::$app->plugin->getPlugin('mch');
                 $query->with('mch.store', 'detail.goods.mch.store');
             } catch (\Exception $exception) {
-
             }
 
             $list = $query->apiPage()

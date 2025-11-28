@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/26
@@ -82,7 +83,7 @@ class PosterForm extends GrafikaOption
             $price_str = max($price) > min($price) ? min($price) . '~' . max($price) : min($price);
             $option['price']['text'] = sprintf('￥%s', $price_str);
 
-            if($price_str == 0) {
+            if ($price_str == 0) {
                 $option['price']['file_path'] = \Yii::$app->basePath . '/web/statics/img/mall/poster/free.png';
                 $option['price']['file_type'] = 'image';
                 $option['price']['width'] = 120;

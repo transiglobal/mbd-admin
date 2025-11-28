@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/8
  * Time: 17:08
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\pintuan\forms\api\v2;
@@ -109,7 +110,7 @@ class OrderGoodsAttr extends \app\forms\api\order\OrderGoodsAttr
                     'value' => '-' . $preferentialPrice * $this->num
                 ];
             }
-            
+
             $sign = false;
             $goodsAttr = null;
             foreach ($pintuanGoodsGroup->goods->attr as $aItem) {

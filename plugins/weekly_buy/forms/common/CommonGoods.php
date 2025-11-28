@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/4
  * Time: 5:57 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\common;
@@ -31,7 +32,8 @@ class CommonGoods extends \app\forms\common\goods\CommonGoods
         $goodsList = [];
         foreach ($order->detail as $detail) {
             $weeklyBuyOrderDetail = WeeklyBuyOrderDetail::findOne([
-                'order_detail_id' => $detail->id, 'mall_id' => \Yii::$app->mall->id
+                'order_detail_id' => $detail->id,
+                'mall_id' => \Yii::$app->mall->id
             ]);
             if (!isset($goodsList[$weeklyBuyOrderDetail->main_goods_id])) {
                 $goodsList[$weeklyBuyOrderDetail->main_goods_id] = [
@@ -74,7 +76,8 @@ class CommonGoods extends \app\forms\common\goods\CommonGoods
                 ->all();
             $sales = array_combine(array_column($sales, 'main_goods_id'), array_column($sales, 'count'));
             $goodsList = Goods::findAll([
-                'mall_id' => \Yii::$app->mall->id, 'id' => $goodsIdList
+                'mall_id' => \Yii::$app->mall->id,
+                'id' => $goodsIdList
             ]);
             $ignore = [];
             foreach ($goodsList as $goods) {

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/4
@@ -42,10 +43,33 @@ class AdvanceSettingForm extends Model
     public function rules()
     {
         return [
-            [['id', 'is_share', 'is_sms', 'is_mail', 'is_print', 'is_territorial_limitation', 'is_advance'
-                , 'is_coupon', 'is_member_price', 'is_integral', 'svip_status'], 'integer'],
-            [['is_share', 'is_sms', 'is_mail', 'is_print', 'is_territorial_limitation',
-                'payment_type', 'deposit_payment_type', 'is_coupon', 'is_member_price', 'is_integral', 'svip_status', 'is_full_reduce'], 'required'],
+            [[
+                'id',
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_territorial_limitation',
+                'is_advance',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status'
+            ], 'integer'],
+            [[
+                'is_share',
+                'is_sms',
+                'is_mail',
+                'is_print',
+                'is_territorial_limitation',
+                'payment_type',
+                'deposit_payment_type',
+                'is_coupon',
+                'is_member_price',
+                'is_integral',
+                'svip_status',
+                'is_full_reduce'
+            ], 'required'],
             [['payment_type', 'goods_poster', 'deposit_payment_type', 'send_type', 'banner_ids'], 'safe'],
             [['is_advance',], 'default', 'value' => 1],
             [['over_time'], 'integer', 'min' => 0]

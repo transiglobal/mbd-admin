@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/4/30
@@ -104,9 +105,7 @@ class Plugin extends \app\plugins\Plugin
     public function getAppConfig()
     {
         $imageBaseUrl = PluginHelper::getPluginBaseAssetsUrl($this->getName()) . '/img';
-        return [
-
-        ];
+        return [];
     }
 
     public function getIndexRoute()
@@ -144,7 +143,7 @@ class Plugin extends \app\plugins\Plugin
                         'is_required' => true,
                         'data_type' => 'number',
                         'page_url' => 'plugin/flash_sale/mall/activity/index',
-//                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
+                        //                        'pic_url' => $iconBaseUrl . '/example_image/goods-id.png',
                         'page_url_text' => '活动商品列表',
                     ],
                 ],
@@ -201,12 +200,28 @@ class Plugin extends \app\plugins\Plugin
                     $list = [];
                     foreach ($data['list'] as $item) {
                         $item['goodsWarehouse'] = ArrayHelper::filter($item['goodsWarehouse'], [
-                            'id', 'cover_pic', 'original_price', 'video_url'
+                            'id',
+                            'cover_pic',
+                            'original_price',
+                            'video_url'
                         ]);
                         $item = ArrayHelper::filter($item, [
-                            'goodsWarehouse', 'id', 'goods_stock', 'name', 'discount_type', 'min_discount',
-                            'is_level', 'level_price', 'vip_card_appoint', 'price_content', 'page_url', 'price', 'sales', 'sign'
-                            , 'percentage', 'unit'
+                            'goodsWarehouse',
+                            'id',
+                            'goods_stock',
+                            'name',
+                            'discount_type',
+                            'min_discount',
+                            'is_level',
+                            'level_price',
+                            'vip_card_appoint',
+                            'price_content',
+                            'page_url',
+                            'price',
+                            'sales',
+                            'sign',
+                            'percentage',
+                            'unit'
                         ]);
                         $item['cover_pic'] = $item['goodsWarehouse']['cover_pic'] ?? '';
                         $item['original_price'] = $item['goodsWarehouse']['original_price'] ?? '';
@@ -554,7 +569,7 @@ class Plugin extends \app\plugins\Plugin
         return $setting['is_full_reduce'] == 0 ? false : true;
     }
 
- 	public function isEnablePriceEnable($goodsItem)
+    public function isEnablePriceEnable($goodsItem)
     {
         $pluginSetting = $this->getPluginSetting();
         return $pluginSetting['is_offer_price'] ? true : false;

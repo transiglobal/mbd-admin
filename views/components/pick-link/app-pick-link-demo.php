@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/15
  * Time: 3:51 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('layout/app-pagination');
 ?>
@@ -18,30 +19,29 @@ Yii::$app->loadViewComponent('layout/app-pagination');
 <template id="app-pick-link-demo">
     <div>
         <el-dialog class="app-pick-link-demo" :title="title"
-                   :visible.sync="dialogFormVisible"
-                   @opened="dialogOpened"
-                   :close-on-click-modal="false"
-                   :close-on-press-escape="false"
-                   append-to-body>
+            :visible.sync="dialogFormVisible"
+            @opened="dialogOpened"
+            :close-on-click-modal="false"
+            :close-on-press-escape="false"
+            append-to-body>
             <el-select
-                    v-if="searchType === 'cat'"
-                    v-model="search.keyword"
-                    filterable
-                    clearable
-                    :loading="loading"
-                    size="small"
-                    @change="searchChange"
-                    @clear="filterMethod"
-            >
+                v-if="searchType === 'cat'"
+                v-model="search.keyword"
+                filterable
+                clearable
+                :loading="loading"
+                size="small"
+                @change="searchChange"
+                @clear="filterMethod">
                 <el-option
-                        v-for="(item,index) in allOption"
-                        :key="index"
-                        :label="item.label"
-                        :value="item.value">
+                    v-for="(item,index) in allOption"
+                    :key="index"
+                    :label="item.label"
+                    :value="item.value">
                 </el-option>
             </el-select>
-            <el-input  v-else-if="isShowSearch" v-model="search.keyword" size="mini" :placeholder="placeholder"
-                       @keyup.enter.native="dialogOpened(1)" clearable @clear="clear">
+            <el-input v-else-if="isShowSearch" v-model="search.keyword" size="mini" :placeholder="placeholder"
+                @keyup.enter.native="dialogOpened(1)" clearable @clear="clear">
                 <el-button slot="append" @click="dialogOpened(1)">搜索</el-button>
             </el-input>
             <slot name="table" v-bind:table="tableData">等待数据加载...</slot>
@@ -55,7 +55,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             </div>
         </el-dialog>
         <div @click="dialogFormVisible = !dialogFormVisible" style="display: inline-block;"
-             v-if="value">
+            v-if="value">
             <el-button size="mini">选择</el-button>
         </div>
         <div flex="dir:left cross:center" v-else>
@@ -63,7 +63,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                 <div slot="content">{{tooltip}}
                 </div>
                 <div flex="dir:left cross:center"
-                     style="padding: 6px 16px; border: 1px solid #DCDFE6; border-radius: 3px">
+                    style="padding: 6px 16px; border: 1px solid #DCDFE6; border-radius: 3px">
                     <div style="max-width: 70px;height: 16px;line-height: 16px">
                         <app-ellipsis :line="1">{{select.show_name}}</app-ellipsis>
                     </div>
@@ -128,8 +128,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                 pagination: {},
             };
         },
-        created() {
-        },
+        created() {},
         methods: {
             searchChange(arr) {
                 if (arr.length == 1) {
@@ -143,7 +142,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                 if (arr.length == 2) {
                     let item = JSON.parse(JSON.stringify(this.allList[arr[0]]));
                     item.children = [item.children[arr[1]]]
-                    if(item.children[0] && item.children[0].children){
+                    if (item.children[0] && item.children[0].children) {
                         item.children[0].children = [];
                     }
 
@@ -156,7 +155,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                     let item = JSON.parse(JSON.stringify(this.allList[arr[0]]));
                     item.children = [item.children[arr[1]]];
                     item.children[0].children = [item.children[0].children[arr[2]]]
-                    if(item.children[0].children[0].children){
+                    if (item.children[0].children[0].children) {
                         item.children[0].children[0].children = [];
                     }
                     this.linkCats.index = 0;
@@ -168,7 +167,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             filterMethod(keyword = '') {
                 const self = this;
 
-                if(keyword == ''){
+                if (keyword == '') {
                     self.list = self.allList;
                 }
                 let allList = [];
@@ -240,7 +239,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             },
             dialogOpened(page = 1) {
                 this.listLoading = true;
-                if(this.searchType === 'cat'){
+                if (this.searchType === 'cat') {
                     this.search.keyword = '';
                     this.allOption = [];
                 }
@@ -264,7 +263,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                     if (e.data.code === 0) {
                         this.allList = e.data.data.list;
                         this.list = e.data.data.list
-                        if(this.searchType === 'cat'){
+                        if (this.searchType === 'cat') {
                             this.filterMethod();
                         }
                         this.pagination = e.data.data.pagination
@@ -275,7 +274,7 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             },
             confirm() {
                 let select = '';
-                if(this.searchType === 'cat'){
+                if (this.searchType === 'cat') {
                     select = this.list[this.linkCats.index];
                 } else {
                     select = this.list[this.id];
@@ -314,5 +313,3 @@ Yii::$app->loadViewComponent('layout/app-pagination');
         }
     });
 </script>
-
-

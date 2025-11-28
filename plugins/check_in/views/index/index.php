@@ -1,16 +1,17 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: fjt
  * Date: 2020/8/6
  * Time: 13:51
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-rich-text');
 ?>
 <style>
-    @media screen and (min-width:1370px){
+    @media screen and (min-width:1370px) {
         .form-body {
             padding: 20px 0;
             padding-right: 50%;
@@ -18,7 +19,7 @@ Yii::$app->loadViewComponent('app-rich-text');
         }
     }
 
-    @media screen and (max-width:1369px){
+    @media screen and (max-width:1369px) {
         .form-body {
             padding: 20px 0;
             padding-right: 20%;
@@ -32,11 +33,11 @@ Yii::$app->loadViewComponent('app-rich-text');
 
 
     .form-button {
-        margin: 0!important;
+        margin: 0 !important;
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -56,17 +57,17 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-form-item label="签到提醒" prop="status">
                         <el-switch style="margin-right: 20px;" v-model="form.is_remind" :active-value="1" :inactive-value="0"></el-switch>
                         <el-time-select :disabled="form.is_remind == 0"
-                                        v-model="form.time"
-                                        value-format="HH:mm"
-                                        :picker-options="time"
-                                        placeholder="选择时间">
+                            v-model="form.time"
+                            value-format="HH:mm"
+                            :picker-options="time"
+                            placeholder="选择时间">
                         </el-time-select>
                     </el-form-item>
                     <el-form-item label="普通签到" prop="normal">
                         <label slot="label">普通签到
                             <el-tooltip class="item" effect="dark"
-                                        content="每天签到赠送"
-                                        placement="top">
+                                content="每天签到赠送"
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </label>
@@ -82,8 +83,8 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-form-item label="连续签到周期" prop="continue_type">
                         <label slot="label">连续签到周期
                             <el-tooltip class="item" effect="dark"
-                                        content="清除连续签到天数"
-                                        placement="top">
+                                content="清除连续签到天数"
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </label>
@@ -96,37 +97,37 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-form-item label="连续签到" prop="continue">
                         <label slot="label">连续签到
                             <el-tooltip class="item" effect="dark"
-                                        content="连续签到额外送XX积分/余额，
+                                content="连续签到额外送XX积分/余额，
                                             只要达到要求才能领取奖励，每个连续时间内只能领取一次连续签到奖励"
-                                        placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </label>
                         <el-card style="margin-bottom: 10px" shadow="never" v-if="form.continue && form.continue.length > 0" v-for="(item, index) in form.continue" :key="item.id">
-                                <el-row type="flex">
-                                    <el-col :span="21">
-                                        <el-form-item label="连续签到天数" required>
-                                            <el-input v-model.number="item.day" type="number"></el-input>
-                                        </el-form-item>
-                                        <el-form-item label="赠送数量" required>
-                                            <el-input v-model.number="item.number" type="number">
-                                                <template slot="append">
-                                                    <el-radio-group v-model="item.type">
-                                                        <el-radio label="integral">积分</el-radio>
-                                                        <el-radio label="balance">余额</el-radio>
-                                                    </el-radio-group>
-                                                </template>
-                                            </el-input>
-                                        </el-form-item>
-                                    </el-col>
-                                    <el-col :span="1"></el-col>
-                                    <el-col :span="2">
-                                        <el-button type="text" circle @click="continueDel(index)">
-                                            <el-tooltip class="item" effect="dark" content="删除" placement="top">
-                                                <img src="statics/img/mall/del.png" alt="">
-                                            </el-tooltip>
-                                        </el-button>
-                                    </el-col>
+                            <el-row type="flex">
+                                <el-col :span="21">
+                                    <el-form-item label="连续签到天数" required>
+                                        <el-input v-model.number="item.day" type="number"></el-input>
+                                    </el-form-item>
+                                    <el-form-item label="赠送数量" required>
+                                        <el-input v-model.number="item.number" type="number">
+                                            <template slot="append">
+                                                <el-radio-group v-model="item.type">
+                                                    <el-radio label="integral">积分</el-radio>
+                                                    <el-radio label="balance">余额</el-radio>
+                                                </el-radio-group>
+                                            </template>
+                                        </el-input>
+                                    </el-form-item>
+                                </el-col>
+                                <el-col :span="1"></el-col>
+                                <el-col :span="2">
+                                    <el-button type="text" circle @click="continueDel(index)">
+                                        <el-tooltip class="item" effect="dark" content="删除" placement="top">
+                                            <img src="statics/img/mall/del.png" alt="">
+                                        </el-tooltip>
+                                    </el-button>
+                                </el-col>
                             </el-row>
                         </el-card>
                         <el-button @click="continueAdd" size="small" type="text">
@@ -137,8 +138,8 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <el-form-item label="累计签到" prop="total">
                         <label slot="label">累计签到
                             <el-tooltip class="item" effect="dark"
-                                        content="累计签到额外送XX积分/余额，只送一次"
-                                        placement="top">
+                                content="累计签到额外送XX积分/余额，只送一次"
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </label>
@@ -227,18 +228,28 @@ Yii::$app->loadViewComponent('app-rich-text');
                     rule: ''
                 },
                 rule: {
-                    continue: [
-                        {validator: listValidate}
-                    ],
-                    total: [
-                        {validator: listValidate}
-                    ],
-                    rule: [
-                        {required: true, message: '请填写规则', trigger: 'change'},
-                    ],
-                    normal: [
-                        {required: true, message: '请填写普通签到', trigger: 'change'},
-                        {type: 'number', message: '普通签到奖励不能小于0', trigger: 'change', min: 0},
+                    continue: [{
+                        validator: listValidate
+                    }],
+                    total: [{
+                        validator: listValidate
+                    }],
+                    rule: [{
+                        required: true,
+                        message: '请填写规则',
+                        trigger: 'change'
+                    }, ],
+                    normal: [{
+                            required: true,
+                            message: '请填写普通签到',
+                            trigger: 'change'
+                        },
+                        {
+                            type: 'number',
+                            message: '普通签到奖励不能小于0',
+                            trigger: 'change',
+                            min: 0
+                        },
                     ]
                 },
                 time: {

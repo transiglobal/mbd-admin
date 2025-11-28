@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/5/28
  * Time: 17:52
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\card;
@@ -239,7 +240,7 @@ class GiveAndReceive extends Model
                 240,
                 'pages/card/give/give'
             ], $s);
-            $file_path = \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/temp' . substr($file_path,strrpos($file_path,'/'));
+            $file_path = \Yii::$app->request->hostInfo . \Yii::$app->request->baseUrl . '/temp' . substr($file_path, strrpos($file_path, '/'));
             $res = [
                 'avatar' => $userCard->user->userInfo->avatar,
                 'nickname' => $userCard->user->nickname,

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/14
  * Time: 10:33 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\api;
@@ -71,7 +72,9 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
     public function checkGoods($goods, $item)
     {
         $this->weeklyBuyGoods = WeeklyBuyGoods::findOne([
-            'goods_id' => $item['id'], 'is_delete' => 0, 'mall_id' => \Yii::$app->mall->id
+            'goods_id' => $item['id'],
+            'is_delete' => 0,
+            'mall_id' => \Yii::$app->mall->id
         ]);
         if (!$this->weeklyBuyGoods) {
             throw new OrderException('商品有更新，请重新选择');
@@ -83,7 +86,8 @@ class OrderSubmitForm extends \app\forms\api\order\OrderSubmitForm
             throw new OrderException('商品已结束售卖');
         }
         $group = WeeklyBuyGroups::findOne([
-            'is_delete' => 0, 'goods_id' => $this->weeklyBuyGoods->goods_id
+            'is_delete' => 0,
+            'goods_id' => $this->weeklyBuyGoods->goods_id
         ]);
         if (!$group) {
             throw new OrderException('商品期数选择错误，请重新选择');

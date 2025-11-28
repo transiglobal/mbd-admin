@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/1
  * Time: 18:48
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\mch\forms\mall;
@@ -29,7 +30,7 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'bdapp' => $iconUrlPrefix . 'bdapp/mch-tpl-2.png',
                     'ttapp' => $iconUrlPrefix . 'ttapp/mch-tpl-2.png',
                 ],
-                'platform' => ['wxapp', 'aliapp','bdapp','ttapp'],
+                'platform' => ['wxapp', 'aliapp', 'bdapp', 'ttapp'],
                 'tpl_number' => [
                     'wxapp' => '订单进度提醒(类目: 服装/鞋/箱包  )',
                     'aliapp' => '订单状态通知（模板编号：AT0049 )',

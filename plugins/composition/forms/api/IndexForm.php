@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-19
  * Time: 10:49
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\composition\forms\api;
@@ -71,7 +72,8 @@ class IndexForm extends Model
             }
             $list = Composition::find()
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
                     'status' => 1
                 ])->keyword($compositionId !== null, ['id' => $compositionId])
                 ->apiPage(5, $this->page)
@@ -109,8 +111,10 @@ class IndexForm extends Model
             /* @var Composition $composition */
             $composition = Composition::find()
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
-                    'status' => 1, 'id' => $this->composition_id
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'status' => 1,
+                    'id' => $this->composition_id
                 ])
                 ->with(['compositionGoods.goods.goodsWarehouse', 'compositionGoods', 'compositionGoods.goods.attr'])
                 ->one();

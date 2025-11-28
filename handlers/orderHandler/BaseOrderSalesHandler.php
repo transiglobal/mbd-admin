@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/13
  * Time: 17:55
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\handlers\orderHandler;
@@ -110,8 +111,11 @@ abstract class BaseOrderSalesHandler extends BaseOrderHandler
         try {
             \Yii::warning('发放佣金');
             $shareOrderList = ShareOrder::findAll([
-                'mall_id' => $this->order->mall_id, 'order_id' => $this->order->id, 'is_delete' => 0,
-                'is_transfer' => 0, 'is_refund' => 0,
+                'mall_id' => $this->order->mall_id,
+                'order_id' => $this->order->id,
+                'is_delete' => 0,
+                'is_transfer' => 0,
+                'is_refund' => 0,
             ]);
             $list = [
                 'first_parent_id' => 0,
@@ -145,7 +149,9 @@ abstract class BaseOrderSalesHandler extends BaseOrderHandler
                     ->add(floatval($list['third_price']), "由订单{$this->order->order_no}提供的分销佣金");
             }
             ShareOrder::updateAll(['is_transfer' => 1], [
-                'mall_id' => $this->order->mall_id, 'order_id' => $this->order->id, 'is_delete' => 0,
+                'mall_id' => $this->order->mall_id,
+                'order_id' => $this->order->id,
+                'is_delete' => 0,
             ]);
             return $list;
         } catch (\Exception $e) {

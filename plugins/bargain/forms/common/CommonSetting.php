@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/27
  * Time: 10:38
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\common;
@@ -59,7 +60,7 @@ class CommonSetting extends Model
             'bg_color' => '#f46655',
             'bg_color_type' => 'gradient',
             'bg_gradient_color' => '#fdac47',
-//            'svip_status' => 1, // -1.未安装超级会员卡 1.开启 0.关闭
+            //            'svip_status' => 1, // -1.未安装超级会员卡 1.开启 0.关闭
         ];
     }
 

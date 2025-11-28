@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/21
  * Time: 11:02 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -19,13 +20,13 @@
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -49,7 +50,7 @@
 <div id="app-search-input" v-cloak>
     <div class="input-item">
         <el-input @keyup.enter.native="search" size="small" :placeholder="placeholder"
-                  v-model="keyword" clearable @clear="search">
+            v-model="keyword" clearable @clear="search">
             <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
         </el-input>
     </div>

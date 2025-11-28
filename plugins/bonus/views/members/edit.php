@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/1
@@ -28,7 +29,7 @@ Yii::$app->loadViewComponent('app-rich-text')
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -50,11 +51,11 @@ Yii::$app->loadViewComponent('app-rich-text')
                         <el-form-item label="队长等级选择" prop="level">
                             <el-select style="width: 100%" v-model="ruleForm.level" placeholder="请选择">
                                 <el-option
-                                        v-for="item in options"
-                                        :key="item.level"
-                                        :label="item.name"
-                                        :value="item.level"
-                                        :disabled="item.disabled">
+                                    v-for="item in options"
+                                    :key="item.level"
+                                    :label="item.name"
+                                    :value="item.level"
+                                    :disabled="item.disabled">
                                 </el-option>
                             </el-select>
                         </el-form-item>
@@ -63,7 +64,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item v-if="ruleForm.auto_update == 1" label="升级条件" prop="update_type" style="padding-right: 10%;">
                             <el-radio-group @change="tabType" v-model="ruleForm.update_type">
-                                <el-radio label="0" >分销佣金</el-radio>
+                                <el-radio label="0">分销佣金</el-radio>
                                 <el-radio label="1">已提现佣金</el-radio>
                                 <el-radio label="2">下线人数</el-radio>
                                 <el-radio label="3">下线分销商数</el-radio>
@@ -99,7 +100,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                             <template slot='label'>
                                 <span>分红比例</span>
                                 <el-tooltip effect="dark" content="分红=商品实付金额*分红比例"
-                                        placement="top">
+                                    placement="top">
                                     <i class="el-icon-info"></i>
                                 </el-tooltip>
                             </template>
@@ -109,9 +110,9 @@ Yii::$app->loadViewComponent('app-rich-text')
                         </el-form-item>
                         <el-form-item label="是否启用" prop="status">
                             <el-switch
-                                    v-model="ruleForm.status"
-                                    active-value="1"
-                                    inactive-value="0">
+                                v-model="ruleForm.status"
+                                active-value="1"
+                                inactive-value="0">
                             </el-switch>
                         </el-form-item>
                     </el-col>
@@ -126,7 +127,7 @@ Yii::$app->loadViewComponent('app-rich-text')
         el: '#app',
         data() {
             return {
-                options: [],//会员等级列表
+                options: [], //会员等级列表
                 ruleForm: {
                     pic_url: '',
                     bg_pic_url: '',
@@ -137,19 +138,25 @@ Yii::$app->loadViewComponent('app-rich-text')
                     rate: '',
                     status: '0',
                     price: '',
-                    auto_update: '1',//累计满金额自动升级
+                    auto_update: '1', //累计满金额自动升级
                     rules: '',
                 },
                 rules: {
-                    level: [
-                        {required: true, message: '请选择队长等级', trigger: 'change'},
-                    ],
-                    name: [
-                        {required: true, message: '请输入队长名称', trigger: 'change'},
-                    ],
-                    rate: [
-                        {required: true, message: '请输入分红比例', trigger: 'change'},
-                    ],
+                    level: [{
+                        required: true,
+                        message: '请选择队长等级',
+                        trigger: 'change'
+                    }, ],
+                    name: [{
+                        required: true,
+                        message: '请输入队长名称',
+                        trigger: 'change'
+                    }, ],
+                    rate: [{
+                        required: true,
+                        message: '请输入分红比例',
+                        trigger: 'change'
+                    }, ],
                 },
                 btnLoading: false,
                 cardLoading: false,
@@ -244,7 +251,7 @@ Yii::$app->loadViewComponent('app-rich-text')
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             if (getQuery('id')) {
                 this.getDetail();
             }

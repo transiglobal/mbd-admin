@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/8
  * Time: 16:03
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\api\cart;
@@ -60,8 +61,10 @@ class CartListForm extends Model
             /* @var CommunityCart[] $cartList */
             $cartList = CommunityCart::find()->with(['communityGoods.goods.attr', 'communityGoods.goods.goodsWarehouse'])
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'user_id' => \Yii::$app->user->id,
-                    'activity_id' => $activity->id, 'is_delete' => 0
+                    'mall_id' => \Yii::$app->mall->id,
+                    'user_id' => \Yii::$app->user->id,
+                    'activity_id' => $activity->id,
+                    'is_delete' => 0
                 ])->all();
             $newList = [];
             foreach ($cartList as $cart) {
@@ -82,9 +85,11 @@ class CartListForm extends Model
                 foreach ($cart->communityGoods->goods->attr as $attr) {
                     $attrList[$attr->id] = $attr;
                 }
-                if (!array_key_exists($cart->goods_attr_id, $attrList)
+                if (
+                    !array_key_exists($cart->goods_attr_id, $attrList)
                     || in_array($cart->goods_id, $goodsIds)
-                    || $cart->communityGoods->goods->status == 0 || $cart->communityGoods->goods->is_delete == 1) {
+                    || $cart->communityGoods->goods->status == 0 || $cart->communityGoods->goods->is_delete == 1
+                ) {
                     $newItem['price'] = $attrInfo['price'];
                     $newItem['is_exist'] = 0;
                 } else {

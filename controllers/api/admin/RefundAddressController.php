@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/31
@@ -32,7 +33,7 @@ class RefundAddressController extends AdminController
         if (\Yii::$app->request->isAjax) {
             if (\Yii::$app->request->isPost) {
                 $form = new RefundAddressEditForm();
-                $form->attributes = json_decode(\Yii::$app->request->post('form'),true);
+                $form->attributes = json_decode(\Yii::$app->request->post('form'), true);
                 $res = $form->save();
 
                 return $this->asJson($res);

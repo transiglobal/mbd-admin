@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/19
  * Time: 9:29
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -70,10 +71,10 @@
         <div class="table-body">
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small"
-                          placeholder="请输入分销商等级名称搜索"
-                          v-model="keyword"
-                          clearable
-                          @clear="search">
+                    placeholder="请输入分销商等级名称搜索"
+                    v-model="keyword"
+                    clearable
+                    @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
@@ -98,12 +99,12 @@
                     </template>
                 </el-table-column>
                 <el-table-column label="升级条件"
-                                 width="334">
+                    width="334">
                     <template slot="header" slot-scope="scope">
                         升级条件
                         <el-tooltip class="item" effect="dark"
-                                    content="满足任一条件即可升级分销商"
-                                    placement="top">
+                            content="满足任一条件即可升级分销商"
+                            placement="top">
                             <i class="el-icon-info"></i>
                         </el-tooltip>
                     </template>
@@ -123,9 +124,9 @@
                             </div>
                             <div v-if="scope.row.condition_list.length > 2">
                                 <el-popover
-                                        placement="bottom"
-                                        width="250"
-                                        trigger="hover">
+                                    placement="bottom"
+                                    width="250"
+                                    trigger="hover">
                                     <div flex="dir:left cross:center" v-for="(item,index) in scope.row.condition_list" :key="item.key" :style="{'margin-top': index > 0 ? '10px' : '0'}">
                                         <div style="width: 98px;text-align: right;flex-shrink: 0">{{item.key}}</div>
                                         <div style="margin-left: 28px;color: #409EFF;">
@@ -190,7 +191,7 @@
                 </el-table-column>
             </el-table>
 
-            <div  flex="dir:right" style="margin-top: 20px;">
+            <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
                     hide-on-single-page
                     @current-change="pagination"
@@ -224,7 +225,7 @@
                 }
             };
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         },
         methods: {

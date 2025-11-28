@@ -1,16 +1,16 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/10
  * Time: 11:39
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
-    .app-batch {
-    }
+    .app-batch {}
 
     .app-batch .batch-box {
         margin-left: 10px;
@@ -66,7 +66,7 @@
 
 <template id="app-batch">
     <div class="app-batch" flex="dir:left cross:center">
-        <el-button type="primary" size="small" @click="batchSetting" style="padding: 9px 15px !important;" >批量设置</el-button>
+        <el-button type="primary" size="small" @click="batchSetting" style="padding: 9px 15px !important;">批量设置</el-button>
         <el-dialog
             :visible.sync="dialogVisible"
             width="50%">
@@ -80,10 +80,10 @@
             <div flex="dir:left box:first">
                 <div class="batch-box-left" flex="dir:top">
                     <div v-for="(item, index) in newBatchList"
-                         :key='item.key'
-                         :class="{'batch-div-active': currentBatch === item.key ? true : false}"
-                         @click="currentBatch = item.key"
-                         flex="main:center">
+                        :key='item.key'
+                        :class="{'batch-div-active': currentBatch === item.key ? true : false}"
+                        @click="currentBatch = item.key"
+                        flex="main:center">
                         {{item.name}}
                     </div>
                 </div>
@@ -96,7 +96,7 @@
                             <el-form-item label="分销商等级">
                                 <el-select size="small" v-model="level" class="select">
                                     <el-option :key="index" :label="item.name" :value="item.level"
-                                               v-for="(item, index) in shareLevelList"></el-option>
+                                        v-for="(item, index) in shareLevelList"></el-option>
                                 </el-select>
                             </el-form-item>
                         </template>
@@ -119,7 +119,7 @@
             // 列表选中的数据
             chooseList: {
                 type: Array,
-                default: function () {
+                default: function() {
                     return [];
                 }
             },
@@ -137,12 +137,10 @@
                 currentBatch: '',
                 dialogTitle: '',
                 newBatchList: [],
-                baseBatchList: [
-                    {
-                        name: '分销商等级',
-                        key: 'level',// 唯一
-                    },
-                ],
+                baseBatchList: [{
+                    name: '分销商等级',
+                    key: 'level', // 唯一
+                }, ],
                 level: 0
             }
         },
@@ -154,7 +152,7 @@
                     return false;
                 }
                 self.newBatchList = [];
-                self.baseBatchList.forEach(function (item) {
+                self.baseBatchList.forEach(function(item) {
                     self.newBatchList.push(item);
                 });
                 self.currentBatch = self.newBatchList[0].key;
@@ -199,8 +197,7 @@
                         self.$message.error(e.data.msg);
                         self.btnLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             getList() {
                 this.isAllChecked = false;

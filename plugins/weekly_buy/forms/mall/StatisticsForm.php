@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/26
  * Time: 1:55 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -82,8 +83,12 @@ class StatisticsForm extends Model
         $query = Order::find()->alias('o')
             ->rightJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
             ->where([
-                'o.mall_id' => \Yii::$app->mall->id, 'o.sign' => (new Plugin())->getName(), 'o.is_delete' => 0,
-                'o.is_recycle' => 0, 'o.is_pay' => 1, 'od.is_delete' => 0
+                'o.mall_id' => \Yii::$app->mall->id,
+                'o.sign' => (new Plugin())->getName(),
+                'o.is_delete' => 0,
+                'o.is_recycle' => 0,
+                'o.is_pay' => 1,
+                'od.is_delete' => 0
             ])->rightJoin(['wbod' => WeeklyBuyOrderDetail::tableName()], 'wbod.order_detail_id=od.id')
             ->with(['goods.goodsWarehouse']);
 

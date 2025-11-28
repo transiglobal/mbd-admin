@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/11
  * Time: 17:25
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 /**
  * @var \app\models\Mall $mall
@@ -55,18 +56,18 @@ $show_type_num = $is_attr + $is_goods_no + $table_tb;
 <?php foreach ($new_goods_list as $k => $goods) : ?>
     <table class="table" border="1" rules="all">
         <thead>
-        <tr>
-            <td class="td-1">商品名</td>
-            <td class="td-4" <?= $is_goods_no ? 'show' : 'hidden' ?> >货号</td>
-            <td class="td-2" <?= $is_attr ? 'show' : 'hidden' ?> >规格</td>
-            <td class="td-3">数量</td>
-        </tr>
+            <tr>
+                <td class="td-1">商品名</td>
+                <td class="td-4" <?= $is_goods_no ? 'show' : 'hidden' ?>>货号</td>
+                <td class="td-2" <?= $is_attr ? 'show' : 'hidden' ?>>规格</td>
+                <td class="td-3">数量</td>
+            </tr>
         </thead>
         <?php foreach ($goods['goods_list'] as $v) : ?>
             <tr>
                 <td class="td-1"><?= $v->goods->name ?></td>
-                <td class="td-4" <?= $is_goods_no ? 'show' : 'hidden' ?> ><?= $v->goods_no ?></td>
-                <td class="td-2" <?= $is_attr ? 'show' : 'hidden' ?> >
+                <td class="td-4" <?= $is_goods_no ? 'show' : 'hidden' ?>><?= $v->goods_no ?></td>
+                <td class="td-2" <?= $is_attr ? 'show' : 'hidden' ?>>
                     <?php foreach (json_decode($v->goods_info, true)['attr_list'] as $index => $value) : ?>
                         <span style="font-size: 10px;"><?= $value['attr_group_name'] ?>
                             ：<?= $value['attr_name'] ?></span>
@@ -76,13 +77,13 @@ $show_type_num = $is_attr + $is_goods_no + $table_tb;
             </tr>
         <?php endforeach; ?>
 
-        <tr <?= ($is_form_data && $goods['form_name']) ? 'show' : 'hidden' ?> >
+        <tr <?= ($is_form_data && $goods['form_name']) ? 'show' : 'hidden' ?>>
             <td colspan="<?= $show_type_num ?>">
                 <?= $goods['form_name'] ?>
             </td>
         </tr>
         <?php foreach ($goods['form_data'] as $form_data): ?>
-            <tr <?= $is_form_data ? 'show' : 'hidden' ?> >
+            <tr <?= $is_form_data ? 'show' : 'hidden' ?>>
                 <td colspan="<?= $show_type_num ?>">
                     <?php if ($form_data['key'] === 'checkbox'): ?>
                         <?= $form_data['label'] ?>：<?= is_array($form_data['value']) ? implode(',', $form_data['value']) : $form_data['value'] ?>
@@ -114,4 +115,3 @@ $show_type_num = $is_attr + $is_goods_no + $table_tb;
 <?php endif; ?>
 <p>下单时间：<?= $order->created_at; ?></p>
 <p>请及时进入商城处理</p>
-

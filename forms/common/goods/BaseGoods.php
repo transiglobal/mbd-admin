@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/30
  * Time: 19:38
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\goods;
@@ -107,10 +108,10 @@ class BaseGoods extends Model
     public function setRelation($relations = [])
     {
         if (!is_array($relations)) {
-            return ;
+            return;
         }
         if (count($relations) <= 0) {
-            return ;
+            return;
         }
         foreach ($relations as $key => $item) {
             $this->relations[$item] = $this->goods->$item;

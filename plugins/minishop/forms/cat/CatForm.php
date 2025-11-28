@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/4/21
  * Time: 2:29 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\minishop\forms\cat;
@@ -40,7 +41,8 @@ class CatForm extends Model
             $common->check();
             /* @var MinishopCat[] $list*/
             $list = MinishopCat::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0
             ])->page($pagination, $this->limit, $this->page)->all();
             $catList = $common->getCat();
             $thirdCatList = array_column($catList['third_cat_list'], null, 'third_cat_id');

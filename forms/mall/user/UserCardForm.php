@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/15
  * Time: 18:25
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\user;
@@ -62,10 +63,10 @@ class UserCardForm extends Model
             ->keyword($this->store_id, ['store_id' => $this->store_id])
             ->keyword($this->card_name, ['like', 'name', $this->card_name]);
 
-            if ($this->clerk_id) {
-                $userCardIds = GoodsCardClerkLog::find()->andWhere(['clerk_id' => $this->clerk_id])->select('user_card_id');
-                $query->andWhere(['id' => $userCardIds]);
-            }
+        if ($this->clerk_id) {
+            $userCardIds = GoodsCardClerkLog::find()->andWhere(['clerk_id' => $this->clerk_id])->select('user_card_id');
+            $query->andWhere(['id' => $userCardIds]);
+        }
 
         if ($this->user_name) {
             $userIds = User::find()

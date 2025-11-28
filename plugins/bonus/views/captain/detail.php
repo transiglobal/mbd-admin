@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -40,18 +41,18 @@ Yii::$app->loadViewComponent('app-goods');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
-    
+
     .input-item .el-input-group__append {
         background-color: #fff;
         border-left: 0;
@@ -129,7 +130,7 @@ Yii::$app->loadViewComponent('app-goods');
                 <el-table-column label="操作">
                     <template slot-scope="scope">
                         <el-button circle size="small" type="text"
-                                   @click="$navigate({r:'plugin/bonus/mall/order/index', nickname:scope.row.nickname, captain_id: captain_id,name: captain.name})">
+                            @click="$navigate({r:'plugin/bonus/mall/order/index', nickname:scope.row.nickname, captain_id: captain_id,name: captain.name})">
                             <el-tooltip class="item" effect="dark" content="订单" placement="top">
                                 <img src="statics/img/mall/share/order.png" alt="">
                             </el-tooltip>
@@ -139,13 +140,13 @@ Yii::$app->loadViewComponent('app-goods');
             </el-table>
             <div style="text-align: right;margin: 20px 0;">
                 <el-pagination
-                        v-if="pagination"
-                        style="display: inline-block;float: right;"
-                        background
-                        :page-size="pagination.pageSize"
-                        @current-change="pageChange"
-                        layout="prev, pager, next, jumper"
-                        :total="pagination.total_count">
+                    v-if="pagination"
+                    style="display: inline-block;float: right;"
+                    background
+                    :page-size="pagination.pageSize"
+                    @current-change="pageChange"
+                    layout="prev, pager, next, jumper"
+                    :total="pagination.total_count">
                 </el-pagination>
             </div>
         </div>
@@ -239,7 +240,7 @@ Yii::$app->loadViewComponent('app-goods');
                     this.loading = false;
                 });
             },
-            pageChange(page){
+            pageChange(page) {
                 this.list = []
                 this.loading = true;
                 request({
@@ -280,7 +281,7 @@ Yii::$app->loadViewComponent('app-goods');
                         this.list = e.data.data.list;
                         this.pagination = e.data.data.pagination;
                         this.pageCount = e.data.data.pagination.page_count;
-                    }else {
+                    } else {
                         this.$alert(e.data.msg, '提示', {
                             confirmButtonText: '确定',
                             callback: action => {

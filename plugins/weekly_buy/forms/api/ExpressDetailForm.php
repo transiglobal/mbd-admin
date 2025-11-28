@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/21
  * Time: 10:41 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\api;
@@ -38,15 +39,21 @@ class ExpressDetailForm extends Model
         try {
             /** @var WeeklyBuyExpress $express */
             $express = WeeklyBuyExpress::find()->with(['orderDetailExpress'])
-                ->andWhere(['mall_id' => \Yii::$app->mall->id, 'order_id' => $this->order_id,
-                    'week_number' => $this->week_number, 'is_delete' => 0])
+                ->andWhere([
+                    'mall_id' => \Yii::$app->mall->id,
+                    'order_id' => $this->order_id,
+                    'week_number' => $this->week_number,
+                    'is_delete' => 0
+                ])
                 ->one();
             if (!$express) {
                 throw new WeeklyBuyException('错误的发货信息');
             }
             /** @var Order $order */
             $order = Order::find()->with('detail')->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'id' => $this->order_id
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'id' => $this->order_id
             ])->one();
             if (!$order) {
                 throw new WeeklyBuyException('订单不存在');
@@ -58,7 +65,9 @@ class ExpressDetailForm extends Model
             $commonWeeklyBuyGoods = CommonWeeklyBuyGoods::getInstanceByOrder($order);
 
             $count = WeeklyBuyExpress::find()->where([
-                'mall_id' => \Yii::$app->mall->id, 'order_id' => $this->order_id, 'is_delete' => 0
+                'mall_id' => \Yii::$app->mall->id,
+                'order_id' => $this->order_id,
+                'is_delete' => 0
             ])->orderBy(['week_number' => SORT_DESC])->select('week_number')->scalar();
             return $this->success(array_merge($commonWeeklyBuyGoods->expressInfo($express), [
                 'goods_info' => $goodsInfo,

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/17
  * Time: 15:18
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\permission;
@@ -36,10 +37,12 @@ class CheckPermission extends Model
         self::$instance = new self();
         self::$instance->mall = $mall;
         $permission = \Yii::$app->branch->childPermission($mall->user->adminInfo);
-        if (empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
+        if (
+            empty(\Yii::$app->plugin->getInstalledPlugin('app_admin'))
             || !in_array('app_admin', $permission)
             || empty(\Yii::$app->user->identity->identity->is_admin)
-            || \Yii::$app->user->identity->identity->is_admin != 1) {
+            || \Yii::$app->user->identity->identity->is_admin != 1
+        ) {
             $permission = array_merge(array_diff($permission, ['app_admin']));
         }
         self::$instance->permissionFlip = array_flip($permission);

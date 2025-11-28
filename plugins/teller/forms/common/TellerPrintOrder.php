@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/29
  * Time: 13:35
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\teller\forms\common;
@@ -16,7 +17,7 @@ use app\plugins\teller\models\TellerPrinterSetting;
 
 class TellerPrintOrder extends PrintOrder
 {
-	public function getPrintSetting($order, $print_id)
+    public function getPrintSetting($order, $print_id)
     {
         $query = TellerPrinterSetting::find()->where([
             'mch_id' => $order->mch_id,

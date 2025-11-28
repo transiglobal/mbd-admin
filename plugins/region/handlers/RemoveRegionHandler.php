@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/1/15
@@ -38,7 +39,7 @@ class RemoveRegionHandler extends HandlerBase
                             'is_delete' => 0
                         ]
                     );
-                    
+
                     try {
                         TemplateList::getInstance()->getTemplateClass(RemoveIdentityInfo::TPL_NAME)->send([
                             'remark' => "区域代理解除:" . ($event->region->regionInfo->reason ?? '你的区域身份已被解除'),
@@ -50,7 +51,6 @@ class RemoveRegionHandler extends HandlerBase
                     } catch (\Exception $exception) {
                         \Yii::error('模板消息发送: ' . $exception->getMessage());
                     }
-
                 } catch (\Exception $exception) {
                     \Yii::error("发送区域模板消息失败");
                     \Yii::error($exception);

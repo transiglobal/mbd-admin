@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/23
  * Time: 17:04
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\goods;
@@ -135,7 +136,7 @@ class TaobaoCsvForm extends Model
 
                         $picDetail = explode('|', $imgUrl);
                         $picDetail = explode(':', $picDetail[0]);
-//                        $imgRootUrl = str_replace('http://', 'https://', $tbiPath . $picDetail[0] . '.png');
+                        //                        $imgRootUrl = str_replace('http://', 'https://', $tbiPath . $picDetail[0] . '.png');
                         $imgUrl = $imagePath . $picDetail[0] . '.png';
                         if (@fopen($imgUrl, 'r')) {
                             $form = new AttachmentUploadForm();

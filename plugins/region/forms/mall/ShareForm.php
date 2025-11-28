@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -59,5 +60,4 @@ class ShareForm extends Model
             'data' => $list
         ];
     }
-
 }

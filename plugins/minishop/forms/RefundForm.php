@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/3/22
  * Time: 2:15 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\minishop\forms;
@@ -126,7 +127,8 @@ class RefundForm extends Model
                     }
                     $shopService->sale->update($args);
                     $model = MinishopRefund::findOne([
-                        'mall_id' => \Yii::$app->mall->id, 'order_refund_id' => $this->refund->id,
+                        'mall_id' => \Yii::$app->mall->id,
+                        'order_refund_id' => $this->refund->id,
                         'order_id' => $this->refund->order_id
                     ]);
                     if ($model) {

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/5/30
@@ -22,16 +23,16 @@ class ShareController extends AdminController
         if (isset($data['sort'])) {
             switch ($data['sort']) {
                 case 1:
-                    $form->sort = ['s.total_money'=>SORT_ASC];
+                    $form->sort = ['s.total_money' => SORT_ASC];
                     break;
                 case 2:
-                    $form->sort = ['s.total_money'=>SORT_DESC];
+                    $form->sort = ['s.total_money' => SORT_DESC];
                     break;
                 case 3:
-                    $form->sort = ['s.money'=>SORT_ASC];
+                    $form->sort = ['s.money' => SORT_ASC];
                     break;
                 case 4:
-                    $form->sort = ['s.money'=>SORT_DESC];
+                    $form->sort = ['s.money' => SORT_DESC];
                     break;
                 default:
                     $form->sort = ['s.status' => SORT_ASC, 's.created_at' => SORT_DESC];

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/21
  * Time: 14:43
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fxhb\jobs;
@@ -102,8 +103,10 @@ class JoinActivityJob extends BaseJob implements JobInterface
         if ($parentActivity->user_id == $this->user->id) {
             throw new \Exception('本人不能拆自己的红包');
         }
-        if (!$parentActivity->activity || $parentActivity->activity->end < time()
-            || $parentActivity->activity->status == 0) {
+        if (
+            !$parentActivity->activity || $parentActivity->activity->end < time()
+            || $parentActivity->activity->status == 0
+        ) {
             throw new \Exception('分享用户发起的拆红包已结束');
         }
         $activity = \Yii::$app->serializer->decode($parentActivity->data);

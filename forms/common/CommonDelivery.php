@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/9/26
  * Time: 17:27
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common;
@@ -85,7 +86,7 @@ class CommonDelivery extends Model
     public function getPrice($distance, $num)
     {
         $config = $this->getConfig();
-        $superposition = $config['is_superposition'] == 1;//叠加开关
+        $superposition = $config['is_superposition'] == 1; //叠加开关
         $price = 0;
         $priceMode = $config['price_mode'];
         //开启同城配送时，计算费用

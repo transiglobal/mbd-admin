@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/21
@@ -43,7 +44,7 @@ class OrderSalesEventHandler extends BaseOrderSalesHandler
             }
             return true;
         } catch (\Exception $e) {
-            \Yii::error('超级会员卡积分赠送失败'. $e->getMessage());
+            \Yii::error('超级会员卡积分赠送失败' . $e->getMessage());
             return false;
         }
     }
@@ -59,7 +60,7 @@ class OrderSalesEventHandler extends BaseOrderSalesHandler
             }
             return true;
         } catch (\Exception $e) {
-            \Yii::error('超级会员卡余额赠送失败'. $e->getMessage());
+            \Yii::error('超级会员卡余额赠送失败' . $e->getMessage());
             return false;
         }
     }
@@ -73,7 +74,7 @@ class OrderSalesEventHandler extends BaseOrderSalesHandler
 
     private function editUserVipCard()
     {
-        $user = VipCardUser::find()->where(['mall_id'=>$this->order->mall_id,'user_id'=>$this->order->user_id, 'is_delete' => 0])->one();
+        $user = VipCardUser::find()->where(['mall_id' => $this->order->mall_id, 'user_id' => $this->order->user_id, 'is_delete' => 0])->one();
         $sendData = $this->getSend();
         if (!$user) {
             $user = new VipCardUser();
@@ -96,16 +97,16 @@ class OrderSalesEventHandler extends BaseOrderSalesHandler
         $user->all_send = json_encode($allSend);
 
         if ($user->isNewRecord) {
-            $user->start_time = date('Y-m-d H:i:s',time());
-            $user->end_time = date("Y-m-d H:i:s",strtotime(" +{$sendData['expire_day']} day"));
+            $user->start_time = date('Y-m-d H:i:s', time());
+            $user->end_time = date("Y-m-d H:i:s", strtotime(" +{$sendData['expire_day']} day"));
         } else {
             $date = $user->end_time;
             //已过期
             if (strtotime($date) < time()) {
-                $user->start_time = date('Y-m-d H:i:s',time());
-                $user->end_time = date("Y-m-d H:i:s",strtotime(" +{$sendData['expire_day']} day"));
+                $user->start_time = date('Y-m-d H:i:s', time());
+                $user->end_time = date("Y-m-d H:i:s", strtotime(" +{$sendData['expire_day']} day"));
             } else {
-                $user->end_time = date("Y-m-d H:i:s",strtotime("{$date} +{$sendData['expire_day']} day"));
+                $user->end_time = date("Y-m-d H:i:s", strtotime("{$date} +{$sendData['expire_day']} day"));
             }
         }
 
@@ -118,7 +119,7 @@ class OrderSalesEventHandler extends BaseOrderSalesHandler
 
     private function remind()
     {
-        $time = strtotime($this->vipUser->end_time) - time() - 3600*24;
+        $time = strtotime($this->vipUser->end_time) - time() - 3600 * 24;
         $second = $time > 0 ? $time : 0;
         $id = \Yii::$app->queue->delay($second)->push(new VipCardRemindJob([
             'user' => $this->vipUser

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/6/21
  * Time: 2:30 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\scrm\forms\mall;
@@ -21,7 +22,8 @@ class IndexForm extends Model
     public function getDetail()
     {
         $model = ScrmSecret::findOne([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0
         ]);
         $appSecret = '';
         if (!$model) {
@@ -41,7 +43,6 @@ class IndexForm extends Model
             $plugin = \Yii::$app->plugin->getPlugin('wxapp');
             $wxAppid = $plugin->getWechat()->appId;
         } catch (\Exception $exception) {
-
         }
         return $this->success([
             'app_key' => $model->app_key,
@@ -71,7 +72,8 @@ class IndexForm extends Model
     public function reset()
     {
         $model = ScrmSecret::findOne([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0
         ]);
         $appSecret = \Yii::$app->security->generateRandomString();
         if (!$model) {

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/8
@@ -55,7 +56,7 @@ class RemoveCaptainJob extends BaseObject implements JobInterface
                     'mall_id' => $this->mall->id,
                     'is_delete' => 0
                 ]);
-                
+
                 $remark = "队长解除:" . ($this->captain->reason ?? '你的队长身份已被解除');
                 $this->sendTemplate($user, $remark);
                 $this->sendSmsToUser($user, '队长');

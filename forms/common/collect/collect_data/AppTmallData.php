@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/5/18
  * Time: 10:55
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\collect\collect_data;
@@ -23,7 +24,7 @@ class AppTmallData extends AliData
     {
         parent::__construct($config);
         // app天猫的接口有问题
-//        $this->api = new AppTmall();
+        //        $this->api = new AppTmall();
         $this->api = new Tmall();
     }
 

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/19
  * Time: 14:17
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\share;
@@ -42,12 +43,26 @@ class LevelEditForm extends Model
             [['level', 'name', 'price_type', 'first', 'status', 'rule'], 'trim'],
             [['level', 'price_type', 'status', 'id', 'is_auto_level', 'condition_user', 'condition_share'], 'integer'],
             [['name'], 'string'],
-            [['first', 'second', 'third', 'condition_total_share_money', 'condition_cash',
-                'condition_total_consume'], 'number', 'min' => 0],
+            [[
+                'first',
+                'second',
+                'third',
+                'condition_total_share_money',
+                'condition_cash',
+                'condition_total_consume'
+            ], 'number', 'min' => 0],
             [['price_type', 'is_auto_level'], 'default', 'value' => 1],
-            [[ 'status', 'second', 'third', 'condition_total_share_money', 'condition_cash', 'condition_user',
-                'condition_total_consume', 'condition_share'], 'default', 'value' => 0],
-            [[ 'rule'], 'string', 'max' => 80],
+            [[
+                'status',
+                'second',
+                'third',
+                'condition_total_share_money',
+                'condition_cash',
+                'condition_user',
+                'condition_total_consume',
+                'condition_share'
+            ], 'default', 'value' => 0],
+            [['rule'], 'string', 'max' => 80],
             [['new_condition_type'], 'safe']
         ];
     }

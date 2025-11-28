@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/1/15
@@ -35,7 +36,7 @@ class RemoveStockHandler extends HandlerBase
                     'mall_id' => $event->stock->mall_id,
                     'is_delete' => 0
                 ]);
-                
+
                 try {
                     TemplateList::getInstance()->getTemplateClass(RemoveIdentityInfo::TPL_NAME)->send([
                         'remark' => "股东解除:" . ($event->stock->stockInfo->reason ?? '你的股东身份已被解除'),

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/28
@@ -124,15 +125,15 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         </app-attachment>
                         <div style="margin-top: 10px;position: relative">
                             <app-image width="100px"
-                                       height="100px"
-                                       mode="aspectFill"
-                                       :src="card.cover">
+                                height="100px"
+                                mode="aspectFill"
+                                :src="card.cover">
                             </app-image>
                         </div>
                     </div>
                 </el-form-item>
 
-                <el-form-item class="choose-right" label="会员权益" >
+                <el-form-item class="choose-right" label="会员权益">
                     <div>
                         <el-checkbox :disabled="have_id" v-model="card.is_free_delivery" true-label="1" false-label="0">自营商品包邮</el-checkbox>
                     </div>
@@ -140,11 +141,11 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         <span style="margin-right: 10px">
                             <span>会员折扣</span>
                             <el-tooltip effect="dark" content="请输入0~9.9之间的数字"
-                                    placement="top">
+                                placement="top">
                                 <i class="el-icon-info"></i>
                             </el-tooltip>
                         </span>
-                        <el-input style="width: 45%" :disabled="have_id" v-model="card.discount" oninput="this.value = this.value.replace(/[^0-9\.]/, '');" type="number" >
+                        <el-input style="width: 45%" :disabled="have_id" v-model="card.discount" oninput="this.value = this.value.replace(/[^0-9\.]/, '');" type="number">
                             <template slot="append">折</template>
                         </el-input>
                     </div>
@@ -160,7 +161,7 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         <el-button v-show="is_goods" :disabled="have_id" @click="toLook" v-if="card.type_info_detail.goods.length > 0" style="margin-right: 15px;" size="small">查看</el-button>
                         <div style="display: inline-block">
                             <app-dialog-select ref="goodsList" :multiple="true"
-                                               @selected="selectGoodsWarehouse">
+                                @selected="selectGoodsWarehouse">
                                 <el-button :disabled="have_id" type="text" size="small">选择商品</el-button>
                             </app-dialog-select>
                         </div>
@@ -189,12 +190,12 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 <el-form-item label="库存" prop="num">
                     <el-input type="number" style="width: 420px" v-model="detail.num"></el-input>
                 </el-form-item>
-                <el-form-item class="choose-right" label="赠送" >
+                <el-form-item class="choose-right" label="赠送">
                     <div>
                         <el-checkbox v-model="send_integral_num">
                             <div>
                                 <span style="margin-right: 10px">赠送积分</span>
-                                <el-input :disabled="!send_integral_num" v-model="detail.send_integral_num" type="number" >
+                                <el-input :disabled="!send_integral_num" v-model="detail.send_integral_num" type="number">
                                     <template slot="append">积分</template>
                                 </el-input>
                             </div>
@@ -204,7 +205,7 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         <el-checkbox v-model="send_balance">
                             <div>
                                 <span style="margin-right: 10px">赠送余额</span>
-                                <el-input :disabled="!send_balance" v-model="detail.send_balance" type="number" >
+                                <el-input :disabled="!send_balance" v-model="detail.send_balance" type="number">
                                     <template slot="append">元</template>
                                 </el-input>
                             </div>
@@ -215,10 +216,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             <span>赠送优惠券</span>
                         </el-checkbox>
                         <el-tag style="margin:5px"
-                                v-for="(tag,i) in ruleForm.coupons"
-                                :key="i"
-                                closable
-                                @close="couponClose(ruleForm,i,tag)">
+                            v-for="(tag,i) in ruleForm.coupons"
+                            :key="i"
+                            closable
+                            @close="couponClose(ruleForm,i,tag)">
                             {{tag.send_num}}张 | {{tag.name}}
                         </el-tag>
 
@@ -234,10 +235,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             <span>赠送卡劵</span>
                         </el-checkbox>
                         <el-tag style="margin:5px"
-                                v-for="(tag,i) in ruleForm.cards"
-                                :key="i"
-                                closable
-                                @close="cardClose(ruleForm,i,tag)">
+                            v-for="(tag,i) in ruleForm.cards"
+                            :key="i"
+                            closable
+                            @close="cardClose(ruleForm,i,tag)">
                             {{tag.num}}张 | {{tag.name}}
                         </el-tag>
                         <el-button class="button-new-tag" size="small" @click="cardDialogVisible = true">新增卡劵</el-button>
@@ -261,10 +262,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     <h3>一级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-for="(option,index) in options"
-                                           v-model="cats"
-                                           :key="option.value"
-                                           @change="selectCats(option,1)"
-                                           size="mini">
+                            v-model="cats"
+                            :key="option.value"
+                            @change="selectCats(option,1)"
+                            size="mini">
                             <el-checkbox :label="option.value" size="mini">{{option.label}}</el-checkbox>
                         </el-checkbox-group>
                     </div>
@@ -273,10 +274,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     <h3>二级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-for="(option,index) in children"
-                                           v-model="cats"
-                                           :key="option.value"
-                                           @change="selectCats(option,2)"
-                                           size="mini">
+                            v-model="cats"
+                            :key="option.value"
+                            @change="selectCats(option,2)"
+                            size="mini">
                             <el-checkbox :label="option.value" size="mini">{{option.label}}</el-checkbox>
                         </el-checkbox-group>
                     </div>
@@ -285,10 +286,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     <h3>三级分类</h3>
                     <div class="app-goods-cat-list">
                         <el-checkbox-group v-for="(option,index) in third"
-                                           v-model="cats"
-                                           :key="option.value"
-                                           @change="selectCats(option,3)"
-                                           size="mini">
+                            v-model="cats"
+                            :key="option.value"
+                            @change="selectCats(option,3)"
+                            size="mini">
                             <el-checkbox :label="option.value" size="mini">{{option.label}}</el-checkbox>
                         </el-checkbox-group>
                     </div>
@@ -298,8 +299,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 <div flex="main:center" style="align-items: center;margin-top: 20px;">
                     <span>无系统分类</span>
                     <el-button style="display: inline-block;margin-left: 10px" flex="main:center" type="primary"
-                               size="small"
-                               @click="$navigate({r: 'mall/cat/edit'})">
+                        size="small"
+                        @click="$navigate({r: 'mall/cat/edit'})">
                         请先添加商品分类
                     </el-button>
                 </div>
@@ -350,7 +351,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
             let validatePass = (rule, value, callback) => {
                 if (this.detail.expire_day == '' || this.detail.expire_day == undefined) {
                     callback('请输入有效时长');
-                }if (+this.detail.expire_day > 2000) {
+                }
+                if (+this.detail.expire_day > 2000) {
                     callback('有效时长最大支持2000');
                 } else {
                     callback();
@@ -372,8 +374,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 dialogLoading: false,
                 loading: false,
                 lookGoods: false,
-                btnLoading : false,
-                options: [],// 商品分类列表
+                btnLoading: false,
+                options: [], // 商品分类列表
                 goods: [],
                 cats: [],
                 children: [],
@@ -389,9 +391,9 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     coupons: []
                 },
                 card: {
-                    is_discount:0,
-                    discount:'',
-                    cover:'',
+                    is_discount: 0,
+                    discount: '',
+                    cover: '',
                     type_info: {
                         goods: [],
                         cats: [],
@@ -404,101 +406,122 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     }
                 },
                 rules: {
-                    name: [
-                        { required: true, message: '请输入超级会员卡名称', trigger: 'blur' },
-                        { max: 7, message: '最多输入7个字符', trigger: 'blur' }
+                    name: [{
+                            required: true,
+                            message: '请输入超级会员卡名称',
+                            trigger: 'blur'
+                        },
+                        {
+                            max: 7,
+                            message: '最多输入7个字符',
+                            trigger: 'blur'
+                        }
                     ],
-                    cover: [
-                        { required: true, message: '请选择卡片样式', trigger: 'blur' }
-                    ]
+                    cover: [{
+                        required: true,
+                        message: '请选择卡片样式',
+                        trigger: 'blur'
+                    }]
                 },
                 DetailRule: {
-                    name: [
-                        { required: true, message: '请输入子卡标题', trigger: 'blur' }
-                    ],
-                    expire_day: [
-                        { required: true, validator: validatePass, trigger: 'blur' }
-                    ],
-                    price: [
-                        { required: true, message: '请输入价格', trigger: 'blur' }
-                    ],
-                    num: [
-                        { required: true, message: '请输入库存', trigger: 'blur' }
-                    ],
-                    title: [
-                        { required: true, message: '请输入使用说明', trigger: 'blur' }
-                    ],
-                    content: [
-                        { required: true, message: '请输入内容', trigger: 'blur' }
-                    ],
+                    name: [{
+                        required: true,
+                        message: '请输入子卡标题',
+                        trigger: 'blur'
+                    }],
+                    expire_day: [{
+                        required: true,
+                        validator: validatePass,
+                        trigger: 'blur'
+                    }],
+                    price: [{
+                        required: true,
+                        message: '请输入价格',
+                        trigger: 'blur'
+                    }],
+                    num: [{
+                        required: true,
+                        message: '请输入库存',
+                        trigger: 'blur'
+                    }],
+                    title: [{
+                        required: true,
+                        message: '请输入使用说明',
+                        trigger: 'blur'
+                    }],
+                    content: [{
+                        required: true,
+                        message: '请输入内容',
+                        trigger: 'blur'
+                    }],
                 }
             };
         },
 
         methods: {
             cardSubmit(cards) {
-                if(cards.length > 0) {
+                if (cards.length > 0) {
                     this.is_cards = true;
                 }
                 this.ruleForm.cards = cards;
             },
             couponSubmit(coupons) {
-                if(coupons.length > 0) {
+                if (coupons.length > 0) {
                     this.is_coupon = true;
                 }
                 this.ruleForm.coupons = coupons;
             },
             couponClose(row, index, res) {
                 row.coupons.splice(index, 1);
-                if(row.coupons.length == 0) {
+                if (row.coupons.length == 0) {
                     this.is_coupon = false;
                 }
             },
             cardClose(row, index, res) {
                 row.cards.splice(index, 1);
-                if(row.cards.length == 0) {
+                if (row.cards.length == 0) {
                     this.is_cards = false;
                 }
             },
 
             noCards(e) {
-                if(e) {
-                    this.is_cards = this.ruleForm.cards.length > 0 ? true: false
-                }else {
+                if (e) {
+                    this.is_cards = this.ruleForm.cards.length > 0 ? true : false
+                } else {
                     this.ruleForm.cards = [];
                 }
             },
 
             noCoupon(e) {
-                if(e) {
-                    this.is_coupon = this.ruleForm.coupons.length > 0 ? true: false
-                }else {
+                if (e) {
+                    this.is_coupon = this.ruleForm.coupons.length > 0 ? true : false
+                } else {
                     this.ruleForm.coupons = [];
                 }
             },
 
             getAll(e) {
-                if(e) {
+                if (e) {
                     this.is_goods = false;
                     this.is_cats = false;
                 }
             },
 
-            notAll(e,res) {
-                if(this.card.type_info_detail.cats.length != 0 || this.card.type_info_detail.goods.length != 0)  {
+            notAll(e, res) {
+                if (this.card.type_info_detail.cats.length != 0 || this.card.type_info_detail.goods.length != 0) {
                     this.card.type_info_detail.all = false;
                 }
-                if(this.card.type_info_detail.goods.length == 0) {
+                if (this.card.type_info_detail.goods.length == 0) {
                     this.is_goods = false;
                 }
-                if(this.card.type_info_detail.cats.length == 0) {
+                if (this.card.type_info_detail.cats.length == 0) {
                     this.is_cats = false;
                 }
-                if(res) {
-                    if(e == 1 && this.card.type_info_detail.cats.length == 0) {
+                if (res) {
+                    if (e == 1 && this.card.type_info_detail.cats.length == 0) {
                         this.dialogVisible = true;
                     }
-                    if(e == 2 && this.card.type_info_detail.goods.length == 0) {
+                    if (e == 2 && this.card.type_info_detail.goods.length == 0) {
                         this.$refs.goodsList.click();
                     }
                 }
@@ -507,23 +530,23 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
             selectGoodsWarehouse(e) {
                 let that = this;
                 let goods = that.card.type_info_detail.goods;
-                e.forEach(function(row,index){
+                e.forEach(function(row, index) {
                     goods.push({
                         id: row.goodsWarehouse.id,
-                        name:row.name
+                        name: row.name
                     })
-                    if(index == e.length - 1) {
+                    if (index == e.length - 1) {
                         const obj = {}
                         const newObjArr = []
-                        for(let i = 0; i < goods.length; i++){
-                            if(!obj[goods[i].id]){
-                              newObjArr.push(goods[i]);
-                              obj[goods[i].id] = true
+                        for (let i = 0; i < goods.length; i++) {
+                            if (!obj[goods[i].id]) {
+                                newObjArr.push(goods[i]);
+                                obj[goods[i].id] = true
                             }
                         }
                         that.card.type_info_detail.goods = newObjArr;
                         that.goods = newObjArr;
-                        if(that.goods.length > 0) {
+                        if (that.goods.length > 0) {
                             that.is_goods = true;
                             that.card.type_info_detail.all = false;
                         }
@@ -533,15 +556,15 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
 
             getGoods() {
                 let that = this;
-                if(that.keyword) {
+                if (that.keyword) {
                     that.goods = [];
-                    that.list.forEach(function(res,index){
+                    that.list.forEach(function(res, index) {
                         console.log(this.list)
-                        if(res.name.indexOf(that.keyword) > -1) {
+                        if (res.name.indexOf(that.keyword) > -1) {
                             that.goods.push(res)
                         }
                     })
-                }else {
+                } else {
                     this.goods = JSON.parse(JSON.stringify(this.list));
                 }
             },
@@ -550,7 +573,7 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 this.multipleSelection = val;
             },
 
-            destroyGoods(row,index) {
+            destroyGoods(row, index) {
                 this.goods.splice(index, 1);
                 this.list = JSON.parse(JSON.stringify(this.goods));
             },
@@ -561,11 +584,11 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
 
             destroyMore() {
                 let that = this;
-                that.multipleSelection.forEach(function(row){
-                    that.goods.forEach(function(res,index){
-                        if(res.id == row.id) {
-                            that.goods.splice(index,1)
-                            that.list.splice(index,1)
+                that.multipleSelection.forEach(function(row) {
+                    that.goods.forEach(function(res, index) {
+                        if (res.id == row.id) {
+                            that.goods.splice(index, 1)
+                            that.list.splice(index, 1)
                         }
                     })
                 })
@@ -574,9 +597,9 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
             beSelectGoods() {
                 this.lookGoods = false;
                 this.card.type_info_detail.goods = this.goods;
-                if(this.goods.length > 0) {
+                if (this.goods.length > 0) {
                     this.is_goods = true;
-                }else {
+                } else {
                     this.is_goods = false;
                 }
                 this.card.type_info_detail.all = false;
@@ -592,8 +615,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 let that = this;
                 that.dialogVisible = false;
                 that.cats = [];
-                if(that.card.type_info_detail.cats.length > 0) {
-                    that.card.type_info_detail.cats.forEach(function(row){
+                if (that.card.type_info_detail.cats.length > 0) {
+                    that.card.type_info_detail.cats.forEach(function(row) {
                         that.cats.push(row.value);
                     })
                 }
@@ -615,31 +638,31 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     let third = [];
                     if (e.data.code == 0) {
                         self.options = e.data.data.list;
-                        self.options.forEach(function (item, index) {
-                            if(self.cats.indexOf(item.value) > -1 && item.children) {
+                        self.options.forEach(function(item, index) {
+                            if (self.cats.indexOf(item.value) > -1 && item.children) {
                                 children = children.concat(item.children)
                             }
-                            if(item.children) {
-                                item.children.forEach(function (item1, index1) {
-                                    if(self.cats.indexOf(item1.value) > -1) {
+                            if (item.children) {
+                                item.children.forEach(function(item1, index1) {
+                                    if (self.cats.indexOf(item1.value) > -1) {
                                         children.push(item1)
                                     }
                                 })
                             }
-                            if(index == self.options.length -1) {
+                            if (index == self.options.length - 1) {
                                 self.children = Array.from(new Set(children));
-                                self.children.forEach(function (item2, index2) {
-                                    if(self.cats.indexOf(item2.value) > -1 && item2.children) {
+                                self.children.forEach(function(item2, index2) {
+                                    if (self.cats.indexOf(item2.value) > -1 && item2.children) {
                                         third = third.concat(item2.children)
                                     }
-                                    if(item2.children) {
-                                        item2.children.forEach(function (item3, index3) {
-                                            if(self.cats.indexOf(item3.value) > -1) {
+                                    if (item2.children) {
+                                        item2.children.forEach(function(item3, index3) {
+                                            if (self.cats.indexOf(item3.value) > -1) {
                                                 third.push(item3)
                                             }
                                         })
                                     }
-                                    if(index2 == self.children.length -1) {
+                                    if (index2 == self.children.length - 1) {
                                         self.third = Array.from(new Set(third));
                                     }
                                 })
@@ -657,33 +680,33 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 let self = this;
                 let third = [];
                 let children = [];
-                self.options.forEach(function (item, index) {
-                    if(self.cats.indexOf(item.value) > -1 && item.children) {
+                self.options.forEach(function(item, index) {
+                    if (self.cats.indexOf(item.value) > -1 && item.children) {
                         children = children.concat(item.children)
                     }
-                    if(item.children) {
-                        item.children.forEach(function (item1, index1) {
-                            if(self.cats.indexOf(item1.value) > -1) {
+                    if (item.children) {
+                        item.children.forEach(function(item1, index1) {
+                            if (self.cats.indexOf(item1.value) > -1) {
                                 children.push(item1)
                             }
                         })
                     }
-                    if(index == self.options.length -1) {
+                    if (index == self.options.length - 1) {
                         self.children = Array.from(new Set(children));
                     }
                 })
-                self.children.forEach(function (item2, index2) {
-                    if(self.cats.indexOf(item2.value) > -1 && item2.children) {
+                self.children.forEach(function(item2, index2) {
+                    if (self.cats.indexOf(item2.value) > -1 && item2.children) {
                         third = third.concat(item2.children)
                     }
-                    if(item2.children) {
-                        item2.children.forEach(function (item3, index3) {
-                            if(self.cats.indexOf(item3.value) > -1) {
+                    if (item2.children) {
+                        item2.children.forEach(function(item3, index3) {
+                            if (self.cats.indexOf(item3.value) > -1) {
                                 third.push(item3)
                             }
                         })
                     }
-                    if(index2 == self.children.length -1) {
+                    if (index2 == self.children.length - 1) {
                         self.third = Array.from(new Set(third));
                     }
                 })
@@ -692,11 +715,11 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
             beSelectCats() {
                 let self = this;
                 self.card.type_info_detail.cats = [];
-                if(self.cats.length > 0) {
+                if (self.cats.length > 0) {
                     self.is_cats = true;
                 }
-                self.options.forEach(function (item, index) {
-                    self.cats.forEach(function (item2, index2) {
+                self.options.forEach(function(item, index) {
+                    self.cats.forEach(function(item2, index2) {
                         if (item.value == item2) {
                             self.card.type_info_detail.cats.push({
                                 label: item.label,
@@ -705,8 +728,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         }
                     });
                 })
-                self.children.forEach(function (item, index) {
-                    self.cats.forEach(function (item2, index2) {
+                self.children.forEach(function(item, index) {
+                    self.cats.forEach(function(item2, index2) {
                         if (item.value == item2) {
                             self.card.type_info_detail.cats.push({
                                 label: item.label,
@@ -715,8 +738,8 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                         }
                     });
                 })
-                self.third.forEach(function (item, index) {
-                    self.cats.forEach(function (item2, index2) {
+                self.third.forEach(function(item, index) {
+                    self.cats.forEach(function(item2, index2) {
                         if (item.value == item2) {
                             self.card.type_info_detail.cats.push({
                                 label: item.label,
@@ -728,12 +751,12 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 self.dialogVisible = false;
                 self.card.type_info_detail.all = false;
             },
-            destroyCat(value,index) {
+            destroyCat(value, index) {
                 let self = this;
-                console.log(value,index)
-                self.cats.splice(self.card.type_info_detail.cats.indexOf(value),1)
+                console.log(value, index)
+                self.cats.splice(self.card.type_info_detail.cats.indexOf(value), 1)
                 self.card.type_info_detail.cats.splice(index, 1)
-                if(self.card.type_info_detail.cats.length == 0) {
+                if (self.card.type_info_detail.cats.length == 0) {
                     self.is_cats = false;
                 }
             },
@@ -752,10 +775,10 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             that.card = e.data.data.list;
                             that.edit = true;
                             that.cats = e.data.data.list.type_info.cats;
-                            if(e.data.data.list.type_info.cats.length > 0) {
+                            if (e.data.data.list.type_info.cats.length > 0) {
                                 this.is_cats = true;
                             }
-                            if(e.data.data.list.type_info.goods.length > 0) {
+                            if (e.data.data.list.type_info.goods.length > 0) {
                                 this.is_goods = true;
                             }
                             that.getCats();
@@ -769,37 +792,37 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 let that = this;
                 that.$refs[formName].validate((valid) => {
                     if (valid) {
-                        if(that.card.discount < 0 || that.card.discount > 9.99) {
+                        if (that.card.discount < 0 || that.card.discount > 9.99) {
                             that.$message.error('会员折扣输入有误');
                             return false
                         }
-                        if(!that.is_cats && !that.is_goods && !that.card.type_info_detail.all) {
+                        if (!that.is_cats && !that.is_goods && !that.card.type_info_detail.all) {
                             that.$message.error('请选择折扣对象');
                             return false
                         }
                         that.btnLoading = true;
                         that.card.type_info.cats = [];
                         that.card.type_info.goods = [];
-                        if(!that.card.type_info_detail.all) {
+                        if (!that.card.type_info_detail.all) {
                             that.card.type_info.all = false;
-                            if(that.card.type_info_detail.cats.length > 0) {
-                                that.card.type_info_detail.cats.forEach(function(row){
+                            if (that.card.type_info_detail.cats.length > 0) {
+                                that.card.type_info_detail.cats.forEach(function(row) {
                                     that.card.type_info.cats.push(row.value.toString())
                                 })
                             }
-                            if(that.card.type_info_detail.goods.length > 0) {
-                                that.card.type_info_detail.goods.forEach(function(row){
+                            if (that.card.type_info_detail.goods.length > 0) {
+                                that.card.type_info_detail.goods.forEach(function(row) {
                                     that.card.type_info.goods.push(row.id)
                                 })
                             }
-                        }else {
+                        } else {
                             that.card.type_info.all = true;
                         }
                         let card = JSON.parse(JSON.stringify(that.card));
-                        if(!that.is_goods) {
+                        if (!that.is_goods) {
                             card.type_info.goods = [];
                         }
-                        if(!that.is_cats) {
+                        if (!that.is_cats) {
                             card.type_info.cats = [];
                         }
                         card.is_discount = 1;
@@ -816,9 +839,9 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             that.btnLoading = false;
                             if (e.data.code == 0) {
                                 that.$message.success(e.data.msg);
-                                setTimeout(v=>{
+                                setTimeout(v => {
                                     window.history.go(-1)
-                                },1000)
+                                }, 1000)
                             } else {
                                 that.$message.error(e.data.msg);
                             }
@@ -831,14 +854,14 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
                         this.btnLoading = true;
-                        if(!this.send_integral_num || !this.send_integral_num) {
+                        if (!this.send_integral_num || !this.send_integral_num) {
                             this.detail.send_integral_num = 0
                         }
-                        if(!this.send_balance || !this.detail.send_balance) {
+                        if (!this.send_balance || !this.detail.send_balance) {
                             this.detail.send_balance = 0
                         }
                         let detail = JSON.parse(JSON.stringify(this.detail));
-                        for(let item of this.ruleForm.cards) {
+                        for (let item of this.ruleForm.cards) {
                             item.card_id = item.id;
                             item.send_num = item.num;
                         }
@@ -855,9 +878,9 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             this.btnLoading = false;
                             if (e.data.code == 0) {
                                 this.$message.success(e.data.msg);
-                                setTimeout(v=>{
+                                setTimeout(v => {
                                     window.history.go(-1)
-                                },1000)
+                                }, 1000)
                             } else {
                                 this.$message.error(e.data.msg);
                             }
@@ -882,7 +905,7 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                     that.loading = false;
                     if (e.data.code == 0) {
                         that.detail = e.data.data;
-                        for(let item of that.detail.cards) {
+                        for (let item of that.detail.cards) {
                             let card = {
                                 id: +item.card_id,
                                 num: +item.send_num,
@@ -890,13 +913,13 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
                             }
                             that.ruleForm.cards.push(card)
                         }
-                        for(let item of that.detail.coupons) {
+                        for (let item of that.detail.coupons) {
                             that.ruleForm.coupons.push(item)
                         }
-                        that.send_balance = that.detail.send_balance > 0 ? true: false;
-                        that.send_integral_num = that.detail.send_integral_num > 0 ? true: false;
-                        that.is_coupon = that.detail.coupons.length > 0 ? true: false;
-                        that.is_cards = that.detail.cards.length > 0 ? true: false;
+                        that.send_balance = that.detail.send_balance > 0 ? true : false;
+                        that.send_integral_num = that.detail.send_integral_num > 0 ? true : false;
+                        that.is_coupon = that.detail.coupons.length > 0 ? true : false;
+                        that.is_cards = that.detail.cards.length > 0 ? true : false;
                     } else {
                         that.$message.error(e.data.msg);
                     }
@@ -909,12 +932,12 @@ Yii::$app->loadViewComponent('goods/app-select-coupon');
         created() {
             this.getCard();
             this.id = getQuery('id');
-            if(getQuery('id')) {
+            if (getQuery('id')) {
                 this.have_id = true;
-                if(getQuery('id') > 0) {
+                if (getQuery('id') > 0) {
                     this.getDetail();
                 }
-            }else {
+            } else {
                 this.getCats();
             }
         },

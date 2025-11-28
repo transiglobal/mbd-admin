@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/2/24
  * Time: 3:41 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\wechat;
@@ -104,7 +105,11 @@ class SettingForm extends Model
             ];
         }
         $data['detail'] = $wechatConfig ? ArrayHelper::filter($wechatConfig->attributes, [
-            'appid', 'appsecret', 'name', 'logo', 'qrcode'
+            'appid',
+            'appsecret',
+            'name',
+            'logo',
+            'qrcode'
         ]) : [];
         $data['third'] = $third;
         return [

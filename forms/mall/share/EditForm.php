@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/3
  * Time: 14:33
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\share;
@@ -46,7 +47,8 @@ class EditForm extends Model
             return $this->getErrorResponse();
         }
         $list = User::find()->alias('u')->with(['userInfo', 'userPlatform'])->where([
-            'u.is_delete' => 0, 'u.mall_id' => \Yii::$app->mall->id,
+            'u.is_delete' => 0,
+            'u.mall_id' => \Yii::$app->mall->id,
         ])->InnerJoin([
             'i' => UserInfo::tableName()
         ], 'u.id = i.user_id')->leftJoin(['ud' => UserIdentity::tableName()], 'ud.user_id=u.id')
@@ -92,8 +94,11 @@ class EditForm extends Model
                 throw new \Exception('用户已经提交分销商申请，请前往审核');
             }
             $commonShare = CommonShare::getCommon();
-            $commonShare->becomeShare($user, ['status' => 1, 'reason' => '后台添加成为分销商',
-                'apply_at' => mysql_timestamp(),]);
+            $commonShare->becomeShare($user, [
+                'status' => 1,
+                'reason' => '后台添加成为分销商',
+                'apply_at' => mysql_timestamp(),
+            ]);
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '添加成功'

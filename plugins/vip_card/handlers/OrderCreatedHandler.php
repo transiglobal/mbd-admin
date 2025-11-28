@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/17
@@ -29,10 +30,10 @@ class OrderCreatedHandler extends HandlerBase
             try {
                 if (isset($event->pluginData) && isset($event->pluginData['vip_discount'])) {
                     $discount = $event->pluginData['vip_discount'];
-                    $user = VipCardUser::findOne(['user_id' => $event->order->user_id,'mall_id' => $event->order->mall_id, 'is_delete' => 0]);
+                    $user = VipCardUser::findOne(['user_id' => $event->order->user_id, 'mall_id' => $event->order->mall_id, 'is_delete' => 0]);
                     if (empty($user) || empty($discount) || ($discount == price_format(0))) {
                         $t->commit();
-                        return ;
+                        return;
                     }
                     foreach ($event->order->detail as $v) {
                         $model = new VipCardDiscount();

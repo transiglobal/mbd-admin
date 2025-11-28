@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/4/2
  * Time: 10:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\forms\mall;
@@ -45,10 +46,26 @@ class SettingForm extends Model
         return [
             [['is_apply', 'is_apply_money', 'sell_out_sort', 'is_allow_change', 'is_share'], 'integer'],
             [['apply_money', 'min_money', 'cash_service_charge'], 'number', 'min' => 0, 'max' => 999999],
-            [['apply_money_name', 'middleman', 'app_share_title', 'app_share_pic', 'banner', 'recruit_title',
-                'image_bg', 'goods_sign_pic'], 'trim'],
-            [['apply_money_name', 'middleman', 'app_share_title', 'app_share_pic', 'banner', 'recruit_title',
-                'image_bg', 'goods_sign_pic'], 'string'],
+            [[
+                'apply_money_name',
+                'middleman',
+                'app_share_title',
+                'app_share_pic',
+                'banner',
+                'recruit_title',
+                'image_bg',
+                'goods_sign_pic'
+            ], 'trim'],
+            [[
+                'apply_money_name',
+                'middleman',
+                'app_share_title',
+                'app_share_pic',
+                'banner',
+                'recruit_title',
+                'image_bg',
+                'goods_sign_pic'
+            ], 'string'],
             ['apply_money_name', 'default', 'value' => '产品使用费'],
             ['middleman', 'default', 'value' => '团长'],
             [['recruit_content', 'poster_style', 'image_style', 'activity_poster_style', 'pay_type'], 'safe'],

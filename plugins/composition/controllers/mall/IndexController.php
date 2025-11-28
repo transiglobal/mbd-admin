@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @copyright  ©2020 云南蘑菇云科技
+ * @copyright  ©2020 云南传米科技
  * @author 风哀伤
  * @link https://www.transiglobal.com
  * Date Time: 2020/02/11 14:42

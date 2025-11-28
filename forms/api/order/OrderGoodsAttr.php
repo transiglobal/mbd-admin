@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/8
  * Time: 10:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\order;
@@ -89,8 +90,16 @@ class OrderGoodsAttr extends Model
     public function rules()
     {
         return [
-            [['goods_id', 'stock', 'weight', 'id', 'goods_warehouse_id', 'use_integral', 'number',
-                'is_share'], 'integer'],
+            [[
+                'goods_id',
+                'stock',
+                'weight',
+                'id',
+                'goods_warehouse_id',
+                'use_integral',
+                'number',
+                'is_share'
+            ], 'integer'],
             [['price', 'original_price', 'member_price', 'integral_price', 'cost_price'], 'number', 'min' => 0],
             [['sign_id', 'no', 'bar_code', 'pic_url', 'name', 'cover_pic'], 'string', 'max' => 255],
             [['extra', 'discount'], 'safe']

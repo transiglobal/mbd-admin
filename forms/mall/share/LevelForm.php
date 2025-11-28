@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/19
  * Time: 13:53
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\share;
@@ -38,7 +39,8 @@ class LevelForm extends Model
             return $this->getErrorResponse();
         }
         $list = ShareLevel::find()->where([
-            'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0
         ])->keyword($this->keyword, ['like', 'name', $this->keyword])
             ->page($pagination, 20, $this->page)->orderBy(['level' => SORT_ASC])->all();
         $level = ShareSetting::get(\Yii::$app->mall->id, ShareSetting::LEVEL, 0);

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/26
  * Time: 18:19
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\check_in\forms\common;
@@ -80,7 +81,8 @@ class Common extends Model
     public function getAwardConfigAll()
     {
         $awardConfigAll = CheckInAwardConfig::findAll([
-            'mall_id' => $this->mall->id, 'is_delete' => 0
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0
         ]);
         return $awardConfigAll;
     }
@@ -92,7 +94,9 @@ class Common extends Model
     public function getAwardConfigNormal()
     {
         $awardConfigNormal = CheckInAwardConfig::findOne([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'status' => 1
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'status' => 1
         ]);
         return $awardConfigNormal;
     }
@@ -108,13 +112,16 @@ class Common extends Model
         $continue = $checkInUser ? $checkInUser->continue : 0;
         $continueStart = $checkInUser ? $checkInUser->continue_start : '';
         $query = CheckInSign::find()->alias('us')->where([
-            'us.user_id' => $userId, 'us.status' => 2
+            'us.user_id' => $userId,
+            'us.status' => 2
         ])->keyword($checkInUser, ['<=', 'us.day', $continue])
             ->keyword($checkInUser, ['>=', 'us.created_at', $continueStart])
             ->select('us.day, us.id');
 
         $awardConfigContinue = CheckInAwardConfig::find()->alias('a')->where([
-            'a.mall_id' => $this->mall->id, 'a.is_delete' => 0, 'a.status' => 2
+            'a.mall_id' => $this->mall->id,
+            'a.is_delete' => 0,
+            'a.status' => 2
         ])->leftJoin(['us' => $query], 'us.day = a.day')->select(['a.*', 'us.id check'])
             ->orderBy(['us.day' => SORT_ASC, 'a.day' => SORT_ASC])
             ->limit(3)->asArray()->all();
@@ -134,7 +141,9 @@ class Common extends Model
             ->select('us.day, us.id');
 
         $awardConfigTotal = CheckInAwardConfig::find()->alias('a')->where([
-            'a.mall_id' => $this->mall->id, 'a.is_delete' => 0, 'a.status' => 3
+            'a.mall_id' => $this->mall->id,
+            'a.is_delete' => 0,
+            'a.status' => 3
         ])->leftJoin(['us' => $query], 'us.day = a.day')->select(['a.*', 'us.id check'])
             ->orderBy(['us.day' => SORT_ASC, 'a.day' => SORT_ASC])
             ->limit(1)->asArray()->all();
@@ -314,7 +323,11 @@ class Common extends Model
     public function getSignInByDay($status, $day, $user)
     {
         $sign = CheckInSign::find()->where([
-            'mall_id' => $this->mall->id, 'user_id' => $user->id, 'status' => $status, 'day' => $day, 'is_delete' => 0
+            'mall_id' => $this->mall->id,
+            'user_id' => $user->id,
+            'status' => $status,
+            'day' => $day,
+            'is_delete' => 0
         ])->one();
         return $sign;
     }
@@ -328,7 +341,10 @@ class Common extends Model
     public function getAwardByDay($status, $day)
     {
         $award = CheckInAwardConfig::findOne([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'status' => $status, 'day' => $day
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'status' => $status,
+            'day' => $day
         ]);
         return $award;
     }
@@ -622,7 +638,10 @@ class Common extends Model
     public function getSignInByContinue($status, $day, $checkInUser)
     {
         $sign = CheckInSign::find()->where([
-            'mall_id' => $this->mall->id, 'user_id' => $checkInUser->user_id, 'status' => $status, 'day' => $day,
+            'mall_id' => $this->mall->id,
+            'user_id' => $checkInUser->user_id,
+            'status' => $status,
+            'day' => $day,
             'is_delete' => 0
         ])->andWhere(['<=', 'day', $checkInUser->continue])
             ->keyword($checkInUser->continue_start, ['>=', 'created_at', $checkInUser->continue_start])->one();

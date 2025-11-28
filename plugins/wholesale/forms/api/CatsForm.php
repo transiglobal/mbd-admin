@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/11/5
@@ -45,14 +46,14 @@ class CatsForm extends Model
                     'status' => 1,
                 ]
             )
-            ->andWhere(
-                [
-                    'or',
-                    ['id' => $catIds],
-                    ['parent_id' => $catIds]
-                ]
-            )
-            ->orderBy(['sort' => SORT_ASC])->all();
+                ->andWhere(
+                    [
+                        'or',
+                        ['id' => $catIds],
+                        ['parent_id' => $catIds]
+                    ]
+                )
+                ->orderBy(['sort' => SORT_ASC])->all();
 
             $parentIds = [];
             foreach ($catList as $item) {
@@ -71,14 +72,14 @@ class CatsForm extends Model
                     'status' => 1,
                 ]
             )
-            ->andWhere(
-                [
-                    'or',
-                    ['id' => $parentIds],
-                    ['parent_id' => $parentIds]
-                ]
-            )
-            ->orderBy(['sort' => SORT_ASC])->all();
+                ->andWhere(
+                    [
+                        'or',
+                        ['id' => $parentIds],
+                        ['parent_id' => $parentIds]
+                    ]
+                )
+                ->orderBy(['sort' => SORT_ASC])->all();
 
 
             $newCatList = [];

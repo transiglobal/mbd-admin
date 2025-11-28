@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/12/13
  * Time: 15:32
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $mchId = Yii::$app->user->identity->mch_id;
 Yii::$app->loadViewComponent('goods/app-search');
@@ -31,29 +32,28 @@ Yii::$app->loadViewComponent('goods/app-batch');
         white-space: nowrap;
         text-overflow: ellipsis;
     }
-
 </style>
 <template id="app-goods-list">
     <div class="app-goods-list">
         <el-card v-loading="listLoading" class="box-card" shadow="never" style="border:0"
-                 body-style="background-color: #f3f3f3;padding: 10px 0 0;">
+            body-style="background-color: #f3f3f3;padding: 10px 0 0;">
             <div slot="header">
                 <span>{{header_title}}</span>
                 <el-button v-if="is_add_goods" style="float: right; margin: -5px 0" type="primary" size="small"
-                           @click="edit">{{add_goods_title}}
+                    @click="edit">{{add_goods_title}}
                 </el-button>
             </div>
             <div class="table-body">
                 <app-search :tabs="tabs" :new-search="search" @to-search="toSearch" :new-active-name="newActiveName"></app-search>
                 <app-batch :choose-list="choose_list"
-                           @to-search="getList"
-                           :batch-update-status-url="batch_update_status_url"
-                           :status-change-text="status_change_text"
-                           :is-show-svip="isShowSvip"
-                           :is-show-express="isShowExpress"
-                           :is-show-integral="isShowIntegral"
-                           :is-show-batch-button="isShowBatchButton"
-                           :batch-list="batchList">
+                    @to-search="getList"
+                    :batch-update-status-url="batch_update_status_url"
+                    :status-change-text="status_change_text"
+                    :is-show-svip="isShowSvip"
+                    :is-show-express="isShowExpress"
+                    :is-show-integral="isShowIntegral"
+                    :is-show-batch-button="isShowBatchButton"
+                    :batch-list="batchList">
                     <template slot="batch" slot-scope="item">
                         <slot name="batch" :item="item.item"></slot>
                     </template>
@@ -76,8 +76,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                 <div flex="dir:top main:justify">
                                     <div v-if="goodsId != scope.row.id" flex="dir:left">
                                         <el-tooltip class="item"
-                                                    effect="dark"
-                                                    placement="top">
+                                            effect="dark"
+                                            placement="top">
                                             <template slot="content">
                                                 <div style="width: 320px;">{{scope.row.goodsWarehouse.name}}</div>
                                             </template>
@@ -88,7 +88,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                                         <app-ellipsis :line="1">
                                             规格：
                                             <el-tag size="small" style="margin-right: 5px"
-                                                    v-for="(item, index) in scope.row.attr_groups" :key="index">
+                                                v-for="(item, index) in scope.row.attr_groups" :key="index">
                                                 {{item.attr_group_name}}:{{item.attr_list[0].attr_name}}
                                             </el-tag>
                                         </app-ellipsis>
@@ -215,9 +215,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
             },
             tabs: {
                 type: Array,
-                default: function () {
-                    return [
-                        {
+                default: function() {
+                    return [{
                             name: '全部',
                             value: '-1'
                         },
@@ -245,10 +244,10 @@ Yii::$app->loadViewComponent('goods/app-batch');
              * 具体参数看 app-batch 组件
              */
             batchList: Array,
-            isShowSvip: true,// 批量设置超级会员卡是否显示
+            isShowSvip: true, // 批量设置超级会员卡是否显示
             isShowExpress: true, // 批量设置运费是否显示
-            isShowIntegral:true,// 批量设置积分是否显示
-            isShowBatchButton: true,//批量设置按钮是否显示
+            isShowIntegral: true, // 批量设置积分是否显示
+            isShowBatchButton: true, //批量设置按钮是否显示
         },
         data() {
             return {
@@ -271,7 +270,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 choose_list: [],
                 btnLoading: false,
                 sort: 0,
-                id: 0,// 应该无用了
+                id: 0, // 应该无用了
                 sort_goods_id: 0,
 
                 goodsId: 0,
@@ -305,7 +304,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 this.search.cats = newSearch.cats;
                 this.search.date_start = newSearch.date_start;
                 this.search.date_end = newSearch.date_end;
-                self.tabs.forEach(function (item) {
+                self.tabs.forEach(function(item) {
                     if (item.value == newSearch.status) {
                         self.search.status = newSearch.status;
                         self.newActiveName = newSearch.status;
@@ -346,7 +345,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
             handleSelectionChange(val) {
                 let self = this;
                 self.choose_list = [];
-                val.forEach(function (item) {
+                val.forEach(function(item) {
                     self.choose_list.push(item.id);
                 })
             },
@@ -574,5 +573,3 @@ Yii::$app->loadViewComponent('goods/app-batch');
         },
     });
 </script>
-
-

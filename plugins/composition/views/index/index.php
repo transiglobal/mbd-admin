@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/26
  * Time: 13:49
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-setting');
 ?>
@@ -73,6 +74,7 @@ Yii::$app->loadViewComponent('app-setting');
         color: #ff4544;
         margin-left: 20px;
     }
+
     .doit {
         position: absolute;
         right: 20px;
@@ -112,22 +114,22 @@ Yii::$app->loadViewComponent('app-setting');
 </style>
 <div id='app' v-cloak>
     <el-card style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;"
-             v-loading="loading">
+        v-loading="loading">
         <div class="text item" style="width:100%">
             <el-tabs v-model="activeName">
                 <el-tab-pane label="基础设置" name="first">
 
-                        <app-setting v-model="form" :label_width="200" :is_full_reduce="true" :is_integral="false" :is_member_price="false"
-                                     :is_sms="hiddenSetting" :is_mail="hiddenSetting" :is_print="hiddenSetting">
-                            <template slot="more" slot-scope="scope">
-                                <el-form-item label="是否允许使用优惠券" prop="is_coupon">
-                                    <el-switch v-model="form.is_coupon"
-                                               :active-value="1"
-                                               :inactive-value="0">
-                                    </el-switch>
-                                </el-form-item>
-                            </template>
-                        </app-setting>
+                    <app-setting v-model="form" :label_width="200" :is_full_reduce="true" :is_integral="false" :is_member_price="false"
+                        :is_sms="hiddenSetting" :is_mail="hiddenSetting" :is_print="hiddenSetting">
+                        <template slot="more" slot-scope="scope">
+                            <el-form-item label="是否允许使用优惠券" prop="is_coupon">
+                                <el-switch v-model="form.is_coupon"
+                                    :active-value="1"
+                                    :inactive-value="0">
+                                </el-switch>
+                            </el-form-item>
+                        </template>
+                    </app-setting>
                     <div class="title">
                         <span>活动规则设置</span>
                     </div>
@@ -138,7 +140,7 @@ Yii::$app->loadViewComponent('app-setting');
                             </el-form-item>
                             <el-form-item label="活动规则" prop="rule">
                                 <el-input class="ml-24" style="max-width: 700px" type="textarea" :rows="5"
-                                          v-model="form.rule"></el-input>
+                                    v-model="form.rule"></el-input>
                             </el-form-item>
                         </el-form>
                     </div>
@@ -158,8 +160,8 @@ Yii::$app->loadViewComponent('app-setting');
                                     <div flex style="margin-bottom: 8px;">
                                         <app-attachment :multiple="false" :max="1" @selected="sellOutOtherPic">
                                             <el-tooltip effect="dark"
-                                                        content="建议尺寸:750 * 280"
-                                                        placement="top">
+                                                content="建议尺寸:750 * 280"
+                                                placement="top">
                                                 <el-button size="mini">选择图标</el-button>
                                             </el-tooltip>
                                         </app-attachment>
@@ -215,22 +217,24 @@ Yii::$app->loadViewComponent('app-setting');
                 },
                 hiddenSetting: false,
                 form: {
-                    payment_type: ['online_pay','balance'],
-                    send_type: ['express','offline','city'],
+                    payment_type: ['online_pay', 'balance'],
+                    send_type: ['express', 'offline', 'city'],
                     is_share: 0,
                     is_coupon: 0,
                     title: '',
                     rule: '',
                     is_territorial_limitation: 0,
-                    detail: [
-                        {list: []}
-                    ],
+                    detail: [{
+                        list: []
+                    }],
                     activityBg: this.defaultImg
                 },
                 rules: {
-                    activityBg: [
-                        { required: true, validator: validateRate, trigger: 'blur' }
-                    ],
+                    activityBg: [{
+                        required: true,
+                        validator: validateRate,
+                        trigger: 'blur'
+                    }],
                 },
             };
         },

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */

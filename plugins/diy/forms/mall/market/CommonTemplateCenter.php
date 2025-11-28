@@ -5,8 +5,8 @@
  * User: 风哀伤
  * Date: 2019/11/7
  * Time: 14:26
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\mall\market;

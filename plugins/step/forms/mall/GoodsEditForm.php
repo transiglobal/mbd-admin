@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/11
  * Time: 14:59
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\step\forms\mall;
@@ -62,7 +63,7 @@ class GoodsEditForm extends BaseGoodsEdit
             }
 
             $this->setGoodsShare();
-            $this->setGoodsMemberPrice();         
+            $this->setGoodsMemberPrice();
             $this->setGoodsService();
             $this->setCard();
             $this->setCoupon();
@@ -145,6 +146,4 @@ class GoodsEditForm extends BaseGoodsEdit
             }
         }
     }
-
-
 }

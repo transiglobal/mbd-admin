@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/4
@@ -85,9 +86,9 @@ class CommonCaptain extends Model
             return $this->getErrorResponse();
         }
         try {
-			$this->user = UserIdentity::find()->where([
-				'user_id' => $this->user_id,
-			])->one();
+            $this->user = UserIdentity::find()->where([
+                'user_id' => $this->user_id,
+            ])->one();
             $captain = BonusCaptain::findOne(['user_id' => $this->user_id, 'is_delete' => 0, 'mall_id' => $this->mall->id]);
             if (!$captain) {
                 throw new \Exception('该审核记录不存在');

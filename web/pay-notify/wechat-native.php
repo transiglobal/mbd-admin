@@ -2,8 +2,8 @@
 
 /**
  * @copyright 云南传米科技有限公司
- * @author 蘑菇云开发团队
- * @link https://www.mgy.cn/
+ * @author 传米开发团队
+ * @link https://www.transiglobal.com/
  *
  */
 

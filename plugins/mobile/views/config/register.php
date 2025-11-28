@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/9/29
  * Time: 4:08 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 $baseUrl = Yii::$app->request->baseUrl;
 Yii::$app->loadViewComponent('app-rich-text');
@@ -65,7 +66,7 @@ Yii::$app->loadViewComponent('app-rich-text');
             <div class="title">
                 <span>注册协议设置</span>
             </div>
-	        <div class="form-body">
+            <div class="form-body">
                 <el-form-item class="switch" label="协议标题" prop="agreement_name">
                     <el-input size="small" style="width: 590px;" placeholder="标题（最多输入30个字符）" v-model="form.agreement_name" autocomplete="off"></el-input>
                 </el-form-item>
@@ -78,7 +79,7 @@ Yii::$app->loadViewComponent('app-rich-text');
                 <el-form-item class="switch" label="隐私内容" prop="declare">
                     <app-rich-text style="width: 460px;" v-model="form.declare"></app-rich-text>
                 </el-form-item>
-	        </div>
+            </div>
             <div class="title">
                 <span>客服设置</span>
             </div>
@@ -88,29 +89,29 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <div flex="dir:left" style="flex-wrap:wrap">
                         <div v-for="(value,index) in form.list" style="margin-right: 24px;margin-top: 12px">
                             <div class="wechat-image" flex="dir:top"
-                                 @click="editWechat(value,index)">
+                                @click="editWechat(value,index)">
                                 <el-image :src="value.qrcode_url" style="height: 200px;width:100%"></el-image>
                                 <el-tooltip class="v" effect="dark" :content="'微信号'+ value.name" placement="top">
                                     <div class="wechat-end-box">微信号：{{value.name}}</div>
                                 </el-tooltip>
                                 <el-button class="del-btn" size="mini" type="danger"
-                                           icon="el-icon-close" circle @click.stop="picClose(index)"></el-button>
+                                    icon="el-icon-close" circle @click.stop="picClose(index)"></el-button>
                             </div>
                         </div>
                     </div>
                     <div style="color:#909399">注意：最多允许上传10张，前端随机展示一张</div>
                 </el-form-item>
             </div>
-	    </el-form>
+        </el-form>
         <el-button class='button-item' :loading="btnLoading" type="primary" @click="store('form')" size="small">保存</el-button>
         <!--客服微信-->
         <el-dialog title="客服微信" :visible.sync="wechatVisible" width="30%" :close-on-click-modal="false">
             <el-form :model="wechatForm" label-width="150px" :rules="wechatRules" ref="wechatForm"
-                     @submit.native.prevent>
+                @submit.native.prevent>
                 <el-form-item label="客服微信二维码" prop="qrcode_url">
                     <div style="margin-bottom:10px;">
                         <app-attachment style="display:inline-block;margin-right: 10px" :multiple="false" :max="1"
-                                        @selected="wechatSelect">
+                            @selected="wechatSelect">
                             <el-tooltip effect="dark" content="建议尺寸:360 * 360" placement="top">
                                 <el-button size="mini">选择文件</el-button>
                             </el-tooltip>
@@ -119,10 +120,10 @@ Yii::$app->loadViewComponent('app-rich-text');
                     <div style="margin-right: 20px;display:inline-block;position: relative;cursor: move;">
                         <app-attachment :multiple="false" :max="1" @selected="wechatSelect">
                             <app-image mode="aspectFill" width="80px" height='80px'
-                                       :src="wechatForm.qrcode_url"></app-image>
+                                :src="wechatForm.qrcode_url"></app-image>
                         </app-attachment>
                         <el-button v-if="wechatForm.qrcode_url" class="del-btn" size="mini" type="danger"
-                                   icon="el-icon-close" circle @click="wechatClose"></el-button>
+                            icon="el-icon-close" circle @click="wechatClose"></el-button>
                     </div>
                 </el-form-item>
                 <el-form-item label="客服微信号" prop="name">
@@ -146,8 +147,8 @@ Yii::$app->loadViewComponent('app-rich-text');
                     qrcode_url: '',
                     name: '',
                 },
-            	cardLoading: false,
-            	btnLoading: false,
+                cardLoading: false,
+                btnLoading: false,
                 index: -1,
                 form: {
                     agreement_name: '',
@@ -157,15 +158,29 @@ Yii::$app->loadViewComponent('app-rich-text');
                     list: []
                 },
                 rules: {
-                    agreement_name: [{required: true, message: '请填写注册协议标题'}],
-                    agreement: [{required: true, message: '请填写注册协议内容'}],
-                    declare_name: [{required: true, message: '请填写隐私协议标题'}],
-                    declare: [{required: true, message: '请填写隐私协议内容'}],
+                    agreement_name: [{
+                        required: true,
+                        message: '请填写注册协议标题'
+                    }],
+                    agreement: [{
+                        required: true,
+                        message: '请填写注册协议内容'
+                    }],
+                    declare_name: [{
+                        required: true,
+                        message: '请填写隐私协议标题'
+                    }],
+                    declare: [{
+                        required: true,
+                        message: '请填写隐私协议内容'
+                    }],
                 },
                 wechatRules: {
-                    qrcode_url: [
-                        {required: true, message: '图片不能为空', trigger: 'blur'},
-                    ]
+                    qrcode_url: [{
+                        required: true,
+                        message: '图片不能为空',
+                        trigger: 'blur'
+                    }, ]
                 },
             };
         },

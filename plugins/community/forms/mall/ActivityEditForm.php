@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -92,7 +93,7 @@ class ActivityEditForm extends Model
                 if (strtotime($communityActivity->start_at) < time() && ($communityActivity->is_area_limit != $this->is_area_limit || $communityActivity->area_limit != $area_limit)) {
                     throw new \Exception('活动已开始，无法变更活动地区');
                 }
-//                }
+                //                }
                 $this->status = $communityActivity->status;
             } else {
                 $communityActivity = new CommunityActivity();

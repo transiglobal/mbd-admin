@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/7
@@ -53,15 +54,15 @@ class TtPay
         $this->data['alipay_amount'] = $param['alipay_amount'];
 
         $newdata = [
-          'data' => [
-              'app_id' => $this->data['app_id'],
-              'sign_type' => 'MD5',
-              'timestamp' => (string)time(),
-              'trade_no' => $this->data['tt_trade_no'],
-              'merchant_id' => $this->data['biz_content']['merchant_id'],
-              'uid' => $this->data['biz_content']['uid'],
-              'total_amount' => $this->data['biz_content']['total_amount'],
-          ]
+            'data' => [
+                'app_id' => $this->data['app_id'],
+                'sign_type' => 'MD5',
+                'timestamp' => (string)time(),
+                'trade_no' => $this->data['tt_trade_no'],
+                'merchant_id' => $this->data['biz_content']['merchant_id'],
+                'uid' => $this->data['biz_content']['uid'],
+                'total_amount' => $this->data['biz_content']['total_amount'],
+            ]
         ];
 
         $orderStr = $this->genAliParams($this->data);
@@ -80,7 +81,7 @@ class TtPay
     public function unifiedOrder($param)
     {
         $this->data = [
-            'app_id' =>$this->appId,
+            'app_id' => $this->appId,
             'method' => "tp.trade.create",
             'charset' => "utf-8",
             'sign_type' => "MD5",
@@ -92,7 +93,7 @@ class TtPay
                 'merchant_id' => $this->merchant_id,
                 'total_amount' => '',
                 'currency' => 'CNY',
-                'product_code' => 'QUICK_MSECURITY_PAY',//支付宝那边必传的参数
+                'product_code' => 'QUICK_MSECURITY_PAY', //支付宝那边必传的参数
                 'subject' => '这是一条订单',
                 'body' => '这是订单详情',
                 'trade_time' => time(),
@@ -103,10 +104,10 @@ class TtPay
                 ],
             ],
         ];
-        $this->data['biz_content'] = array_merge($this->data['biz_content'],$param);
+        $this->data['biz_content'] = array_merge($this->data['biz_content'], $param);
         [$post, $ret] = $this->makeSign($this->data);
-        $post = $this->build($post,$ret);
-        $url = self::UNIFIED_ORDER."?".$post;
+        $post = $this->build($post, $ret);
+        $url = self::UNIFIED_ORDER . "?" . $post;
         try {
             $data = array_merge($this->data, [
                 'sign' => $ret,
@@ -147,10 +148,10 @@ class TtPay
         return $orderStr;
     }
 
-    public function build($data,$ret)
+    public function build($data, $ret)
     {
-        $pos = strpos($data,'&sign_type');
-        $newstring = substr_replace($data,"&sign={$ret}",$pos ,0);
+        $pos = strpos($data, '&sign_type');
+        $newstring = substr_replace($data, "&sign={$ret}", $pos, 0);
         return  $newstring;
     }
 
@@ -168,6 +169,6 @@ class TtPay
         $string = implode('&', $parts);
         $newstring = $string . $this->secret;
         $result = md5($newstring);
-        return [$string,$result];
+        return [$string, $result];
     }
 }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/12
  * Time: 9:52 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -42,15 +43,18 @@ class OperateForm extends Model
             }
             if ($this->is_all == 1) {
                 $this->batch_ids = WeeklyBuyGoods::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0
                 ])->select('goods_id')->column();
             } else {
                 $query = WeeklyBuyGoods::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
                     'goods_id' => $this->batch_ids
                 ])->select('id');
                 $this->batch_ids = WeeklyBuyGoods::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0
                 ])->andWhere([
                     'or',
                     ['id' => $query],

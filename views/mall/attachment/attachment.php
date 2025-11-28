@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/22
  * Time: 15:58
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-attachment-edit')
 ?>
@@ -13,7 +14,7 @@ Yii::$app->loadViewComponent('app-attachment-edit')
     <el-card shadow="never" v-loading="loading">
         <div flex style="margin-bottom: 20px">
             <app-attachment-edit @save="loadData()" submit-url="mall/attachment/attachment-create-storage"
-                                 :storage-types="storageTypes">
+                :storage-types="storageTypes">
                 <el-button size="small">添加存储位置</el-button>
             </app-attachment-edit>
             <el-button size="small" style="margin-left: 20px" @click="storageShow" :loading="dialog.loading">选取账户存储
@@ -32,14 +33,14 @@ Yii::$app->loadViewComponent('app-attachment-edit')
             <el-table-column label="使用中">
                 <template slot-scope="scope">
                     <el-switch :disabled="scope.row.status == 1" @change="handleEnable(scope.row)" active-value="1"
-                               inactive-value="0"
-                               v-model="scope.row.status"/>
+                        inactive-value="0"
+                        v-model="scope.row.status" />
                 </template>
             </el-table-column>
             <el-table-column label="操作">
                 <template slot-scope="scope">
                     <app-attachment-edit @save="loadData()" :item="scope.row" :storage-types="storageTypes"
-                                         submit-url="mall/attachment/attachment-create-storage">
+                        submit-url="mall/attachment/attachment-create-storage">
                         <el-button size="mini" type="text" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
@@ -51,7 +52,7 @@ Yii::$app->loadViewComponent('app-attachment-edit')
         </el-table>
         <el-dialog :visible.sync="dialog.dialogVisible" title="存储方式选择" :close-on-click-modal="false">
             <el-form ref="form" :model="dialog.form" :rules="dialog.rules" label-position="left"
-                     v-if="dialog.list.length > 0">
+                v-if="dialog.list.length > 0">
                 <el-form-item label="存储位置" prop="type">
                     <template v-for="(item, key) in dialog.list">
                         <el-radio v-model="dialog.form.id" :label="item.id" border size="medium">
@@ -83,9 +84,10 @@ Yii::$app->loadViewComponent('app-attachment-edit')
                     loading: false,
                     list: [],
                     rules: {
-                        id: [
-                            {required: true, message: '请选择存储位置',},
-                        ]
+                        id: [{
+                            required: true,
+                            message: '请选择存储位置',
+                        }, ]
                     }
                 },
                 nickname: '',
@@ -109,8 +111,7 @@ Yii::$app->loadViewComponent('app-attachment-edit')
                         this.list = e.data.data.list;
                         this.storage = e.data.data.storage;
                         this.nickname = e.data.data.nickname;
-                    } else {
-                    }
+                    } else {}
                 }).catch(e => {
                     this.loading = false;
                 });
@@ -146,8 +147,7 @@ Yii::$app->loadViewComponent('app-attachment-edit')
                     if (e.data.code === 0) {
                         this.dialog.list = e.data.data.list;
                         this.dialog.dialogVisible = true;
-                    } else {
-                    }
+                    } else {}
                 }).catch(e => {
                     this.dialog.loading = false;
                 });
@@ -169,8 +169,7 @@ Yii::$app->loadViewComponent('app-attachment-edit')
                             } else {
                                 this.$message.error(e.data.msg);
                             }
-                        }).catch(e => {
-                        });
+                        }).catch(e => {});
                     } else {
                         this.$message.error('提交内容有误，请仔细检查后提交。');
                     }

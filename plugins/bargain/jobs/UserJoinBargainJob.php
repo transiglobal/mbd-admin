@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/15
  * Time: 13:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\jobs;
@@ -52,7 +53,8 @@ class UserJoinBargainJob extends BaseJob implements JobInterface
             }
 
             $limit_data = \yii\helpers\BaseJson::decode($this->bargainOrder->bargainGoods->limit_data);
-            if (!empty($limit_data)
+            if (
+                !empty($limit_data)
                 && $limit_data['limit_status']
                 && $limit_data['limit_h_status'] === 'cycle'
                 && $this->bargainOrder->user_id != $this->user->id

@@ -5,8 +5,8 @@
  * User: 风哀伤
  * Date: 2020/4/1
  * Time: 16:07
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community;
@@ -85,16 +85,16 @@ class Plugin extends \app\plugins\Plugin
                 //     ],
                 // ]
             ],
-//            [
+            //            [
             //                'name' => '虚拟用户设置',
             //                'route' => 'plugin/community/mall/robot/index',
             //                'icon' => 'el-icon-star-on',
             //            ],
-//            [
-//                'name' => '消息提醒',
-//                'route' => 'plugin/community/mall/setting/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息提醒',
+            //                'route' => 'plugin/community/mall/setting/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             $this->getStatisticsMenus(false),
         ];
     }
@@ -129,7 +129,7 @@ class Plugin extends \app\plugins\Plugin
         foreach ($HandlerClasses as $HandlerClass) {
             $handler = new $HandlerClass();
             if ($handler instanceof HandlerBase) {
-        /** @var HandlerBase $handler */
+                /** @var HandlerBase $handler */
                 $handler->register();
             }
         }

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/11
@@ -32,7 +33,7 @@ class GoodsEditHandler extends HandlerBase
                 }
 
                 $appoint = VipCardAppointGoods::find()->where(['goods_id' => $event->goods->id])->one();
-                if ( $event->isVipCardGoods == 0) {
+                if ($event->isVipCardGoods == 0) {
                     if ($appoint) {
                         $appoint->delete();
                     }

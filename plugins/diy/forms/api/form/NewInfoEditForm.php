@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/7/6
  * Time: 9:57
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\diy\forms\api\form;
@@ -122,7 +123,7 @@ class NewInfoEditForm extends Model
                     'form_id' => $diyForm ? $diyForm->id : 0
                 ]
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             $transaction->rollBack();
             return [
                 'code' => ApiCode::CODE_ERROR,
@@ -151,7 +152,7 @@ class NewInfoEditForm extends Model
         $model->pay_time = date('Y-m-d H:i:s', time());
 
         $extra = [];
-        $extra['pay_title'] = '';// TODO
+        $extra['pay_title'] = ''; // TODO
         $extra['send_data'] = (new DiySendForm())->getSendData($buttonData, $this->num);
         if ($buttonData['after_trigger'] == 'event' && $buttonData['after_jump_status'] == 1 && $buttonData['after_jump_link']) {
             $extra['after_jump_link'] = $buttonData['after_jump_link'];
@@ -268,7 +269,7 @@ class NewInfoEditForm extends Model
             case 'alone':
                 if ($buttonData['data']['has_limit_stock_num'] != 1) {
                     $stock = $buttonData['data']['stock_num'];
-                    
+
                     if ($this->num > $stock) {
                         throw new \Exception('库存不足');
                     }
@@ -335,7 +336,7 @@ class NewInfoEditForm extends Model
                 return $item;
             }
         }
-        
+
         throw new \Exception('表单数据异常' . $id);
     }
 
@@ -371,8 +372,8 @@ class NewInfoEditForm extends Model
                 break;
             // 每周
             case 2:
-                $lastday = date("Y-m-d",strtotime('Sunday'));
-                $firstday = date("Y-m-d",strtotime("$lastday - 6 days"));
+                $lastday = date("Y-m-d", strtotime('Sunday'));
+                $firstday = date("Y-m-d", strtotime("$lastday - 6 days"));
                 $query->andWhere(['>=', 'created_at', $firstday . ' 00:00:00']);
                 $query->andWhere(['<=', 'created_at', $lastday . ' 23:59:59']);
                 $count = $query->count();

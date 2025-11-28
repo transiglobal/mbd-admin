@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/11
@@ -30,7 +31,7 @@ class GoodsDeleteHandler extends HandlerBase
                     return;
                 }
 
-                $type = json_decode($card->type_info,true);
+                $type = json_decode($card->type_info, true);
                 if ($type['all'] == true) {
                     return;
                 }
@@ -39,7 +40,7 @@ class GoodsDeleteHandler extends HandlerBase
                     $key = array_search($event->goods->goods_warehouse_id, $type['goods']);
                     array_splice($type['goods'], $key, 1);
                 } else {
-                    return ;
+                    return;
                 }
 
                 $card->type_info = json_encode($type);

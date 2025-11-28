@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/10/15
@@ -23,8 +24,8 @@ class CardForm extends Model
 
         $list = $query->orderBy(['created_at' => SORT_DESC])
             ->with(['detail' => function ($query) {
-                $query->orderBy(['sort' => SORT_ASC, 'created_at' => SORT_DESC])->where(['status' => 0,'is_delete' => 0])
-                ->andWhere(['!=', 'num', 0]);
+                $query->orderBy(['sort' => SORT_ASC, 'created_at' => SORT_DESC])->where(['status' => 0, 'is_delete' => 0])
+                    ->andWhere(['!=', 'num', 0]);
             }])
             ->with('detail.vipCards')
             ->with('detail.vipCoupons')
@@ -53,7 +54,7 @@ class CardForm extends Model
             }
             unset($v);
 
-            $types = json_decode($list['type_info'],true);
+            $types = json_decode($list['type_info'], true);
             $list['type_info'] = $types;
             $list['type_info_detail']['goods'] = [];
             foreach ($types['goods'] as $item) {

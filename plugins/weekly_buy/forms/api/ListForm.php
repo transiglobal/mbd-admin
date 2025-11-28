@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/11
  * Time: 5:01 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\api;
@@ -50,7 +51,8 @@ class ListForm extends Model
                 $form->goods_id = $diyGoodsIds;
             } else {
                 $goodsIds = WeeklyBuyGoods::find()->where([
-                    'mall_id' => \Yii::$app->mall->id, 'weekly_buy_goods_id' => 0,
+                    'mall_id' => \Yii::$app->mall->id,
+                    'weekly_buy_goods_id' => 0,
                     'is_delete' => 0
                 ])->andWhere(['<=', 'start_time', mysql_timestamp()])
                     ->andWhere([

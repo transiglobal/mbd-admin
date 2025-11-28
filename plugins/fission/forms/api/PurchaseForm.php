@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/26
  * Time: 3:40 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\api;
@@ -24,11 +25,17 @@ class PurchaseForm extends Model
             /** @var FissionActivity $activity */
             $activity = FissionActivity::find()->with('rewards')
                 ->where([
-                    'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'status' => 1
+                    'mall_id' => \Yii::$app->mall->id,
+                    'is_delete' => 0,
+                    'status' => 1
                 ])->andWhere([
-                    '<=', 'start_time', mysql_timestamp()
+                    '<=',
+                    'start_time',
+                    mysql_timestamp()
                 ])->andWhere([
-                    '>', 'end_time', mysql_timestamp()
+                    '>',
+                    'end_time',
+                    mysql_timestamp()
                 ])->one();
             if (!$activity) {
                 throw new \Exception('活动未开始');

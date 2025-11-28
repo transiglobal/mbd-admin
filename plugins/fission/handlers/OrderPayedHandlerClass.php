@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/29
  * Time: 11:44 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\handlers;
@@ -25,7 +26,8 @@ class OrderPayedHandlerClass extends \app\handlers\orderHandler\OrderPayedHandle
     protected function updateRewards()
     {
         $rewardLog = FissionRewardLog::findOne([
-            'mall_id' => $this->event->order->mall_id, 'result_id' => $this->event->order->id
+            'mall_id' => $this->event->order->mall_id,
+            'result_id' => $this->event->order->id
         ]);
         $rewardLog->is_exchange = 1;
         $rewardLog->save();

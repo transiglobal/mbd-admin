@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/9/27
  * Time: 10:44
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\mall\delivery;
@@ -94,7 +95,7 @@ class ManForm extends Model
     {
         $query = CityService::find()->where([
             'mall_id' => \Yii::$app->mall->id,
-            'platform' => 'wxapp',// 需要根据订单所属平台
+            'platform' => 'wxapp', // 需要根据订单所属平台
             'is_delete' => 0,
             'status' => 1
         ]);

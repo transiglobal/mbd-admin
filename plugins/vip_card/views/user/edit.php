@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/28
@@ -28,7 +29,7 @@ defined('YII_ENV') or exit('Access Denied');
     }
 
     .form-button .el-form-item__content {
-        margin-left: 0!important;
+        margin-left: 0 !important;
     }
 
     .button-item {
@@ -48,12 +49,12 @@ defined('YII_ENV') or exit('Access Denied');
             <el-form size="small" label-width="150px">
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item label="用户" >
+                        <el-form-item label="用户">
 
                         </el-form-item>
-                        <el-form-item label="会员卡种类" >
+                        <el-form-item label="会员卡种类">
                             <el-radio-group v-for="(item, index) in card.detail">
-                                <el-radio :label="item.id" >{{item.name}}</el-radio>
+                                <el-radio :label="item.id">{{item.name}}</el-radio>
 
                             </el-radio-group>
                         </el-form-item>
@@ -62,7 +63,7 @@ defined('YII_ENV') or exit('Access Denied');
                 </el-row>
             </el-form>
         </div>
-        <el-button class="button-item"  type="primary" @click="store('ruleForm')" size="small">保存</el-button>
+        <el-button class="button-item" type="primary" @click="store('ruleForm')" size="small">保存</el-button>
     </el-card>
 </div>
 

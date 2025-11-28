@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -37,9 +38,7 @@ class LevelForm extends Model
         ];
     }
 
-    public function search()
-    {
-    }
+    public function search() {}
 
     public function save()
     {
@@ -67,5 +66,4 @@ class LevelForm extends Model
             ];
         }
     }
-
 }

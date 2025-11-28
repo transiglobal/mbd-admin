@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -123,7 +124,7 @@ class ActivityForm extends Model
                 // 已结束
                 case 2:
                     $query->andWhere(['<=', 'end_at', mysql_timestamp()]);
-//                    $query->andWhere(['status' => 1]);
+                    //                    $query->andWhere(['status' => 1]);
                     break;
                 // 下架中
                 case 3:
@@ -162,7 +163,8 @@ class ActivityForm extends Model
             $nums = [];
 
             $successId = CommunityActivityLocking::find()->where([
-                'activity_id' => $item['id'], 'is_delete' => 0
+                'activity_id' => $item['id'],
+                'is_delete' => 0
             ])->select('middleman_id')->column();
             if (!empty($item['communityOrder'])) {
                 foreach ($item['communityOrder'] as $order) {
@@ -419,9 +421,9 @@ class ActivityForm extends Model
                         if (!$activity) {
                             throw new \Exception('活动不存在');
                         }
-//                        if ($activity->status == CommunityActivity::ACTIVITY_UP) {
-//                            throw new \Exception('活动已经上架');
-//                        }
+                        //                        if ($activity->status == CommunityActivity::ACTIVITY_UP) {
+                        //                            throw new \Exception('活动已经上架');
+                        //                        }
                         if (CommunityGoods::find()->where(['activity_id' => $id, 'is_delete' => 0])->count() <= 0) {
                             $error_msg[] = $activity->title;
                         }

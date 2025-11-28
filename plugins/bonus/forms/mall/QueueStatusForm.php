@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/12
@@ -19,7 +20,7 @@ class QueueStatusForm extends Model
     public function rules()
     {
         return [
-            [['queue_id','type'], 'required'],
+            [['queue_id', 'type'], 'required'],
             [['queue_id',], 'integer'],
         ];
     }
@@ -51,7 +52,6 @@ class QueueStatusForm extends Model
         if ($method && method_exists($this, $method)) {
             return $this->$method();
         }
-
     }
 
     public function applyStatus()

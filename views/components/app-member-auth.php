@@ -1,19 +1,20 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/12/18
  * Time: 5:21 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <template id="app-member-auth">
     <div class="app-member-auth">
         <template v-if="!showGoodsChecked">
             <el-tag v-for="(item, index) in list"
-                    @close="authDelete(index)" :key="item.level"
-                    :disable-transitions="true" style="margin:0 10px 10px 0;" closable>
+                @close="authDelete(index)" :key="item.level"
+                :disable-transitions="true" style="margin:0 10px 10px 0;" closable>
                 {{item.name}}
             </el-tag>
             <el-button type="button" size="mini" @click="showGoodsOpen">选择会员等级
@@ -25,7 +26,7 @@
             <el-card shadow="never" style="max-height: 488px;overflow: auto">
                 <el-checkbox-group v-model="tempValue" flex="dir:left" style="flex-wrap: wrap">
                     <el-checkbox v-for="item in members" :label="item"
-                                 :key="item.level">{{item.name}}
+                        :key="item.level">{{item.name}}
                     </el-checkbox>
                 </el-checkbox-group>
             </el-card>
@@ -96,7 +97,7 @@
                     let arr = temp.split(',');
                     let list = [];
                     this.members.forEach(item => {
-                        for (let i = 0;i < arr.length; i++) {
+                        for (let i = 0; i < arr.length; i++) {
                             if (arr[i] == item.level) {
                                 list.push(item);
                             }

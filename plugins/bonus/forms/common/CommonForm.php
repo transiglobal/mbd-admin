@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/8
@@ -62,7 +63,7 @@ class CommonForm extends Model
             ->where(['u.parent_id' => $user_id,])->with(['identity'])->all();
         $sum = count($users);
         foreach ($users as $user) {
-            if ($user->identity->is_distributor == 1 ) {
+            if ($user->identity->is_distributor == 1) {
                 if (!in_array($user->user_id, self::$shares)) {
                     $sum += self::allShares($user->user_id);
                 }
@@ -92,7 +93,7 @@ class CommonForm extends Model
         }
         foreach ($users as $user) {
             if ($user['identity']['is_distributor'] == 1) {
-                if ( !in_array($user['user_id'], self::$captains)) {
+                if (!in_array($user['user_id'], self::$captains)) {
                     $sum += self::allCaptains($user['user_id']);
                 }
             }

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/13
  * Time: 17:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\common\goods;
@@ -47,8 +48,11 @@ class CommonBargainGoods extends Model
     public function getGoods($goodsId)
     {
         $bargainGoods = BargainGoods::find()->with(['goods', 'goodsWarehouse'])
-            ->where(['mall_id' => $this->mall->id, 'is_delete' => 0,
-                'goods_id' => $goodsId])->one();
+            ->where([
+                'mall_id' => $this->mall->id,
+                'is_delete' => 0,
+                'goods_id' => $goodsId
+            ])->one();
 
         return $bargainGoods;
     }
@@ -236,7 +240,10 @@ class CommonBargainGoods extends Model
     {
         $nowDate = mysql_timestamp();
         $list = Goods::find()->alias('g')->with(['goodsWarehouse', 'attr'])->where([
-            'g.sign' => $goods->sign, 'g.is_delete' => 0, 'g.status' => 1, 'g.mall_id' => $this->mall->id,
+            'g.sign' => $goods->sign,
+            'g.is_delete' => 0,
+            'g.status' => 1,
+            'g.mall_id' => $this->mall->id,
         ])->andWhere(['!=', 'g.id', $goods->id])
             ->leftJoin(['gw' => GoodsWarehouse::tableName()], 'gw.id=g.goods_warehouse_id')
             ->andWhere(['!=', 'gw.video_url', ''])

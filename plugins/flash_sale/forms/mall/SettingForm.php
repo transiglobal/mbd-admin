@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/4/30
@@ -37,8 +38,17 @@ class SettingForm extends Model
             [['title', 'content'], 'trim'],
             [['title', 'content'], 'string'],
             [
-                ['is_share', 'is_territorial_limitation', 'is_coupon', 'is_member_price', 'is_integral', 'svip_status',
-                    'is_full_reduce', 'is_offer_price'], 'integer'
+                [
+                    'is_share',
+                    'is_territorial_limitation',
+                    'is_coupon',
+                    'is_member_price',
+                    'is_integral',
+                    'svip_status',
+                    'is_full_reduce',
+                    'is_offer_price'
+                ],
+                'integer'
             ],
         ];
     }

@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/29
@@ -72,7 +73,7 @@ class DepositOrderExport extends BaseExport
     {
         \Yii::warning('导出开始');
         try {
-            
+
             $list = $this->query
                 ->select(['o.*', 'u.nickname', 'ui.platform'])
                 ->orderBy(['o.created_at' => SORT_DESC])
@@ -108,7 +109,7 @@ class DepositOrderExport extends BaseExport
             }
 
             \Yii::warning('导出结束');
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             \Yii::error('导出异常');
             \Yii::error($exception);
 

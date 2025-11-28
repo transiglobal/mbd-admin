@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/9/22
@@ -67,7 +68,7 @@ class PlatformNotifyController extends Controller
                         echo 'success';
                         return true;
                     }
-                } catch (\Exception|\Error $e) {
+                } catch (\Exception | \Error $e) {
                 }
 
                 try {
@@ -80,7 +81,7 @@ class PlatformNotifyController extends Controller
                         echo 'success';
                         return true;
                     }
-                } catch (\Exception|\Error $e) {
+                } catch (\Exception | \Error $e) {
                 }
             } elseif ($infoType == "component_verify_ticket") {
                 //微信官方推送的ticket值
@@ -121,7 +122,8 @@ class PlatformNotifyController extends Controller
                     try {
                         $authorizerAppid = $res['authorization_info']['authorizer_appid'];
                         $third = WxappWxminiprograms::findOne([
-                            'authorizer_appid' => $authorizerAppid, 'is_delete' => 0
+                            'authorizer_appid' => $authorizerAppid,
+                            'is_delete' => 0
                         ]);
                         if (!$third) {
                             $third = WechatFactory::getThird($authorizerAppid);

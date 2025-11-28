@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/1
@@ -75,32 +76,32 @@
         <div class="table-body">
             <div class="input-item">
                 <el-input @keyup.enter.native="search" size="small"
-                          placeholder="请输入等级名称搜索"
-                          v-model="keyword"
-                          clearable
-                          @clear="search">
+                    placeholder="请输入等级名称搜索"
+                    v-model="keyword"
+                    clearable
+                    @clear="search">
                     <el-button slot="append" icon="el-icon-search" @click="search"></el-button>
                 </el-input>
             </div>
             <el-table
-                    v-loading="listLoading"
-                    :data="list"
-                    border
-                    style="width: 100%">
+                v-loading="listLoading"
+                :data="list"
+                border
+                style="width: 100%">
                 <el-table-column
-                        prop="id"
-                        label="ID"
-                        width="80">
+                    prop="id"
+                    label="ID"
+                    width="80">
                 </el-table-column>
                 <el-table-column
-                        label="等级名称"
-                        width="250">
+                    label="等级名称"
+                    width="250">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.name}}</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="升级条件">
+                    label="升级条件">
                     <template slot-scope="scope">
                         <div v-if="scope.row.auto_update == 1 && scope.row.update_type == 0"><el-tag size="medium" class="update-name">分销佣金</el-tag>{{scope.row.update_condition}}</div>
                         <div v-else-if="scope.row.auto_update == 1 && scope.row.update_type == 1"><el-tag size="medium" class="update-name">已提现佣金</el-tag>{{scope.row.update_condition}}</div>
@@ -111,27 +112,27 @@
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="分红比例">
+                    label="分红比例">
                     <template slot-scope="scope">
                         <app-ellipsis :line="1">{{scope.row.rate}}%</app-ellipsis>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="启用状态"
-                        width="80">
+                    label="启用状态"
+                    width="80">
                     <template slot-scope="scope">
                         <el-switch
-                                active-value="1"
-                                inactive-value="0"
-                                @change="switchStatus(scope.row)"
-                                v-model="scope.row.status">
+                            active-value="1"
+                            inactive-value="0"
+                            @change="switchStatus(scope.row)"
+                            v-model="scope.row.status">
                         </el-switch>
                     </template>
                 </el-table-column>
                 <el-table-column
-                        label="操作"
-                        fixed="right"
-                        width="180">
+                    label="操作"
+                    fixed="right"
+                    width="180">
                     <template slot-scope="scope">
                         <el-button circle size="mini" type="text" @click="edit(scope.row.id)">
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
@@ -268,7 +269,7 @@
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             this.getList();
         }
     });

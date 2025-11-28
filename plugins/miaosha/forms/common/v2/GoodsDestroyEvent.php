@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/5/11
  * Time: 9:30
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\miaosha\forms\common\v2;
@@ -48,7 +49,6 @@ class GoodsDestroyEvent extends Model
             ]);
 
             \Yii::warning('秒杀活动场次删除成功数量:' . $res);
-
         } catch (\Exception $exception) {
             \Yii::error('秒杀商品删除事件出错：' . $exception->getMessage());
         }

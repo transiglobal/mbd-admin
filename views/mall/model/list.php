@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/7
  * Time: 15:19
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-dialog-select')
 ?>
@@ -145,7 +146,6 @@ Yii::$app->loadViewComponent('app-dialog-select')
     .loading-dialog .el-dialog__body {
         padding: 20px 20px 35px;
     }
-
 </style>
 <div id="app" v-cloak>
     <el-card shadow="never" body-style="background-color: #f3f3f3;padding: 10px 0 0;" v-loading="loading">
@@ -169,7 +169,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     <el-form-item>
                         <div class="input-item">
                             <el-input @keyup.enter.native="onSubmit" size="small" placeholder="请输入模板名称"
-                                      v-model="keyword" clearable @clear="onSubmit">
+                                v-model="keyword" clearable @clear="onSubmit">
                                 <el-button slot="append" icon="el-icon-search" @click="onSubmit"></el-button>
                             </el-input>
                         </div>
@@ -180,18 +180,18 @@ Yii::$app->loadViewComponent('app-dialog-select')
                 <div :class="[item.is_show == 0 ? 'item more':'item']" v-for="(item,index) in list">
                     <div class="dialog-img" flex="dir:top cross:center main:center">
                         <div @click="toUse(item)" v-if="item.is_use" class="choose-btn use"
-                             :loading="useLoading">加载模板
+                            :loading="useLoading">加载模板
                         </div>
                         <div @click="show(item)" class="choose-btn">预览模板</div>
                     </div>
                     <div class="show-img" :style="{backgroundImage: 'url('+item.pics[0]+')'}"
-                         v-if="item.pics.length >= 1"></div>
+                        v-if="item.pics.length >= 1"></div>
                     <div class="info">
                         <div flex="dir:top main:center">
                             <div flex="main:justify">
                                 <div class="item-name">{{item.name}}</div>
                                 <el-button v-if="item.is_show == 1" type="text" style="margin-left: 3px;padding: 0"
-                                           circle @click="change(item)">
+                                    circle @click="change(item)">
                                     <img src="statics/img/mall/order/edit.png" alt="">
                                 </el-button>
                             </div>
@@ -206,8 +206,8 @@ Yii::$app->loadViewComponent('app-dialog-select')
                                             <template v-if="item.template">
                                                 <template v-if="item.template.is_update == 1">
                                                     <el-button type="primary" class="set-el-button" size="mini"
-                                                               :loading="installLoading && chooseIndex == index"
-                                                               @click="install(item,index)">更新
+                                                        :loading="installLoading && chooseIndex == index"
+                                                        @click="install(item,index)">更新
                                                     </el-button>
                                                 </template>
                                                 <template v-else>
@@ -218,20 +218,20 @@ Yii::$app->loadViewComponent('app-dialog-select')
                                             </template>
                                             <template v-else>
                                                 <el-button type="primary" class="set-el-button" size="mini"
-                                                           :loading="installLoading && chooseIndex == index"
-                                                           @click="install(item,index)">安装
+                                                    :loading="installLoading && chooseIndex == index"
+                                                    @click="install(item,index)">安装
                                                 </el-button>
                                             </template>
                                         </template>
                                         <template v-else>
                                             <el-button size="mini" type="warning" @click="pay(item.id,index)"
-                                                       :loading="payLoading && chooseIndex == index">付款
+                                                :loading="payLoading && chooseIndex == index">付款
                                             </el-button>
                                         </template>
                                     </template>
                                     <template v-else>
                                         <el-button size="mini" type="warning" @click="buy(item.id,index)"
-                                                   :loading="buyLoading && chooseIndex == index">购买
+                                            :loading="buyLoading && chooseIndex == index">购买
                                         </el-button>
                                     </template>
                                 </div>
@@ -247,13 +247,13 @@ Yii::$app->loadViewComponent('app-dialog-select')
             </div>
             <div style="margin-top: 24px;" flex="dir:right">
                 <el-pagination
-                        v-if="pagination"
-                        style="display: inline-block;"
-                        background
-                        :page-size="pagination.pageSize"
-                        @current-change="getDetail"
-                        layout="prev, pager, next, jumper"
-                        :total="pagination.totalCount">
+                    v-if="pagination"
+                    style="display: inline-block;"
+                    background
+                    :page-size="pagination.pageSize"
+                    @current-change="getDetail"
+                    layout="prev, pager, next, jumper"
+                    :total="pagination.totalCount">
                 </el-pagination>
             </div>
         </div>
@@ -283,45 +283,45 @@ Yii::$app->loadViewComponent('app-dialog-select')
         </div>
         <span slot="footer" class="dialog-footer" flex="dir:right cross:center">
             <template v-if=" template.is_show">
-            <div v-if="template.order">
-                <div v-if="template.order.is_pay == 1">
-                    <div v-if="template.template">
-                        <div v-if="template.template.is_update == 1">
+                <div v-if="template.order">
+                    <div v-if="template.order.is_pay == 1">
+                        <div v-if="template.template">
+                            <div v-if="template.template.is_update == 1">
+                                <el-button type="primary" class="set-el-button" size="small"
+                                    :loading="installLoading"
+                                    @click="install(template)">更新
+                                </el-button>
+                            </div>
+                        </div>
+                        <div v-else>
                             <el-button type="primary" class="set-el-button" size="small"
-                                       :loading="installLoading"
-                                       @click="install(template)">更新
+                                :loading="installLoading"
+                                @click="install(template)">安装
                             </el-button>
                         </div>
                     </div>
                     <div v-else>
-                        <el-button type="primary" class="set-el-button" size="small"
-                                   :loading="installLoading"
-                                   @click="install(template)">安装
+                        <el-button size="small" type="warning" @click="pay(template.id)"
+                            :loading="payLoading">付款
                         </el-button>
                     </div>
                 </div>
                 <div v-else>
-                    <el-button size="small" type="warning" @click="pay(template.id)"
-                               :loading="payLoading">付款
+                    <el-button size="small" type="warning" @click="buy(template.id)"
+                        :loading="buyLoading">购买
                     </el-button>
                 </div>
-            </div>
-            <div v-else>
-                <el-button size="small" type="warning" @click="buy(template.id)"
-                           :loading="buyLoading">购买
-                </el-button>
-            </div>
             </template>
             <el-button type="primary" @click="toUse(template)" class="set-el-button" v-if="template.is_use"
-                       size="small">加载模板</el-button>
+                size="small">加载模板</el-button>
             <el-button size="small" @click="dialogVisible = false;template=null"
-                       style="margin-right: 10px;">取 消</el-button>
+                style="margin-right: 10px;">取 消</el-button>
         </span>
     </el-dialog>
     <app-dialog-select title="选择商城" url="mall/model/get-mall" @selected="confirm" :display="display1" @close="close">
     </app-dialog-select>
     <app-dialog-select title="选择模板" url="mall/model/get-template" :params="params" @selected="confirm" @close="close"
-                       :display="display2">
+        :display="display2">
     </app-dialog-select>
     <el-dialog title="修改模板信息" width="35%" :visible.sync="changeModel" :before-close="handleClose">
         <el-form ref="form" :rules="detailRule" label-width="80px" :model="detail">
@@ -346,15 +346,15 @@ Yii::$app->loadViewComponent('app-dialog-select')
         </span>
     </el-dialog>
     <el-dialog class="loading-dialog" flex="cross:center main:center" title="提示" width="350px"
-               :visible.sync="installLoading">
+        :visible.sync="installLoading">
         <div style="text-align: center;font-size: 16px;"><i style="font-size: 20px;margin-right: 10px;color: #3399ff"
-                                                            class="el-icon-loading"></i>正在安装中，请稍后...
+                class="el-icon-loading"></i>正在安装中，请稍后...
         </div>
     </el-dialog>
     <el-dialog class="loading-dialog" flex="cross:center main:center" title="提示" width="350px"
-               :visible.sync="useLoading">
+        :visible.sync="useLoading">
         <div style="text-align: center;font-size: 16px;"><i style="font-size: 20px;margin-right: 10px;color: #3399ff"
-                                                            class="el-icon-loading"></i>正在加载中，请稍后...
+                class="el-icon-loading"></i>正在加载中，请稍后...
         </div>
     </el-dialog>
 </div>
@@ -383,15 +383,18 @@ Yii::$app->loadViewComponent('app-dialog-select')
                 keyword: '',
                 type: '',
                 detailRule: {
-                    name: [
-                        {required: true, message: '请填写模板名称。'},
-                    ],
-                    cloud_price: [
-                        {required: true, message: '请填写原价。'},
-                    ],
-                    price: [
-                        {required: true, message: '请选择售价。   '},
-                    ]
+                    name: [{
+                        required: true,
+                        message: '请填写模板名称。'
+                    }, ],
+                    cloud_price: [{
+                        required: true,
+                        message: '请填写原价。'
+                    }, ],
+                    price: [{
+                        required: true,
+                        message: '请选择售价。   '
+                    }, ]
                 }
             };
         },
@@ -522,7 +525,9 @@ Yii::$app->loadViewComponent('app-dialog-select')
             confirm(data) {
                 if (this.step === 1) {
                     this.step = 2;
-                    this.params = {mall_id: data.id};
+                    this.params = {
+                        mall_id: data.id
+                    };
                     this.display1 = false;
                     this.display2 = true;
                 } else {
@@ -541,8 +546,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
                         } else {
                             this.$message.error(e.data.msg);
                         }
-                    }).catch(e => {
-                    });
+                    }).catch(e => {});
                 }
             },
             close() {
@@ -560,8 +564,8 @@ Yii::$app->loadViewComponent('app-dialog-select')
                 this.dialogVisible = false;
                 this.changeModel = false;
             },
-            buy(id,index) {
-                if(index) {
+            buy(id, index) {
+                if (index) {
                     this.chooseIndex = index;
                 }
                 this.$confirm('确认购买该模板？。', '提示', {
@@ -592,13 +596,11 @@ Yii::$app->loadViewComponent('app-dialog-select')
                                 }
                             });
                         }
-                    }).catch(e => {
-                    });
-                }).catch(() => {
-                });
+                    }).catch(e => {});
+                }).catch(() => {});
             },
-            pay(id,index) {
-                if(index) {
+            pay(id, index) {
+                if (index) {
                     this.chooseIndex = index;
                 }
                 this.$confirm('确认付款该模板？。', '提示', {
@@ -628,15 +630,14 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     }).catch(e => {
                         this.payLoading = false;
                     });
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             closePay(done) {
                 this.template = null;
                 done();
             },
-            install(item,index) {
-                if(index) {
+            install(item, index) {
+                if (index) {
                     this.chooseIndex = index;
                 }
                 this.$confirm('安装过程请勿关闭或刷新浏览器！确认安装请点击确定开始下载插件。', '注意', {
@@ -646,8 +647,7 @@ Yii::$app->loadViewComponent('app-dialog-select')
                     closeOnClickModal: false,
                 }).then(() => {
                     this.download(item);
-                }).catch(() => {
-                });
+                }).catch(() => {});
             },
             download(item) {
                 this.installLoading = true;

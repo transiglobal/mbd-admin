@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2021/1/22
  * Time: 2:50 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\fission\forms\common;
@@ -45,8 +46,18 @@ class CommonActivity extends Model
         $list = Coupon::find()
             ->where(['mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $ids])
             ->select([
-                'name', 'type', 'discount', 'discount_limit', 'min_price', 'sub_price', 'expire_type', 'expire_day',
-                'appoint_type', 'begin_time', 'end_time', 'id'
+                'name',
+                'type',
+                'discount',
+                'discount_limit',
+                'min_price',
+                'sub_price',
+                'expire_type',
+                'expire_day',
+                'appoint_type',
+                'begin_time',
+                'end_time',
+                'id'
             ])
             ->all();
         return array_column($list, null, 'id');
@@ -58,7 +69,7 @@ class CommonActivity extends Model
             return [];
         }
         $goodsIds = array_column($ids, 'goods_id');
-//        $goodsAttrIds = array_column($ids, null, 'goods_id');
+        //        $goodsAttrIds = array_column($ids, null, 'goods_id');
         $list = Goods::find()->with(['goodsWarehouse', 'attr'])
             ->where(['mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $goodsIds])
             ->all();
@@ -73,7 +84,7 @@ class CommonActivity extends Model
                     continue;
                 }
                 $attrId = $value['attr_id'];
-//            $attrId = $goodsAttrIds[$goods->id]['attr_id'];
+                //            $attrId = $goodsAttrIds[$goods->id]['attr_id'];
                 if (!isset($attrList[$attrId])) {
                     continue;
                 }
@@ -104,7 +115,14 @@ class CommonActivity extends Model
         $list = GoodsCards::find()
             ->where(['mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $ids, 'mch_id' => 0])
             ->select([
-                'id', 'name', 'expire_type', 'expire_day', 'begin_time', 'end_time', 'pic_url', 'description'
+                'id',
+                'name',
+                'expire_type',
+                'expire_day',
+                'begin_time',
+                'end_time',
+                'pic_url',
+                'description'
             ])->all();
         return array_column($list, null, 'id');
     }

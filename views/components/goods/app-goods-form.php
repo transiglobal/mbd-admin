@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/11/1
  * Time: 10:37
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <template id="app-goods-form">
     <div class="app-goods-form">
         <el-tag @close="deleteValue" v-if="value"
-                :key="value.name"
-                :disable-transitions="true"
-                style="margin-right: 10px;"
-                closable>
+            :key="value.name"
+            :disable-transitions="true"
+            style="margin-right: 10px;"
+            closable>
             {{value.name}}
         </el-tag>
         <el-button type="button" size="mini" @click="open">{{title}}</el-button>
@@ -22,7 +23,7 @@
             <el-card shadow="never" flex="dir:left" style="flex-wrap: wrap" v-loading="loading">
                 <el-radio-group v-model="checked">
                     <el-radio style="padding: 10px;" v-for="item in list"
-                              :label="item" :key="item.id">{{item.name}}
+                        :label="item" :key="item.id">{{item.name}}
                     </el-radio>
                 </el-radio-group>
             </el-card>

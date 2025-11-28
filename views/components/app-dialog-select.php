@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/22
  * Time: 11:13
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -16,13 +17,13 @@
 <template id="app-dialog-select">
     <div class="app-dialog-select">
         <el-dialog append-to-body :title="title" :visible.sync="visible" :close-on-click-modal="false"
-                   custom-class="app-dialog-dialog" :before-close="close">
+            custom-class="app-dialog-dialog" :before-close="close">
             <div>
                 <el-input v-model="search.keyword" placeholder="根据名称搜索" @keyup.enter.native="getDetail(1)">
                     <el-button slot="append" @click="getDetail(1)">搜索</el-button>
                 </el-input>
                 <el-table border v-loading="listLoading" :data="list" style="margin-top: 24px;"
-                          @selection-change="handleSelectionChange">
+                    @selection-change="handleSelectionChange">
                     <el-table-column type="selection" width="60px" label="ID" props="id" v-if="multiple">
                     </el-table-column>
                     <el-table-column width="100px" label="ID" props="id" v-else>
@@ -42,13 +43,13 @@
             <div style="margin-top: 24px;">
                 <el-row>
                     <el-pagination
-                            v-if="pagination"
-                            style="display: inline-block;"
-                            background
-                            :page-size="pagination.pageSize"
-                            @current-change="getDetail"
-                            layout="prev, pager, next, jumper"
-                            :total="pagination.total_count">
+                        v-if="pagination"
+                        style="display: inline-block;"
+                        background
+                        :page-size="pagination.pageSize"
+                        @current-change="getDetail"
+                        layout="prev, pager, next, jumper"
+                        :total="pagination.total_count">
                     </el-pagination>
                     <el-button type="primary" size="small" style="float: right" @click="confirm">选择</el-button>
                 </el-row>

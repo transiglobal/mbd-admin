@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/9/6
@@ -54,7 +55,7 @@ class BdRefund extends BaseRefund
 
             $rsaSign = RsaSign::genSignWithRsa($paramsCancel, $config->pay_private_key);
             $paramsCancel['rsaSign'] = $rsaSign;
-            $res = CurlHelper::getInstance()->httpPost($api,[],$paramsCancel);
+            $res = CurlHelper::getInstance()->httpPost($api, [], $paramsCancel);
             if ($res['errno'] != 0) {
                 throw new \Exception($res['msg']);
             }
@@ -73,7 +74,7 @@ class BdRefund extends BaseRefund
             $rsaSign = RsaSign::genSignWithRsa($params, $config->pay_private_key);
             $params['rsaSign'] = $rsaSign;
 
-            $res = CurlHelper::getInstance()->httpPost($api,[],$params);
+            $res = CurlHelper::getInstance()->httpPost($api, [], $params);
             if ($res['errno'] != 0) {
                 throw new \Exception($res['msg']);
             }

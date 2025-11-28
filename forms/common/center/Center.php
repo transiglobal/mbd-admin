@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/7/7
  * Time: 2:52 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\center;
@@ -46,22 +47,20 @@ class Center extends Cloud
         parent::init();
         $this->bdbase = new BaseCenter();
         $this->bdauth = new CenterAuth();
-        $this->bdplugin = new class extends CloudPlugin {
-
-        };
-        $this->bdupdate = new class extends CloudUpdate {
-
-        };
-        $this->bdwxapp = new class extends CloudWxapp {
-
-        };
+        $this->bdplugin = new class extends CloudPlugin {};
+        $this->bdupdate = new class extends CloudUpdate {};
+        $this->bdwxapp = new class extends CloudWxapp {};
     }
 
     public function checkAuth($type = 'ip')
     {
         $checkPrefixList = [
-            'mall/index', 'mall/index/index', 'admin/mall/create', 'mall/goods/edit',
-            'mall/order/index', 'mall/order'
+            'mall/index',
+            'mall/index/index',
+            'admin/mall/create',
+            'mall/goods/edit',
+            'mall/order/index',
+            'mall/order'
         ];
         $route = \Yii::$app->request->get('r', '');
         if ($route) {

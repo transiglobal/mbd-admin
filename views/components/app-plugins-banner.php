@@ -1,6 +1,6 @@
 <?php defined('YII_ENV') or exit('Access Denied');
 /**
- * @copyright ©2018 云南蘑菇云科技
+ * @copyright ©2018 云南传米科技
  * @author xay
  * @link https://www.transiglobal.com
  */

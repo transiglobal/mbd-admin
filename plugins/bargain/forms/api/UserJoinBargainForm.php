@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/15
  * Time: 11:51
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\bargain\forms\api;
@@ -61,7 +62,8 @@ class UserJoinBargainForm extends ApiModel
                 throw new \Exception('砍价活动已关闭');
             }
             $limit_data = \yii\helpers\BaseJson::decode($bargainOrder->bargainGoods->limit_data);
-            if (!empty($limit_data)
+            if (
+                !empty($limit_data)
                 && $limit_data['limit_status']
                 && $limit_data['limit_h_status'] === 'cycle'
                 && $bargainOrder->user_id != $this->user->id

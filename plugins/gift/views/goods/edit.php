@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/7
  * Time: 11:46
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-goods');
 ?>
@@ -24,7 +25,7 @@ Yii::$app->loadViewComponent('app-goods');
         width: 180px;
     }
 
-    .button > .el-button {
+    .button>.el-button {
         margin-left: 150px;
     }
 
@@ -69,17 +70,17 @@ Yii::$app->loadViewComponent('app-goods');
             @goods-success="childrenGoods">
             <template slot="before_price">
                 <!-- 售价 -->
-                <el-form-item label="售价" prop="price" >
+                <el-form-item label="售价" prop="price">
                     <el-input type="number"
-                              oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
-                              v-model="form.price">
+                        oninput="this.value = this.value.replace(/[^0-9\.]/, '');" :min="0"
+                        v-model="form.price">
                         <template slot="append">元</template>
                     </el-input>
                 </el-form-item>
             </template>
 
             <template slot="member_route_setting">
-                 <span class="red">注：必须在“
+                <span class="red">注：必须在“
                     <el-button type="text" @click="$navigate({r: 'plugin/gift/mall/setting/index'}, true)">社交送礼设置=>基本设置=>优惠叠加设置</el-button>
                     ”中开启，才能使用
                 </span>
@@ -99,9 +100,11 @@ Yii::$app->loadViewComponent('app-goods');
                     is_services: true,
                 },
                 rule: {
-                    price: [
-                        {required: true, message: '请输入售价', trigger: 'change'},
-                    ],
+                    price: [{
+                        required: true,
+                        message: '请输入售价',
+                        trigger: 'change'
+                    }, ],
                 },
                 form: {
                     price: ''
@@ -126,10 +129,8 @@ Yii::$app->loadViewComponent('app-goods');
 
         },
         methods: {
-            handlePreview(e) {
-            },
-            changeGoods(data) {
-            },
+            handlePreview(e) {},
+            changeGoods(data) {},
             // 监听子组件事件
             childrenGoods(e) {
                 let self = this;
@@ -147,8 +148,7 @@ Yii::$app->loadViewComponent('app-goods');
             },
         },
         computed: {
-            attr: function () {
-            }
+            attr: function() {}
         }
     });
 </script>

@@ -1,7 +1,8 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2020/9/23
@@ -10,7 +11,4 @@
 
 namespace app\forms\open3rd;
 
-class Open3rdException extends \Exception
-{
-
-}
+class Open3rdException extends \Exception {}

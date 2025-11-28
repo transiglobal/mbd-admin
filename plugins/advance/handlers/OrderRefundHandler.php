@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/9/30
@@ -36,7 +37,7 @@ class OrderRefundHandler extends HandlerBase
                 return;
             }
 
-            try{
+            try {
                 if (empty($event->advance_refund)) {
                     \Yii::error('定金退款金额无');
                     return;
@@ -45,7 +46,7 @@ class OrderRefundHandler extends HandlerBase
                     \Yii::error('售后订单状态不符合，不退定金');
                     return;
                 }
-            }catch (\Exception $exception) {
+            } catch (\Exception $exception) {
                 \Yii::error('订单售后退定金事件：');
                 \Yii::error($exception);
                 throw $exception;
@@ -69,7 +70,7 @@ class OrderRefundHandler extends HandlerBase
                 if ($event->advance_refund > ($advance_order->deposit * $advance_order->goods_num)) {
                     throw new \Exception('退款定金金额大于定金金额');
                 }
-//                $advance_order->is_cancel = 1;
+                //                $advance_order->is_cancel = 1;
                 $advance_order->is_refund = 1;
                 if (!$advance_order->save()) {
                     throw new \Exception($advance_order->errors[0]);
@@ -88,7 +89,6 @@ class OrderRefundHandler extends HandlerBase
                 \Yii::error($exception);
                 throw $exception;
             }
-
         });
     }
 

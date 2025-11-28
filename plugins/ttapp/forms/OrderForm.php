@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/14
@@ -81,8 +82,7 @@ class OrderForm extends Model
                     }
                     $item->money = $res['settle_info']['settle_amount'];
                     $item->save();
-                }catch(\Exception $exception) {
-
+                } catch (\Exception $exception) {
                 }
             }
             $newList[] = [
@@ -94,7 +94,7 @@ class OrderForm extends Model
                 'status' => $item->status,
                 'sub_account_at' => $item->created_at,
                 'is_sale' => $isSale
-            ]; 
+            ];
         }
 
         return [
@@ -111,7 +111,7 @@ class OrderForm extends Model
     {
         $search = json_decode($this->search, true);
         $query = TtappOrder::find()->andWhere([
-            'mall_id' => \Yii::$app->mall->id, 
+            'mall_id' => \Yii::$app->mall->id,
             'is_delete' => 0,
             'order_type' => $search['order_type']
         ]);
@@ -248,7 +248,7 @@ class OrderForm extends Model
             }
 
             $ttOrder = TtappOrder::find()->andWhere([
-                'mall_id' => \Yii::$app->mall->id, 
+                'mall_id' => \Yii::$app->mall->id,
                 'id' => $this->id
             ])
                 ->one();
@@ -267,7 +267,7 @@ class OrderForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '分账成功'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),
@@ -297,7 +297,7 @@ class OrderForm extends Model
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '分账中，请稍后刷新查看'
             ];
-        }catch(\Exception $exception) {
+        } catch (\Exception $exception) {
             return [
                 'code' => ApiCode::CODE_ERROR,
                 'msg' => $exception->getMessage(),

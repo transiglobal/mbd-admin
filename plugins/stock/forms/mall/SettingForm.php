@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  * Date: 2019/7/3
@@ -40,8 +41,18 @@ class SettingForm extends Model
     public function rules()
     {
         return [
-            [['is_stock', 'stock_rate', 'base_rate', 'apply_type', 'become_type', 'condition', 'is_agreement', 'pay_type',
-                'min_money', 'cash_service_charge'], 'required'],
+            [[
+                'is_stock',
+                'stock_rate',
+                'base_rate',
+                'apply_type',
+                'become_type',
+                'condition',
+                'is_agreement',
+                'pay_type',
+                'min_money',
+                'cash_service_charge'
+            ], 'required'],
             [['is_stock', 'is_agreement',], 'integer'],
             [['is_stock', 'stock_rate', 'base_rate'], 'default', 'value' => 1],
             [['stock_rate', 'base_rate', 'become_type', 'condition', 'min_money', 'cash_service_charge', 'free_cash_min', 'free_cash_max',], 'number', 'min' => 0],

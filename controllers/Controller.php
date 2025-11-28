@@ -3,7 +3,7 @@
 /**
  * 本项目所有web端控制器的基类
  *
- * @copyright ©2018 云南蘑菇云科技
+ * @copyright ©2018 云南传米科技
  * @author Lu Wei
  * @link https://www.transiglobal.com
  * Created by IntelliJ IDEA

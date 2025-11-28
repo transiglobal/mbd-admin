@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/22
  * Time: 11:13
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <style>
@@ -26,13 +27,13 @@
 <template id="app-dialog-select">
     <div class="app-dialog-select">
         <el-dialog append-to-body :title="title" :visible.sync="visible" :close-on-click-modal="false"
-                   custom-class="app-dialog-dialog" :before-close="close">
+            custom-class="app-dialog-dialog" :before-close="close">
             <div>
                 <el-input v-model="search.keyword" placeholder="根据名称搜索" @keyup.enter.native="getDetail(1)">
                     <el-button slot="append" @click="getDetail(1)">搜索</el-button>
                 </el-input>
                 <el-table border v-loading="listLoading" :data="list" style="margin-top: 24px;" height="500"
-                          @select-all="handleSelectionChange" @select="select">
+                    @select-all="handleSelectionChange" @select="select">
                     <el-table-column :selectable="status" type="selection" width="60px" label="ID" props="id" v-if="multiple">
                     </el-table-column>
                     <el-table-column width="100px" label="ID" props="id" v-else>
@@ -60,13 +61,13 @@
             <div style="margin-top: 24px;">
                 <el-row>
                     <el-pagination
-                            v-if="pagination"
-                            style="display: inline-block;"
-                            background
-                            :page-size="pagination.pageSize"
-                            @current-change="getDetail"
-                            layout="prev, pager, next"
-                            :total="pagination.total_count">
+                        v-if="pagination"
+                        style="display: inline-block;"
+                        background
+                        :page-size="pagination.pageSize"
+                        @current-change="getDetail"
+                        layout="prev, pager, next"
+                        :total="pagination.total_count">
                     </el-pagination>
                     <el-button type="primary" size="small" style="float: right" @click="confirm">选择</el-button>
                 </el-row>
@@ -136,11 +137,11 @@
                         this.list = e.data.data.list;
                         this.pagination = e.data.data.pagination;
                         this.multipleSelection = [];
-                        if(!this.multiple) {
-                            for(let j in this.list) {
+                        if (!this.multiple) {
+                            for (let j in this.list) {
                                 this.list[j].select = false;
-                                for(let i in this.default) {
-                                    if(this.default[i].id == this.list[j].id) {
+                                for (let i in this.default) {
+                                    if (this.default[i].id == this.list[j].id) {
                                         this.list[j].select = true;
                                     }
                                 }
@@ -172,8 +173,8 @@
             status(row, index) {
                 let that = this;
                 let list = that.multipleSelection;
-                if(that.default.length > 0) {
-                    for(let i in that.default) {
+                if (that.default.length > 0) {
+                    for (let i in that.default) {
                         if (that.default[i].id == row.id) {
                             return false
                         }

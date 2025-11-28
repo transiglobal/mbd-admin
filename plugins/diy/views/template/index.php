@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/15
  * Time: 18:55
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <?php
@@ -83,13 +84,13 @@ Yii::$app->loadViewComponent('app-setting-index');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -109,6 +110,7 @@ Yii::$app->loadViewComponent('app-setting-index');
     .input-item .el-input-group__append .el-button {
         margin: 0;
     }
+
     .browse-dialog .el-dialog__body {
         padding-bottom: 0;
     }
@@ -118,7 +120,7 @@ Yii::$app->loadViewComponent('app-setting-index');
         <div slot="header" flex="dir:left" style="justify-content:space-between;">
             <span>微页面</span>
             <app-market list-url="plugin/diy/mall/template/market-search"
-                        edit-url="plugin/diy/mall/template/edit" type="page">
+                edit-url="plugin/diy/mall/template/edit" type="page">
                 <el-button style="margin: -5px 0" type="primary" size="small">新建微页面
                 </el-button>
             </app-market>
@@ -138,7 +140,7 @@ Yii::$app->loadViewComponent('app-setting-index');
                             <div>{{scope.row.name}}</div>
                             <el-tooltip placement="top" v-for="item in scope.row.platform" :key="item.icon">
                                 <div slot="content">
-                                        <span>{{item.text}}</span>
+                                    <span>{{item.text}}</span>
                                 </div>
                                 <img style="margin: 0 3px;width: 24px;height: 24px;" :src="item.icon" alt="">
                             </el-tooltip>
@@ -152,13 +154,13 @@ Yii::$app->loadViewComponent('app-setting-index');
                 <el-table-column fixed="right" width="250" label="操作">
                     <template slot-scope="scope">
                         <el-button type="text" @click="edit(scope.row)"
-                                   size="small" circle>
+                            size="small" circle>
                             <el-tooltip class="item" effect="dark" content="编辑" placement="top">
                                 <img src="statics/img/mall/edit.png" alt="">
                             </el-tooltip>
                         </el-button>
                         <el-button type="text" @click="noticePoster(scope.row)"
-                                   size="small" circle>
+                            size="small" circle>
                             <el-tooltip class="item" effect="dark" content="推广" placement="top">
                                 <img src="statics/img/mall/notice.png" alt="">
                             </el-tooltip>
@@ -174,8 +176,8 @@ Yii::$app->loadViewComponent('app-setting-index');
                             </el-tooltip>
                         </el-button>
                         <el-button v-if="scope.row.platform.length == 0" type="text"
-                                   @click="destroy(scope.row,scope.$index)"
-                                   size="small" circle>
+                            @click="destroy(scope.row,scope.$index)"
+                            size="small" circle>
                             <el-tooltip class="item" effect="dark" content="删除" placement="top">
                                 <img src="statics/img/mall/del.png" alt="">
                             </el-tooltip>
@@ -188,12 +190,12 @@ Yii::$app->loadViewComponent('app-setting-index');
         <el-dialog title="设置浏览权限" :visible.sync="browseVisible" class="browse-dialog" width="750px">
             <!-- 选择会员等级 -->
             <el-dialog class="app-setting-dialog" title="选择会员等级" :visible.sync="m_visible" width="30%"
-                       @submit.native.prevent append-to-body>
+                @submit.native.prevent append-to-body>
                 <el-form @submit.native.prevent size="small">
                     <div class="input-item">
                         <el-input @keyup.enter.native="m_toSearch" size="small" placeholder="请输入会员等级名称"
-                                  v-model="m_search.keyword" clearable
-                                  @clear="m_toSearch">
+                            v-model="m_search.keyword" clearable
+                            @clear="m_toSearch">
                             <el-button slot="append" icon="el-icon-search" @click="m_toSearch"></el-button>
                         </el-input>
                     </div>
@@ -207,32 +209,32 @@ Yii::$app->loadViewComponent('app-setting-index');
                 </div>
                 <div class="no-list-tip" v-if="m_list.length == 0 && !m_listLoading">暂无会员等级</div>
                 <el-pagination
-                        v-if="m_pagination"
-                        style="text-align: right;margin: 20px 0;"
-                        @current-change=""
-                        background
-                        :current-page="m_pagination.current_page"
-                        layout="prev, pager, next"
-                        :page-count="m_pagination.page_count">
+                    v-if="m_pagination"
+                    style="text-align: right;margin: 20px 0;"
+                    @current-change=""
+                    background
+                    :current-page="m_pagination.current_page"
+                    layout="prev, pager, next"
+                    :page-count="m_pagination.page_count">
                 </el-pagination>
                 <span slot="footer" class="dialog-footer">
                     <el-button size="small" @click="m_visible = false">取 消</el-button>
                     <el-button size="small" type="primary" @click="submitMember">确 定</el-button>
-                 </span>
+                </span>
             </el-dialog>
 
             <el-form @submit.native.prevent ref="browseForm" :model="browseForm" label-width="180px" size="small">
                 <el-form-item label="会员等级浏览权限">
                     <el-tag @close="clearMember(k)"
-                            v-for="(i,k) of browseForm.access_limit.member" closable
-                            style="margin:5px">{{i.name}}
+                        v-for="(i,k) of browseForm.access_limit.member" closable
+                        style="margin:5px">{{i.name}}
                     </el-tag>
                     <el-button v-if="browseForm.access_limit.is_all == 0" size="small" @click="openMemberDialog">
                         选择会员等级
                     </el-button>
                     <el-checkbox style="margin-left: 10px" v-model="browseForm.access_limit.is_all" :true-label="1"
-                                 @change="changeAccessLimit"
-                                 :false-label="0">
+                        @change="changeAccessLimit"
+                        :false-label="0">
                         所有用户
                     </el-checkbox>
                 </el-form-item>
@@ -240,11 +242,11 @@ Yii::$app->loadViewComponent('app-setting-index');
                     <el-switch v-model="browseForm.is_link" :active-value="1" :inactive-value="0"></el-switch>
                 </el-form-item>
                 <el-form-item label="无权限跳转链接设置" v-if="browseForm.is_link == 1">
-<!--                    <el-input disabled style="max-width: 525px;width: 100%" size="small" v-model="browseForm.link.new_link_url">-->
-                        <app-pick-link @selected="selectLink" :link="browseForm.link" :show-customer="false">
-<!--                            <el-button size="mini">选择链接</el-button>-->
-                        </app-pick-link>
-<!--                    </el-input>-->
+                    <!--                    <el-input disabled style="max-width: 525px;width: 100%" size="small" v-model="browseForm.link.new_link_url">-->
+                    <app-pick-link @selected="selectLink" :link="browseForm.link" :show-customer="false">
+                        <!--                            <el-button size="mini">选择链接</el-button>-->
+                    </app-pick-link>
+                    <!--                    </el-input>-->
                     <div style="width: 100%;color: #c9c9c9;">注：建议跳转链接给予用户相关权限，若无权限易造成页面跳转死循环</div>
                 </el-form-item>
             </el-form>
@@ -269,8 +271,8 @@ Yii::$app->loadViewComponent('app-setting-index');
                         </el-input>
                         <div>
                             <a style="color:#409EFF;text-decoration:none"
-                               :href="bgPosterForm.picUrl"
-                               :download="downloadText">下载海报</a>
+                                :href="bgPosterForm.picUrl"
+                                :download="downloadText">下载海报</a>
                         </div>
                     </el-form-item>
                 </el-form>
@@ -278,15 +280,14 @@ Yii::$app->loadViewComponent('app-setting-index');
         </el-dialog>
 
         <!--工具条 批量操作和分页-->
-        <el-col  flex="dir:right" style="margin: 20px;">
+        <el-col flex="dir:right" style="margin: 20px;">
             <el-pagination
-                    background
-                    hide-on-single-page
-                    layout="prev, pager, next, jumper"
-                    @current-change="pageChange"
-                    :page-size="pagination.pageSize"
-                    :total="pagination.total_count"
-                    >
+                background
+                hide-on-single-page
+                layout="prev, pager, next, jumper"
+                @current-change="pageChange"
+                :page-size="pagination.pageSize"
+                :total="pagination.total_count">
             </el-pagination>
         </el-col>
         <app-setting-index :list="platform" :show="indexDialog" :loading="platformLoading" @cancel="cancel" @click="submitPlatform"></app-setting-index>
@@ -401,12 +402,12 @@ Yii::$app->loadViewComponent('app-setting-index');
                 });
             },
             browseSubmit() {
-                if(this.browseForm.is_link == 1) {
-                    if(!this.browseForm.link || !this.browseForm.link.new_link_url) {
+                if (this.browseForm.is_link == 1) {
+                    if (!this.browseForm.link || !this.browseForm.link.new_link_url) {
                         this.$message.error('请选择跳转链接');
                         return false
                     }
-                }else {
+                } else {
                     this.browseForm.link = {}
                 }
                 this.browseBtnLoading = true;
@@ -414,7 +415,10 @@ Yii::$app->loadViewComponent('app-setting-index');
                     params: {
                         r: 'plugin/diy/mall/template/change-access-limit'
                     },
-                    data: Object.assign({}, this.browseForm, {access_limit: JSON.stringify(this.browseForm.access_limit), link: JSON.stringify(this.browseForm.link)}),
+                    data: Object.assign({}, this.browseForm, {
+                        access_limit: JSON.stringify(this.browseForm.access_limit),
+                        link: JSON.stringify(this.browseForm.link)
+                    }),
                     method: 'post',
                 }).then(e => {
                     this.browseBtnLoading = false;
@@ -429,7 +433,7 @@ Yii::$app->loadViewComponent('app-setting-index');
             },
             openBrowse(row) {
                 this.browseForm = JSON.parse(JSON.stringify(row));
-                if(this.browseForm.link) {
+                if (this.browseForm.link) {
                     this.browseForm.link = !this.browseForm.link ? {} : this.browseForm.link
                 }
                 this.browseVisible = true;
@@ -623,9 +627,7 @@ Yii::$app->loadViewComponent('app-setting-index');
                     params: {
                         r: 'plugin/diy/mall/template/sync-template-type',
                     },
-                }).then(e => {
-                }).catch(e => {
-                });
+                }).then(e => {}).catch(e => {});
             }
         }
     });

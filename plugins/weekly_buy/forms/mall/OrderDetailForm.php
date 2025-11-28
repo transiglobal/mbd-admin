@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/22
  * Time: 5:16 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -46,7 +47,9 @@ class OrderDetailForm extends Model
             $commonWeeklyBuyGoods = CommonWeeklyBuyGoods::getInstanceByOrder($order);
 
             $expressList = WeeklyBuyExpress::find()->with(['orderDetailExpress', 'orderClerk', 'clerkUser'])->where([
-                'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0, 'order_id' => $order->id
+                'mall_id' => \Yii::$app->mall->id,
+                'is_delete' => 0,
+                'order_id' => $order->id
             ])->orderBy(['week_number' => SORT_DESC])->page($pagination, 3, $this->page)->all();
             $newExpressList = [];
             /** @var WeeklyBuyExpress $item */

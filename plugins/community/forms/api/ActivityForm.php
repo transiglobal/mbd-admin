@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2020 云南蘑菇云科技
+ * @copyright ©2020 云南传米科技
  * Created by PhpStorm.
  * User: jack_guo
  */
@@ -119,11 +120,13 @@ class ActivityForm extends Model
                     throw new Exception('请先成为社区团长');
                 }
             }
-            $model->andWhere(['or',
+            $model->andWhere([
+                'or',
                 ['area_limit' => '0,'],
                 ['like', 'area_limit', ',' . $middleman_info->address->district_id . ','],
                 ['like', 'area_limit', ',' . $middleman_info->address->city_id . ','],
-                ['like', 'area_limit', ',' . $middleman_info->address->province_id . ',']]);//前后逗号作为分隔，默认数据0逗号
+                ['like', 'area_limit', ',' . $middleman_info->address->province_id . ',']
+            ]); //前后逗号作为分隔，默认数据0逗号
 
             if (isset($this->status)) {
                 switch ($this->status) {
@@ -143,7 +146,7 @@ class ActivityForm extends Model
                     // 已结束
                     case 2:
                         $model->andWhere(['<=', 'end_at', mysql_timestamp()]);
-//                    $model->andWhere(['status' => 1]);
+                        //                    $model->andWhere(['status' => 1]);
                         $model->orderBy(['start_at' => SORT_DESC]);
                         break;
                     // 下架中
@@ -154,7 +157,8 @@ class ActivityForm extends Model
                         break;
                     default:
                         $model->orderBy([
-                            new Expression("FIELD(`status_name`,'进行中','未开始','已结束')"), 'start_at' => SORT_ASC
+                            new Expression("FIELD(`status_name`,'进行中','未开始','已结束')"),
+                            'start_at' => SORT_ASC
                         ]);
                         break;
                 }
@@ -166,28 +170,31 @@ class ActivityForm extends Model
             foreach ($list as $key => &$item) {
                 $item['condition_count'] = 0;
                 $virtual_sales = (CommunityGoods::find()->alias('cg')
-                        ->where(['cg.activity_id' => $item['id'], 'cg.is_delete' => 0])
-                        ->leftJoin(['g' => Goods::tableName()], 'g.id = cg.goods_id')->andWhere(['g.status' => 1])
-                        ->keyword(
-                            $this->type == 1,
-                            ['not in', 'cg.goods_id', CommunitySwitch::find()->select('goods_id')
-                                ->where([
-                                    'activity_id' => $item['id'],'middleman_id' => $this->middleman_id, 'is_delete' => 0
-                                ])]
-                        )
-                        ->select('sum(g.virtual_sales) as virtual_sales')->asArray()->one())['virtual_sales'] ?? 0;
+                    ->where(['cg.activity_id' => $item['id'], 'cg.is_delete' => 0])
+                    ->leftJoin(['g' => Goods::tableName()], 'g.id = cg.goods_id')->andWhere(['g.status' => 1])
+                    ->keyword(
+                        $this->type == 1,
+                        ['not in', 'cg.goods_id', CommunitySwitch::find()->select('goods_id')
+                            ->where([
+                                'activity_id' => $item['id'],
+                                'middleman_id' => $this->middleman_id,
+                                'is_delete' => 0
+                            ])]
+                    )
+                    ->select('sum(g.virtual_sales) as virtual_sales')->asArray()->one())['virtual_sales'] ?? 0;
                 switch ($item['condition']) {
                     case 1:
                         $item['condition_count'] = CommunityOrder::find()->alias('co')
-                                ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                                ->andWhere(['!=', 'o.cancel_status', 1])
-                                ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                                ->andWhere([
-                                    'co.middleman_id' => $this->middleman_id, 'co.activity_id' => $item['id'],
-                                    'co.is_delete' => 0
-                                ])
-                                ->groupBy('co.user_id')->count() ?? 0;
-                        $robot_count = bcmul($virtual_sales, 0.95, 0);//虚拟销量95%转换成人数
+                            ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                            ->andWhere(['!=', 'o.cancel_status', 1])
+                            ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                            ->andWhere([
+                                'co.middleman_id' => $this->middleman_id,
+                                'co.activity_id' => $item['id'],
+                                'co.is_delete' => 0
+                            ])
+                            ->groupBy('co.user_id')->count() ?? 0;
+                        $robot_count = bcmul($virtual_sales, 0.95, 0); //虚拟销量95%转换成人数
                         if ($this->type == 1) {
                             $item['condition_count'] += $robot_count;
                             $item['num'] += $robot_count;
@@ -195,13 +202,13 @@ class ActivityForm extends Model
                         break;
                     case 2:
                         $item['condition_count'] = CommunityOrder::find()->alias('co')
-                                ->andWhere(['co.middleman_id' => $this->middleman_id, 'co.activity_id' => $item['id'], 'co.is_delete' => 0])
-                                ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
-                                ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
-                                ->andWhere(['!=', 'o.cancel_status', 1])
-                                ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
-                                ->andWhere(['od.is_delete' => 0])
-                                ->sum('od.num') ?? 0;
+                            ->andWhere(['co.middleman_id' => $this->middleman_id, 'co.activity_id' => $item['id'], 'co.is_delete' => 0])
+                            ->leftJoin(['o' => Order::tableName()], 'o.id = co.order_id')
+                            ->leftJoin(['od' => OrderDetail::tableName()], 'od.order_id = o.id')
+                            ->andWhere(['!=', 'o.cancel_status', 1])
+                            ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])
+                            ->andWhere(['od.is_delete' => 0])
+                            ->sum('od.num') ?? 0;
                         if ($this->type == 1) {
                             $item['condition_count'] += $virtual_sales;
                             $item['num'] += $virtual_sales;
@@ -237,12 +244,17 @@ class ActivityForm extends Model
                     ->leftJoin(['g' => Goods::tableName()], 'g.id = cg.goods_id')
                     ->andWhere(['g.status' => 1]);
                 if ($this->type == 1) {
-                    $goods_model->andWhere(['not in', 'cg.goods_id',
+                    $goods_model->andWhere([
+                        'not in',
+                        'cg.goods_id',
                         CommunitySwitch::find()
                             ->where([
-                                'middleman_id' => $this->middleman_id, 'activity_id' => $item['id'], 'is_delete' => 0
+                                'middleman_id' => $this->middleman_id,
+                                'activity_id' => $item['id'],
+                                'is_delete' => 0
                             ])
-                            ->select('goods_id')])
+                            ->select('goods_id')
+                    ])
                         ->andWhere(CommonGoodsList::showAuthCondition('g'));
                 }
 
@@ -257,9 +269,9 @@ class ActivityForm extends Model
                 $item['is_remind'] = $item['middlemanActivity']['is_remind'] ?? 0;
 
                 //商品数量0，隐藏该活动
-//                if ($item['goods_count'] == 0) {
-//                    unset($list[$key]);
-//                }
+                //                if ($item['goods_count'] == 0) {
+                //                    unset($list[$key]);
+                //                }
             }
 
             return [
@@ -293,7 +305,7 @@ class ActivityForm extends Model
             return [
                 'code' => ApiCode::CODE_SUCCESS,
                 'msg' => '请求成功',
-                'data' => CommonActivity::getActivityDetail($this->id, \Yii::$app->user->id, 2)//团长标识
+                'data' => CommonActivity::getActivityDetail($this->id, \Yii::$app->user->id, 2) //团长标识
             ];
         } catch (\Exception $e) {
             return [
@@ -320,9 +332,9 @@ class ActivityForm extends Model
                 'order_num' => $order_query->count(),
                 'user_num' => $order_query->groupBy('co.user_id')->count(),
                 'order_price' => $order_query->leftJoin(['o' => Order::tableName()], 'co.order_id = o.id')
-                        ->leftJoin(['or'=>OrderRefund::tableName()],'or.order_id = o.id and or.status = 2 and or.is_confirm = 1')
-                        ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])->andWhere(['!=', 'o.cancel_status', 1])
-                        ->select('(o.total_pay_price - or.refund_price) as total_pay_price')->sum('total_pay_price') ?? 0,
+                    ->leftJoin(['or' => OrderRefund::tableName()], 'or.order_id = o.id and or.status = 2 and or.is_confirm = 1')
+                    ->andWhere(['o.is_delete' => 0, 'o.is_recycle' => 0])->andWhere(['!=', 'o.cancel_status', 1])
+                    ->select('(o.total_pay_price - or.refund_price) as total_pay_price')->sum('total_pay_price') ?? 0,
                 'log_num' => $log_query->count(),
                 'list' => $log_query->leftJoin(['u' => User::tableName()], 'u.id = cl.user_id')->leftJoin(['i' => UserInfo::tableName()], 'i.user_id = u.id')
                     ->select(['i.avatar', 'u.nickname', 'cl.created_at'])->orderBy('cl.created_at desc')->page($pagination)->asArray()->all()

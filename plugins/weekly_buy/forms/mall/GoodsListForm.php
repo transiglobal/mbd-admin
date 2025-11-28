@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/5/8
  * Time: 2:56 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\weekly_buy\forms\mall;
@@ -28,7 +29,8 @@ class GoodsListForm extends BaseGoodsList
     public function setQuery($query)
     {
         $query->leftJoin(['wbg' => WeeklyBuyGoods::tableName()], 'wbg.goods_id=g.id')->andWhere([
-            'g.sign' => $this->plugin, 'wbg.weekly_buy_goods_id' => 0
+            'g.sign' => $this->plugin,
+            'wbg.weekly_buy_goods_id' => 0
         ])->with('weeklyBuyGoods');
         return parent::setQuery($query);
     }

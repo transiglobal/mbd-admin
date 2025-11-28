@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/18
  * Time: 16:05
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\teller\forms;
@@ -39,7 +40,7 @@ class AliScanRefund extends BaseRefund
                 'biz_content' => [
                     'out_trade_no' => $paymentRefund->out_trade_no,
                     'refund_amount' => $paymentRefund->amount,
-                    'out_request_no' => $paymentRefund->order_no,// 支付宝部分退款此参数居必传
+                    'out_request_no' => $paymentRefund->order_no, // 支付宝部分退款此参数居必传
                 ],
                 'app_cert_sn' => CertSN::getSn($payType->appcert),
                 'alipay_root_cert_sn' => CertSN::getSn($payType->alipay_rootcert, true)

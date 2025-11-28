@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/26
  * Time: 15:08
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\api\share;
@@ -56,7 +57,11 @@ class ShareOrderForm extends Model
         $data = CommonOption::get(Option::NAME_SHARE_CUSTOMIZE, \Yii::$app->mall->id, 'api');
 
         $orderRefund = OrderRefund::find()->where([
-            'type' => 1, 'status' => 1, 'is_confirm' => 1, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0
+            'type' => 1,
+            'status' => 1,
+            'is_confirm' => 1,
+            'mall_id' => \Yii::$app->mall->id,
+            'is_delete' => 0
         ])->select('order_detail_id')->column();
         foreach ($list as &$item) {
             // 佣金及佣金等级

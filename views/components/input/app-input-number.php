@@ -1,17 +1,18 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/8/27
  * Time: 2:05 下午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 ?>
 <template id="app-input-number">
     <el-input :placeholder="placeholder" :size="size" :disabled="disabled" :min="min"
-              @compositionstart.native="start" @compositionend.native="end" @input.native="input"
-              v-model="data"></el-input>
+        @compositionstart.native="start" @compositionend.native="end" @input.native="input"
+        v-model="data"></el-input>
 </template>
 <script>
     Vue.component('app-input-number', {
@@ -21,7 +22,7 @@
             value: String | Number,
             size: {
                 type: String,
-                default() {
+                default () {
                     return 'small';
                 }
             },
@@ -29,7 +30,7 @@
             min: Number,
             decimal: {
                 type: Number,
-                default() {
+                default () {
                     return 0;
                 }
             },

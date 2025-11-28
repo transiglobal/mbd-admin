@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/23
@@ -28,13 +29,13 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         background-color: #fff;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -56,7 +57,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
     }
 
     .table-body .el-table .other .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -107,7 +108,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                 <el-form-item>
                     <div class="input-item">
                         <el-input size="small" v-model="keyword" placeholder="请输入搜索内容" clearable @clear="search"
-                                  @keyup.enter.native="search">
+                            @keyup.enter.native="search">
                             <el-select style="width: 120px" slot="prepend" v-model="search_type">
                                 <el-option label="用户ID" :value="1"></el-option>
                                 <el-option label="用户昵称" :value="2"></el-option>
@@ -174,23 +175,23 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     </template>
                 </el-table-column>
 
-                <el-table-column  prop="created_at" label="所有赠送">
+                <el-table-column prop="created_at" label="所有赠送">
                     <template slot-scope="scope">
                         <div v-if="scope.row.send_integral_num">积分:{{scope.row.send_integral_num}}积分</div>
                         <div v-if="scope.row.send_balance">余额:{{scope.row.send_balance}}元</div>
                         <div v-if="scope.row.send_coupons.length > 0">
                             <span>优惠券:</span>
                             <el-tag style="margin:5px"
-                                    v-for="(tag,i) in scope.row.send_coupons"
-                                    :key="i">
+                                v-for="(tag,i) in scope.row.send_coupons"
+                                :key="i">
                                 {{tag.num}}张 | {{tag.name}}
                             </el-tag>
                         </div>
                         <div v-if="scope.row.send_cards.length > 0">
                             <span>卡券:</span>
                             <el-tag style="margin:5px"
-                                    v-for="(tag,i) in scope.row.send_cards"
-                                    :key="i">
+                                v-for="(tag,i) in scope.row.send_cards"
+                                :key="i">
                                 {{tag.num}}张 | {{tag.name}}
                             </el-tag>
                         </div>
@@ -212,9 +213,9 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
                     </template>
                 </el-table-column>
             </el-table>
-            <div  flex="dir:right" style="margin-top: 20px;">
+            <div flex="dir:right" style="margin-top: 20px;">
                 <el-pagination
-                        :page-size="pagination.pageSize" hide-on-single-page background @current-change="pageChange" layout="prev, pager, next, jumper" :total="pagination.total_count">
+                    :page-size="pagination.pageSize" hide-on-single-page background @current-change="pageChange" layout="prev, pager, next, jumper" :total="pagination.total_count">
                 </el-pagination>
             </div>
         </div>
@@ -268,7 +269,7 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
         </el-table>
         <div flex="main:center" style="margin-top: 10px;">
             <el-pagination v-if="pagination"
-                    :page-size="pagination.pageSize" style="display: inline-block;float: right;" background @current-change="searchPageChange" layout="prev, pager, next" :total="pagination.total_count">
+                :page-size="pagination.pageSize" style="display: inline-block;float: right;" background @current-change="searchPageChange" layout="prev, pager, next" :total="pagination.total_count">
             </el-pagination>
         </div>
         <span slot="footer" class="dialog-footer">
@@ -278,280 +279,279 @@ $iconBaseUrl = \app\helpers\PluginHelper::getPluginBaseAssetsUrl('vip_card') . '
     </el-dialog>
 </div>
 <script>
-const app = new Vue({
-    el: '#app',
-    data() {
-        return {
-            loading: false,
-            detail: '',
-            list: [],
-            dialogLoading: false,
-            id: null,
-            pagination: {},
-            export_list: [],
-            dialogFormVisible: false,
-            dialogFormChange: false,
-            dialogLog: false,
-            keyword: null,
-            GoodsKeyword: null,
-            order: [],
-            searchData: {
-                keyword: '',
+    const app = new Vue({
+        el: '#app',
+        data() {
+            return {
+                loading: false,
+                detail: '',
+                list: [],
+                dialogLoading: false,
+                id: null,
+                pagination: {},
+                export_list: [],
+                dialogFormVisible: false,
+                dialogFormChange: false,
+                dialogLog: false,
+                keyword: null,
+                GoodsKeyword: null,
+                order: [],
+                searchData: {
+                    keyword: '',
+                    search_type: 2,
+                },
                 search_type: 2,
+                name: '',
+                detail_id: '',
+                showDialog: false,
+                lookGoods: false,
+                lookCat: false,
+                pagination: {},
+                goods: [],
+                user_id: '',
+                id: '',
+                card: {},
+                activeName: '-1',
+            };
+        },
+
+        methods: {
+            showLog(order) {
+                this.dialogLog = true;
+                this.order = order;
             },
-            search_type:2,
-            name: '',
-            detail_id: '',
-            showDialog:false,
-            lookGoods: false,
-            lookCat: false,
-            pagination: {},
-            goods: [],
-            user_id: '',
-            id: '',
-            card: {},
-            activeName: '-1',
-        };
-    },
+            //搜索
+            querySearchAsync(queryString, cb) {
+                this.name = queryString;
+                this.shareUser(cb);
+            },
 
-    methods: {
-        showLog(order) {
-            this.dialogLog = true;
-            this.order = order;
-        },
-        //搜索
-        querySearchAsync(queryString, cb) {
-            this.name = queryString;
-            this.shareUser(cb);
-        },
-
-        searchPageChange(page) {
-            this.toSearch(page);
-        },
-        toLook(num,user_id) {
-            let self = this;
-            if(num == 1) {
-                self.lookGoods = true;
-                self.lookCat = false;
-            }else {
-                self.lookCat = true;
-                self.lookGoods = false;
-            }
-            self.dialogLoading = true;
-            self.showDialog = true;
-            self.id = user_id;
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/user/right',
-                    type: num,
-                    user_id: self.id
-                },
-            }).then(e => {
-                if (e.data.code == 0) {
-                    self.dialogLoading = false;
-                    self.goods = e.data.data.list;
-                    self.pagination = e.data.data.pagination;
+            searchPageChange(page) {
+                this.toSearch(page);
+            },
+            toLook(num, user_id) {
+                let self = this;
+                if (num == 1) {
+                    self.lookGoods = true;
+                    self.lookCat = false;
                 } else {
-                    self.$message.error(e.data.msg);
+                    self.lookCat = true;
+                    self.lookGoods = false;
                 }
-            }).catch(e => {
-                self.$message.error(e.data.msg);
-            });
-        },
-
-        toSearch(page) {
-            let self = this;
-            self.dialogLoading = true;
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/user/right',
-                    type: this.lookGoods ? 1: 2,
-                    keyword: this.GoodsKeyword,
-                    user_id: this.id,
-                    page: page
-                },
-            }).then(e => {
-                if (e.data.code == 0) {
-                    self.dialogLoading = false;
-                    self.goods = e.data.data.list;
-                    self.pagination = e.data.data.pagination;
-                } else {
-                    self.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                self.$message.error(e.data.msg);
-            });
-        },
-
-        shareUser(cb) {
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/user/search',
-                    keyword: this.name,
-                },
-            }).then(e => {
-                if (e.data.code === 0) {
-                    cb(e.data.data.list);
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {});
-        },
-
-        shareClick(row) {
-            this.user_id = row.id;
-        },
-
-        openId(index) {
-            let item = this.list;
-            item[index].is_open_id = !item[index].is_open_id;
-            this.list = JSON.parse(JSON.stringify(this.list));
-        },
-
-        exportConfirm() {
-            this.searchData.keyword = this.keyword;
-            this.searchData.search_type = this.search_type;
-            this.searchData.expire_type = this.activeName;
-        },
-        search() {
-            this.getList(1);
-        },
-        //分页
-        pageChange(page) {
-            this.getList(page);
-        },
-
-        toAdd() {
-            let self = this;
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/user/edit',
-                },
-                data: {
-                    detail_id: self.detail_id,
-                    user_id : self.user_id
-                },
-                method: 'post',
-            }).then(e => {
-                if (e.data.code === 0) {
+                self.dialogLoading = true;
+                self.showDialog = true;
+                self.id = user_id;
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/user/right',
+                        type: num,
+                        user_id: self.id
+                    },
+                }).then(e => {
                     if (e.data.code == 0) {
-                        self.$message.success(e.data.msg);
-                        self.getList();
-                        self.dialogFormVisible = false;
-                        self.user_id = null;
-                        self.name = '';
+                        self.dialogLoading = false;
+                        self.goods = e.data.data.list;
+                        self.pagination = e.data.data.pagination;
                     } else {
                         self.$message.error(e.data.msg);
                     }
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            })
-        },
-
-        getList(page) {
-            let self = this;
-            self.loading = true;
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/user',
-                    page: page,
-                    search_type: self.search_type,
-                    keyword: self.keyword,
-                    expire_type: self.activeName
-                },
-                method: 'get',
-            }).then(e => {
-                self.loading = false;
-                if (e.data.code === 0) {
-                    this.pagination = e.data.data.pagination;
-                    this.export_list = e.data.data.export_list;
-                    this.list = e.data.data.list;
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                self.loading = false;
-            });
-        },
-
-        getCard() {
-            let self = this;
-            request({
-                params: {
-                    r: 'plugin/vip_card/mall/card/index',
-                },
-                method: 'get',
-            }).then(e => {
-                if (e.data.code === 0) {
-                    if(e.data.data != null) {
-                        this.card = e.data.data.list;
-                        this.detail_id = e.data.data.list.detail[0].id
-                    }
-                } else {
-                    this.$message.error(e.data.msg);
-                }
-            }).catch(e => {
-                self.loading = false;
-            });
-        },
-
-        // 删除记录
-        deleteUser(id) {
-            this.$confirm('是否确认删除此会员', '提示', {
-                confirmButtonText: '确定',
-                cancelButtonText: '取消',
-                center: true,
-                beforeClose: (action, instance, done) => {
-                    if (action === 'confirm') {
-                        instance.confirmButtonLoading = true;
-                        instance.confirmButtonText = '执行中...';
-                        request({
-                            params: {
-                                r: 'plugin/vip_card/mall/user/delete',
-                            },
-                            data:{
-                                user_id: id
-                            },
-                            method: 'post'
-                        }).then(e => {
-                            done();
-                            instance.confirmButtonLoading = false;
-                            if (e.data.code == 0) {
-                                this.getList(1);
-                            } else {
-                                this.$message.error(e.data.msg);
-                            }
-                        }).catch(e => {
-                            done();
-                            instance.confirmButtonLoading = false;
-                            this.$message.error(e.data.msg);
-                        });
-                    } else {
-                        done();
-                    }
-                }
-            }).then(() => {
-            }).catch(e => {
-                this.$message({
-                    type: 'info',
-                    message: '取消了操作'
+                }).catch(e => {
+                    self.$message.error(e.data.msg);
                 });
-            });
-        },
+            },
 
-        edit(id) {
-            this.dialogFormVisible = true;
+            toSearch(page) {
+                let self = this;
+                self.dialogLoading = true;
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/user/right',
+                        type: this.lookGoods ? 1 : 2,
+                        keyword: this.GoodsKeyword,
+                        user_id: this.id,
+                        page: page
+                    },
+                }).then(e => {
+                    if (e.data.code == 0) {
+                        self.dialogLoading = false;
+                        self.goods = e.data.data.list;
+                        self.pagination = e.data.data.pagination;
+                    } else {
+                        self.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    self.$message.error(e.data.msg);
+                });
+            },
+
+            shareUser(cb) {
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/user/search',
+                        keyword: this.name,
+                    },
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        cb(e.data.data.list);
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {});
+            },
+
+            shareClick(row) {
+                this.user_id = row.id;
+            },
+
+            openId(index) {
+                let item = this.list;
+                item[index].is_open_id = !item[index].is_open_id;
+                this.list = JSON.parse(JSON.stringify(this.list));
+            },
+
+            exportConfirm() {
+                this.searchData.keyword = this.keyword;
+                this.searchData.search_type = this.search_type;
+                this.searchData.expire_type = this.activeName;
+            },
+            search() {
+                this.getList(1);
+            },
+            //分页
+            pageChange(page) {
+                this.getList(page);
+            },
+
+            toAdd() {
+                let self = this;
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/user/edit',
+                    },
+                    data: {
+                        detail_id: self.detail_id,
+                        user_id: self.user_id
+                    },
+                    method: 'post',
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        if (e.data.code == 0) {
+                            self.$message.success(e.data.msg);
+                            self.getList();
+                            self.dialogFormVisible = false;
+                            self.user_id = null;
+                            self.name = '';
+                        } else {
+                            self.$message.error(e.data.msg);
+                        }
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                })
+            },
+
+            getList(page) {
+                let self = this;
+                self.loading = true;
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/user',
+                        page: page,
+                        search_type: self.search_type,
+                        keyword: self.keyword,
+                        expire_type: self.activeName
+                    },
+                    method: 'get',
+                }).then(e => {
+                    self.loading = false;
+                    if (e.data.code === 0) {
+                        this.pagination = e.data.data.pagination;
+                        this.export_list = e.data.data.export_list;
+                        this.list = e.data.data.list;
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    self.loading = false;
+                });
+            },
+
+            getCard() {
+                let self = this;
+                request({
+                    params: {
+                        r: 'plugin/vip_card/mall/card/index',
+                    },
+                    method: 'get',
+                }).then(e => {
+                    if (e.data.code === 0) {
+                        if (e.data.data != null) {
+                            this.card = e.data.data.list;
+                            this.detail_id = e.data.data.list.detail[0].id
+                        }
+                    } else {
+                        this.$message.error(e.data.msg);
+                    }
+                }).catch(e => {
+                    self.loading = false;
+                });
+            },
+
+            // 删除记录
+            deleteUser(id) {
+                this.$confirm('是否确认删除此会员', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    center: true,
+                    beforeClose: (action, instance, done) => {
+                        if (action === 'confirm') {
+                            instance.confirmButtonLoading = true;
+                            instance.confirmButtonText = '执行中...';
+                            request({
+                                params: {
+                                    r: 'plugin/vip_card/mall/user/delete',
+                                },
+                                data: {
+                                    user_id: id
+                                },
+                                method: 'post'
+                            }).then(e => {
+                                done();
+                                instance.confirmButtonLoading = false;
+                                if (e.data.code == 0) {
+                                    this.getList(1);
+                                } else {
+                                    this.$message.error(e.data.msg);
+                                }
+                            }).catch(e => {
+                                done();
+                                instance.confirmButtonLoading = false;
+                                this.$message.error(e.data.msg);
+                            });
+                        } else {
+                            done();
+                        }
+                    }
+                }).then(() => {}).catch(e => {
+                    this.$message({
+                        type: 'info',
+                        message: '取消了操作'
+                    });
+                });
+            },
+
+            edit(id) {
+                this.dialogFormVisible = true;
+            },
+            // 获取数据状态
+            handleClick(tab, event) {
+                this.search.status = this.activeName;
+                this.search();
+            },
         },
-        // 获取数据状态
-        handleClick(tab, event) {
-            this.search.status = this.activeName;
-            this.search();
-        },
-    },
-    created() {
-        this.getList();
-        this.getCard();
-    }
-})
+        created() {
+            this.getList();
+            this.getCard();
+        }
+    })
 </script>

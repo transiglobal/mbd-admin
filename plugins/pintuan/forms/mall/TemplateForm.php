@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/1
  * Time: 18:48
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\pintuan\forms\mall;
@@ -29,7 +30,7 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'bdapp' => $iconUrlPrefix . 'bdapp/pt_success_notice.png',
                     'ttapp' => $iconUrlPrefix . 'ttapp/none.png',
                 ],
-                'platform' => ['wxapp', 'aliapp','bdapp','ttapp'],
+                'platform' => ['wxapp', 'aliapp', 'bdapp', 'ttapp'],
                 'tpl_number' => [
                     'wxapp' => '(类目: 服装/鞋/箱包 )',
                     'aliapp' => '(模板编号：AT0143 )',
@@ -47,7 +48,7 @@ class TemplateForm extends \app\forms\common\template\TemplateForm
                     'bdapp' => $iconUrlPrefix . 'bdapp/pt_fail_notice.png',
                     'ttapp' => $iconUrlPrefix . 'ttapp/none.png',
                 ],
-                'platform' => ['wxapp', 'aliapp','bdapp','ttapp'],
+                'platform' => ['wxapp', 'aliapp', 'bdapp', 'ttapp'],
                 'tpl_number' => [
                     'wxapp' => '(类目: 服装/鞋/箱包 )',
                     'aliapp' => '(模板编号：AT0141 )',

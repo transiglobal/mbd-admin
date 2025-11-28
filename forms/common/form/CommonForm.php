@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/31
  * Time: 15:10
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\form;
@@ -75,7 +76,9 @@ class CommonForm extends Model
     public function getDetail($id)
     {
         $form = Form::findOne([
-            'mall_id' => $this->mall->id, 'is_delete' => 0, 'id' => $id
+            'mall_id' => $this->mall->id,
+            'is_delete' => 0,
+            'id' => $id
         ]);
         if (!$form) {
             throw new \Exception('内容不存在');

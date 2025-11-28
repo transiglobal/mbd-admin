@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/21
@@ -51,11 +52,11 @@ class Plugin extends \app\plugins\Plugin
                 'route' => 'plugin/vip_card/mall/setting/index',
                 'icon' => 'el-icon-star-on',
             ],
-//            [
-//                'name' => '消息通知',
-//                'route' => 'plugin/vip_card/mall/setting/template',
-//                'icon' => 'el-icon-star-on',
-//            ],
+            //            [
+            //                'name' => '消息通知',
+            //                'route' => 'plugin/vip_card/mall/setting/template',
+            //                'icon' => 'el-icon-star-on',
+            //            ],
             [
                 'name' => '会员卡管理',
                 'route' => 'plugin/vip_card/mall/card/index',
@@ -201,7 +202,7 @@ class Plugin extends \app\plugins\Plugin
         if (!$user) {
             $user = \Yii::$app->user->identity;
         }
-        
+
         /** @var UserIdentity $identity */
         $identity = $user->getIdentity()->andWhere(['is_delete' => 0])->one();
         if (!$identity) {
@@ -285,8 +286,8 @@ class Plugin extends \app\plugins\Plugin
                         $goodsItem['discounts'][] = [
                             'name' => $discountName,
                             'value' => $vipSubPrice > 0 ?
-                            ('-' . price_format($vipSubPrice))
-                            : ('+' . price_format(0 - $vipSubPrice)),
+                                ('-' . price_format($vipSubPrice))
+                                : ('+' . price_format(0 - $vipSubPrice)),
                         ];
                         $mchItem['total_goods_price'] = price_format($mchItem['total_goods_price'] - $vipSubPrice);
                         $goodsItem['vip_discount'] = price_format($vipSubPrice);

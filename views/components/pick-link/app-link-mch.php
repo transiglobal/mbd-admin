@@ -1,20 +1,21 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/18
  * Time: 10:22 上午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
 ?>
 <template id="app-link-mch">
     <div style="display: inline-block">
         <app-pick-link-demo title="店铺选择" placeholder="根据店铺ID、店铺信息搜索"
-                            list-url="plugin/mch/mall/mch/index" :other="other"
-                            :select="select"
-                            @confirm="confirm" v-model="isSelect" :id="id">
+            list-url="plugin/mch/mall/mch/index" :other="other"
+            :select="select"
+            @confirm="confirm" v-model="isSelect" :id="id">
             <template #table="slotProps">
                 <el-table
                     ref="multipleTable"
@@ -33,8 +34,8 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            :show-overflow-tooltip="true"
-                            label="店铺信息">
+                        :show-overflow-tooltip="true"
+                        label="店铺信息">
                         <template slot-scope="scope">
                             <div flex="cross:center">
                                 <div style="flex-shrink: 0; flex-grow: 0;">
@@ -45,7 +46,7 @@ Yii::$app->loadViewComponent('pick-link/app-pick-link-demo');
                         </template>
                     </el-table-column>
                     <el-table-column
-                            label="联系人" width="200">
+                        label="联系人" width="200">
                         <template slot-scope="scope">
                             <div>
                                 <app-ellipsis style="margin-left: 10px;" :line="1">{{scope.row.realname}}

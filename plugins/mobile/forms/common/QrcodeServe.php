@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020/11/4
  * Time: 10:16 上午
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\mobile\forms\common;
@@ -22,8 +23,8 @@ class QrcodeServe extends BdQrcode
         // 获取二维码上跳转链接路径
         $base = rtrim($plugin->getWebUri(), '/');
         $text = $base . $this->buildParams('/pages/index/index', [
-                'scene' => $token
-            ]);
+            'scene' => $token
+        ]);
 
         $imgName = md5(strtotime('now')) . '.jpg';
         // 获取图片存储的路径

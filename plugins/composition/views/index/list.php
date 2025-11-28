@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm
  * User: 风哀伤
  * Date: 2020-02-12
  * Time: 14:29
- * @copyright: ©2020 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2020 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('goods/app-batch');
 ?>
@@ -20,13 +21,13 @@ Yii::$app->loadViewComponent('goods/app-batch');
         border-right: 0;
     }
 
-    .input-item .el-input__inner:hover{
+    .input-item .el-input__inner:hover {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
     }
 
-    .input-item .el-input__inner:focus{
+    .input-item .el-input__inner:focus {
         border: 1px solid #dcdfe6;
         border-right: 0;
         outline: 0;
@@ -73,7 +74,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
     }
 
     .edit-content .table-body .el-table .el-button {
-        padding: 0!important;
+        padding: 0 !important;
         border: 0;
         margin: 0 5px;
     }
@@ -81,9 +82,11 @@ Yii::$app->loadViewComponent('goods/app-batch');
     .zero-stock {
         color: #ff4544;
     }
+
     .goods-dialog .el-dialog__body {
         padding-top: 0;
     }
+
     .list-title {
         color: #3399ff;
         background-color: #ECF5FE;
@@ -96,6 +99,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
         margin-top: 8px;
         font-size: 14px;
     }
+
     .off-price {
         color: #FFA525;
     }
@@ -114,8 +118,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <div>套餐内商品打包销售，消费者需购买整个套餐</div>
                     <div>
                         <el-button type="primary"
-                                   @click="$navigate({r: 'plugin/composition/mall/index/fixed'})"
-                                   size="mini">新建套餐
+                            @click="$navigate({r: 'plugin/composition/mall/index/fixed'})"
+                            size="mini">新建套餐
                         </el-button>
                     </div>
                 </div>
@@ -124,8 +128,8 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     <div>套餐内主商品必选，搭配商品任意选</div>
                     <div>
                         <el-button type="primary"
-                                   @click="$navigate({r: 'plugin/composition/mall/index/goods'})"
-                                   size="mini">新建套餐
+                            @click="$navigate({r: 'plugin/composition/mall/index/goods'})"
+                            size="mini">新建套餐
                         </el-button>
                     </div>
                 </div>
@@ -148,15 +152,15 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     </div>
                     <div style='margin-left: 30px'>添加时间：</div>
                     <el-date-picker
-                            class="item-box"
-                            size="small"
-                            @change="changeTime"
-                            v-model="search.time"
-                            type="datetimerange"
-                            value-format="yyyy-MM-dd HH:mm:ss"
-                            range-separator="至"
-                            start-placeholder="开始日期"
-                            end-placeholder="结束日期">
+                        class="item-box"
+                        size="small"
+                        @change="changeTime"
+                        v-model="search.time"
+                        type="datetimerange"
+                        value-format="yyyy-MM-dd HH:mm:ss"
+                        range-separator="至"
+                        start-placeholder="开始日期"
+                        end-placeholder="结束日期">
                     </el-date-picker>
                     <div class="input-item">
                         <el-input @keyup.enter.native="toSearch" size="small" placeholder="请输入套餐名称搜索" v-model="search.keyword" clearable @clear='toSearch'>
@@ -165,16 +169,16 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     </div>
                 </div>
                 <app-batch :choose-list="choose_list"
-                           @to-search="loadData"
-                           :is-show-batch-button="isShowBatchButton"
-                           @get-all-checked="getAllChecked"
-                           :batch-update-status-url="batch_update_status_url">
+                    @to-search="loadData"
+                    :is-show-batch-button="isShowBatchButton"
+                    @get-all-checked="getAllChecked"
+                    :batch-update-status-url="batch_update_status_url">
                 </app-batch>
                 <el-table @sort-change="changeSort" :data="list" border v-loading="loading" @selection-change="handleSelectionChange">
                     <el-table-column type="selection" align="center" width="60"></el-table-column>
                     <el-table-column align="center" width="60" prop="id" label="ID"></el-table-column>
                     <el-table-column prop="sort" :width="sort_goods_id != id ? 150 : 100" label="排序"
-                                     sortable="custom">
+                        sortable="custom">
                         <template slot-scope="scope">
                             <div v-if="sort_goods_id != scope.row.id" flex="dir:left cross:center">
                                 <span>{{scope.row.sort}}</span>
@@ -184,14 +188,14 @@ Yii::$app->loadViewComponent('goods/app-batch');
                             </div>
                             <div style="display: flex;align-items: center" v-else>
                                 <el-input style="min-width: 70px" type="number" size="mini" class="change"
-                                          v-model="sort"
-                                          autocomplete="off"></el-input>
+                                    v-model="sort"
+                                    autocomplete="off"></el-input>
                                 <el-button class="change-quit" type="text" style="color: #F56C6C;padding: 0 5px"
-                                           icon="el-icon-error"
-                                           circle @click="quit()"></el-button>
+                                    icon="el-icon-error"
+                                    circle @click="quit()"></el-button>
                                 <el-button class="change-success" type="text"
-                                           style="margin-left: 0;color: #67C23A;padding: 0 5px"
-                                           icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
+                                    style="margin-left: 0;color: #67C23A;padding: 0 5px"
+                                    icon="el-icon-success" circle @click="changeSortSubmit(scope.row)">
                                 </el-button>
                             </div>
                         </template>
@@ -370,11 +374,11 @@ Yii::$app->loadViewComponent('goods/app-batch');
             changeSort(e) {
                 this.page = 1;
                 this.sort_prop = e.prop;
-                if(e.order == "descending") {
+                if (e.order == "descending") {
                     this.sort_type = 0
-                }else if (e.order == "ascending") {
+                } else if (e.order == "ascending") {
                     this.sort_type = 1
-                }else {
+                } else {
                     this.order = null
                 }
                 this.loadData();
@@ -386,7 +390,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                     params: {
                         r: self.url + '/index/update',
                     },
-                    data:{
+                    data: {
                         id: row.id,
                         prop: 'sort',
                         prop_value: self.sort
@@ -411,12 +415,12 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 this.choose_list = val;
             },
             edit(row) {
-                if(row.type == 1) {
+                if (row.type == 1) {
                     navigateTo({
                         r: 'plugin/composition/mall/index/fixed',
                         id: row.id
                     })
-                }else {
+                } else {
                     navigateTo({
                         r: 'plugin/composition/mall/index/goods',
                         id: row.id
@@ -427,9 +431,9 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 this.detail = row;
                 this.min_price = 0;
                 this.max_price = 0;
-                for(let i in row.goods_list) {
+                for (let i in row.goods_list) {
                     this.min_price += +row.goods_list[i].min_price
-                    if(row.goods_list[i].max_price > 0) {
+                    if (row.goods_list[i].max_price > 0) {
                         this.max_price += +row.goods_list[i].max_price
                     }
                 }
@@ -449,7 +453,7 @@ Yii::$app->loadViewComponent('goods/app-batch');
                         params: {
                             r: self.url + '/index/update',
                         },
-                        data:{
+                        data: {
                             id: id,
                             prop: 'is_delete',
                             prop_value: '1'
@@ -479,10 +483,10 @@ Yii::$app->loadViewComponent('goods/app-batch');
                 self.loadData();
             },
             changeTime() {
-                if(this.search.time) {
+                if (this.search.time) {
                     this.search.date_start = this.search.time[0];
                     this.search.date_end = this.search.time[1];
-                }else {
+                } else {
                     this.search.date_start = null;
                     this.search.date_end = null;
                 }

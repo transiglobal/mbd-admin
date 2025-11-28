@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/4/19
  * Time: 16:16
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\permission\branch;
@@ -13,6 +14,7 @@ namespace app\forms\permission\branch;
 use app\forms\common\CommonAuth;
 use app\forms\common\CommonOption;
 use app\models\Option;
+
 class OfflineBranch extends BaseBranch
 {
     public $ignore = 'offline';

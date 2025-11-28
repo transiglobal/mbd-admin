@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/29
  * Time: 15:36
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\prints\printer;
@@ -45,11 +46,13 @@ class GpPrinter extends BasePrinter
         return "{$content}<gpBr/>";
     }
 
-    public function getB($content){
+    public function getB($content)
+    {
         return "<gpWord Align=0 Bold=0 Wsize=2 Hsize=2 Reverse=0 Underline=0>收货人：{$content}</gpWord><gpBr/>";
     }
 
-    public function getDB($content){
+    public function getDB($content)
+    {
         return "<gpWord Align=0 Bold=0 Wsize=3 Hsize=3 Reverse=0 Underline=0>收货人：{$content}</gpWord><gpBr/>";
     }
 

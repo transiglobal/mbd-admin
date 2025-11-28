@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2020/7/13
  * Time: 16:21
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\community\handlers;
@@ -33,5 +34,4 @@ class SuccessHandlerClass extends \app\handlers\orderHandler\OrderPayedHandlerCl
     {
         return $this;
     }
-
 }

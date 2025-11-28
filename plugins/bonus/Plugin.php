@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/7/3
@@ -122,8 +123,7 @@ class Plugin extends \app\plugins\Plugin
      */
     public function getPickLink()
     {
-        return [
-        ];
+        return [];
     }
 
     public function getSmsSetting()

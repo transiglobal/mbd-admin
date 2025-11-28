@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/2/19
  * Time: 11:31
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\aliapp\forms;
@@ -39,7 +40,7 @@ class AlipayTransfer extends BaseTransfer
                 $aliappConfig->transfer_app_id,
                 AlipayKeyPair::create($aliappConfig->transfer_app_private_key, $aliappConfig->transfer_alipay_public_key)
             );
-            $request = AlipayRequestFactory::create('alipay.fund.trans.toaccount.transfer',[
+            $request = AlipayRequestFactory::create('alipay.fund.trans.toaccount.transfer', [
                 'biz_content' => [
                     'out_biz_no' => $paymentTransfer->order_no,
                     'payee_type' => 'ALIPAY_USERID',
@@ -47,7 +48,7 @@ class AlipayTransfer extends BaseTransfer
                     'amount' => $paymentTransfer->amount
                 ],
                 'app_cert_sn' => CertSN::getSn($aliappConfig->transfer_appcert),
-                'alipay_root_cert_sn' => CertSN::getSn($aliappConfig->transfer_alipay_rootcert,true),
+                'alipay_root_cert_sn' => CertSN::getSn($aliappConfig->transfer_alipay_rootcert, true),
             ]);
             $res = $aop->execute($request)->getData();
             if ($res['code'] != 10000) {

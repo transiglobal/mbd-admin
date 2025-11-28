@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/3/29
  * Time: 13:22
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\plugins\check_in\jobs;
@@ -54,7 +55,7 @@ class RemindJob extends BaseJob implements JobInterface
             $configTime = strtotime($config->time);
             // 提醒时间没有到，重新添加定时任务
             if ($configTime - $time > 0) {
-                return ;
+                return;
             }
 
             $checkInUserAll = $common->getCheckInUserByRemind();

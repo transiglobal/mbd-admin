@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created By PhpStorm
  * User: 风哀伤
  * Date: 2021/9/7
  * Time: 2:52 下午
- * @copyright: ©2021 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2021 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('layout/app-contain');
 Yii::$app->loadViewComponent('layout/app-search-input');
@@ -13,8 +14,8 @@ Yii::$app->loadViewComponent('layout/app-pagination');
 ?>
 <div id="app" v-cloak>
     <app-contain edit-button-name="新增客服" head-name="客服列表" :edit-button="true"
-                 @edit-click="editClick" :parent-name="qy_detail.parentName"
-                 parent-url="plugin/customer_service/mall/index/index">
+        @edit-click="editClick" :parent-name="qy_detail.parentName"
+        parent-url="plugin/customer_service/mall/index/index">
         <el-card shadow="never">
             <app-search-input :placeholder="`请输入` + (qy_id ? '' : '企业名称或者') + `客服名称搜索`" @search="searchFunc"></app-search-input>
             <div flex="dir:left cross:center" style="margin-bottom: 20px" v-if="qy_id">
@@ -53,38 +54,38 @@ Yii::$app->loadViewComponent('layout/app-pagination');
             </el-table>
             <app-pagination :pagination="pagination" @change="pageChange"></app-pagination>
             <el-dialog :title="edit.title" :visible.sync="edit.dialogVisible" width="30%"
-                       :close-on-click-modal="false"
-                       :close-on-press-escape="false">
-                    <span>
-                        <el-form :model="edit.form" size="small" label-width="100px" ref="form" :rules="edit.rules">
-                            <el-form-item label="所属企业" prop="name" v-if="!qy_id">
-                                <div>
-                                    <el-select v-model="edit.form.qy_id" placeholder="请选择" style="width: 100%">
-                                        <el-option
-                                                v-for="item in edit.qy_list"
-                                                :key="item.id"
-                                                :label="item.name"
-                                                :value="item.id">
-                                        </el-option>
-                                    </el-select>
-                                </div>
-                            </el-form-item>
-                            <el-form-item label="客服名称" prop="name">
-                                <div>
-                                    <el-input v-model="edit.form.name" placeholder="请输入客服名称"></el-input>
-                                </div>
-                            </el-form-item>
-                            <el-form-item label="客服链接" prop="url">
-                                <div>
-                                    <el-input v-model="edit.form.url" placeholder="请输入客服链接"></el-input>
-                                </div>
-                            </el-form-item>
-                        </el-form>
-                    </span>
+                :close-on-click-modal="false"
+                :close-on-press-escape="false">
+                <span>
+                    <el-form :model="edit.form" size="small" label-width="100px" ref="form" :rules="edit.rules">
+                        <el-form-item label="所属企业" prop="name" v-if="!qy_id">
+                            <div>
+                                <el-select v-model="edit.form.qy_id" placeholder="请选择" style="width: 100%">
+                                    <el-option
+                                        v-for="item in edit.qy_list"
+                                        :key="item.id"
+                                        :label="item.name"
+                                        :value="item.id">
+                                    </el-option>
+                                </el-select>
+                            </div>
+                        </el-form-item>
+                        <el-form-item label="客服名称" prop="name">
+                            <div>
+                                <el-input v-model="edit.form.name" placeholder="请输入客服名称"></el-input>
+                            </div>
+                        </el-form-item>
+                        <el-form-item label="客服链接" prop="url">
+                            <div>
+                                <el-input v-model="edit.form.url" placeholder="请输入客服链接"></el-input>
+                            </div>
+                        </el-form-item>
+                    </el-form>
+                </span>
                 <span slot="footer" class="dialog-footer">
-                        <el-button @click="edit.dialogVisible = false" size="mini">取 消</el-button>
-                        <el-button type="primary" @click="add" size="mini" :loading="edit.editLoading">确 定</el-button>
-                    </span>
+                    <el-button @click="edit.dialogVisible = false" size="mini">取 消</el-button>
+                    <el-button type="primary" @click="add" size="mini" :loading="edit.editLoading">确 定</el-button>
+                </span>
             </el-dialog>
         </el-card>
     </app-contain>
@@ -114,15 +115,21 @@ Yii::$app->loadViewComponent('layout/app-pagination');
                         id: '',
                     },
                     rules: {
-                        url: [
-                            { required: true, message: '请输入客服链接', trigger: 'blur' }
-                        ],
-                        name: [
-                            { required: true, message: '请输入企业名称', trigger: 'blur' }
-                        ],
-                        qy_id: [
-                            { required: true, message: '请选择所属企业', trigger: 'blur' }
-                        ],
+                        url: [{
+                            required: true,
+                            message: '请输入客服链接',
+                            trigger: 'blur'
+                        }],
+                        name: [{
+                            required: true,
+                            message: '请输入企业名称',
+                            trigger: 'blur'
+                        }],
+                        qy_id: [{
+                            required: true,
+                            message: '请选择所属企业',
+                            trigger: 'blur'
+                        }],
                     }
                 },
                 qy_id: '',

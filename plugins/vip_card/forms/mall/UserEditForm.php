@@ -1,6 +1,7 @@
 <?php
+
 /**
- * @copyright ©2019 云南蘑菇云科技
+ * @copyright ©2019 云南传米科技
  * Created by PhpStorm.
  * User: Andy - Wangjie
  * Date: 2019/8/28
@@ -43,9 +44,7 @@ class UserEditForm extends Model
 
     public function attributeLabels()
     {
-        return [
-
-        ];
+        return [];
     }
 
     public function save()
@@ -64,7 +63,7 @@ class UserEditForm extends Model
                 }
             } else {
                 $user = VipCardUser::findOne(['mall_id' => \Yii::$app->mall->id, 'user_id' => $this->user_id, 'is_delete' => 0]);
-                $mallUser = User::findOne(['id' => $this->user_id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0 ]);
+                $mallUser = User::findOne(['id' => $this->user_id, 'mall_id' => \Yii::$app->mall->id, 'is_delete' => 0]);
                 if (!$mallUser) {
                     throw new \Exception('指定用户不存在');
                 }
@@ -245,5 +244,4 @@ class UserEditForm extends Model
         }
         return true;
     }
-
 }

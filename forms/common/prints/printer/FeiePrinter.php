@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/1/29
  * Time: 11:12
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 
 namespace app\forms\common\prints\printer;
@@ -45,11 +46,13 @@ class FeiePrinter extends BasePrinter
         return "{$content}<BR>";
     }
 
-    public function getB($content){
+    public function getB($content)
+    {
         return "<B>{$content}</B><BR>";
     }
 
-    public function getDB($content){
+    public function getDB($content)
+    {
         return "<DB>{$content}</DB><BR>";
     }
 

@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: 风哀伤
  * Date: 2019/10/16
  * Time: 15:12
- * @copyright: ©2019 云南蘑菇云科技
- * @link: http://www.mgy.cn
+ * @copyright: ©2019 云南传米科技
+ * @link: http://www.transiglobal.com
  */
 Yii::$app->loadViewComponent('app-sms-setting');
 Yii::$app->loadViewComponent('app-mail-setting');
@@ -35,7 +36,7 @@ Yii::$app->loadViewComponent('app-template-msg-setting');
 </style>
 <div id="app" v-cloak>
     <el-card style="border:0" shadow="never" body-style="background-color: #f3f3f3;padding: 0 0;" v-loading="loading">
-        <el-tabs v-model="activeName" @tab-click="handleClick" >
+        <el-tabs v-model="activeName" @tab-click="handleClick">
             <el-tab-pane label="公众号配置" name="first" v-if="isShow">
                 <el-row>
                     <el-col :span="24">
@@ -68,7 +69,7 @@ Yii::$app->loadViewComponent('app-template-msg-setting');
                 activeName: 'first',
                 isShow: true,
                 loading: false,
-                mch_id: '<?= $mch_id ?: 0;?>',
+                mch_id: '<?= $mch_id ?: 0; ?>',
             };
         },
         created() {
@@ -100,9 +101,8 @@ Yii::$app->loadViewComponent('app-template-msg-setting');
                 });
             },
         },
-        mounted: function () {
+        mounted: function() {
             // this.getRole();
         }
     });
 </script>
-
