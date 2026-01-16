@@ -66,3 +66,5 @@ favicon.ico
 .user.ini
 .well-known
 #/web/uploads/*
+
+install.lock
