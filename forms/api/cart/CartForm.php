@@ -155,7 +155,7 @@ class CartForm extends Model
             'is_auto_open',
             'auto_open_time'
         ]);
-        
+
         $mallSetting = array_merge((new IndexForm())->handleData($mallSetting), ['name' => '商城', 'mch_id' => 0]);
 
         $newList = [];
@@ -302,6 +302,7 @@ class CartForm extends Model
             'offline' => '上门自提',
             'city' => '同城配送',
             'none' => '无配送',
+            'dine_in' => '堂食/现货',
         ];
         $map = \Yii::$app->mall->getMallSettingOne('send_type_desc');
         $newDelivery = array_column($map, 'modify', 'key');

@@ -163,6 +163,12 @@ class OrderSubmitJob extends BaseJob implements JobInterface
                 } elseif ($mchItem['delivery']['send_type'] === 'none') {
                     $order->send_type = 3;
                     $order->store_id = 0;
+                } elseif ($mchItem['delivery']['send_type'] === 'dine_in') {
+                    if (empty($mchItem['store'])) {
+                        throw new \Exception('请选择门店。');
+                    }
+                    $order->store_id = $mchItem['store']['id'];
+                    $order->send_type = 4;
                 } else {
                     $order->send_type = 0;
                     $order->store_id = 0;

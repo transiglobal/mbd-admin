@@ -72,8 +72,8 @@ class OrderPayedHandlerClass extends BaseOrderPayedHandler
     protected function pay()
     {
         \Yii::error('--mall pay--');
-        // 首次付款绑定下级--生成分销订单--下单用户成为分销商--设置卡密数据
-        $this->saveResult()->becomeJuniorByFirstPay()->addShareOrder()->becomeShare()->setTypeData()->saveTtOrder();
+        // 首次付款绑定下级--生成分销订单--下单用户成为分销商--设置卡密数据--堂食/现货自动完成
+        $this->saveResult()->becomeJuniorByFirstPay()->addShareOrder()->becomeShare()->setTypeData()->autoDineInComplete()->saveTtOrder();
         return $this;
     }
 }

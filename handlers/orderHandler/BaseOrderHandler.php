@@ -97,4 +97,37 @@ abstract class BaseOrderHandler extends Model
         CommonEcard::getCommon()->setTypeData($this->event->order);
         return $this;
     }
+
+    /**
+     * 堂食/现货订单支付后自动完成
+     * @return $this
+     */
+    public function autoDineInComplete()
+    {
+        try {
+            $order = $this->event->order;
+            // send_type = 4 表示堂食/现货
+            if ($order->send_type != 4) {
+                return $this;
+            }
+            \Yii::warning('堂食/现货订单自动完成: ' . $order->order_no);
+            $order->is_send = 1;
+            $order->send_time = mysql_timestamp();
+            $order->is_confirm = 1;
+            $order->confirm_time = mysql_timestamp();
+            $order->is_sale = 1;
+            $order->auto_sales_time = mysql_timestamp();
+            if ($order->save()) {
+                \Yii::$app->trigger(\app\models\Order::EVENT_CONFIRMED, new OrderEvent([
+                    'order' => $order,
+                ]));
+                \Yii::$app->trigger(\app\models\Order::EVENT_SALES, new OrderEvent([
+                    'order' => $order,
+                ]));
+            }
+        } catch (\Exception $exception) {
+            \Yii::error('堂食/现货订单自动完成失败：' . $exception->getMessage());
+        }
+        return $this;
+    }
 }

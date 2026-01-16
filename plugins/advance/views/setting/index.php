@@ -372,6 +372,9 @@
                     if (this.ruleForm.send_type[i] == 'city') {
                         list.push('同城配送');
                     }
+                    if (this.ruleForm.send_type[i] == 'dine_in') {
+                        list.push('堂食/现货');
+                    }
                 }
                 return list;
             }

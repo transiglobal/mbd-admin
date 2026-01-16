@@ -510,7 +510,7 @@ class OrderSubmitForm extends Model
 
         $hasZiti = false;
         foreach ($listData as &$mchItem) {
-            if (isset($mchItem['delivery']) && $mchItem['delivery']['send_type'] == 'offline') {
+            if (isset($mchItem['delivery']) && in_array($mchItem['delivery']['send_type'], ['offline', 'dine_in'])) {
                 $hasZiti = true;
                 break;
             }
@@ -522,7 +522,7 @@ class OrderSubmitForm extends Model
                 $allZiti = true;
                 break;
             }
-            if (isset($mchItem['delivery']) && $mchItem['delivery']['send_type'] != 'offline') {
+            if (isset($mchItem['delivery']) && !in_array($mchItem['delivery']['send_type'], ['offline', 'dine_in'])) {
                 $allZiti = false;
                 break;
             }
@@ -1393,7 +1393,7 @@ class OrderSubmitForm extends Model
     {
         $mchItem['store'] = null;
         $mchItem['store_select_enable'] = true;
-        if ($mchItem['delivery']['send_type'] != 'offline') {
+        if (!in_array($mchItem['delivery']['send_type'], ['offline', 'dine_in'])) {
             return $mchItem;
         }
         $storeExists = Store::find()->where([
@@ -1721,6 +1721,7 @@ class OrderSubmitForm extends Model
         }
         switch ($mchItem['delivery']['send_type']) {
             case 'offline':
+            case 'dine_in':
                 $mchItem = $this->setOfflineExpressData($mchItem);
                 break;
             case 'city':
@@ -2148,8 +2149,8 @@ class OrderSubmitForm extends Model
             return true;
         }
         if (isset($mchItem['delivery']) && isset($mchItem['delivery']['send_type'])) {
-            if (in_array($mchItem['delivery']['send_type'], ['offline', 'city', 'none'])) {
-                // 自提、同城、无配送 必须返回true
+            if (in_array($mchItem['delivery']['send_type'], ['offline', 'city', 'none', 'dine_in'])) {
+                // 自提、同城、无配送、堂食/现货 必须返回true
                 return true;
             }
         }
@@ -2825,6 +2826,7 @@ class OrderSubmitForm extends Model
             'offline' => '到店自提',
             'city' => '同城配送',
             'none' => '无配送',
+            'dine_in' => '堂食/现货',
         ];
         $map = \Yii::$app->mall->getMallSettingOne('send_type_desc');
         $newDelivery = array_column($map, 'modify', 'key');

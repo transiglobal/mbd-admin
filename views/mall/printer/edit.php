@@ -159,7 +159,7 @@
                             </el-tooltip>
                         </template>
                         <el-input size="small" v-model="setting.time" autocomplete="off"></el-input>
-                    </el-form-item>                
+                    </el-form-item>
                 </div>
                 <el-form-item class="form-button">
                     <el-button sizi="mini" class="button-item" :loading="submitLoading" type="primary" @click="onSubmit">

@@ -157,7 +157,11 @@ class Mall extends ModelActiveRecord
                     if ($k == 'send_type') {
                         $newOption[$k] = Compatible::getInstance()->sendType($newOption[$k]);
                     }
-                }catch(\Exception $exception) {
+
+                    if ($k == 'send_type_desc') {
+                        $newOption[$k] = Compatible::getInstance()->sendTypeDesc($newOption[$k]);
+                    }
+                } catch (\Exception $exception) {
                     $newOption[$k] = $item;
                 }
             }
@@ -206,7 +210,8 @@ class Mall extends ModelActiveRecord
                 'online_pay',
             ],
             'send_type' => [
-                'express', 'offline',
+                'express',
+                'offline',
             ], // 发货方式 express--快递 offline--自提 city--同城
             'send_type_desc' => [
                 [
@@ -222,6 +227,11 @@ class Mall extends ModelActiveRecord
                 [
                     'key' => 'city',
                     'origin' => '同城配送',
+                    'modify' => '',
+                ],
+                [
+                    'key' => 'dine_in',
+                    'origin' => '堂食/现货',
                     'modify' => '',
                 ],
             ],
@@ -352,15 +362,15 @@ class Mall extends ModelActiveRecord
             'is_show_hot_goods' => 1, //是否显示热搜开关
 
             'kd100_key' => '', //快递100
-            'kd100_customer' => '',//快递100
-            'kd100_secret' => '',//快递100
+            'kd100_customer' => '', //快递100
+            'kd100_secret' => '', //快递100
             'kd100_siid' => '', //快递100
             'kd100_yum' => 1, //快递100云打印
             'print_type' => '', //那个电子面单
 
             'is_open' => 1, //是否开业 1、营业 2、打烊
             'open_type' => 1, //营业时间段 1、全天 2、自定义
-            'week_list' => [],// 1.星期一 2.星期二 ...
+            'week_list' => [], // 1.星期一 2.星期二 ...
             'time_list' => [], // [['07:00', '12:00'],['13:00', '17:00']]
             'is_auto_open' => 1, // 设置是否自动开业 1、不设置 2、自定义
             'auto_open_time' => '', // 设置自动开业时间
@@ -377,7 +387,7 @@ class Mall extends ModelActiveRecord
             'video_number_user_2' => '',
 
             'kdniao_select_type' => 'free',
-            'customer_service_list' => [],// 客服微信列表 最多10个
+            'customer_service_list' => [], // 客服微信列表 最多10个
             'show_goods_auth' => '-1',
             'buy_goods_auth' => '-1',
             //默认好评功能
@@ -397,12 +407,12 @@ class Mall extends ModelActiveRecord
             'give_type' => 'pond', //类型
             'send_bg' => $host  . "statics/img/mall/order/order-send_bg.gif",
             'send_text_color' => '#FFFFFF',
-            'send_num_type' => 'money',//次数
-            'send_num_money_max' => '100',//满
-            'send_num_overlapping' => 1,//是否叠加
-            'send_num' => 1,//赠送次数
-            'send_limit' => 10,//限制
-            'has_rubik' => 0,//是否广告
+            'send_num_type' => 'money', //次数
+            'send_num_money_max' => '100', //满
+            'send_num_overlapping' => 1, //是否叠加
+            'send_num' => 1, //赠送次数
+            'send_limit' => 10, //限制
+            'has_rubik' => 0, //是否广告
             'rubik_data' => [
                 'style' => -1,
                 'space' => 0,
@@ -411,7 +421,7 @@ class Mall extends ModelActiveRecord
                 'h' => 1,
                 'list' => [],
                 'hotspot' => [],
-            ],//广告数据
+            ], //广告数据
             'negotiable_text' => '价格面议',
             'buy_goods_auth_link' => [],
             'buy_goods_auth_text' => '无权限购买',

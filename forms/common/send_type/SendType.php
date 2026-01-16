@@ -25,6 +25,7 @@ class SendType extends Model
     public const CITY = 'city';
     public const OFFLINE = 'offline';
     public const NONE = 'none';
+    public const DINE_IN = 'dine_in';
 
     public $mall;
 
@@ -35,6 +36,7 @@ class SendType extends Model
             self::OFFLINE => '到店自提',
             self::CITY => '同城配送',
             self::NONE => '自动发货',
+            self::DINE_IN => '堂食/现货',
         ];
     }
 
@@ -89,6 +91,7 @@ class SendType extends Model
             self::OFFLINE,
             self::CITY,
             self::NONE,
+            self::DINE_IN,
         ];
         // 将数值类型的发货方式转化成字符串类型的
         if (is_numeric($sendType)) {

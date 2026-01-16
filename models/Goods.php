@@ -436,7 +436,7 @@ class Goods extends ModelActiveRecord
     {
         return $this->hasOne(FormGoods::className(), ['goods_id' => 'id']);
     }
-    
+
     public function handleAttrGroups($attrGroups)
     {
         return $this->addAttrGroupsId($attrGroups);
